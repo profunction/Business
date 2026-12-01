@@ -2,7 +2,7 @@
 
 > 这份是给实现用的「合同」：表、数据库函数、Edge Functions、画面之间的接口都以这里为准。分 5 期做（第 12 节），每一期自己能测。
 > 参考的是别人平台的**功能**（`ref/*.txt` 只当资料），名字、文字、样子都不照抄。
-> 状态：第 1 期（公司账号和方案）已实现，实现时的小决定见第 14 节；第 2–5 期还是设计稿。
+> 状态：第 1 期（公司账号和方案）、第 2 期（申请单、审批、审批助手、采购单）已实现，实现时的小决定见第 14、15 节；第 3–5 期还是设计稿。
 
 ## 0. 要做什么（一句话）
 
@@ -652,3 +652,46 @@ Realtime：publication 加 `rfq_live_status`。
 - `procure_web` 的样子跟手机 App 同一套（`apps/procure_web/lib/app/theme.dart`：白 / 浅灰底、深青主色）；列表在电脑是表格，
   窄的画面（400）每行变成一小块。重新整理 / 直接开某一页的网址会回到那一页（读资料时先记住，只接受网页里面的页面）。
 - 手机 App 示范模式加 `?company=1`（公司员工；加 `?new=1` = 没有小店的公司员工，在开店页看到「我的公司」）。
+
+## 15. 实现备注（第 2 期，写代码时定的）
+
+- **`issue_purchase_orders` 的 `REAPPROVAL_REQUIRED` 不丢错**：丢错的话「回到审批第 1 层」这个改动会被退回。改成回传
+  `{status: 'pending_approval', blocked: 'REAPPROVAL_REQUIRED', purchase_orders: [], skipped: []}`，同时通知 admin（`po_issue_blocked`）。
+  比的是「这次要发的 + 已经发的采购单 + 还在询价的估价」对「批准的总额 ×（1 + `reissue_tolerance_bp`）」。
+  `p_expected_total_sen` = 这次要发的总额（不给就不比）。批准那一刻系统自己发的采购单 `issued_by` 是空的。
+- **赊账这一期还没有**（`company_supplier_terms` 是第 3 期的表）：采购单的 `credit_days` 一律 0，`CREDIT_LIMIT_EXCEEDED` 第 3 期才会出现。
+- **有问题的那一家不发**：原因先看行的问题（缺货、不到起订量……），再看整家的（不送这区、不到最低消费）；行留着 `open`，
+  申请单 `partially_ordered`，通知 admin。批发商按「缺货」→ 采购单 `cancelled`、行回到 `open`，也通知 admin（`po_issue_blocked`，`reason = OUT_OF_STOCK`）。
+- **申请单的报价**多包一层：`{catalog: <跟 quote_cart 一样>, estimate_total_sen, quoted_total_sen, goods_total_sen, shipping_total_sen,
+  total_sen, line_count, free_text_count, unpriced_count, can_submit}`。总额 = catalog 行（货价 + 运费）+ free_text 的估价（没价钱的行不算）。
+  `REQUISITION_HAS_PROBLEMS` / `PRICE_CHANGED` 的 detail 是这个。草稿 / 退回的申请单，列表和详情的总额、行的价钱都是「现在的」，送出时才定下来。
+- `save_requisition_lines` 多一个可选参数 `p_header`（`{title, needed_by, note}`），回传整张 `get_requisition`；同一样商品只能一行（`INVALID_VALUE:duplicate_product`）；
+  中标行（`quoted`）不能自己加。`add_to_requisition`：草稿里已经有这样商品就加数量。
+- **谁能批**：指定了人的那一层只有那个人能批（admin 也不能代）；「角色」层 admin 可以批。送出时检查每一层都找得到人，
+  而且前 k 层加起来至少有 k 个不同的人（一人一层），不然 `NO_ELIGIBLE_APPROVER`（detail = 第几层）。客服（`is_admin()`）可以代批，写 audit。
+  状态不是等审批、或层数对不上 → `STEP_ALREADY_DECIDED`（草稿 / 已取消 → `INVALID_REQUISITION_STATE`）。
+- **拆单的限额** = 选到的规则的 `max_total_sen`；那条规则没有上限就用「自动批准规则里最大的 `max_total_sen`」；都没有就不查。
+  「相关」= 72 小时内、同一个申请人或同一个分店、而且有同一家批发商或同一个分类的行、状态是等审批 / 已批 / 已下单、每张都在限额以下。
+- **预算**只算货价（不含运费）。这一期还没有收货单：「已收货」= 那个月已送达的订单，「已承诺」= 那个月批了还没下单的申请单行 + 发出还没送到的订单；
+  等审批的不算。第 3 期改成看收货单。`get_budget_status` 成员都可以读（审批页要用），`p_period_month` 不给 = 这个月。
+- 多一个读规则的函数 `get_approval_rules(p_company_id)`（成员都可以读：规则、可以选的分类、方案有没有多层 / 预算）；`set_approval_rules` 回传同一个样子。
+  没有 `multi_tier` 的方案存超过 1 层 → `PLAN_FEATURE_REQUIRED`（detail `multi_tier`），其他不合法 → `INVALID_RULES`（detail 说哪里）。
+- **订单多回传的 `purchase_order`**：`get_order`（没有 = null）、`get_delivery_summary` 每张单、`list_seller_orders`（**有采购单的订单才多这一栏**：
+  第四步的测试检查每一行的栏位，小店的订单要跟以前一模一样）、通知的订单资料（有采购单才多 `po_no`、`credit_days`）。`get_offers` 不回传订单，没有改。
+- `set_order_status` 的内容搬进 `_set_order_status(…, p_internal)`：`cancel_purchase_order` 用内部调用取消订单；买方自己按取消 / 收到了 →
+  `USE_PURCHASE_ORDER` / `USE_GOODS_RECEIPT`（`get_order.actions` 也不给这两个按钮）。批发商、客服、服务器照旧。
+- **AI 用量现在就做**（不等第 3 期）：`procurement_ai_runs` 表（多一栏 `ref_id`）、`_procurement_ai_limits()`、
+  `reserve_procurement_ai_run('requisition_brief', 申请单 id, 用户, run_id)`。`get_requisition_ai_input(p_requisition_id, p_user_id default null)`
+  回传 `{result: ok | not_found | not_allowed | no_feature, hash, flag_count, cached, input}`（里面检查这个人看不看得到这张单、公司有没有 `ai_insights`）。
+  `procurement-insights`：没有警告不叫 AI（`{status: "none"}`）；同一份警告回快取；有 `high` 警告时 AI 的 `approve` 夹成 `review`；
+  给 AI 的金额先排好（RM 1,234.50），提示词写明照抄、不要自己算；等超过 25 秒回 202（背景继续写）。没设 `ANTHROPIC_API_KEY` → 503 `AI_NOT_CONFIGURED`
+  （画面照样显示系统查到的警告，只是没有 AI 说明）。
+- `get_company_context`：`pending_approvals` 是真的数字；`counts` 多 `my_open_requisitions`、`open_purchase_orders`。
+  `archive_company_site` 多看没完成的申请单、采购单。
+- **画面**：申请单 / 审批 / 采购单的调用放在 `packages/core/lib/src/requisition_api.dart`（mixin，手机 App 和网页都用）；审批规则、改预算在 `procure_api.dart`。
+  `procure_web`：`/requisitions`（列表、详情、改行、送出、审批助手、批准 / 退回 / 不批、发采购单）、`/approvals`、`/purchase-orders`、`/rules`、`/budgets`，
+  比价页多「加入申请单」。手机 App：首页「公司采购」（没开小店的公司员工在开店页有按钮）→ 等我审批、我的申请单、开新申请（选分店 → 选商品 → 加入申请单 → 送出）；
+  批发商的订单列表和详情多一行采购单号、公司名字。客服后台这一期没有新画面。
+- **示范资料**：`apps/procure_web/tool/procure_fixtures.sql` 多了规则、预算、7 张申请单、2 张采购单；审批说明是照 Edge Function 的格式手写两份存进去的样本。
+  示范模式的申请单规则在 `packages/core/lib/demo.dart`（`DemoRequisitionStore`，网页和 App 的示范共用）。重新导出后示范的「现在」和账单号码跟着换了月份
+  （`CI2612-0001`），所以 `apps/procure_web/test` 里这几个写死的号码 / 日期跟着改。

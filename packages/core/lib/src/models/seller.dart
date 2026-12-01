@@ -2,6 +2,7 @@
 // 见 supabase/migrations/20261127000100_seller.sql 和 docs/04-seller-spec.md 第 2 节。
 import '../json.dart';
 import 'common.dart';
+import 'orders.dart';
 
 /// 批发商想怎么收新订单通知（wholesalers.notify_channel）
 enum NotifyChannel { auto, push, whatsapp }
@@ -187,6 +188,7 @@ class SellerOrderSummary {
     required this.createdAt,
     this.expectedDeliveryDate,
     this.cursor,
+    this.purchaseOrder,
   });
 
   factory SellerOrderSummary.fromJson(Json j) => SellerOrderSummary(
@@ -204,7 +206,11 @@ class SellerOrderSummary {
     createdAt: asDateTimeOrNull(j['created_at']) ?? DateTime.now(),
     expectedDeliveryDate: asDateOrNull(j['expected_delivery_date']),
     cursor: asStringOrNull(j['cursor']),
+    purchaseOrder: PurchaseOrderRef.fromJson(j['purchase_order']),
   );
+
+  /// 公司的采购单（没有 = 小店的普通订单）
+  final PurchaseOrderRef? purchaseOrder;
 
   final String id;
   final String orderNo;
@@ -308,6 +314,7 @@ class DeliveryOrder {
     required this.totalSen,
     this.note,
     required this.paymentTerms,
+    this.purchaseOrder,
   });
 
   factory DeliveryOrder.fromJson(Json j) => DeliveryOrder(
@@ -321,7 +328,10 @@ class DeliveryOrder {
     totalSen: asInt(j['total_sen']),
     note: asStringOrNull(j['note']),
     paymentTerms: asStringList(j['payment_terms']),
+    purchaseOrder: PurchaseOrderRef.fromJson(j['purchase_order']),
   );
+
+  final PurchaseOrderRef? purchaseOrder;
 
   final String id;
   final String orderNo;

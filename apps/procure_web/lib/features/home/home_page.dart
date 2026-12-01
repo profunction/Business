@@ -39,7 +39,22 @@ class HomePage extends ConsumerWidget {
                         icon: Icons.fact_check_outlined,
                         label: l.homePendingApprovals,
                         value: '${c.pendingApprovals}',
-                        hint: l.homeComingSoon,
+                        hint: c.canApprove ? null : l.homeNotApprover,
+                        onTap: c.canApprove ? () => context.go('/approvals') : null,
+                      ),
+                      _Tile(
+                        key: const Key('tile-requisitions'),
+                        icon: Icons.assignment_outlined,
+                        label: l.homeMyRequisitions,
+                        value: '${c.myOpenRequisitions}',
+                        onTap: () => context.go('/requisitions'),
+                      ),
+                      _Tile(
+                        key: const Key('tile-purchase-orders'),
+                        icon: Icons.receipt_long_outlined,
+                        label: l.homeOpenPos,
+                        value: '${c.openPurchaseOrders}',
+                        onTap: () => context.go('/purchase-orders'),
                       ),
                       _Tile(
                         key: const Key('tile-sites'),
@@ -73,7 +88,14 @@ class HomePage extends ConsumerWidget {
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        FilledButton.icon(
+                        if (c.canRequest)
+                          FilledButton.icon(
+                            key: const Key('quick-requisition'),
+                            onPressed: () => context.go('/requisitions'),
+                            icon: const Icon(Icons.assignment_outlined),
+                            label: Text(l.navRequisitions),
+                          ),
+                        OutlinedButton.icon(
                           key: const Key('quick-browse'),
                           onPressed: () => context.go('/browse'),
                           icon: const Icon(Icons.compare_arrows),
@@ -215,7 +237,8 @@ class _TileGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, box) {
-        final per = box.maxWidth >= 760 ? children.length : 2;
+        // 电脑：最多 3 个一排（6 个数字 = 两排）；窄的 2 个一排
+        final per = box.maxWidth >= 760 ? (children.length > 4 ? 3 : children.length) : 2;
         final w = (box.maxWidth - 12 * (per - 1)) / per;
         return Wrap(
           spacing: 12,

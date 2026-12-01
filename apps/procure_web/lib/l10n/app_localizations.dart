@@ -1712,6 +1712,1734 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'概况'**
   String get homeOverview;
+
+  /// No description provided for @navRequisitions.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请单'**
+  String get navRequisitions;
+
+  /// No description provided for @navApprovals.
+  ///
+  /// In zh, this message translates to:
+  /// **'待我审批'**
+  String get navApprovals;
+
+  /// No description provided for @navPurchaseOrders.
+  ///
+  /// In zh, this message translates to:
+  /// **'采购单'**
+  String get navPurchaseOrders;
+
+  /// No description provided for @navRules.
+  ///
+  /// In zh, this message translates to:
+  /// **'审批规则'**
+  String get navRules;
+
+  /// No description provided for @navBudgets.
+  ///
+  /// In zh, this message translates to:
+  /// **'预算'**
+  String get navBudgets;
+
+  /// No description provided for @open.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开'**
+  String get open;
+
+  /// No description provided for @remove.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除'**
+  String get remove;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部'**
+  String get filterAll;
+
+  /// No description provided for @filterMine.
+  ///
+  /// In zh, this message translates to:
+  /// **'我开的'**
+  String get filterMine;
+
+  /// No description provided for @filterEnded.
+  ///
+  /// In zh, this message translates to:
+  /// **'不批 / 取消'**
+  String get filterEnded;
+
+  /// No description provided for @colSite.
+  ///
+  /// In zh, this message translates to:
+  /// **'分店'**
+  String get colSite;
+
+  /// No description provided for @colRequester.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请人'**
+  String get colRequester;
+
+  /// No description provided for @colItem.
+  ///
+  /// In zh, this message translates to:
+  /// **'商品'**
+  String get colItem;
+
+  /// No description provided for @colQty.
+  ///
+  /// In zh, this message translates to:
+  /// **'数量'**
+  String get colQty;
+
+  /// No description provided for @colRequisition.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请单'**
+  String get colRequisition;
+
+  /// No description provided for @colSubmitted.
+  ///
+  /// In zh, this message translates to:
+  /// **'送出时间'**
+  String get colSubmitted;
+
+  /// No description provided for @colPoNo.
+  ///
+  /// In zh, this message translates to:
+  /// **'采购单号'**
+  String get colPoNo;
+
+  /// No description provided for @colIssued.
+  ///
+  /// In zh, this message translates to:
+  /// **'发出时间'**
+  String get colIssued;
+
+  /// No description provided for @homeNotApprover.
+  ///
+  /// In zh, this message translates to:
+  /// **'你不是审批人'**
+  String get homeNotApprover;
+
+  /// No description provided for @homeMyRequisitions.
+  ///
+  /// In zh, this message translates to:
+  /// **'我没走完的申请单'**
+  String get homeMyRequisitions;
+
+  /// No description provided for @homeOpenPos.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没送到的采购单'**
+  String get homeOpenPos;
+
+  /// No description provided for @browseAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'加入申请单'**
+  String get browseAdd;
+
+  /// No description provided for @browseAdded.
+  ///
+  /// In zh, this message translates to:
+  /// **'已加入申请单：{name}'**
+  String browseAdded(String name);
+
+  /// No description provided for @browseOpenDraft.
+  ///
+  /// In zh, this message translates to:
+  /// **'看申请单'**
+  String get browseOpenDraft;
+
+  /// No description provided for @reqDraft.
+  ///
+  /// In zh, this message translates to:
+  /// **'草稿'**
+  String get reqDraft;
+
+  /// No description provided for @reqPending.
+  ///
+  /// In zh, this message translates to:
+  /// **'等审批'**
+  String get reqPending;
+
+  /// No description provided for @reqReturned.
+  ///
+  /// In zh, this message translates to:
+  /// **'退回修改'**
+  String get reqReturned;
+
+  /// No description provided for @reqRejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'不批'**
+  String get reqRejected;
+
+  /// No description provided for @reqApproved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已批准'**
+  String get reqApproved;
+
+  /// No description provided for @reqPartiallyOrdered.
+  ///
+  /// In zh, this message translates to:
+  /// **'部分已下单'**
+  String get reqPartiallyOrdered;
+
+  /// No description provided for @reqOrdered.
+  ///
+  /// In zh, this message translates to:
+  /// **'已下单'**
+  String get reqOrdered;
+
+  /// No description provided for @reqClosed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已完成'**
+  String get reqClosed;
+
+  /// No description provided for @reqCancelled.
+  ///
+  /// In zh, this message translates to:
+  /// **'已取消'**
+  String get reqCancelled;
+
+  /// No description provided for @reqPendingStep.
+  ///
+  /// In zh, this message translates to:
+  /// **'等审批（第 {step} / {total} 层）'**
+  String reqPendingStep(int step, int total);
+
+  /// No description provided for @poIssued.
+  ///
+  /// In zh, this message translates to:
+  /// **'已发出，等批发商确认'**
+  String get poIssued;
+
+  /// No description provided for @poAcknowledged.
+  ///
+  /// In zh, this message translates to:
+  /// **'批发商已确认'**
+  String get poAcknowledged;
+
+  /// No description provided for @poPartiallyReceived.
+  ///
+  /// In zh, this message translates to:
+  /// **'部分收货'**
+  String get poPartiallyReceived;
+
+  /// No description provided for @poReceived.
+  ///
+  /// In zh, this message translates to:
+  /// **'已收货'**
+  String get poReceived;
+
+  /// No description provided for @poClosed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已完成'**
+  String get poClosed;
+
+  /// No description provided for @poCancelled.
+  ///
+  /// In zh, this message translates to:
+  /// **'已取消'**
+  String get poCancelled;
+
+  /// No description provided for @poSupplier.
+  ///
+  /// In zh, this message translates to:
+  /// **'批发商：{status}'**
+  String poSupplier(String status);
+
+  /// No description provided for @orderPending.
+  ///
+  /// In zh, this message translates to:
+  /// **'待确认'**
+  String get orderPending;
+
+  /// No description provided for @orderConfirmed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已确认'**
+  String get orderConfirmed;
+
+  /// No description provided for @orderOutOfStock.
+  ///
+  /// In zh, this message translates to:
+  /// **'缺货'**
+  String get orderOutOfStock;
+
+  /// No description provided for @orderDelivering.
+  ///
+  /// In zh, this message translates to:
+  /// **'送货中'**
+  String get orderDelivering;
+
+  /// No description provided for @orderDelivered.
+  ///
+  /// In zh, this message translates to:
+  /// **'已送达'**
+  String get orderDelivered;
+
+  /// No description provided for @orderCancelled.
+  ///
+  /// In zh, this message translates to:
+  /// **'已取消'**
+  String get orderCancelled;
+
+  /// No description provided for @lineOpen.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没下单'**
+  String get lineOpen;
+
+  /// No description provided for @lineSourcing.
+  ///
+  /// In zh, this message translates to:
+  /// **'等询价'**
+  String get lineSourcing;
+
+  /// No description provided for @lineOrdered.
+  ///
+  /// In zh, this message translates to:
+  /// **'已下单'**
+  String get lineOrdered;
+
+  /// No description provided for @lineCancelled.
+  ///
+  /// In zh, this message translates to:
+  /// **'已取消'**
+  String get lineCancelled;
+
+  /// No description provided for @lineNoSupplier.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没选批发商'**
+  String get lineNoSupplier;
+
+  /// No description provided for @lineNoPrice.
+  ///
+  /// In zh, this message translates to:
+  /// **'没价钱'**
+  String get lineNoPrice;
+
+  /// No description provided for @lineFreeText.
+  ///
+  /// In zh, this message translates to:
+  /// **'没上架的货'**
+  String get lineFreeText;
+
+  /// No description provided for @lineNo.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {n} 行'**
+  String lineNo(int n);
+
+  /// No description provided for @sevHigh.
+  ///
+  /// In zh, this message translates to:
+  /// **'要留意'**
+  String get sevHigh;
+
+  /// No description provided for @sevMedium.
+  ///
+  /// In zh, this message translates to:
+  /// **'看一下'**
+  String get sevMedium;
+
+  /// No description provided for @sevLow.
+  ///
+  /// In zh, this message translates to:
+  /// **'提示'**
+  String get sevLow;
+
+  /// No description provided for @decPending.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没批'**
+  String get decPending;
+
+  /// No description provided for @decApproved.
+  ///
+  /// In zh, this message translates to:
+  /// **'批准'**
+  String get decApproved;
+
+  /// No description provided for @decRejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'不批'**
+  String get decRejected;
+
+  /// No description provided for @decReturned.
+  ///
+  /// In zh, this message translates to:
+  /// **'退回'**
+  String get decReturned;
+
+  /// No description provided for @decSkipped.
+  ///
+  /// In zh, this message translates to:
+  /// **'不用批了'**
+  String get decSkipped;
+
+  /// No description provided for @probUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'商品下架了'**
+  String get probUnavailable;
+
+  /// No description provided for @probNotDelivering.
+  ///
+  /// In zh, this message translates to:
+  /// **'不送这个分店'**
+  String get probNotDelivering;
+
+  /// No description provided for @probLocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'看不到价钱'**
+  String get probLocked;
+
+  /// No description provided for @probOutOfStock.
+  ///
+  /// In zh, this message translates to:
+  /// **'缺货'**
+  String get probOutOfStock;
+
+  /// No description provided for @probBelowMinQty.
+  ///
+  /// In zh, this message translates to:
+  /// **'不到起订量'**
+  String get probBelowMinQty;
+
+  /// No description provided for @probBelowMinQtyN.
+  ///
+  /// In zh, this message translates to:
+  /// **'起订 {qty}'**
+  String probBelowMinQtyN(int qty);
+
+  /// No description provided for @probBelowMinOrder.
+  ///
+  /// In zh, this message translates to:
+  /// **'不到最低消费'**
+  String get probBelowMinOrder;
+
+  /// No description provided for @probUnknown.
+  ///
+  /// In zh, this message translates to:
+  /// **'有问题'**
+  String get probUnknown;
+
+  /// No description provided for @requisitionsHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'员工开申请单，照审批规则批了之后变成给批发商的采购单。'**
+  String get requisitionsHint;
+
+  /// No description provided for @requisitionsEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有申请单'**
+  String get requisitionsEmpty;
+
+  /// No description provided for @requisitionsEmptyNew.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有申请单。按「新申请单」，或在「比价」页把商品加入申请单。'**
+  String get requisitionsEmptyNew;
+
+  /// No description provided for @reqNew.
+  ///
+  /// In zh, this message translates to:
+  /// **'新申请单'**
+  String get reqNew;
+
+  /// No description provided for @reqNewHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'选送到哪个分店。开好之后去「比价」页选商品，或加没上架的货。'**
+  String get reqNewHelp;
+
+  /// No description provided for @reqDeliverTo.
+  ///
+  /// In zh, this message translates to:
+  /// **'送到'**
+  String get reqDeliverTo;
+
+  /// No description provided for @reqTitleLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'标题（可以不填）'**
+  String get reqTitleLabel;
+
+  /// No description provided for @reqLineCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 行'**
+  String reqLineCount(int count);
+
+  /// No description provided for @reqNotSubmitted.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没送出'**
+  String get reqNotSubmitted;
+
+  /// No description provided for @flagsHigh.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个要留意'**
+  String flagsHigh(int count);
+
+  /// No description provided for @flagsSome.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个提示'**
+  String flagsSome(int count);
+
+  /// No description provided for @goApprove.
+  ///
+  /// In zh, this message translates to:
+  /// **'去审批'**
+  String get goApprove;
+
+  /// No description provided for @approvalsHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'轮到你批的申请单，先送出的在前面。打开看系统查到的地方，再决定。'**
+  String get approvalsHint;
+
+  /// No description provided for @approvalsEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在没有要你批的申请单'**
+  String get approvalsEmpty;
+
+  /// No description provided for @reqSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{site} · 申请人 {requester}'**
+  String reqSubtitle(String site, String requester);
+
+  /// No description provided for @reqWaitingFor.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {step} / {total} 层 · 轮到：{who}'**
+  String reqWaitingFor(int step, int total, String who);
+
+  /// No description provided for @reqHasProblems.
+  ///
+  /// In zh, this message translates to:
+  /// **'有几行有问题（看下面红色的），改好才能送出'**
+  String get reqHasProblems;
+
+  /// No description provided for @reqEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有东西：去选商品，或加没上架的货'**
+  String get reqEmpty;
+
+  /// No description provided for @reqApprovedIssue.
+  ///
+  /// In zh, this message translates to:
+  /// **'已经批了，可以发采购单'**
+  String get reqApprovedIssue;
+
+  /// No description provided for @reqPartiallyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'有些行还没下单（等询价，或那家批发商没发成）'**
+  String get reqPartiallyHint;
+
+  /// No description provided for @reqInclShipping.
+  ///
+  /// In zh, this message translates to:
+  /// **'含运费 {amount}'**
+  String reqInclShipping(String amount);
+
+  /// No description provided for @reqSubmit.
+  ///
+  /// In zh, this message translates to:
+  /// **'送出审批'**
+  String get reqSubmit;
+
+  /// No description provided for @reqSubmittedPending.
+  ///
+  /// In zh, this message translates to:
+  /// **'送出了，要批 {steps} 层'**
+  String reqSubmittedPending(int steps);
+
+  /// No description provided for @reqSubmittedAuto.
+  ///
+  /// In zh, this message translates to:
+  /// **'金额小、没有要留意的地方：自动批准了'**
+  String get reqSubmittedAuto;
+
+  /// No description provided for @approve.
+  ///
+  /// In zh, this message translates to:
+  /// **'批准'**
+  String get approve;
+
+  /// No description provided for @returnForChanges.
+  ///
+  /// In zh, this message translates to:
+  /// **'退回修改'**
+  String get returnForChanges;
+
+  /// No description provided for @reject.
+  ///
+  /// In zh, this message translates to:
+  /// **'不批'**
+  String get reject;
+
+  /// No description provided for @issuePo.
+  ///
+  /// In zh, this message translates to:
+  /// **'发采购单'**
+  String get issuePo;
+
+  /// No description provided for @cancelReq.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消这张单'**
+  String get cancelReq;
+
+  /// No description provided for @approveTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'批准 {no}？'**
+  String approveTitle(String no);
+
+  /// No description provided for @approveComment.
+  ///
+  /// In zh, this message translates to:
+  /// **'说明（可以不填）'**
+  String get approveComment;
+
+  /// No description provided for @approveHighWarning.
+  ///
+  /// In zh, this message translates to:
+  /// **'这张单有「要留意」的警告，请先看过审批助手。'**
+  String get approveHighWarning;
+
+  /// No description provided for @approved.
+  ///
+  /// In zh, this message translates to:
+  /// **'批准了'**
+  String get approved;
+
+  /// No description provided for @returnTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'退回 {no}？'**
+  String returnTitle(String no);
+
+  /// No description provided for @rejectTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'不批 {no}？'**
+  String rejectTitle(String no);
+
+  /// No description provided for @reasonLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'原因'**
+  String get reasonLabel;
+
+  /// No description provided for @reasonRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请写原因'**
+  String get reasonRequired;
+
+  /// No description provided for @returnHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请人会收到通知，改好可以再送出。'**
+  String get returnHelp;
+
+  /// No description provided for @rejectHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'这张单就结束了，申请人会收到通知。'**
+  String get rejectHelp;
+
+  /// No description provided for @returned.
+  ///
+  /// In zh, this message translates to:
+  /// **'退回了'**
+  String get returned;
+
+  /// No description provided for @rejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'不批'**
+  String get rejected;
+
+  /// No description provided for @returnedBecause.
+  ///
+  /// In zh, this message translates to:
+  /// **'退回修改：{reason}'**
+  String returnedBecause(String reason);
+
+  /// No description provided for @rejectedBecause.
+  ///
+  /// In zh, this message translates to:
+  /// **'不批：{reason}'**
+  String rejectedBecause(String reason);
+
+  /// No description provided for @cancelReqTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消 {no}？'**
+  String cancelReqTitle(String no);
+
+  /// No description provided for @cancelReqBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消之后不能恢复。'**
+  String get cancelReqBody;
+
+  /// No description provided for @reqCancelledDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消了'**
+  String get reqCancelledDone;
+
+  /// No description provided for @issueDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'发出 {count} 张采购单。'**
+  String issueDone(int count);
+
+  /// No description provided for @issueSkipped.
+  ///
+  /// In zh, this message translates to:
+  /// **'{supplier} 没发成（{reason}）。'**
+  String issueSkipped(String supplier, String reason);
+
+  /// No description provided for @issueReapproval.
+  ///
+  /// In zh, this message translates to:
+  /// **'价钱涨了，超过批准的总额：回到审批。'**
+  String get issueReapproval;
+
+  /// No description provided for @reqNeededBy.
+  ///
+  /// In zh, this message translates to:
+  /// **'哪天要'**
+  String get reqNeededBy;
+
+  /// No description provided for @reqNeededByNone.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有指定'**
+  String get reqNeededByNone;
+
+  /// No description provided for @reqSubmittedAt.
+  ///
+  /// In zh, this message translates to:
+  /// **'送出'**
+  String get reqSubmittedAt;
+
+  /// No description provided for @reqRule.
+  ///
+  /// In zh, this message translates to:
+  /// **'审批规则'**
+  String get reqRule;
+
+  /// No description provided for @reqNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'备注'**
+  String get reqNote;
+
+  /// No description provided for @reqLines.
+  ///
+  /// In zh, this message translates to:
+  /// **'要买的东西'**
+  String get reqLines;
+
+  /// No description provided for @reqNoLines.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有东西'**
+  String get reqNoLines;
+
+  /// No description provided for @reqAddProduct.
+  ///
+  /// In zh, this message translates to:
+  /// **'选商品'**
+  String get reqAddProduct;
+
+  /// No description provided for @reqAddFreeText.
+  ///
+  /// In zh, this message translates to:
+  /// **'加没上架的货'**
+  String get reqAddFreeText;
+
+  /// No description provided for @reqEditHeader.
+  ///
+  /// In zh, this message translates to:
+  /// **'改标题、哪天要、备注'**
+  String get reqEditHeader;
+
+  /// No description provided for @reqUnpriced.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 行没有价钱：不算进总额，批了之后要先询价。'**
+  String reqUnpriced(int count);
+
+  /// No description provided for @reqGroupShort.
+  ///
+  /// In zh, this message translates to:
+  /// **'{supplier}：还差 {amount} 才到最低消费'**
+  String reqGroupShort(String supplier, String amount);
+
+  /// No description provided for @qtyLess.
+  ///
+  /// In zh, this message translates to:
+  /// **'少一个（剩一个时 = 拿掉）'**
+  String get qtyLess;
+
+  /// No description provided for @qtyMore.
+  ///
+  /// In zh, this message translates to:
+  /// **'多一个'**
+  String get qtyMore;
+
+  /// No description provided for @freeTextHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'平台上找不到的货写在这里。估价可以不填：批了之后去询价。'**
+  String get freeTextHelp;
+
+  /// No description provided for @freeTextDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'要什么（牌子、规格）'**
+  String get freeTextDesc;
+
+  /// No description provided for @freeTextUnit.
+  ///
+  /// In zh, this message translates to:
+  /// **'单位'**
+  String get freeTextUnit;
+
+  /// No description provided for @freeTextPrice.
+  ///
+  /// In zh, this message translates to:
+  /// **'估价，每个单位（可以不填）'**
+  String get freeTextPrice;
+
+  /// No description provided for @freeTextNeedDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'请写要什么'**
+  String get freeTextNeedDesc;
+
+  /// No description provided for @freeTextNeedQty.
+  ///
+  /// In zh, this message translates to:
+  /// **'数量要是 1 到 100000'**
+  String get freeTextNeedQty;
+
+  /// No description provided for @freeTextBadPrice.
+  ///
+  /// In zh, this message translates to:
+  /// **'价钱看不懂（例：12.50）'**
+  String get freeTextBadPrice;
+
+  /// No description provided for @approvalSteps.
+  ///
+  /// In zh, this message translates to:
+  /// **'审批'**
+  String get approvalSteps;
+
+  /// No description provided for @stepLine.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {n} 层：{who}'**
+  String stepLine(int n, String who);
+
+  /// No description provided for @stepNo.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {n} 层'**
+  String stepNo(int n);
+
+  /// No description provided for @stepCurrent.
+  ///
+  /// In zh, this message translates to:
+  /// **'轮到这一层'**
+  String get stepCurrent;
+
+  /// No description provided for @stepWaiting.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没轮到'**
+  String get stepWaiting;
+
+  /// No description provided for @stepAuto.
+  ///
+  /// In zh, this message translates to:
+  /// **'规则自动批准'**
+  String get stepAuto;
+
+  /// No description provided for @timeline.
+  ///
+  /// In zh, this message translates to:
+  /// **'记录'**
+  String get timeline;
+
+  /// No description provided for @actorSystem.
+  ///
+  /// In zh, this message translates to:
+  /// **'系统'**
+  String get actorSystem;
+
+  /// No description provided for @evCreate.
+  ///
+  /// In zh, this message translates to:
+  /// **'开草稿'**
+  String get evCreate;
+
+  /// No description provided for @evSubmit.
+  ///
+  /// In zh, this message translates to:
+  /// **'送出审批'**
+  String get evSubmit;
+
+  /// No description provided for @evSubmitAuto.
+  ///
+  /// In zh, this message translates to:
+  /// **'送出，规则自动批准'**
+  String get evSubmitAuto;
+
+  /// No description provided for @evApprove.
+  ///
+  /// In zh, this message translates to:
+  /// **'批准这一层'**
+  String get evApprove;
+
+  /// No description provided for @evApproveFinal.
+  ///
+  /// In zh, this message translates to:
+  /// **'批准'**
+  String get evApproveFinal;
+
+  /// No description provided for @evReturn.
+  ///
+  /// In zh, this message translates to:
+  /// **'退回修改'**
+  String get evReturn;
+
+  /// No description provided for @evReject.
+  ///
+  /// In zh, this message translates to:
+  /// **'不批'**
+  String get evReject;
+
+  /// No description provided for @evCancel.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get evCancel;
+
+  /// No description provided for @evIssue.
+  ///
+  /// In zh, this message translates to:
+  /// **'发出采购单'**
+  String get evIssue;
+
+  /// No description provided for @evReapproval.
+  ///
+  /// In zh, this message translates to:
+  /// **'价钱涨了，重新审批'**
+  String get evReapproval;
+
+  /// No description provided for @assistantTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'审批助手'**
+  String get assistantTitle;
+
+  /// No description provided for @assistantHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'下面是系统照固定规则查到的。批不批由你决定。'**
+  String get assistantHint;
+
+  /// No description provided for @assistantNoFlags.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有发现要留意的地方'**
+  String get assistantNoFlags;
+
+  /// No description provided for @assistantAutoBlocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'金额在自动批准的范围内，但有「要留意」的警告，所以要人批。'**
+  String get assistantAutoBlocked;
+
+  /// No description provided for @budgetAfterLeft.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个月预算 {amount}，批了这张还剩 {left}'**
+  String budgetAfterLeft(String amount, String left);
+
+  /// No description provided for @budgetAfterOver.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个月预算 {amount}，批了这张会超 {over}'**
+  String budgetAfterOver(String amount, String over);
+
+  /// No description provided for @flagSplit.
+  ///
+  /// In zh, this message translates to:
+  /// **'可能拆单'**
+  String get flagSplit;
+
+  /// No description provided for @flagSplitBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'72 小时内还有 {count} 张相关的申请单：{list}。加起来 {combined}，超过审批限额 {limit}。'**
+  String flagSplitBody(int count, String list, String combined, String limit);
+
+  /// No description provided for @flagOverBudget.
+  ///
+  /// In zh, this message translates to:
+  /// **'超预算'**
+  String get flagOverBudget;
+
+  /// No description provided for @flagOverBudgetBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'预算 {amount}，已用和已承诺 {used}，批了这张会超 {over}。'**
+  String flagOverBudgetBody(String amount, String used, String over);
+
+  /// No description provided for @flagAboveBenchmark.
+  ///
+  /// In zh, this message translates to:
+  /// **'价钱比市价高'**
+  String get flagAboveBenchmark;
+
+  /// No description provided for @flagAboveBenchmarkBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'每个 {price} 仙，市价（中位数）{median} 仙，高 {pct}%。'**
+  String flagAboveBenchmarkBody(String price, String median, String pct);
+
+  /// No description provided for @flagAboveLastPaid.
+  ///
+  /// In zh, this message translates to:
+  /// **'比上次买的贵'**
+  String get flagAboveLastPaid;
+
+  /// No description provided for @flagAboveLastPaidBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'每个 {price} 仙，上次（{date}）{last} 仙，高 {pct}%。'**
+  String flagAboveLastPaidBody(String price, String date, String last, String pct);
+
+  /// No description provided for @flagCheaper.
+  ///
+  /// In zh, this message translates to:
+  /// **'别家更便宜'**
+  String get flagCheaper;
+
+  /// No description provided for @flagCheaperBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'{supplier} 每个 {best} 仙，比现在选的 {chosen} 仙便宜 {pct}%。'**
+  String flagCheaperBody(String supplier, String best, String chosen, String pct);
+
+  /// No description provided for @flagUnusualQty.
+  ///
+  /// In zh, this message translates to:
+  /// **'数量比平常多'**
+  String get flagUnusualQty;
+
+  /// No description provided for @flagUnusualQtyBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'这次 {qty} 个，平常（{count} 次的中位数）{median} 个。'**
+  String flagUnusualQtyBody(int qty, int count, int median);
+
+  /// No description provided for @flagNewSupplier.
+  ///
+  /// In zh, this message translates to:
+  /// **'新的批发商'**
+  String get flagNewSupplier;
+
+  /// No description provided for @flagNewSupplierBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'公司没跟 {supplier} 买过。'**
+  String flagNewSupplierBody(String supplier);
+
+  /// No description provided for @flagFreeText.
+  ///
+  /// In zh, this message translates to:
+  /// **'有没价钱的行'**
+  String get flagFreeText;
+
+  /// No description provided for @flagFreeTextBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 行没有价钱，要先询价。'**
+  String flagFreeTextBody(int count);
+
+  /// No description provided for @aiTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 说明'**
+  String get aiTitle;
+
+  /// No description provided for @aiSuggests.
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 建议：{what}'**
+  String aiSuggests(String what);
+
+  /// No description provided for @aiApprove.
+  ///
+  /// In zh, this message translates to:
+  /// **'可以批'**
+  String get aiApprove;
+
+  /// No description provided for @aiReview.
+  ///
+  /// In zh, this message translates to:
+  /// **'再看一下'**
+  String get aiReview;
+
+  /// No description provided for @aiReject.
+  ///
+  /// In zh, this message translates to:
+  /// **'不要批'**
+  String get aiReject;
+
+  /// No description provided for @aiYouDecide.
+  ///
+  /// In zh, this message translates to:
+  /// **'只是建议，最后由你决定'**
+  String get aiYouDecide;
+
+  /// No description provided for @aiWriting.
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 在写说明……'**
+  String get aiWriting;
+
+  /// No description provided for @aiPending.
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 还在写，等一下再看。'**
+  String get aiPending;
+
+  /// No description provided for @aiAgain.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新分析'**
+  String get aiAgain;
+
+  /// No description provided for @aiNotConfigured.
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 说明还没设定（上面的警告照样可以看）'**
+  String get aiNotConfigured;
+
+  /// No description provided for @aiTooMany.
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 说明用太多次了，等一下再试'**
+  String get aiTooMany;
+
+  /// No description provided for @aiFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 说明写不出来，等一下再试（上面的警告照样可以看）'**
+  String get aiFailed;
+
+  /// No description provided for @aiNotInPlan.
+  ///
+  /// In zh, this message translates to:
+  /// **'你们的方案没有 AI 说明（上面的警告照样有）'**
+  String get aiNotInPlan;
+
+  /// No description provided for @purchaseOrdersHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请单批了之后，每家批发商一张采购单。批发商那边就是一张订单，照常确认、送货。'**
+  String get purchaseOrdersHint;
+
+  /// No description provided for @purchaseOrdersEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有采购单'**
+  String get purchaseOrdersEmpty;
+
+  /// No description provided for @poSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{supplier} → {site}'**
+  String poSubtitle(String supplier, String site);
+
+  /// No description provided for @poCancel.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消采购单'**
+  String get poCancel;
+
+  /// No description provided for @poCancelTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消 {no}？'**
+  String poCancelTitle(String no);
+
+  /// No description provided for @poCancelHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'批发商会收到取消通知。申请单那几行回到「还没下单」，可以改跟别家买再发。'**
+  String get poCancelHelp;
+
+  /// No description provided for @poCancelDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'采购单取消了'**
+  String get poCancelDone;
+
+  /// No description provided for @poOrderNo.
+  ///
+  /// In zh, this message translates to:
+  /// **'订单号'**
+  String get poOrderNo;
+
+  /// No description provided for @poIssuedBy.
+  ///
+  /// In zh, this message translates to:
+  /// **'发出的人'**
+  String get poIssuedBy;
+
+  /// No description provided for @poTerms.
+  ///
+  /// In zh, this message translates to:
+  /// **'付款'**
+  String get poTerms;
+
+  /// No description provided for @poCod.
+  ///
+  /// In zh, this message translates to:
+  /// **'货到付款'**
+  String get poCod;
+
+  /// No description provided for @poCreditDays.
+  ///
+  /// In zh, this message translates to:
+  /// **'赊账 {days} 天'**
+  String poCreditDays(int days);
+
+  /// No description provided for @poExpected.
+  ///
+  /// In zh, this message translates to:
+  /// **'预计送到'**
+  String get poExpected;
+
+  /// No description provided for @poSupplierDelivered.
+  ///
+  /// In zh, this message translates to:
+  /// **'批发商说送到了'**
+  String get poSupplierDelivered;
+
+  /// No description provided for @poClosedOos.
+  ///
+  /// In zh, this message translates to:
+  /// **'批发商缺货'**
+  String get poClosedOos;
+
+  /// No description provided for @poReceivingLater.
+  ///
+  /// In zh, this message translates to:
+  /// **'收货、发票和对账下一期才有。'**
+  String get poReceivingLater;
+
+  /// No description provided for @poProgress.
+  ///
+  /// In zh, this message translates to:
+  /// **'批发商那边的进度'**
+  String get poProgress;
+
+  /// No description provided for @rulesHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请单送出时，从上到下找第一条全部条件都符合的规则，照它的层去批。都不符合：一层，由审批人批。'**
+  String get rulesHint;
+
+  /// No description provided for @rulesEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有规则：每张申请单都由审批人批一层。'**
+  String get rulesEmpty;
+
+  /// No description provided for @rulesFooter.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请人不能批自己的单；同一个人在一张单只能批一层。有「要留意」的警告时不会自动批准。'**
+  String get rulesFooter;
+
+  /// No description provided for @rulesSingleTier.
+  ///
+  /// In zh, this message translates to:
+  /// **'你们的方案每条规则只能一层。'**
+  String get rulesSingleTier;
+
+  /// No description provided for @rulesSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'规则存好了'**
+  String get rulesSaved;
+
+  /// No description provided for @ruleAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'加规则'**
+  String get ruleAdd;
+
+  /// No description provided for @ruleEdit.
+  ///
+  /// In zh, this message translates to:
+  /// **'改规则'**
+  String get ruleEdit;
+
+  /// No description provided for @ruleOrder.
+  ///
+  /// In zh, this message translates to:
+  /// **'顺序'**
+  String get ruleOrder;
+
+  /// No description provided for @ruleName.
+  ///
+  /// In zh, this message translates to:
+  /// **'规则名字'**
+  String get ruleName;
+
+  /// No description provided for @ruleWhen.
+  ///
+  /// In zh, this message translates to:
+  /// **'什么时候用'**
+  String get ruleWhen;
+
+  /// No description provided for @ruleWho.
+  ///
+  /// In zh, this message translates to:
+  /// **'谁批'**
+  String get ruleWho;
+
+  /// No description provided for @ruleAny.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部申请单'**
+  String get ruleAny;
+
+  /// No description provided for @ruleUpTo.
+  ///
+  /// In zh, this message translates to:
+  /// **'{max} 以下'**
+  String ruleUpTo(String max);
+
+  /// No description provided for @ruleFrom.
+  ///
+  /// In zh, this message translates to:
+  /// **'{min} 以上'**
+  String ruleFrom(String min);
+
+  /// No description provided for @ruleBetween.
+  ///
+  /// In zh, this message translates to:
+  /// **'{min} 到 {max}'**
+  String ruleBetween(String min, String max);
+
+  /// No description provided for @ruleOverBudget.
+  ///
+  /// In zh, this message translates to:
+  /// **'超预算才用'**
+  String get ruleOverBudget;
+
+  /// No description provided for @ruleAuto.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动批准'**
+  String get ruleAuto;
+
+  /// No description provided for @ruleDeleteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除规则「{name}」？'**
+  String ruleDeleteTitle(String name);
+
+  /// No description provided for @rulePriority.
+  ///
+  /// In zh, this message translates to:
+  /// **'顺序'**
+  String get rulePriority;
+
+  /// No description provided for @rulePriorityHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'数字小的先比。'**
+  String get rulePriorityHelp;
+
+  /// No description provided for @ruleMin.
+  ///
+  /// In zh, this message translates to:
+  /// **'总额从（可以不填）'**
+  String get ruleMin;
+
+  /// No description provided for @ruleMax.
+  ///
+  /// In zh, this message translates to:
+  /// **'总额到（可以不填）'**
+  String get ruleMax;
+
+  /// No description provided for @ruleSites.
+  ///
+  /// In zh, this message translates to:
+  /// **'只管这些分店（不选 = 全部）'**
+  String get ruleSites;
+
+  /// No description provided for @ruleCategories.
+  ///
+  /// In zh, this message translates to:
+  /// **'只管有这些分类的单（不选 = 全部）'**
+  String get ruleCategories;
+
+  /// No description provided for @ruleOverBudgetOnly.
+  ///
+  /// In zh, this message translates to:
+  /// **'超预算才用这条规则'**
+  String get ruleOverBudgetOnly;
+
+  /// No description provided for @ruleNeedsBudgetPlan.
+  ///
+  /// In zh, this message translates to:
+  /// **'你们的方案没有预算'**
+  String get ruleNeedsBudgetPlan;
+
+  /// No description provided for @ruleAutoSwitch.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动批准（不用人批）'**
+  String get ruleAutoSwitch;
+
+  /// No description provided for @ruleAutoHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'有「要留意」的警告（例如拆单）时不会自动批准，改由审批人批。'**
+  String get ruleAutoHelp;
+
+  /// No description provided for @ruleStepRole.
+  ///
+  /// In zh, this message translates to:
+  /// **'角色：{role}'**
+  String ruleStepRole(String role);
+
+  /// No description provided for @ruleAddStep.
+  ///
+  /// In zh, this message translates to:
+  /// **'再加一层'**
+  String get ruleAddStep;
+
+  /// No description provided for @ruleActive.
+  ///
+  /// In zh, this message translates to:
+  /// **'使用这条规则'**
+  String get ruleActive;
+
+  /// No description provided for @ruleNeedName.
+  ///
+  /// In zh, this message translates to:
+  /// **'请填规则名字'**
+  String get ruleNeedName;
+
+  /// No description provided for @ruleBadAmount.
+  ///
+  /// In zh, this message translates to:
+  /// **'金额看不懂，或「从」比「到」大'**
+  String get ruleBadAmount;
+
+  /// No description provided for @ruleNeedStep.
+  ///
+  /// In zh, this message translates to:
+  /// **'至少要一层'**
+  String get ruleNeedStep;
+
+  /// No description provided for @budgetsHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'每个月给分店或分类一个数字。已送达的和已承诺的（批了还没下单、发出还没送到）算用掉；会超的申请单审批助手会标出来。'**
+  String get budgetsHint;
+
+  /// No description provided for @budgetsNotInPlan.
+  ///
+  /// In zh, this message translates to:
+  /// **'你们的方案没有预算功能。'**
+  String get budgetsNotInPlan;
+
+  /// No description provided for @budgetsEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个月还没有预算'**
+  String get budgetsEmpty;
+
+  /// No description provided for @budgetsSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'预算存好了'**
+  String get budgetsSaved;
+
+  /// No description provided for @budgetsFooter.
+  ///
+  /// In zh, this message translates to:
+  /// **'金额是货价，不含运费。这一期「已送达」看批发商按的已送达；下一期改成看收货单。'**
+  String get budgetsFooter;
+
+  /// No description provided for @budgetAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'加预算'**
+  String get budgetAdd;
+
+  /// No description provided for @budgetMonth.
+  ///
+  /// In zh, this message translates to:
+  /// **'{month} 的预算'**
+  String budgetMonth(String month);
+
+  /// No description provided for @budgetScope.
+  ///
+  /// In zh, this message translates to:
+  /// **'管什么'**
+  String get budgetScope;
+
+  /// No description provided for @budgetAmount.
+  ///
+  /// In zh, this message translates to:
+  /// **'预算'**
+  String get budgetAmount;
+
+  /// No description provided for @budgetReceived.
+  ///
+  /// In zh, this message translates to:
+  /// **'已送达'**
+  String get budgetReceived;
+
+  /// No description provided for @budgetCommitted.
+  ///
+  /// In zh, this message translates to:
+  /// **'已承诺'**
+  String get budgetCommitted;
+
+  /// No description provided for @budgetRemaining.
+  ///
+  /// In zh, this message translates to:
+  /// **'剩下'**
+  String get budgetRemaining;
+
+  /// No description provided for @budgetAllSites.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部分店'**
+  String get budgetAllSites;
+
+  /// No description provided for @budgetAllCategories.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部分类'**
+  String get budgetAllCategories;
+
+  /// No description provided for @budgetCategory.
+  ///
+  /// In zh, this message translates to:
+  /// **'分类'**
+  String get budgetCategory;
+
+  /// No description provided for @budgetOverBy.
+  ///
+  /// In zh, this message translates to:
+  /// **'超了 {amount}'**
+  String budgetOverBy(String amount);
+
+  /// No description provided for @budgetEditTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'改预算（RM）'**
+  String get budgetEditTitle;
+
+  /// No description provided for @budgetDeleteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除这个预算？'**
+  String get budgetDeleteTitle;
+
+  /// No description provided for @budgetBadAmount.
+  ///
+  /// In zh, this message translates to:
+  /// **'金额看不懂（例：5000）'**
+  String get budgetBadAmount;
+
+  /// No description provided for @budgetDuplicate.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个分店 + 分类已经有预算了'**
+  String get budgetDuplicate;
+
+  /// No description provided for @inboxPrSubmitted.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请单 {no} 等你审批'**
+  String inboxPrSubmitted(String no);
+
+  /// No description provided for @inboxPrSubmittedBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'{requester}（{site}）申请 {amount}'**
+  String inboxPrSubmittedBody(String requester, String site, String amount);
+
+  /// No description provided for @inboxPrApproved.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请单 {no} 批准了'**
+  String inboxPrApproved(String no);
+
+  /// No description provided for @inboxPrReturned.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请单 {no} 退回修改'**
+  String inboxPrReturned(String no);
+
+  /// No description provided for @inboxPrRejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请单 {no} 没有批准'**
+  String inboxPrRejected(String no);
+
+  /// No description provided for @inboxPrReason.
+  ///
+  /// In zh, this message translates to:
+  /// **'{by}：{reason}'**
+  String inboxPrReason(String by, String reason);
+
+  /// No description provided for @inboxPoIssued.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请单 {no} 的采购单发出了'**
+  String inboxPoIssued(String no);
+
+  /// No description provided for @inboxPoBlocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请单 {no} 有采购单没发出去'**
+  String inboxPoBlocked(String no);
+
+  /// No description provided for @inboxPoBlockedReapproval.
+  ///
+  /// In zh, this message translates to:
+  /// **'价钱涨了，要重新审批'**
+  String get inboxPoBlockedReapproval;
+
+  /// No description provided for @inboxPoBlockedSupplier.
+  ///
+  /// In zh, this message translates to:
+  /// **'{supplier} 说缺货，{po} 取消了'**
+  String inboxPoBlockedSupplier(String supplier, String po);
+
+  /// No description provided for @inboxPoBlockedSkipped.
+  ///
+  /// In zh, this message translates to:
+  /// **'有批发商没发成，请打开申请单看'**
+  String get inboxPoBlockedSkipped;
+
+  /// No description provided for @errStateChanged.
+  ///
+  /// In zh, this message translates to:
+  /// **'这张单的状态变了，请重新整理'**
+  String get errStateChanged;
+
+  /// No description provided for @errReqEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请单是空的'**
+  String get errReqEmpty;
+
+  /// No description provided for @errReqProblems.
+  ///
+  /// In zh, this message translates to:
+  /// **'有几行有问题，改好才能送出'**
+  String get errReqProblems;
+
+  /// No description provided for @errPriceChanged.
+  ///
+  /// In zh, this message translates to:
+  /// **'价钱刚改了，请再看一次总额'**
+  String get errPriceChanged;
+
+  /// No description provided for @errNoApprover.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {step} 层找不到能批的人，请 admin 看审批规则和成员'**
+  String errNoApprover(String step);
+
+  /// No description provided for @errStepDecided.
+  ///
+  /// In zh, this message translates to:
+  /// **'这一层已经有人批了'**
+  String get errStepDecided;
+
+  /// No description provided for @errApproveOwn.
+  ///
+  /// In zh, this message translates to:
+  /// **'不能批自己的申请单'**
+  String get errApproveOwn;
+
+  /// No description provided for @errApprovedStep.
+  ///
+  /// In zh, this message translates to:
+  /// **'你已经批过这张单的另一层'**
+  String get errApprovedStep;
+
+  /// No description provided for @errNeedReason.
+  ///
+  /// In zh, this message translates to:
+  /// **'请写原因'**
+  String get errNeedReason;
+
+  /// No description provided for @errInvalidRules.
+  ///
+  /// In zh, this message translates to:
+  /// **'规则有地方不对，请检查'**
+  String get errInvalidRules;
+
+  /// No description provided for @errLocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'看不到这家批发商的价钱（公司方案停了？）'**
+  String get errLocked;
+
+  /// No description provided for @errUsePo.
+  ///
+  /// In zh, this message translates to:
+  /// **'这张订单是采购单：请在采购单那里取消'**
+  String get errUsePo;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

@@ -128,6 +128,12 @@ Flutter 里用 `supabase.rpc('函数名', params: {...})` 调用。每个函数�
 [`08-procurement-spec.md`](08-procurement-spec.md) 第 7.1 节和第 14 节（实现备注），测试 `12_company_accounts.test.sql`。
 小店的规则不变；公司分店不能走小店的下单路（`USE_REQUISITION`）。
 
+### 申请单、审批、采购单（第八步第 2 期，`…20261203000100_requisitions.sql`）
+
+预算、审批规则、申请单（行、审批层、时间线）、审批助手的警告（SQL 规则）、采购单（= 一张 `source = 'procurement'` 的订单 + `purchase_orders` 一行）。
+`_quote_cart` / `place_order` 里的报价和建订单抽成 `_quote_items` / `_insert_orders`（行为不变）。函数、规则和错误代码见
+[`08-procurement-spec.md`](08-procurement-spec.md) 第 4.1、4.2、5、7.2 节和第 15 节（实现备注），测试 `13_requisitions.test.sql`。
+
 ## 4. 错误代码
 
 函数出错时返回英文代码，App 按代码显示三语提示（第三步会做）。

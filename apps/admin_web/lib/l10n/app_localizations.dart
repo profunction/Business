@@ -2636,6 +2636,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'代公司改资料 / 分店 / 成员'**
   String get auditActCompanyEdit;
+
+  /// No description provided for @sourceProcurement.
+  ///
+  /// In zh, this message translates to:
+  /// **'公司采购单'**
+  String get sourceProcurement;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

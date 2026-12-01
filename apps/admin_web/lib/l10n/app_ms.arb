@@ -425,5 +425,7 @@
   "auditActCompanyTrial": "Percubaan syarikat dilanjutkan",
   "auditActCompanyInvoice": "Invois syarikat dikeluarkan",
   "auditActCompanyInvoicePaid": "Invois syarikat dibayar",
-  "auditActCompanyEdit": "Profil / cawangan / ahli syarikat diubah"
+  "auditActCompanyEdit": "Profil / cawangan / ahli syarikat diubah",
+
+  "sourceProcurement": "PO syarikat"
 }

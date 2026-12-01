@@ -1374,4 +1374,7 @@ class L10nMs extends L10n {
 
   @override
   String get auditActCompanyEdit => 'Profil / cawangan / ahli syarikat diubah';
+
+  @override
+  String get sourceProcurement => 'PO syarikat';
 }

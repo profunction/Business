@@ -258,6 +258,13 @@ class SellerOrderCard extends ConsumerWidget {
                 ],
               ),
               Text(o.orderNo, style: t.bodyMedium?.copyWith(color: Colors.black54)),
+              // 公司的采购单：多一行采购单号和公司名字（批发商照常确认、送货）
+              if (o.purchaseOrder != null)
+                InfoLine(
+                  key: Key('po-${o.id}'),
+                  icon: Icons.apartment,
+                  text: l.companySellerPo(o.purchaseOrder!.poNo, o.purchaseOrder!.companyName),
+                ),
             ],
           ),
         ),

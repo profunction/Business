@@ -320,6 +320,8 @@ class CompanyContext {
     required this.memberCount,
     required this.openInvites,
     required this.unreadInbox,
+    this.myOpenRequisitions = 0,
+    this.openPurchaseOrders = 0,
   });
 
   factory CompanyContext.fromJson(Json j) {
@@ -337,6 +339,8 @@ class CompanyContext {
       memberCount: asInt(c['members']),
       openInvites: asInt(c['open_invites']),
       unreadInbox: asInt(c['unread_inbox']),
+      myOpenRequisitions: asInt(c['my_open_requisitions']),
+      openPurchaseOrders: asInt(c['open_purchase_orders']),
     );
   }
 
@@ -356,7 +360,23 @@ class CompanyContext {
   final int openInvites;
   final int unreadInbox;
 
+  /// 我还没走完的申请单（草稿、退回、等审批）
+  final int myOpenRequisitions;
+
+  /// 发出了还没送到的采购单（我看得到的分店）
+  final int openPurchaseOrders;
+
   bool has(CompanyRole r) => actingAsAdmin || myRoles.contains(r);
+
+  bool get hasFeatureAccess => subscription?.hasAccess ?? false;
+
+  bool hasFeature(String code) => subscription?.hasFeature(code) ?? false;
+
+  /// 可以开申请单（requester、admin）
+  bool get canRequest => has(CompanyRole.requester) || has(CompanyRole.admin);
+
+  /// 可能有申请单轮到我批（approver、finance、admin）
+  bool get canApprove => has(CompanyRole.approver) || has(CompanyRole.finance) || has(CompanyRole.admin);
   bool get isAdmin => has(CompanyRole.admin);
 
   /// 看得到方案和账单

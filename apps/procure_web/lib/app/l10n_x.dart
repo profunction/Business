@@ -38,6 +38,27 @@ extension L10nText on L10n {
       'GATEWAY_UNAVAILABLE' || 'GATEWAY_AUTH_FAILED' || 'GATEWAY_REJECTED' || 'GATEWAY_BAD_RESPONSE' => errGateway,
       'TOO_MANY_PAYMENTS' => errTooManyPayments,
       'USE_REQUISITION' => errUseRequisition,
+      'REQUISITION_NOT_FOUND' || 'PO_NOT_FOUND' || 'PRODUCT_NOT_FOUND' => errNotFound,
+      'INVALID_REQUISITION_STATE' || 'INVALID_PO_STATE' => errStateChanged,
+      'REQUISITION_EMPTY' => errReqEmpty,
+      'REQUISITION_HAS_PROBLEMS' => errReqProblems,
+      'PRICE_CHANGED' => errPriceChanged,
+      'NO_ELIGIBLE_APPROVER' => errNoApprover(e is AppError ? e.detail ?? '1' : '1'),
+      'STEP_ALREADY_DECIDED' => errStepDecided,
+      'CANNOT_APPROVE_OWN' => errApproveOwn,
+      'ALREADY_APPROVED_STEP' => errApprovedStep,
+      'INVALID_NOTE' => errNeedReason,
+      'INVALID_RULES' => errInvalidRules,
+      'WHOLESALER_LOCKED' => errLocked,
+      'USE_PURCHASE_ORDER' || 'USE_GOODS_RECEIPT' => errUsePo,
+      'AI_NOT_CONFIGURED' => aiNotConfigured,
+      'TOO_MANY_AI_RUNS' => aiTooMany,
+      'AI_REFUSED' ||
+      'AI_TRUNCATED' ||
+      'AI_INVALID_OUTPUT' ||
+      'AI_BUSY' ||
+      'AI_UNAVAILABLE' ||
+      'AI_TIMEOUT' => aiFailed,
       _ => errUnknown(code),
     };
   }
@@ -156,6 +177,22 @@ extension L10nText on L10n {
             : inboxTrialEndingBody(fmtDateTime(asDateTimeOrNull(p['trial_ends_at']))),
       ),
       'payment_received' => (title: inboxPaid(money('amount_sen')), body: inboxPaidBody(s('invoice_no'))),
+      'pr_submitted' => (
+        title: inboxPrSubmitted(s('pr_no')),
+        body: inboxPrSubmittedBody(s('requester_name'), s('shop_name'), money('total_sen')),
+      ),
+      'pr_approved' => (title: inboxPrApproved(s('pr_no')), body: money('total_sen')),
+      'pr_returned' => (title: inboxPrReturned(s('pr_no')), body: inboxPrReason(s('by_name'), s('reason'))),
+      'pr_rejected' => (title: inboxPrRejected(s('pr_no')), body: inboxPrReason(s('by_name'), s('reason'))),
+      'po_issued' => (title: inboxPoIssued(s('pr_no')), body: asStringList(p['po_nos']).join(', ')),
+      'po_issue_blocked' => (
+        title: inboxPoBlocked(s('pr_no')),
+        body: switch (s('reason')) {
+          'REAPPROVAL_REQUIRED' => inboxPoBlockedReapproval,
+          'OUT_OF_STOCK' when p['po_no'] != null => inboxPoBlockedSupplier(s('wholesaler_name'), s('po_no')),
+          _ => inboxPoBlockedSkipped,
+        },
+      ),
       _ => (title: inboxGeneric, body: s('message')),
     };
   }

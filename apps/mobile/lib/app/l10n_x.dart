@@ -122,6 +122,18 @@ extension L10nText on L10n {
       'TOO_MANY_IMPORTS' => sellerErrTooManyImports(_waitMinutes(e)),
       'WHOLESALER_SUSPENDED' => sellerErrSuspended,
       'QUOTA_UNAVAILABLE' => sellerErrQuotaUnavailable,
+      // 公司采购（第八步）
+      'STEP_ALREADY_DECIDED' || 'ALREADY_APPROVED_STEP' => companyErrStepDecided,
+      'CANNOT_APPROVE_OWN' => companyErrOwn,
+      'INVALID_REQUISITION_STATE' || 'REQUISITION_NOT_FOUND' => companyErrState,
+      'NO_ELIGIBLE_APPROVER' => companyErrNoApprover,
+      'REQUISITION_HAS_PROBLEMS' || 'REQUISITION_EMPTY' => companyErrProblems,
+      'COMPANY_PLAN_INACTIVE' ||
+      'PLAN_FEATURE_REQUIRED' ||
+      'COMPANY_SUSPENDED' ||
+      'WHOLESALER_LOCKED' => companyErrPlan,
+      'INVALID_NOTE' => companyReasonRequired,
+      'USE_PURCHASE_ORDER' || 'USE_GOODS_RECEIPT' => companyErrUsePo,
       // 付款（第七步）
       'PAYMENT_NOT_CONFIGURED' => payErrNotReady,
       'NOTHING_DUE' => payErrNothingDue,

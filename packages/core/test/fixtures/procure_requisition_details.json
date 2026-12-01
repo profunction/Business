@@ -1,0 +1,1695 @@
+[
+    {
+        "id": "6e1c6a29-5909-4e53-9b2d-aae260c7c3b1",
+        "note": null,
+        "rule": null,
+        "shop": {
+            "id": "b613a2d9-6144-41b7-ae78-fa957d34a130",
+            "name": "Grand Hotel 中央厨房",
+            "phone": "60123334001",
+            "address": "Jalan Molek 1, Taman Molek",
+            "zone_id": "02ebdd78-969d-417d-b614-6ed110f7e24c",
+            "is_active": true,
+            "site_code": "CK",
+            "zone_name": {
+                "en": "Tebrau / Johor Jaya / Mount Austin",
+                "ms": "Tebrau / Johor Jaya / Mount Austin",
+                "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+            },
+            "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+            "created_at": "2026-12-01T17:05:22.083403+00:00",
+            "cost_center": "CC-100",
+            "contact_name": "Chef Lim"
+        },
+        "lines": [
+            {
+                "id": "0be38cb9-314a-472f-94e2-e4b73e191478",
+                "qty": 1,
+                "kind": "catalog",
+                "note": null,
+                "unit": "carton",
+                "po_no": null,
+                "status": "open",
+                "line_no": 1,
+                "pack_qty": 2500,
+                "product_id": "33ba896c-6808-429f-907e-641a55f52d44",
+                "category_id": "b3254c73-55dc-4071-a46e-814947aab03b",
+                "cost_center": null,
+                "description": "Sauce Cup 1oz + Lid",
+                "min_order_qty": 1,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+                "line_total_sen": 9500,
+                "unit_price_sen": 9500,
+                "catalog_item_id": "ca9dec0d-1175-44f2-9904-fea3f93f0493",
+                "wholesaler_name": "Demo Wholesaler B: Tebrau Packaging",
+                "purchase_order_id": null
+            },
+            {
+                "id": "846c1afe-f96e-4bd9-b311-7e10b5432c28",
+                "qty": 10,
+                "kind": "catalog",
+                "note": null,
+                "unit": "pack",
+                "po_no": null,
+                "status": "open",
+                "line_no": 2,
+                "pack_qty": 100,
+                "product_id": "ac9f2f90-7acc-408a-8c22-3eb7bd83dd34",
+                "category_id": "2d3f40c4-9059-42bc-89d1-5710879f8454",
+                "cost_center": null,
+                "description": "Tisu Napkin 1 lapis",
+                "min_order_qty": 10,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                "line_total_sen": 2200,
+                "unit_price_sen": 220,
+                "catalog_item_id": "ec87ba9a-0b92-403a-b42b-43a4cce201ae",
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik",
+                "purchase_order_id": null
+            },
+            {
+                "id": "e13b6b25-5a95-4b60-bb6c-b95ff7ccad71",
+                "qty": 2,
+                "kind": "free_text",
+                "note": null,
+                "unit": "piece",
+                "po_no": null,
+                "status": "open",
+                "line_no": 3,
+                "pack_qty": 1,
+                "product_id": null,
+                "category_id": null,
+                "cost_center": null,
+                "description": "不锈钢保温汤桶 40L",
+                "min_order_qty": null,
+                "wholesaler_id": null,
+                "line_total_sen": 36000,
+                "unit_price_sen": 18000,
+                "catalog_item_id": null,
+                "wholesaler_name": null,
+                "purchase_order_id": null
+            }
+        ],
+        "pr_no": "PR2612-00007",
+        "quote": {
+            "catalog": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "qty": 10,
+                                "unit": "pack",
+                                "problem": null,
+                                "pack_qty": 100,
+                                "product_id": "ac9f2f90-7acc-408a-8c22-3eb7bd83dd34",
+                                "product_name": "Tisu Napkin 1 lapis",
+                                "min_order_qty": 10,
+                                "line_total_sen": 2200,
+                                "unit_price_sen": 220
+                            }
+                        ],
+                        "problem": "BELOW_MIN_ORDER",
+                        "short_by_sen": 800,
+                        "min_order_sen": 3000,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                        "wholesaler_name": "Demo Pemborong C: Skudai Plastik",
+                        "shipping_fee_sen": 800,
+                        "goods_subtotal_sen": 2200,
+                        "free_shipping_min_sen": null,
+                        "expected_delivery_date": "2026-12-04"
+                    },
+                    {
+                        "lines": [
+                            {
+                                "qty": 1,
+                                "unit": "carton",
+                                "problem": null,
+                                "pack_qty": 2500,
+                                "product_id": "33ba896c-6808-429f-907e-641a55f52d44",
+                                "product_name": "Sauce Cup 1oz + Lid",
+                                "min_order_qty": 1,
+                                "line_total_sen": 9500,
+                                "unit_price_sen": 9500
+                            }
+                        ],
+                        "problem": null,
+                        "short_by_sen": 0,
+                        "min_order_sen": 8000,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+                        "wholesaler_name": "Demo Wholesaler B: Tebrau Packaging",
+                        "shipping_fee_sen": 1000,
+                        "goods_subtotal_sen": 9500,
+                        "free_shipping_min_sen": 20000,
+                        "expected_delivery_date": "2026-12-03"
+                    }
+                ],
+                "shop_id": "b613a2d9-6144-41b7-ae78-fa957d34a130",
+                "can_place": false,
+                "total_sen": 13500,
+                "goods_total_sen": 11700,
+                "shipping_total_sen": 1800
+            },
+            "total_sen": 49500,
+            "can_submit": false,
+            "line_count": 3,
+            "unpriced_count": 0,
+            "free_text_count": 1,
+            "goods_total_sen": 47700,
+            "quoted_total_sen": 0,
+            "estimate_total_sen": 36000,
+            "shipping_total_sen": 1800
+        },
+        "title": "中央厨房 12 月补货",
+        "cursor": "2026-12-01T17:05:22.453598Z|6e1c6a29-5909-4e53-9b2d-aae260c7c3b1",
+        "events": [
+            {
+                "note": null,
+                "action": "create",
+                "to_status": "draft",
+                "actor_name": "林美玲",
+                "created_at": "2026-12-01T17:05:22.453598+00:00",
+                "from_status": null
+            }
+        ],
+        "source": "manual",
+        "status": "draft",
+        "actions": {
+            "can_edit": true,
+            "can_issue": false,
+            "can_cancel": true,
+            "can_reject": false,
+            "can_return": false,
+            "can_submit": true,
+            "can_approve": false
+        },
+        "shop_id": "b613a2d9-6144-41b7-ae78-fa957d34a130",
+        "insights": null,
+        "po_count": 0,
+        "approvals": [
+        ],
+        "needed_by": null,
+        "shop_name": "Grand Hotel 中央厨房",
+        "total_sen": 49500,
+        "ai_summary": null,
+        "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+        "created_at": "2026-12-01T17:05:22.453598+00:00",
+        "flag_count": 0,
+        "line_count": 3,
+        "step_count": 0,
+        "current_step": null,
+        "requested_by": "22222222-2222-4222-8222-222222222201",
+        "submitted_at": null,
+        "requester_name": "林美玲",
+        "goods_total_sen": 0,
+        "high_flag_count": 0,
+        "purchase_orders": [
+        ],
+        "approved_total_sen": null,
+        "shipping_total_sen": 0
+    },
+    {
+        "id": "30fd8960-cc1c-40ef-9a3d-db89058eab66",
+        "note": null,
+        "rule": {
+            "id": "c3d8d509-a02c-4e30-9418-5fb0ee480b4a",
+            "name": "RM5,000 以下"
+        },
+        "shop": {
+            "id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+            "name": "Grand Hotel 宴会厅",
+            "phone": "60123334002",
+            "address": "Jalan Skudai 8",
+            "zone_id": "a9ce94d6-96bb-4268-8b6e-0b11fee90661",
+            "is_active": true,
+            "site_code": "BQ",
+            "zone_name": {
+                "en": "Skudai",
+                "ms": "Skudai",
+                "zh": "士古来"
+            },
+            "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+            "created_at": "2026-12-01T17:05:22.092175+00:00",
+            "cost_center": "CC-200",
+            "contact_name": "Ms Tan"
+        },
+        "lines": [
+            {
+                "id": "db4ad152-cf77-4fea-806a-77fd76311ae6",
+                "qty": 20,
+                "kind": "catalog",
+                "note": null,
+                "unit": "carton",
+                "po_no": null,
+                "status": "open",
+                "line_no": 1,
+                "pack_qty": 1000,
+                "product_id": "80f3824f-ecb4-43fd-bf04-a2b9f6fb0320",
+                "category_id": "46e19bd2-3735-4ecf-8231-057ccf2b1740",
+                "cost_center": null,
+                "description": "22安士 PP杯 95口径",
+                "min_order_qty": 1,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "line_total_sen": 196000,
+                "unit_price_sen": 9800,
+                "catalog_item_id": "d7d06bf8-ac86-44bd-a759-8e1036934216",
+                "wholesaler_name": "示范批发 A：新山包装行",
+                "purchase_order_id": null
+            }
+        ],
+        "pr_no": "PR2612-00006",
+        "quote": {
+            "catalog": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "qty": 20,
+                                "unit": "carton",
+                                "problem": null,
+                                "pack_qty": 1000,
+                                "product_id": "80f3824f-ecb4-43fd-bf04-a2b9f6fb0320",
+                                "product_name": "22安士 PP杯 95口径",
+                                "min_order_qty": 1,
+                                "line_total_sen": 196000,
+                                "unit_price_sen": 9800
+                            }
+                        ],
+                        "problem": null,
+                        "short_by_sen": 0,
+                        "min_order_sen": 5000,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                        "wholesaler_name": "示范批发 A：新山包装行",
+                        "shipping_fee_sen": 0,
+                        "goods_subtotal_sen": 196000,
+                        "free_shipping_min_sen": 20000,
+                        "expected_delivery_date": "2026-12-04"
+                    }
+                ],
+                "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+                "can_place": true,
+                "total_sen": 196000,
+                "goods_total_sen": 196000,
+                "shipping_total_sen": 0
+            },
+            "total_sen": 196000,
+            "can_submit": true,
+            "line_count": 1,
+            "unpriced_count": 0,
+            "free_text_count": 0,
+            "goods_total_sen": 196000,
+            "quoted_total_sen": 0,
+            "estimate_total_sen": 0,
+            "shipping_total_sen": 0
+        },
+        "title": "22 安士杯补货",
+        "cursor": "2026-12-01T17:05:22.421870Z|30fd8960-cc1c-40ef-9a3d-db89058eab66",
+        "events": [
+            {
+                "note": null,
+                "action": "create",
+                "to_status": "draft",
+                "actor_name": "Aisyah",
+                "created_at": "2026-12-01T17:05:22.42187+00:00",
+                "from_status": null
+            },
+            {
+                "note": null,
+                "action": "submit",
+                "to_status": "pending_approval",
+                "actor_name": "Aisyah",
+                "created_at": "2026-12-01T17:05:22.430648+00:00",
+                "from_status": "draft"
+            }
+        ],
+        "source": "manual",
+        "status": "pending_approval",
+        "actions": {
+            "can_edit": false,
+            "can_issue": false,
+            "can_cancel": true,
+            "can_reject": true,
+            "can_return": true,
+            "can_submit": false,
+            "can_approve": true
+        },
+        "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+        "insights": {
+            "rule": {
+                "id": "c3d8d509-a02c-4e30-9418-5fb0ee480b4a",
+                "name": "RM5,000 以下",
+                "steps": 1,
+                "auto_approve": false,
+                "auto_approve_blocked": false
+            },
+            "flags": [
+                {
+                    "code": "split_suspected",
+                    "data": {
+                        "related": [
+                            {
+                                "id": "86f6af91-edb1-4320-a65c-76b3ba31bc05",
+                                "pr_no": "PR2612-00005",
+                                "total_sen": 411000
+                            }
+                        ],
+                        "limit_sen": 500000,
+                        "combined_total_sen": 607000
+                    },
+                    "line_no": null,
+                    "severity": "high"
+                }
+            ],
+            "budget": {
+                "used_sen": 6600,
+                "after_sen": 197400,
+                "amount_sen": 400000,
+                "period_month": "2026-12-01"
+            },
+            "version": 1,
+            "best_deal": [
+            ],
+            "computed_at": "2026-12-01T17:05:22.430648+00:00"
+        },
+        "po_count": 0,
+        "approvals": [
+            {
+                "comment": null,
+                "is_auto": false,
+                "step_no": 1,
+                "decision": "pending",
+                "decided_at": null,
+                "decided_by": null,
+                "is_current": true,
+                "approver_name": null,
+                "approver_role": "approver",
+                "decided_by_name": null,
+                "approver_user_id": null
+            }
+        ],
+        "needed_by": "2026-12-06",
+        "shop_name": "Grand Hotel 宴会厅",
+        "total_sen": 196000,
+        "ai_summary": {
+            "model": "claude-opus-5-5",
+            "points": [
+                {
+                    "code": "split_suspected",
+                    "text": {
+                        "en": "Possible split: with PR2612-00005 the total is RM 6,070.00, above RM 5,000.00. Ask the requester why they are separate, or combine them for large-amount approval.",
+                        "ms": "Mungkin dipecahkan: bersama PR2612-00005 jumlahnya RM 6,070.00, melebihi RM 5,000.00. Tanya pemohon mengapa diasingkan, atau gabungkan untuk kelulusan jumlah besar.",
+                        "zh": "可能是拆单：这张加上 PR2612-00005 共 RM 6,070.00，超过 RM 5,000.00。可以问申请人为什么分开，或合成一张走大额审批。"
+                    },
+                    "line_no": null
+                }
+            ],
+            "summary": {
+                "en": "The banquet hall requests 20 cartons of 22oz cups for RM 1,960.00. The same requester has another RM 4,110.00 requisition waiting today; together they exceed the RM 5,000.00 approval limit.",
+                "ms": "Dewan bankuet memohon 20 karton cawan 22oz berjumlah RM 1,960.00. Pemohon yang sama ada satu lagi permohonan RM 4,110.00 hari ini; jumlah kedua-duanya melebihi had kelulusan RM 5,000.00.",
+                "zh": "宴会厅申请 20 箱 22 安士杯，共 RM 1,960.00。同一个申请人今天还有另一张 RM 4,110.00 的申请单在等审批，两张加起来超过 RM 5,000.00 的审批限额。"
+            },
+            "generated_at": "2026-12-01T17:05:22.465133+00:00",
+            "recommendation": "review"
+        },
+        "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+        "created_at": "2026-12-01T17:05:22.42187+00:00",
+        "flag_count": 1,
+        "line_count": 1,
+        "step_count": 1,
+        "current_step": 1,
+        "requested_by": "22222222-2222-4222-8222-222222222203",
+        "submitted_at": "2026-12-01T17:05:22.430648+00:00",
+        "requester_name": "Aisyah",
+        "goods_total_sen": 196000,
+        "high_flag_count": 1,
+        "purchase_orders": [
+        ],
+        "approved_total_sen": null,
+        "shipping_total_sen": 0
+    },
+    {
+        "id": "86f6af91-edb1-4320-a65c-76b3ba31bc05",
+        "note": null,
+        "rule": {
+            "id": "725a049a-8209-4316-900b-5ae414b494f5",
+            "name": "超预算：财务也要批"
+        },
+        "shop": {
+            "id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+            "name": "Grand Hotel 宴会厅",
+            "phone": "60123334002",
+            "address": "Jalan Skudai 8",
+            "zone_id": "a9ce94d6-96bb-4268-8b6e-0b11fee90661",
+            "is_active": true,
+            "site_code": "BQ",
+            "zone_name": {
+                "en": "Skudai",
+                "ms": "Skudai",
+                "zh": "士古来"
+            },
+            "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+            "created_at": "2026-12-01T17:05:22.092175+00:00",
+            "cost_center": "CC-200",
+            "contact_name": "Ms Tan"
+        },
+        "lines": [
+            {
+                "id": "c15ca16a-9f4f-4a23-8e28-373ed6983dd7",
+                "qty": 30,
+                "kind": "catalog",
+                "note": null,
+                "unit": "carton",
+                "po_no": null,
+                "status": "open",
+                "line_no": 1,
+                "pack_qty": 1000,
+                "product_id": "2d5762c9-6112-46eb-a82d-d1948a5e0c2d",
+                "category_id": "46e19bd2-3735-4ecf-8231-057ccf2b1740",
+                "cost_center": "CC-200",
+                "description": "16安士 PP杯 95口径",
+                "min_order_qty": 1,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "line_total_sen": 255000,
+                "unit_price_sen": 8500,
+                "catalog_item_id": "50af149a-18fd-4cbb-b7e0-4bf420adf9fa",
+                "wholesaler_name": "示范批发 A：新山包装行",
+                "purchase_order_id": null
+            },
+            {
+                "id": "03fb31b7-2c43-480a-b910-efd5ac240875",
+                "qty": 20,
+                "kind": "catalog",
+                "note": null,
+                "unit": "carton",
+                "po_no": null,
+                "status": "open",
+                "line_no": 2,
+                "pack_qty": 300,
+                "product_id": "e8983dee-8057-45b3-8cf8-8f4fcddbfae3",
+                "category_id": "5df3e8af-3a43-4660-b7c0-d6ed060306cc",
+                "cost_center": "CC-200",
+                "description": "650ml 长方饭盒连盖",
+                "min_order_qty": 1,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "line_total_sen": 156000,
+                "unit_price_sen": 7800,
+                "catalog_item_id": "422ae1dc-a290-40eb-b8dd-137c28837cce",
+                "wholesaler_name": "示范批发 A：新山包装行",
+                "purchase_order_id": null
+            }
+        ],
+        "pr_no": "PR2612-00005",
+        "quote": {
+            "catalog": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "qty": 30,
+                                "unit": "carton",
+                                "problem": null,
+                                "pack_qty": 1000,
+                                "product_id": "2d5762c9-6112-46eb-a82d-d1948a5e0c2d",
+                                "product_name": "16安士 PP杯 95口径",
+                                "min_order_qty": 1,
+                                "line_total_sen": 255000,
+                                "unit_price_sen": 8500
+                            },
+                            {
+                                "qty": 20,
+                                "unit": "carton",
+                                "problem": null,
+                                "pack_qty": 300,
+                                "product_id": "e8983dee-8057-45b3-8cf8-8f4fcddbfae3",
+                                "product_name": "650ml 长方饭盒连盖",
+                                "min_order_qty": 1,
+                                "line_total_sen": 156000,
+                                "unit_price_sen": 7800
+                            }
+                        ],
+                        "problem": null,
+                        "short_by_sen": 0,
+                        "min_order_sen": 5000,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                        "wholesaler_name": "示范批发 A：新山包装行",
+                        "shipping_fee_sen": 0,
+                        "goods_subtotal_sen": 411000,
+                        "free_shipping_min_sen": 20000,
+                        "expected_delivery_date": "2026-12-04"
+                    }
+                ],
+                "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+                "can_place": true,
+                "total_sen": 411000,
+                "goods_total_sen": 411000,
+                "shipping_total_sen": 0
+            },
+            "total_sen": 411000,
+            "can_submit": true,
+            "line_count": 2,
+            "unpriced_count": 0,
+            "free_text_count": 0,
+            "goods_total_sen": 411000,
+            "quoted_total_sen": 0,
+            "estimate_total_sen": 0,
+            "shipping_total_sen": 0
+        },
+        "title": "圣诞晚宴用的杯和饭盒",
+        "cursor": "2026-12-01T17:05:22.391309Z|86f6af91-edb1-4320-a65c-76b3ba31bc05",
+        "events": [
+            {
+                "note": null,
+                "action": "create",
+                "to_status": "draft",
+                "actor_name": "Aisyah",
+                "created_at": "2026-12-01T17:05:22.391309+00:00",
+                "from_status": null
+            },
+            {
+                "note": null,
+                "action": "submit",
+                "to_status": "pending_approval",
+                "actor_name": "Aisyah",
+                "created_at": "2026-12-01T17:05:22.401456+00:00",
+                "from_status": "draft"
+            }
+        ],
+        "source": "manual",
+        "status": "pending_approval",
+        "actions": {
+            "can_edit": false,
+            "can_issue": false,
+            "can_cancel": true,
+            "can_reject": true,
+            "can_return": true,
+            "can_submit": false,
+            "can_approve": true
+        },
+        "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+        "insights": {
+            "rule": {
+                "id": "725a049a-8209-4316-900b-5ae414b494f5",
+                "name": "超预算：财务也要批",
+                "steps": 2,
+                "auto_approve": false,
+                "auto_approve_blocked": false
+            },
+            "flags": [
+                {
+                    "code": "over_budget",
+                    "data": {
+                        "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+                        "this_sen": 411000,
+                        "used_sen": 6600,
+                        "after_sen": -17600,
+                        "budget_id": "46c7aeb0-0ca8-4ed5-b108-0be0dd95e6f4",
+                        "amount_sen": 400000,
+                        "category_id": null,
+                        "period_month": "2026-12-01"
+                    },
+                    "line_no": null,
+                    "severity": "medium"
+                },
+                {
+                    "code": "cheaper_offer_available",
+                    "data": {
+                        "pct_cheaper": 7.7,
+                        "best_millisen": 24000,
+                        "best_product_id": "e02b7cd5-b10b-4946-a1ed-be459a3781db",
+                        "chosen_millisen": 26000,
+                        "best_product_name": "Bekas 650ml + Penutup",
+                        "best_wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                        "best_wholesaler_name": "Demo Pemborong C: Skudai Plastik"
+                    },
+                    "line_no": 2,
+                    "severity": "low"
+                }
+            ],
+            "budget": {
+                "used_sen": 6600,
+                "after_sen": -17600,
+                "amount_sen": 400000,
+                "period_month": "2026-12-01"
+            },
+            "version": 1,
+            "best_deal": [
+                {
+                    "line_no": 2,
+                    "best_millisen": 24000,
+                    "chosen_millisen": 26000,
+                    "best_wholesaler_name": "Demo Pemborong C: Skudai Plastik"
+                }
+            ],
+            "computed_at": "2026-12-01T17:05:22.401456+00:00"
+        },
+        "po_count": 0,
+        "approvals": [
+            {
+                "comment": null,
+                "is_auto": false,
+                "step_no": 1,
+                "decision": "pending",
+                "decided_at": null,
+                "decided_by": null,
+                "is_current": true,
+                "approver_name": null,
+                "approver_role": "approver",
+                "decided_by_name": null,
+                "approver_user_id": null
+            },
+            {
+                "comment": null,
+                "is_auto": false,
+                "step_no": 2,
+                "decision": "pending",
+                "decided_at": null,
+                "decided_by": null,
+                "is_current": false,
+                "approver_name": null,
+                "approver_role": "finance",
+                "decided_by_name": null,
+                "approver_user_id": null
+            }
+        ],
+        "needed_by": "2026-12-06",
+        "shop_name": "Grand Hotel 宴会厅",
+        "total_sen": 411000,
+        "ai_summary": {
+            "model": "claude-opus-5-5",
+            "points": [
+                {
+                    "code": "over_budget",
+                    "text": {
+                        "en": "The banquet hall budget this month is RM 4,000.00; this requisition takes it RM 176.00 over, so finance must approve too.",
+                        "ms": "Bajet dewan bankuet bulan ini RM 4,000.00; permohonan ini melebihinya sebanyak RM 176.00, jadi kewangan juga perlu meluluskan.",
+                        "zh": "宴会厅这个月的预算是 RM 4,000.00，批了这张会超 RM 176.00，所以财务也要批。"
+                    },
+                    "line_no": null
+                },
+                {
+                    "code": "cheaper_offer_available",
+                    "text": {
+                        "en": "Containers: Demo Pemborong C: Skudai Plastik lists RM 0.2400 per piece, 7.7% below the chosen RM 0.2600. You could ask the requester to switch.",
+                        "ms": "Bekas: Demo Pemborong C: Skudai Plastik menawarkan RM 0.2400 sebiji, 7.7% lebih rendah daripada RM 0.2600 yang dipilih. Boleh minta pemohon tukar pembekal.",
+                        "zh": "饭盒：Demo Pemborong C: Skudai Plastik 每个 RM 0.2400，比现在选的 RM 0.2600 便宜 7.7%。可以请申请人改跟这家买。"
+                    },
+                    "line_no": 2
+                }
+            ],
+            "summary": {
+                "en": "The banquet hall requests 30 cartons of 16oz cups and 20 cartons of containers for the Christmas dinner, RM 4,110.00 in total. Approving it puts this month's budget RM 176.00 over; another supplier lists the containers slightly cheaper.",
+                "ms": "Dewan bankuet memohon 30 karton cawan 16oz dan 20 karton bekas untuk makan malam Krismas, berjumlah RM 4,110.00. Jika diluluskan, bajet bulan ini terlebih RM 176.00; pembekal lain menawarkan bekas dengan harga lebih rendah sedikit.",
+                "zh": "宴会厅为圣诞晚宴申请 30 箱 16 安士杯和 20 箱饭盒，共 RM 4,110.00。批了之后这个月的预算会超 RM 176.00；饭盒另一家每个便宜一点。"
+            },
+            "generated_at": "2026-12-01T17:05:22.466443+00:00",
+            "recommendation": "review"
+        },
+        "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+        "created_at": "2026-12-01T17:05:22.391309+00:00",
+        "flag_count": 2,
+        "line_count": 2,
+        "step_count": 2,
+        "current_step": 1,
+        "requested_by": "22222222-2222-4222-8222-222222222203",
+        "submitted_at": "2026-12-01T17:05:22.401456+00:00",
+        "requester_name": "Aisyah",
+        "goods_total_sen": 411000,
+        "high_flag_count": 0,
+        "purchase_orders": [
+        ],
+        "approved_total_sen": null,
+        "shipping_total_sen": 0
+    },
+    {
+        "id": "085d2a38-a3a1-4aa5-9f78-77b00d861afd",
+        "note": "12 月 20 日前要到，分两车送也可以",
+        "rule": {
+            "id": "725a049a-8209-4316-900b-5ae414b494f5",
+            "name": "超预算：财务也要批"
+        },
+        "shop": {
+            "id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+            "name": "Grand Hotel 宴会厅",
+            "phone": "60123334002",
+            "address": "Jalan Skudai 8",
+            "zone_id": "a9ce94d6-96bb-4268-8b6e-0b11fee90661",
+            "is_active": true,
+            "site_code": "BQ",
+            "zone_name": {
+                "en": "Skudai",
+                "ms": "Skudai",
+                "zh": "士古来"
+            },
+            "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+            "created_at": "2026-12-01T17:05:22.092175+00:00",
+            "cost_center": "CC-200",
+            "contact_name": "Ms Tan"
+        },
+        "lines": [
+            {
+                "id": "4429e38a-d47c-47b1-bac4-1e21a80347c5",
+                "qty": 40,
+                "kind": "catalog",
+                "note": null,
+                "unit": "carton",
+                "po_no": null,
+                "status": "open",
+                "line_no": 1,
+                "pack_qty": 1000,
+                "product_id": "43f96996-3a4e-4ceb-8341-0c4118718d1b",
+                "category_id": "46e19bd2-3735-4ecf-8231-057ccf2b1740",
+                "cost_center": null,
+                "description": "Cawan PP 16oz 95mm",
+                "min_order_qty": 1,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                "line_total_sen": 328000,
+                "unit_price_sen": 8200,
+                "catalog_item_id": "50af149a-18fd-4cbb-b7e0-4bf420adf9fa",
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik",
+                "purchase_order_id": null
+            },
+            {
+                "id": "e20008ff-01b6-4b67-a5f7-b95cc0f28dc1",
+                "qty": 25,
+                "kind": "catalog",
+                "note": null,
+                "unit": "carton",
+                "po_no": null,
+                "status": "open",
+                "line_no": 2,
+                "pack_qty": 1000,
+                "product_id": "80f3824f-ecb4-43fd-bf04-a2b9f6fb0320",
+                "category_id": "46e19bd2-3735-4ecf-8231-057ccf2b1740",
+                "cost_center": null,
+                "description": "22安士 PP杯 95口径",
+                "min_order_qty": 1,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "line_total_sen": 245000,
+                "unit_price_sen": 9800,
+                "catalog_item_id": "d7d06bf8-ac86-44bd-a759-8e1036934216",
+                "wholesaler_name": "示范批发 A：新山包装行",
+                "purchase_order_id": null
+            }
+        ],
+        "pr_no": "PR2612-00004",
+        "quote": {
+            "catalog": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "qty": 40,
+                                "unit": "carton",
+                                "problem": null,
+                                "pack_qty": 1000,
+                                "product_id": "43f96996-3a4e-4ceb-8341-0c4118718d1b",
+                                "product_name": "Cawan PP 16oz 95mm",
+                                "min_order_qty": 1,
+                                "line_total_sen": 328000,
+                                "unit_price_sen": 8200
+                            }
+                        ],
+                        "problem": null,
+                        "short_by_sen": 0,
+                        "min_order_sen": 3000,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                        "wholesaler_name": "Demo Pemborong C: Skudai Plastik",
+                        "shipping_fee_sen": 500,
+                        "goods_subtotal_sen": 328000,
+                        "free_shipping_min_sen": null,
+                        "expected_delivery_date": "2026-12-04"
+                    },
+                    {
+                        "lines": [
+                            {
+                                "qty": 25,
+                                "unit": "carton",
+                                "problem": null,
+                                "pack_qty": 1000,
+                                "product_id": "80f3824f-ecb4-43fd-bf04-a2b9f6fb0320",
+                                "product_name": "22安士 PP杯 95口径",
+                                "min_order_qty": 1,
+                                "line_total_sen": 245000,
+                                "unit_price_sen": 9800
+                            }
+                        ],
+                        "problem": null,
+                        "short_by_sen": 0,
+                        "min_order_sen": 5000,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                        "wholesaler_name": "示范批发 A：新山包装行",
+                        "shipping_fee_sen": 0,
+                        "goods_subtotal_sen": 245000,
+                        "free_shipping_min_sen": 20000,
+                        "expected_delivery_date": "2026-12-04"
+                    }
+                ],
+                "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+                "can_place": true,
+                "total_sen": 573500,
+                "goods_total_sen": 573000,
+                "shipping_total_sen": 500
+            },
+            "total_sen": 573500,
+            "can_submit": true,
+            "line_count": 2,
+            "unpriced_count": 0,
+            "free_text_count": 0,
+            "goods_total_sen": 573000,
+            "quoted_total_sen": 0,
+            "estimate_total_sen": 0,
+            "shipping_total_sen": 500
+        },
+        "title": "圣诞旺季备货",
+        "cursor": "2026-12-01T17:05:22.354188Z|085d2a38-a3a1-4aa5-9f78-77b00d861afd",
+        "events": [
+            {
+                "note": null,
+                "action": "create",
+                "to_status": "draft",
+                "actor_name": "Aisyah",
+                "created_at": "2026-12-01T17:05:22.354188+00:00",
+                "from_status": null
+            },
+            {
+                "note": null,
+                "action": "submit",
+                "to_status": "pending_approval",
+                "actor_name": "Aisyah",
+                "created_at": "2026-12-01T17:05:22.370023+00:00",
+                "from_status": "draft"
+            },
+            {
+                "note": "圣诞旺季，数量跟去年差不多",
+                "action": "approve",
+                "to_status": "pending_approval",
+                "actor_name": "林美玲",
+                "created_at": "2026-12-01T17:05:22.448157+00:00",
+                "from_status": "pending_approval"
+            }
+        ],
+        "source": "manual",
+        "status": "pending_approval",
+        "actions": {
+            "can_edit": false,
+            "can_issue": false,
+            "can_cancel": true,
+            "can_reject": false,
+            "can_return": false,
+            "can_submit": false,
+            "can_approve": false
+        },
+        "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+        "insights": {
+            "rule": {
+                "id": "725a049a-8209-4316-900b-5ae414b494f5",
+                "name": "超预算：财务也要批",
+                "steps": 2,
+                "auto_approve": false,
+                "auto_approve_blocked": false
+            },
+            "flags": [
+                {
+                    "code": "over_budget",
+                    "data": {
+                        "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+                        "this_sen": 573000,
+                        "used_sen": 6600,
+                        "after_sen": -179600,
+                        "budget_id": "46c7aeb0-0ca8-4ed5-b108-0be0dd95e6f4",
+                        "amount_sen": 400000,
+                        "category_id": null,
+                        "period_month": "2026-12-01"
+                    },
+                    "line_no": null,
+                    "severity": "high"
+                }
+            ],
+            "budget": {
+                "used_sen": 6600,
+                "after_sen": -179600,
+                "amount_sen": 400000,
+                "period_month": "2026-12-01"
+            },
+            "version": 1,
+            "best_deal": [
+            ],
+            "computed_at": "2026-12-01T17:05:22.370023+00:00"
+        },
+        "po_count": 0,
+        "approvals": [
+            {
+                "comment": "圣诞旺季，数量跟去年差不多",
+                "is_auto": false,
+                "step_no": 1,
+                "decision": "approved",
+                "decided_at": "2026-12-01T17:05:22.448157+00:00",
+                "decided_by": "22222222-2222-4222-8222-222222222201",
+                "is_current": false,
+                "approver_name": null,
+                "approver_role": "approver",
+                "decided_by_name": "林美玲",
+                "approver_user_id": null
+            },
+            {
+                "comment": null,
+                "is_auto": false,
+                "step_no": 2,
+                "decision": "pending",
+                "decided_at": null,
+                "decided_by": null,
+                "is_current": true,
+                "approver_name": null,
+                "approver_role": "finance",
+                "decided_by_name": null,
+                "approver_user_id": null
+            }
+        ],
+        "needed_by": "2026-12-09",
+        "shop_name": "Grand Hotel 宴会厅",
+        "total_sen": 573500,
+        "ai_summary": null,
+        "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+        "created_at": "2026-12-01T17:05:22.354188+00:00",
+        "flag_count": 1,
+        "line_count": 2,
+        "step_count": 2,
+        "current_step": 2,
+        "requested_by": "22222222-2222-4222-8222-222222222203",
+        "submitted_at": "2026-12-01T17:05:22.370023+00:00",
+        "requester_name": "Aisyah",
+        "goods_total_sen": 573000,
+        "high_flag_count": 1,
+        "purchase_orders": [
+        ],
+        "approved_total_sen": null,
+        "shipping_total_sen": 500
+    },
+    {
+        "id": "01240c3b-f9de-4f2f-bbd6-413551ded525",
+        "note": null,
+        "rule": {
+            "id": "c8cc31c0-bdeb-4e83-b8a7-c0dc4162e1ae",
+            "name": "小额自动批准（RM200 以下）"
+        },
+        "shop": {
+            "id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+            "name": "Grand Hotel 宴会厅",
+            "phone": "60123334002",
+            "address": "Jalan Skudai 8",
+            "zone_id": "a9ce94d6-96bb-4268-8b6e-0b11fee90661",
+            "is_active": true,
+            "site_code": "BQ",
+            "zone_name": {
+                "en": "Skudai",
+                "ms": "Skudai",
+                "zh": "士古来"
+            },
+            "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+            "created_at": "2026-12-01T17:05:22.092175+00:00",
+            "cost_center": "CC-200",
+            "contact_name": "Ms Tan"
+        },
+        "lines": [
+            {
+                "id": "600f0db8-63ce-4723-b025-871f77a3ed14",
+                "qty": 30,
+                "kind": "catalog",
+                "note": null,
+                "unit": "pack",
+                "po_no": "PO2612-00002",
+                "status": "ordered",
+                "line_no": 1,
+                "pack_qty": 100,
+                "product_id": "ac9f2f90-7acc-408a-8c22-3eb7bd83dd34",
+                "category_id": "2d3f40c4-9059-42bc-89d1-5710879f8454",
+                "cost_center": null,
+                "description": "Tisu Napkin 1 lapis",
+                "min_order_qty": 10,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                "line_total_sen": 6600,
+                "unit_price_sen": 220,
+                "catalog_item_id": "ec87ba9a-0b92-403a-b42b-43a4cce201ae",
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik",
+                "purchase_order_id": "dfe4a6be-5c5e-4cfc-a941-83778a3da623"
+            }
+        ],
+        "pr_no": "PR2612-00003",
+        "quote": {
+            "catalog": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "qty": 30,
+                                "unit": "pack",
+                                "problem": null,
+                                "pack_qty": 100,
+                                "product_id": "ac9f2f90-7acc-408a-8c22-3eb7bd83dd34",
+                                "product_name": "Tisu Napkin 1 lapis",
+                                "min_order_qty": 10,
+                                "line_total_sen": 6600,
+                                "unit_price_sen": 220
+                            }
+                        ],
+                        "problem": null,
+                        "short_by_sen": 0,
+                        "min_order_sen": 3000,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                        "wholesaler_name": "Demo Pemborong C: Skudai Plastik",
+                        "shipping_fee_sen": 500,
+                        "goods_subtotal_sen": 6600,
+                        "free_shipping_min_sen": null,
+                        "expected_delivery_date": "2026-12-04"
+                    }
+                ],
+                "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+                "can_place": true,
+                "total_sen": 7100,
+                "goods_total_sen": 6600,
+                "shipping_total_sen": 500
+            },
+            "total_sen": 7100,
+            "can_submit": true,
+            "line_count": 1,
+            "unpriced_count": 0,
+            "free_text_count": 0,
+            "goods_total_sen": 6600,
+            "quoted_total_sen": 0,
+            "estimate_total_sen": 0,
+            "shipping_total_sen": 500
+        },
+        "title": "纸巾",
+        "cursor": "2026-12-01T17:05:22.309674Z|01240c3b-f9de-4f2f-bbd6-413551ded525",
+        "events": [
+            {
+                "note": null,
+                "action": "create",
+                "to_status": "draft",
+                "actor_name": "Aisyah",
+                "created_at": "2026-12-01T17:05:22.309674+00:00",
+                "from_status": null
+            },
+            {
+                "note": "AUTO_APPROVED",
+                "action": "submit",
+                "to_status": "approved",
+                "actor_name": "Aisyah",
+                "created_at": "2026-12-01T17:05:22.324183+00:00",
+                "from_status": "draft"
+            },
+            {
+                "note": null,
+                "action": "status",
+                "to_status": "ordered",
+                "actor_name": "Aisyah",
+                "created_at": "2026-12-01T17:05:22.324183+00:00",
+                "from_status": "approved"
+            },
+            {
+                "note": "PO2612-00002",
+                "action": "issue_po",
+                "to_status": "ordered",
+                "actor_name": "Aisyah",
+                "created_at": "2026-12-01T17:05:22.324183+00:00",
+                "from_status": "ordered"
+            }
+        ],
+        "source": "manual",
+        "status": "ordered",
+        "actions": {
+            "can_edit": false,
+            "can_issue": false,
+            "can_cancel": false,
+            "can_reject": false,
+            "can_return": false,
+            "can_submit": false,
+            "can_approve": false
+        },
+        "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+        "insights": {
+            "rule": {
+                "id": "c8cc31c0-bdeb-4e83-b8a7-c0dc4162e1ae",
+                "name": "小额自动批准（RM200 以下）",
+                "steps": 1,
+                "auto_approve": true
+            },
+            "flags": [
+                {
+                    "code": "new_supplier",
+                    "data": {
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                        "wholesaler_name": "Demo Pemborong C: Skudai Plastik"
+                    },
+                    "line_no": null,
+                    "severity": "low"
+                }
+            ],
+            "budget": {
+                "used_sen": 0,
+                "after_sen": 393400,
+                "amount_sen": 400000,
+                "period_month": "2026-12-01"
+            },
+            "version": 1,
+            "best_deal": [
+            ],
+            "computed_at": "2026-12-01T17:05:22.324183+00:00"
+        },
+        "po_count": 1,
+        "approvals": [
+            {
+                "comment": "AUTO_APPROVED",
+                "is_auto": true,
+                "step_no": 1,
+                "decision": "approved",
+                "decided_at": "2026-12-01T17:05:22.324183+00:00",
+                "decided_by": null,
+                "is_current": false,
+                "approver_name": null,
+                "approver_role": null,
+                "decided_by_name": null,
+                "approver_user_id": null
+            }
+        ],
+        "needed_by": null,
+        "shop_name": "Grand Hotel 宴会厅",
+        "total_sen": 7100,
+        "ai_summary": null,
+        "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+        "created_at": "2026-12-01T17:05:22.309674+00:00",
+        "flag_count": 1,
+        "line_count": 1,
+        "step_count": 1,
+        "current_step": 1,
+        "requested_by": "22222222-2222-4222-8222-222222222203",
+        "submitted_at": "2026-12-01T17:05:22.324183+00:00",
+        "requester_name": "Aisyah",
+        "goods_total_sen": 6600,
+        "high_flag_count": 0,
+        "purchase_orders": [
+            {
+                "id": "dfe4a6be-5c5e-4cfc-a941-83778a3da623",
+                "po_no": "PO2612-00002",
+                "pr_no": "PR2612-00003",
+                "cursor": "2026-12-01T17:05:22.324183Z|dfe4a6be-5c5e-4cfc-a941-83778a3da623",
+                "status": "issued",
+                "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+                "order_id": "40fc5765-090b-46d8-896c-632a773b1d87",
+                "order_no": "JHB261202-00003",
+                "issued_at": "2026-12-01T17:05:22.324183+00:00",
+                "shop_name": "Grand Hotel 宴会厅",
+                "total_sen": 7100,
+                "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+                "item_count": 1,
+                "credit_days": 0,
+                "order_status": "pending",
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                "requisition_id": "01240c3b-f9de-4f2f-bbd6-413551ded525",
+                "goods_total_sen": 6600,
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik",
+                "shipping_fee_sen": 500,
+                "expected_delivery_date": "2026-12-04"
+            }
+        ],
+        "approved_total_sen": 7100,
+        "shipping_total_sen": 500
+    },
+    {
+        "id": "1194170d-cabd-44ca-b457-d68a0124cca0",
+        "note": null,
+        "rule": {
+            "id": "c3d8d509-a02c-4e30-9418-5fb0ee480b4a",
+            "name": "RM5,000 以下"
+        },
+        "shop": {
+            "id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+            "name": "Grand Hotel 宴会厅",
+            "phone": "60123334002",
+            "address": "Jalan Skudai 8",
+            "zone_id": "a9ce94d6-96bb-4268-8b6e-0b11fee90661",
+            "is_active": true,
+            "site_code": "BQ",
+            "zone_name": {
+                "en": "Skudai",
+                "ms": "Skudai",
+                "zh": "士古来"
+            },
+            "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+            "created_at": "2026-12-01T17:05:22.092175+00:00",
+            "cost_center": "CC-200",
+            "contact_name": "Ms Tan"
+        },
+        "lines": [
+            {
+                "id": "92d2181b-36e8-495e-ad65-5539503c18b6",
+                "qty": 5,
+                "kind": "catalog",
+                "note": null,
+                "unit": "carton",
+                "po_no": null,
+                "status": "open",
+                "line_no": 1,
+                "pack_qty": 300,
+                "product_id": "e8983dee-8057-45b3-8cf8-8f4fcddbfae3",
+                "category_id": "5df3e8af-3a43-4660-b7c0-d6ed060306cc",
+                "cost_center": null,
+                "description": "650ml 长方饭盒连盖",
+                "min_order_qty": 1,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "line_total_sen": 39000,
+                "unit_price_sen": 7800,
+                "catalog_item_id": "422ae1dc-a290-40eb-b8dd-137c28837cce",
+                "wholesaler_name": "示范批发 A：新山包装行",
+                "purchase_order_id": null
+            }
+        ],
+        "pr_no": "PR2612-00002",
+        "quote": {
+            "catalog": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "qty": 5,
+                                "unit": "carton",
+                                "problem": null,
+                                "pack_qty": 300,
+                                "product_id": "e8983dee-8057-45b3-8cf8-8f4fcddbfae3",
+                                "product_name": "650ml 长方饭盒连盖",
+                                "min_order_qty": 1,
+                                "line_total_sen": 39000,
+                                "unit_price_sen": 7800
+                            }
+                        ],
+                        "problem": null,
+                        "short_by_sen": 0,
+                        "min_order_sen": 5000,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                        "wholesaler_name": "示范批发 A：新山包装行",
+                        "shipping_fee_sen": 0,
+                        "goods_subtotal_sen": 39000,
+                        "free_shipping_min_sen": 20000,
+                        "expected_delivery_date": "2026-12-04"
+                    }
+                ],
+                "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+                "can_place": true,
+                "total_sen": 39000,
+                "goods_total_sen": 39000,
+                "shipping_total_sen": 0
+            },
+            "total_sen": 39000,
+            "can_submit": true,
+            "line_count": 1,
+            "unpriced_count": 0,
+            "free_text_count": 0,
+            "goods_total_sen": 39000,
+            "quoted_total_sen": 0,
+            "estimate_total_sen": 0,
+            "shipping_total_sen": 0
+        },
+        "title": "打包饭盒",
+        "cursor": "2026-12-01T17:05:22.218433Z|1194170d-cabd-44ca-b457-d68a0124cca0",
+        "events": [
+            {
+                "note": null,
+                "action": "create",
+                "to_status": "draft",
+                "actor_name": "Aisyah",
+                "created_at": "2026-12-01T17:05:22.218433+00:00",
+                "from_status": null
+            },
+            {
+                "note": null,
+                "action": "submit",
+                "to_status": "pending_approval",
+                "actor_name": "Aisyah",
+                "created_at": "2026-12-01T17:05:22.234272+00:00",
+                "from_status": "draft"
+            },
+            {
+                "note": "饭盒请改跟 Skudai Plastik 买，每个便宜 7%",
+                "action": "return",
+                "to_status": "returned",
+                "actor_name": "林美玲",
+                "created_at": "2026-12-01T17:05:22.28062+00:00",
+                "from_status": "pending_approval"
+            }
+        ],
+        "source": "manual",
+        "status": "returned",
+        "actions": {
+            "can_edit": true,
+            "can_issue": false,
+            "can_cancel": true,
+            "can_reject": false,
+            "can_return": false,
+            "can_submit": true,
+            "can_approve": false
+        },
+        "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+        "insights": {
+            "rule": {
+                "id": "c3d8d509-a02c-4e30-9418-5fb0ee480b4a",
+                "name": "RM5,000 以下",
+                "steps": 1,
+                "auto_approve": false,
+                "auto_approve_blocked": false
+            },
+            "flags": [
+                {
+                    "code": "cheaper_offer_available",
+                    "data": {
+                        "pct_cheaper": 7.7,
+                        "best_millisen": 24000,
+                        "best_product_id": "e02b7cd5-b10b-4946-a1ed-be459a3781db",
+                        "chosen_millisen": 26000,
+                        "best_product_name": "Bekas 650ml + Penutup",
+                        "best_wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                        "best_wholesaler_name": "Demo Pemborong C: Skudai Plastik"
+                    },
+                    "line_no": 1,
+                    "severity": "low"
+                },
+                {
+                    "code": "new_supplier",
+                    "data": {
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                        "wholesaler_name": "示范批发 A：新山包装行"
+                    },
+                    "line_no": null,
+                    "severity": "low"
+                }
+            ],
+            "budget": {
+                "used_sen": 0,
+                "after_sen": 361000,
+                "amount_sen": 400000,
+                "period_month": "2026-12-01"
+            },
+            "version": 1,
+            "best_deal": [
+                {
+                    "line_no": 1,
+                    "best_millisen": 24000,
+                    "chosen_millisen": 26000,
+                    "best_wholesaler_name": "Demo Pemborong C: Skudai Plastik"
+                }
+            ],
+            "computed_at": "2026-12-01T17:05:22.234272+00:00"
+        },
+        "po_count": 0,
+        "approvals": [
+        ],
+        "needed_by": "2026-12-07",
+        "shop_name": "Grand Hotel 宴会厅",
+        "total_sen": 39000,
+        "ai_summary": null,
+        "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+        "created_at": "2026-12-01T17:05:22.218433+00:00",
+        "flag_count": 2,
+        "line_count": 1,
+        "step_count": 0,
+        "current_step": null,
+        "requested_by": "22222222-2222-4222-8222-222222222203",
+        "submitted_at": "2026-12-01T17:05:22.234272+00:00",
+        "requester_name": "Aisyah",
+        "goods_total_sen": 39000,
+        "high_flag_count": 0,
+        "purchase_orders": [
+        ],
+        "approved_total_sen": null,
+        "shipping_total_sen": 0
+    },
+    {
+        "id": "95affe86-6662-4fe9-acb9-3319a218963c",
+        "note": null,
+        "rule": {
+            "id": "c3d8d509-a02c-4e30-9418-5fb0ee480b4a",
+            "name": "RM5,000 以下"
+        },
+        "shop": {
+            "id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+            "name": "Grand Hotel 宴会厅",
+            "phone": "60123334002",
+            "address": "Jalan Skudai 8",
+            "zone_id": "a9ce94d6-96bb-4268-8b6e-0b11fee90661",
+            "is_active": true,
+            "site_code": "BQ",
+            "zone_name": {
+                "en": "Skudai",
+                "ms": "Skudai",
+                "zh": "士古来"
+            },
+            "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+            "created_at": "2026-12-01T17:05:22.092175+00:00",
+            "cost_center": "CC-200",
+            "contact_name": "Ms Tan"
+        },
+        "lines": [
+            {
+                "id": "10642016-73b9-4944-971a-b64c7b560986",
+                "qty": 2,
+                "kind": "catalog",
+                "note": null,
+                "unit": "carton",
+                "po_no": "PO2610-00001",
+                "status": "ordered",
+                "line_no": 1,
+                "pack_qty": 1000,
+                "product_id": "2d5762c9-6112-46eb-a82d-d1948a5e0c2d",
+                "category_id": "46e19bd2-3735-4ecf-8231-057ccf2b1740",
+                "cost_center": null,
+                "description": "16安士 PP杯 95口径",
+                "min_order_qty": 1,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "line_total_sen": 17000,
+                "unit_price_sen": 8500,
+                "catalog_item_id": "50af149a-18fd-4cbb-b7e0-4bf420adf9fa",
+                "wholesaler_name": "示范批发 A：新山包装行",
+                "purchase_order_id": "5b6f83b0-80c3-4945-820a-422dfbb3695b"
+            },
+            {
+                "id": "923d1000-5102-4757-928d-81e7f17132dd",
+                "qty": 2,
+                "kind": "catalog",
+                "note": null,
+                "unit": "carton",
+                "po_no": "PO2610-00001",
+                "status": "ordered",
+                "line_no": 2,
+                "pack_qty": 1000,
+                "product_id": "29110af2-a42c-4e25-9659-11efacfb49c6",
+                "category_id": "2c9f2f45-46ec-4477-9a84-8b6f0d3a36be",
+                "cost_center": null,
+                "description": "95 平盖",
+                "min_order_qty": 1,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "line_total_sen": 9000,
+                "unit_price_sen": 4500,
+                "catalog_item_id": "65ce0959-c358-4e05-b613-30568e8b1ead",
+                "wholesaler_name": "示范批发 A：新山包装行",
+                "purchase_order_id": "5b6f83b0-80c3-4945-820a-422dfbb3695b"
+            }
+        ],
+        "pr_no": "PR2610-00001",
+        "quote": {
+            "catalog": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "qty": 2,
+                                "unit": "carton",
+                                "problem": null,
+                                "pack_qty": 1000,
+                                "product_id": "2d5762c9-6112-46eb-a82d-d1948a5e0c2d",
+                                "product_name": "16安士 PP杯 95口径",
+                                "min_order_qty": 1,
+                                "line_total_sen": 17000,
+                                "unit_price_sen": 8500
+                            },
+                            {
+                                "qty": 2,
+                                "unit": "carton",
+                                "problem": null,
+                                "pack_qty": 1000,
+                                "product_id": "29110af2-a42c-4e25-9659-11efacfb49c6",
+                                "product_name": "95 平盖",
+                                "min_order_qty": 1,
+                                "line_total_sen": 9000,
+                                "unit_price_sen": 4500
+                            }
+                        ],
+                        "problem": null,
+                        "short_by_sen": 0,
+                        "min_order_sen": 5000,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                        "wholesaler_name": "示范批发 A：新山包装行",
+                        "shipping_fee_sen": 0,
+                        "goods_subtotal_sen": 26000,
+                        "free_shipping_min_sen": 20000,
+                        "expected_delivery_date": "2026-12-04"
+                    }
+                ],
+                "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+                "can_place": true,
+                "total_sen": 26000,
+                "goods_total_sen": 26000,
+                "shipping_total_sen": 0
+            },
+            "total_sen": 26000,
+            "can_submit": true,
+            "line_count": 2,
+            "unpriced_count": 0,
+            "free_text_count": 0,
+            "goods_total_sen": 26000,
+            "quoted_total_sen": 0,
+            "estimate_total_sen": 0,
+            "shipping_total_sen": 0
+        },
+        "title": "宴会厅每周补货",
+        "cursor": "2026-10-22T17:05:22.156980Z|95affe86-6662-4fe9-acb9-3319a218963c",
+        "events": [
+            {
+                "note": null,
+                "action": "create",
+                "to_status": "draft",
+                "actor_name": "Aisyah",
+                "created_at": "2026-10-22T17:05:22.15698+00:00",
+                "from_status": null
+            },
+            {
+                "note": null,
+                "action": "submit",
+                "to_status": "pending_approval",
+                "actor_name": "Aisyah",
+                "created_at": "2026-10-22T17:05:22.183143+00:00",
+                "from_status": "draft"
+            },
+            {
+                "note": null,
+                "action": "approve",
+                "to_status": "approved",
+                "actor_name": "林美玲",
+                "created_at": "2026-10-22T17:05:22.257917+00:00",
+                "from_status": "pending_approval"
+            },
+            {
+                "note": null,
+                "action": "status",
+                "to_status": "ordered",
+                "actor_name": "林美玲",
+                "created_at": "2026-10-22T17:05:22.257917+00:00",
+                "from_status": "approved"
+            },
+            {
+                "note": "PO2612-00001",
+                "action": "issue_po",
+                "to_status": "ordered",
+                "actor_name": "林美玲",
+                "created_at": "2026-10-22T17:05:22.257917+00:00",
+                "from_status": "ordered"
+            }
+        ],
+        "source": "manual",
+        "status": "ordered",
+        "actions": {
+            "can_edit": false,
+            "can_issue": false,
+            "can_cancel": false,
+            "can_reject": false,
+            "can_return": false,
+            "can_submit": false,
+            "can_approve": false
+        },
+        "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+        "insights": {
+            "rule": {
+                "id": "c3d8d509-a02c-4e30-9418-5fb0ee480b4a",
+                "name": "RM5,000 以下",
+                "steps": 1,
+                "auto_approve": false,
+                "auto_approve_blocked": false
+            },
+            "flags": [
+                {
+                    "code": "new_supplier",
+                    "data": {
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                        "wholesaler_name": "示范批发 A：新山包装行"
+                    },
+                    "line_no": null,
+                    "severity": "low"
+                }
+            ],
+            "budget": {
+                "used_sen": 0,
+                "after_sen": 374000,
+                "amount_sen": 400000,
+                "period_month": "2026-12-01"
+            },
+            "version": 1,
+            "best_deal": [
+            ],
+            "computed_at": "2026-12-01T17:05:22.183143+00:00"
+        },
+        "po_count": 1,
+        "approvals": [
+            {
+                "comment": null,
+                "is_auto": false,
+                "step_no": 1,
+                "decision": "approved",
+                "decided_at": "2026-10-22T17:05:22.257917+00:00",
+                "decided_by": "22222222-2222-4222-8222-222222222201",
+                "is_current": false,
+                "approver_name": null,
+                "approver_role": "approver",
+                "decided_by_name": "林美玲",
+                "approver_user_id": null
+            }
+        ],
+        "needed_by": null,
+        "shop_name": "Grand Hotel 宴会厅",
+        "total_sen": 26000,
+        "ai_summary": null,
+        "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+        "created_at": "2026-10-22T17:05:22.15698+00:00",
+        "flag_count": 1,
+        "line_count": 2,
+        "step_count": 1,
+        "current_step": 1,
+        "requested_by": "22222222-2222-4222-8222-222222222203",
+        "submitted_at": "2026-10-22T17:05:22.183143+00:00",
+        "requester_name": "Aisyah",
+        "goods_total_sen": 26000,
+        "high_flag_count": 0,
+        "purchase_orders": [
+            {
+                "id": "5b6f83b0-80c3-4945-820a-422dfbb3695b",
+                "po_no": "PO2610-00001",
+                "pr_no": "PR2610-00001",
+                "cursor": "2026-10-22T17:05:22.257917Z|5b6f83b0-80c3-4945-820a-422dfbb3695b",
+                "status": "acknowledged",
+                "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+                "order_id": "4f8b3781-ea63-42d7-89bf-b32a79443af0",
+                "order_no": "JHB261202-00002",
+                "issued_at": "2026-10-22T17:05:22.257917+00:00",
+                "shop_name": "Grand Hotel 宴会厅",
+                "total_sen": 26000,
+                "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+                "item_count": 2,
+                "credit_days": 0,
+                "order_status": "delivered",
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "requisition_id": "95affe86-6662-4fe9-acb9-3319a218963c",
+                "goods_total_sen": 26000,
+                "wholesaler_name": "示范批发 A：新山包装行",
+                "shipping_fee_sen": 0,
+                "expected_delivery_date": "2026-12-04"
+            }
+        ],
+        "approved_total_sen": 26000,
+        "shipping_total_sen": 0
+    }
+]

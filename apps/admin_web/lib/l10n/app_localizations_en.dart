@@ -1375,4 +1375,7 @@ class L10nEn extends L10n {
 
   @override
   String get auditActCompanyEdit => 'Company profile / sites / members changed';
+
+  @override
+  String get sourceProcurement => 'Company PO';
 }

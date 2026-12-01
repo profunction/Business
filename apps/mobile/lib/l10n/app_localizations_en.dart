@@ -1922,7 +1922,8 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get companyComingSoon => 'Company procurement (approvals, receiving, requests) is coming to the app soon.';
+  String get companyComingSoon =>
+      'Approvals and requisitions are under \"Company purchasing\"; receiving comes in the next version.';
 
   @override
   String get companyPlanManaged => 'Your company manages its plan';
@@ -1985,4 +1986,382 @@ class L10nEn extends L10n {
 
   @override
   String get addShort => 'Add';
+
+  @override
+  String get companyProcurement => 'Company purchasing';
+
+  @override
+  String get companyOpenProcurement => 'Open company purchasing (approvals, requisitions)';
+
+  @override
+  String companyPendingCount(int count) {
+    return '$count requisition(s) waiting for your approval';
+  }
+
+  @override
+  String get companyApprovals => 'Waiting for my approval';
+
+  @override
+  String get companyApprovalsEmpty => 'Nothing is waiting for your approval';
+
+  @override
+  String get companyMyRequisitions => 'My requisitions';
+
+  @override
+  String companyMyRequisitionsOf(String name) {
+    return 'My requisitions ($name)';
+  }
+
+  @override
+  String get companyMyRequisitionsEmpty => 'No requisitions yet';
+
+  @override
+  String get companyNewRequisition => 'New requisition';
+
+  @override
+  String get companyNewRequisitionHint => 'Pick items → add to requisition → submit';
+
+  @override
+  String get companyPickSite => 'Deliver to which site?';
+
+  @override
+  String get companyRequisition => 'Requisition';
+
+  @override
+  String companyFlagsHigh(int count) {
+    return '$count to check';
+  }
+
+  @override
+  String get companyReqDraft => 'Draft';
+
+  @override
+  String get companyReqPending => 'Awaiting approval';
+
+  @override
+  String get companyReqReturned => 'Returned';
+
+  @override
+  String get companyReqRejected => 'Rejected';
+
+  @override
+  String get companyReqApproved => 'Approved';
+
+  @override
+  String get companyReqPartiallyOrdered => 'Partly ordered';
+
+  @override
+  String get companyReqOrdered => 'Ordered';
+
+  @override
+  String get companyReqClosed => 'Closed';
+
+  @override
+  String get companyReqCancelled => 'Cancelled';
+
+  @override
+  String get companySevHigh => 'High';
+
+  @override
+  String get companySevMedium => 'Medium';
+
+  @override
+  String get companySevLow => 'Note';
+
+  @override
+  String get companyAssistant => 'Approval assistant';
+
+  @override
+  String get companyAssistantHint => 'Found by fixed system rules. The decision is yours.';
+
+  @override
+  String get companyNoFlags => 'Nothing to check was found';
+
+  @override
+  String get companyFlagSplit => 'Possible split';
+
+  @override
+  String companyFlagSplitBody(int count, String combined, String limit) {
+    return '$count related requisition(s) within 72 hours; together $combined, above the approval limit of $limit.';
+  }
+
+  @override
+  String get companyFlagOverBudget => 'Over budget';
+
+  @override
+  String companyFlagOverBudgetBody(String amount, String over) {
+    return 'This month\'s budget is $amount; this would exceed it by $over.';
+  }
+
+  @override
+  String get companyFlagAboveBenchmark => 'Price above market';
+
+  @override
+  String companyFlagAboveBenchmarkBody(String price, String median, String pct) {
+    return '$price sen each; market $median sen; $pct% higher.';
+  }
+
+  @override
+  String get companyFlagAboveLastPaid => 'Dearer than last time';
+
+  @override
+  String companyFlagAboveLastPaidBody(String price, String last, String pct) {
+    return '$price sen each; last time $last sen; $pct% higher.';
+  }
+
+  @override
+  String get companyFlagCheaper => 'Cheaper elsewhere';
+
+  @override
+  String companyFlagCheaperBody(String supplier, String best, String pct) {
+    return '$supplier: $best sen each, $pct% cheaper.';
+  }
+
+  @override
+  String get companyFlagUnusualQty => 'Unusually large quantity';
+
+  @override
+  String companyFlagUnusualQtyBody(int qty, int median) {
+    return '$qty pieces this time; usually $median.';
+  }
+
+  @override
+  String get companyFlagNewSupplier => 'New supplier';
+
+  @override
+  String companyFlagNewSupplierBody(String supplier) {
+    return 'The company has not bought from $supplier before.';
+  }
+
+  @override
+  String get companyFlagFreeText => 'Lines without a price';
+
+  @override
+  String companyFlagFreeTextBody(int count) {
+    return '$count line(s) have no price and need a quotation first.';
+  }
+
+  @override
+  String companyAiSuggests(String what) {
+    return 'AI suggests: $what';
+  }
+
+  @override
+  String get companyAiApprove => 'approve';
+
+  @override
+  String get companyAiReview => 'take a closer look';
+
+  @override
+  String get companyAiReject => 'do not approve';
+
+  @override
+  String get companyAiYouDecide => 'A suggestion only; you decide';
+
+  @override
+  String get companyAiWriting => 'AI is writing the summary…';
+
+  @override
+  String get companyAiUnavailable => 'No AI summary right now (the findings above still apply)';
+
+  @override
+  String get companyProbUnavailable => 'No longer available';
+
+  @override
+  String get companyProbNotDelivering => 'Does not deliver here';
+
+  @override
+  String get companyProbLocked => 'Price hidden';
+
+  @override
+  String get companyProbOutOfStock => 'Out of stock';
+
+  @override
+  String get companyProbMinQty => 'Below minimum quantity';
+
+  @override
+  String get companyProbMinOrder => 'Below minimum order';
+
+  @override
+  String get companyProbOther => 'Problem';
+
+  @override
+  String get companyAdd => 'Add';
+
+  @override
+  String get companyAdded => 'Added to requisition';
+
+  @override
+  String get companyBrowseEmpty => 'No items found';
+
+  @override
+  String get companyPriceHidden => 'Price hidden';
+
+  @override
+  String companyMinQty(int qty, String unit) {
+    return 'Min. $qty $unit';
+  }
+
+  @override
+  String companyOpenDraft(int count) {
+    return 'View requisition ($count added)';
+  }
+
+  @override
+  String get companyApprove => 'Approve';
+
+  @override
+  String get companyReturn => 'Return';
+
+  @override
+  String get companyReject => 'Reject';
+
+  @override
+  String companyApproveTitle(String amount) {
+    return 'Approve this $amount requisition?';
+  }
+
+  @override
+  String get companyApproveHighWarning =>
+      'This requisition has high-severity findings. Please read the assistant above first.';
+
+  @override
+  String get companyApproved => 'Approved';
+
+  @override
+  String get companyReturnTitle => 'Return to the requester for changes?';
+
+  @override
+  String get companyRejectTitle => 'Reject this requisition?';
+
+  @override
+  String get companyReturnHelp => 'The requester can fix it and submit again.';
+
+  @override
+  String get companyRejectHelp => 'This ends the requisition.';
+
+  @override
+  String get companyReason => 'Reason';
+
+  @override
+  String get companyReasonRequired => 'Please give a reason';
+
+  @override
+  String get companyReturned => 'Returned';
+
+  @override
+  String get companyRejected => 'Rejected';
+
+  @override
+  String companyReturnedBecause(String reason) {
+    return 'Returned for changes: $reason';
+  }
+
+  @override
+  String companyRejectedBecause(String reason) {
+    return 'Rejected: $reason';
+  }
+
+  @override
+  String get companySubmit => 'Submit for approval';
+
+  @override
+  String get companySubmitted => 'Submitted for approval';
+
+  @override
+  String get companySubmittedAuto => 'Small amount: approved automatically';
+
+  @override
+  String get companyTotal => 'Total (incl. delivery)';
+
+  @override
+  String get companyCancelShort => 'Discard';
+
+  @override
+  String get companyCancelTitle => 'Cancel this requisition?';
+
+  @override
+  String get companyCancelConfirm => 'Cancel requisition';
+
+  @override
+  String get companyCancelled => 'Cancelled';
+
+  @override
+  String companyRequestedBy(String name) {
+    return 'Requested by $name';
+  }
+
+  @override
+  String companyNeededBy(String date) {
+    return 'Needed by $date';
+  }
+
+  @override
+  String companyStepOf(int step, int total) {
+    return 'Approval step $step of $total';
+  }
+
+  @override
+  String companyLines(int count) {
+    return 'Items ($count)';
+  }
+
+  @override
+  String get companyNoPrice => 'No price; needs a quotation';
+
+  @override
+  String companyGroupShort(String supplier, String amount) {
+    return '$supplier: $amount short of the minimum order';
+  }
+
+  @override
+  String get companyAddMore => 'Add more items';
+
+  @override
+  String get companyApprovalSteps => 'Approval';
+
+  @override
+  String companyStepLine(int n, String who) {
+    return 'Step $n: $who';
+  }
+
+  @override
+  String get companyStepAuto => 'Approved automatically by rule';
+
+  @override
+  String get companyPurchaseOrders => 'Purchase orders';
+
+  @override
+  String companySellerPo(String no, String company) {
+    return 'PO $no · $company';
+  }
+
+  @override
+  String get companySellerPoCod => 'Company purchase order: cash on delivery';
+
+  @override
+  String companySellerPoCredit(int days) {
+    return 'Company purchase order: $days days credit';
+  }
+
+  @override
+  String get companyErrStepDecided => 'This step has already been decided';
+
+  @override
+  String get companyErrOwn => 'You cannot approve your own requisition';
+
+  @override
+  String get companyErrState => 'This requisition has changed; pull to refresh';
+
+  @override
+  String get companyErrNoApprover => 'Nobody can approve this; ask your company admin to check the approval rules';
+
+  @override
+  String get companyErrProblems => 'Some items have problems (see the red tags); fix them first';
+
+  @override
+  String get companyErrPlan => 'Your company\'s plan is not active; please ask your company admin';
+
+  @override
+  String get companyErrUsePo => 'This is a company purchase order; it cannot be cancelled or received here';
 }

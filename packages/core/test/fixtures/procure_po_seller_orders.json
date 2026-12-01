@@ -1,0 +1,28 @@
+[
+    {
+        "id": "40fc5765-090b-46d8-896c-632a773b1d87",
+        "note": null,
+        "cursor": "p|2026-12-01T17:05:22.324183Z|40fc5765-090b-46d8-896c-632a773b1d87",
+        "status": "pending",
+        "order_no": "JHB261202-00003",
+        "shop_name": "Grand Hotel 宴会厅",
+        "total_sen": 7100,
+        "zone_name": {
+            "en": "Skudai",
+            "ms": "Skudai",
+            "zh": "士古来"
+        },
+        "created_at": "2026-12-01T17:05:22.324183+00:00",
+        "item_count": 1,
+        "purchase_order": {
+            "id": "dfe4a6be-5c5e-4cfc-a941-83778a3da623",
+            "po_no": "PO2612-00002",
+            "credit_days": 0,
+            "company_name": "Grand Hotel Johor Bahru"
+        },
+        "shipping_fee_sen": 500,
+        "goods_subtotal_sen": 6600,
+        "out_of_stock_count": 0,
+        "expected_delivery_date": "2026-12-04"
+    }
+]

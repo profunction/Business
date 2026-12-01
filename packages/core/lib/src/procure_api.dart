@@ -139,6 +139,30 @@ class ProcureApi extends WholesaleApi {
   /// 付一张公司方案账单：开 HitPay 付款页（只有网页有这个按钮；手机 App 不卖公司方案）
   Future<PaymentCheckout> payCompanyInvoice(String invoiceId) => createPayment(PaymentPurpose.companyPlan, invoiceId);
 
+  // ---------------- 审批规则、预算（第 2 期） ----------------
+
+  Future<ApprovalRulesData> getApprovalRules(String companyId) async =>
+      ApprovalRulesData.fromJson(await _rpcJson('get_approval_rules', {'p_company_id': companyId}));
+
+  /// 整份取代。不合法 → INVALID_RULES（detail 说哪里）；方案没有多层 → PLAN_FEATURE_REQUIRED
+  Future<ApprovalRulesData> setApprovalRules(String companyId, List<ApprovalRule> rules) async =>
+      ApprovalRulesData.fromJson(
+        await _rpcJson('set_approval_rules', {
+          'p_company_id': companyId,
+          'p_rules': [for (final r in rules) r.toJson()],
+        }),
+      );
+
+  /// 这个月的预算整份取代
+  Future<BudgetStatus> setCompanyBudgets(String companyId, DateTime month, List<BudgetLine> budgets) async =>
+      BudgetStatus.fromJson(
+        await _rpcJson('set_company_budgets', {
+          'p_company_id': companyId,
+          'p_period_month': RequisitionApi._d(month),
+          'p_budgets': [for (final b in budgets) b.toJson()],
+        }),
+      );
+
   // ---------------- 收件箱 ----------------
 
   /// 新到旧；before = 上一页最后一条的时间

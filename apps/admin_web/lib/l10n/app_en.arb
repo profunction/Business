@@ -425,5 +425,7 @@
   "auditActCompanyTrial": "Company trial extended",
   "auditActCompanyInvoice": "Company invoice issued",
   "auditActCompanyInvoicePaid": "Company invoice paid",
-  "auditActCompanyEdit": "Company profile / sites / members changed"
+  "auditActCompanyEdit": "Company profile / sites / members changed",
+
+  "sourceProcurement": "Company PO"
 }

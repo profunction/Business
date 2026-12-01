@@ -1841,7 +1841,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get companyComingSoon => '公司采购（审批、收货、申请）的功能即将在 App 里推出。';
+  String get companyComingSoon => '审批和申请在「公司采购」里；收货下一版推出。';
 
   @override
   String get companyPlanManaged => '方案由贵公司管理';
@@ -1904,4 +1904,381 @@ class L10nZh extends L10n {
 
   @override
   String get addShort => '加入';
+
+  @override
+  String get companyProcurement => '公司采购';
+
+  @override
+  String get companyOpenProcurement => '打开公司采购（审批、申请）';
+
+  @override
+  String companyPendingCount(int count) {
+    return '$count 张申请单等你审批';
+  }
+
+  @override
+  String get companyApprovals => '等我审批';
+
+  @override
+  String get companyApprovalsEmpty => '现在没有要你批的申请单';
+
+  @override
+  String get companyMyRequisitions => '我的申请单';
+
+  @override
+  String companyMyRequisitionsOf(String name) {
+    return '我的申请单（$name）';
+  }
+
+  @override
+  String get companyMyRequisitionsEmpty => '还没有申请单';
+
+  @override
+  String get companyNewRequisition => '开新申请';
+
+  @override
+  String get companyNewRequisitionHint => '选商品 → 加入申请单 → 送出审批';
+
+  @override
+  String get companyPickSite => '送到哪个分店？';
+
+  @override
+  String get companyRequisition => '申请单';
+
+  @override
+  String companyFlagsHigh(int count) {
+    return '$count 个要留意';
+  }
+
+  @override
+  String get companyReqDraft => '草稿';
+
+  @override
+  String get companyReqPending => '等审批';
+
+  @override
+  String get companyReqReturned => '退回修改';
+
+  @override
+  String get companyReqRejected => '不批';
+
+  @override
+  String get companyReqApproved => '已批准';
+
+  @override
+  String get companyReqPartiallyOrdered => '部分已下单';
+
+  @override
+  String get companyReqOrdered => '已下单';
+
+  @override
+  String get companyReqClosed => '已完成';
+
+  @override
+  String get companyReqCancelled => '已取消';
+
+  @override
+  String get companySevHigh => '要留意';
+
+  @override
+  String get companySevMedium => '看一下';
+
+  @override
+  String get companySevLow => '提示';
+
+  @override
+  String get companyAssistant => '审批助手';
+
+  @override
+  String get companyAssistantHint => '系统照固定规则查到的。批不批由你决定。';
+
+  @override
+  String get companyNoFlags => '没有发现要留意的地方';
+
+  @override
+  String get companyFlagSplit => '可能拆单';
+
+  @override
+  String companyFlagSplitBody(int count, String combined, String limit) {
+    return '72 小时内还有 $count 张相关的申请单，加起来 $combined，超过审批限额 $limit。';
+  }
+
+  @override
+  String get companyFlagOverBudget => '超预算';
+
+  @override
+  String companyFlagOverBudgetBody(String amount, String over) {
+    return '这个月预算 $amount，批了这张会超 $over。';
+  }
+
+  @override
+  String get companyFlagAboveBenchmark => '价钱比市价高';
+
+  @override
+  String companyFlagAboveBenchmarkBody(String price, String median, String pct) {
+    return '每个 $price 仙，市价 $median 仙，高 $pct%。';
+  }
+
+  @override
+  String get companyFlagAboveLastPaid => '比上次买的贵';
+
+  @override
+  String companyFlagAboveLastPaidBody(String price, String last, String pct) {
+    return '每个 $price 仙，上次 $last 仙，高 $pct%。';
+  }
+
+  @override
+  String get companyFlagCheaper => '别家更便宜';
+
+  @override
+  String companyFlagCheaperBody(String supplier, String best, String pct) {
+    return '$supplier 每个 $best 仙，便宜 $pct%。';
+  }
+
+  @override
+  String get companyFlagUnusualQty => '数量比平常多';
+
+  @override
+  String companyFlagUnusualQtyBody(int qty, int median) {
+    return '这次 $qty 个，平常 $median 个。';
+  }
+
+  @override
+  String get companyFlagNewSupplier => '新的批发商';
+
+  @override
+  String companyFlagNewSupplierBody(String supplier) {
+    return '公司没跟 $supplier 买过。';
+  }
+
+  @override
+  String get companyFlagFreeText => '有没价钱的行';
+
+  @override
+  String companyFlagFreeTextBody(int count) {
+    return '$count 行没有价钱，要先询价。';
+  }
+
+  @override
+  String companyAiSuggests(String what) {
+    return 'AI 建议：$what';
+  }
+
+  @override
+  String get companyAiApprove => '可以批';
+
+  @override
+  String get companyAiReview => '再看一下';
+
+  @override
+  String get companyAiReject => '不要批';
+
+  @override
+  String get companyAiYouDecide => '只是建议，最后由你决定';
+
+  @override
+  String get companyAiWriting => 'AI 在写说明……';
+
+  @override
+  String get companyAiUnavailable => '现在没有 AI 说明（上面的警告照样可以看）';
+
+  @override
+  String get companyProbUnavailable => '商品下架了';
+
+  @override
+  String get companyProbNotDelivering => '不送这个分店';
+
+  @override
+  String get companyProbLocked => '看不到价钱';
+
+  @override
+  String get companyProbOutOfStock => '缺货';
+
+  @override
+  String get companyProbMinQty => '不到起订量';
+
+  @override
+  String get companyProbMinOrder => '不到最低消费';
+
+  @override
+  String get companyProbOther => '有问题';
+
+  @override
+  String get companyAdd => '加入申请单';
+
+  @override
+  String get companyAdded => '加入申请单了';
+
+  @override
+  String get companyBrowseEmpty => '找不到商品';
+
+  @override
+  String get companyPriceHidden => '看不到价钱';
+
+  @override
+  String companyMinQty(int qty, String unit) {
+    return '最少 $qty $unit';
+  }
+
+  @override
+  String companyOpenDraft(int count) {
+    return '看申请单（加了 $count 样）';
+  }
+
+  @override
+  String get companyApprove => '批准';
+
+  @override
+  String get companyReturn => '退回';
+
+  @override
+  String get companyReject => '不批';
+
+  @override
+  String companyApproveTitle(String amount) {
+    return '批准这张 $amount 的申请单？';
+  }
+
+  @override
+  String get companyApproveHighWarning => '这张单有「要留意」的警告，请先看过上面的审批助手。';
+
+  @override
+  String get companyApproved => '批准了';
+
+  @override
+  String get companyReturnTitle => '退回给申请人修改？';
+
+  @override
+  String get companyRejectTitle => '不批这张申请单？';
+
+  @override
+  String get companyReturnHelp => '申请人改好可以再送出。';
+
+  @override
+  String get companyRejectHelp => '这张单就结束了。';
+
+  @override
+  String get companyReason => '原因';
+
+  @override
+  String get companyReasonRequired => '请写原因';
+
+  @override
+  String get companyReturned => '退回了';
+
+  @override
+  String get companyRejected => '不批';
+
+  @override
+  String companyReturnedBecause(String reason) {
+    return '退回修改：$reason';
+  }
+
+  @override
+  String companyRejectedBecause(String reason) {
+    return '不批：$reason';
+  }
+
+  @override
+  String get companySubmit => '送出审批';
+
+  @override
+  String get companySubmitted => '送出了，等审批';
+
+  @override
+  String get companySubmittedAuto => '金额小：自动批准了';
+
+  @override
+  String get companyTotal => '总额（含运费）';
+
+  @override
+  String get companyCancelShort => '不要了';
+
+  @override
+  String get companyCancelTitle => '取消这张申请单？';
+
+  @override
+  String get companyCancelConfirm => '取消申请单';
+
+  @override
+  String get companyCancelled => '取消了';
+
+  @override
+  String companyRequestedBy(String name) {
+    return '申请人：$name';
+  }
+
+  @override
+  String companyNeededBy(String date) {
+    return '$date 要';
+  }
+
+  @override
+  String companyStepOf(int step, int total) {
+    return '第 $step / $total 层审批';
+  }
+
+  @override
+  String companyLines(int count) {
+    return '要买的东西（$count）';
+  }
+
+  @override
+  String get companyNoPrice => '没价钱，要先询价';
+
+  @override
+  String companyGroupShort(String supplier, String amount) {
+    return '$supplier：还差 $amount 才到最低消费';
+  }
+
+  @override
+  String get companyAddMore => '再加商品';
+
+  @override
+  String get companyApprovalSteps => '审批';
+
+  @override
+  String companyStepLine(int n, String who) {
+    return '第 $n 层：$who';
+  }
+
+  @override
+  String get companyStepAuto => '规则自动批准';
+
+  @override
+  String get companyPurchaseOrders => '采购单';
+
+  @override
+  String companySellerPo(String no, String company) {
+    return '采购单 $no · $company';
+  }
+
+  @override
+  String get companySellerPoCod => '公司采购单：货到付款';
+
+  @override
+  String companySellerPoCredit(int days) {
+    return '公司采购单：赊账 $days 天';
+  }
+
+  @override
+  String get companyErrStepDecided => '这一层已经有人批了';
+
+  @override
+  String get companyErrOwn => '不能批自己的申请单';
+
+  @override
+  String get companyErrState => '这张单的状态变了，请拉一下更新';
+
+  @override
+  String get companyErrNoApprover => '找不到能批的人，请公司的管理员看审批规则';
+
+  @override
+  String get companyErrProblems => '有几样有问题（看红色的），改好才能送出';
+
+  @override
+  String get companyErrPlan => '公司的方案现在不能用，请找公司的管理员';
+
+  @override
+  String get companyErrUsePo => '这是公司的采购单，不能在这里取消或收货';
 }

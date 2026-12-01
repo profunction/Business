@@ -370,6 +370,7 @@ class DataPanel extends StatelessWidget {
     this.empty,
     this.footer,
     this.actionsWidth = 190,
+    this.wideFrom = 700,
   });
 
   final String? title;
@@ -382,6 +383,9 @@ class DataPanel extends StatelessWidget {
   final String? footer;
   final double actionsWidth;
 
+  /// 多宽开始用表格（窄过这个 = 每行一小块）
+  final double wideFrom;
+
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
@@ -389,7 +393,7 @@ class DataPanel extends StatelessWidget {
     return Card(
       child: LayoutBuilder(
         builder: (context, box) {
-          final wide = box.maxWidth >= 700;
+          final wide = box.maxWidth >= wideFrom;
           final head = t.labelSmall?.copyWith(color: ProcureTheme.textSecondary, letterSpacing: 0.2);
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

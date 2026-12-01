@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:wholesale_core/wholesale_core.dart';
 
 import '../../app/l10n_x.dart';
@@ -11,14 +12,17 @@ import '../../widgets/company_scope.dart';
 /// 商品浏览和比价：选一个分店（送货区、运费照那个分店），同一样标准商品的几家放在一起，按「每个多少钱」排，
 /// 最便宜的标出来。价钱看公司的订阅（get_offers，跟小店同一套规则）。下单要开申请单（第 2 期）
 class BrowsePage extends ConsumerStatefulWidget {
-  const BrowsePage({super.key});
+  const BrowsePage({super.key, this.initialSiteId});
+
+  /// 从申请单按「加商品」过来：先选好那张单的分店
+  final String? initialSiteId;
 
   @override
   ConsumerState<BrowsePage> createState() => _BrowsePageState();
 }
 
 class _BrowsePageState extends ConsumerState<BrowsePage> {
-  String? _siteId;
+  late String? _siteId = widget.initialSiteId;
   String _search = '';
 
   @override
@@ -74,7 +78,7 @@ class _BrowsePageState extends ConsumerState<BrowsePage> {
                 child: Center(child: Text(l.browseNoSite)),
               )
             else
-              _Offers(query: (shopId: siteId, search: _search)),
+              _Offers(query: (shopId: siteId, search: _search), canRequest: c.canRequest),
           ],
         );
       },
@@ -83,9 +87,10 @@ class _BrowsePageState extends ConsumerState<BrowsePage> {
 }
 
 class _Offers extends ConsumerWidget {
-  const _Offers({required this.query});
+  const _Offers({required this.query, required this.canRequest});
 
   final OfferQuery query;
+  final bool canRequest;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -125,7 +130,7 @@ class _Offers extends ConsumerWidget {
               for (final g in list)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: _Group(offers: g),
+                  child: _Group(offers: g, siteId: canRequest ? query.shopId : null),
                 ),
               const SizedBox(height: 12),
             ],
@@ -136,16 +141,41 @@ class _Offers extends ConsumerWidget {
   }
 }
 
-class _Group extends StatelessWidget {
-  const _Group({required this.offers});
+class _Group extends ConsumerWidget {
+  const _Group({required this.offers, this.siteId});
 
   final List<Offer> offers;
 
+  /// 可以「加入申请单」的分店（不能开申请单的人 = null）
+  final String? siteId;
+
+  /// 加进这个分店我最近的草稿（没有就新建）；照起订量加
+  Future<void> _add(BuildContext context, WidgetRef ref, Offer o) async {
+    final l = context.l10n;
+    final router = GoRouter.of(context);
+    String? id;
+    final ok = await runAction(
+      context,
+      () async => id = await ref.read(apiProvider).addToRequisition(siteId!, o.productId, o.minOrderQty),
+    );
+    if (!ok || id == null || !context.mounted) return;
+    refreshProcurement(ref, requisitionId: id);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l.browseAdded(o.productName)),
+          action: SnackBarAction(label: l.browseOpenDraft, onPressed: () => router.go('/requisitions/$id')),
+        ),
+      );
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final cheapest = offers.first.priceVisible && offers.length > 1 ? offers.first.productId : null;
     return DataPanel(
+      actionsWidth: 150,
       title: offers.length > 1
           ? l.browseCompareCount(offers.first.productName, offers.length)
           : offers.first.productName,
@@ -198,6 +228,15 @@ class _Group extends StatelessWidget {
                       ],
                     )
                   : emptyCell,
+            ],
+            actions: [
+              if (siteId != null && o.priceVisible && o.stockStatus != StockStatus.outOfStock)
+                OutlinedButton.icon(
+                  key: Key('add-${o.productId}'),
+                  onPressed: () => _add(context, ref, o),
+                  icon: const Icon(Icons.playlist_add, size: 18),
+                  label: Text(l.browseAdd),
+                ),
             ],
           ),
       ],

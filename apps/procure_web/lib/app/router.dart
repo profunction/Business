@@ -8,17 +8,41 @@ import '../features/browse/browse_page.dart';
 import '../features/company/company_page.dart';
 import '../features/home/home_page.dart';
 import '../features/inbox/inbox_page.dart';
+import '../features/budgets/budgets_page.dart';
 import '../features/members/members_page.dart';
+import '../features/purchase_orders/purchase_orders_page.dart';
+import '../features/requisitions/approvals_page.dart';
+import '../features/requisitions/requisition_page.dart';
+import '../features/requisitions/requisitions_page.dart';
+import '../features/rules/rules_page.dart';
 import '../features/sites/sites_page.dart';
 import '../widgets/shell.dart';
 import 'session.dart';
 
-const _shellPaths = {'/register', '/home', '/browse', '/sites', '/members', '/billing', '/inbox', '/company'};
+const _shellPaths = {
+  '/register',
+  '/home',
+  '/browse',
+  '/sites',
+  '/members',
+  '/billing',
+  '/inbox',
+  '/company',
+  '/requisitions',
+  '/approvals',
+  '/purchase-orders',
+  '/rules',
+  '/budgets',
+};
+
+/// 有详情页的（`/requisitions/<id>`、`/purchase-orders/<id>`）
+final _detailPath = RegExp(r'^/(requisitions|purchase-orders)/[0-9A-Za-z-]{1,64}$');
 
 /// 读好了要回去的页面：只接受网页里面的页面，其他一律回首页
 String safeReturnTarget(String? from) {
   final uri = from == null ? null : Uri.tryParse(from);
-  if (uri == null || uri.hasScheme || uri.hasAuthority || !_shellPaths.contains(uri.path)) return '/home';
+  if (uri == null || uri.hasScheme || uri.hasAuthority) return '/home';
+  if (!_shellPaths.contains(uri.path) && !_detailPath.hasMatch(uri.path)) return '/home';
   return uri.toString();
 }
 
@@ -62,7 +86,33 @@ GoRouter buildRouter(ProcureSession session, {bool demo = false}) {
         builder: (context, state, child) => ProcureShell(location: state.uri.path, demo: demo, child: child),
         routes: [
           GoRoute(path: '/home', builder: (_, _) => const HomePage()),
-          GoRoute(path: '/browse', builder: (_, _) => const BrowsePage()),
+          GoRoute(
+            path: '/browse',
+            builder: (_, state) => BrowsePage(initialSiteId: state.uri.queryParameters['site']),
+          ),
+          GoRoute(
+            path: '/requisitions',
+            builder: (_, _) => const RequisitionsPage(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (_, state) => RequisitionPage(requisitionId: state.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(path: '/approvals', builder: (_, _) => const ApprovalsPage()),
+          GoRoute(
+            path: '/purchase-orders',
+            builder: (_, _) => const PurchaseOrdersPage(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (_, state) => PurchaseOrderPage(poId: state.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(path: '/rules', builder: (_, _) => const RulesPage()),
+          GoRoute(path: '/budgets', builder: (_, _) => const BudgetsPage()),
           GoRoute(path: '/sites', builder: (_, _) => const SitesPage()),
           GoRoute(path: '/members', builder: (_, _) => const MembersPage()),
           GoRoute(path: '/billing', builder: (_, _) => const BillingPage()),

@@ -12,6 +12,7 @@ import 'package:wholesale_core/wholesale_core.dart';
 /// | invoice_issued、invoice_due_soon、invoice_overdue | /seller/billing/invoices/{invoice_id} | — |
 /// | payment_received | /seller/billing（有 invoice_id 就到那张账单） | /subscription |
 /// | subscription_ending | — | /subscription |
+/// | pr_submitted、pr_approved、pr_returned、pr_rejected、po_issued、po_issue_blocked | — | /company/requisitions/{requisition_id} |
 ///
 /// 批发商的通知带 data.wholesaler_id 的话，PushNavigator 先换到那一家（一个人可以是几家批发商的成员）
 String? pushRoute(Map<String, String> data, {required bool isSeller}) {
@@ -40,6 +41,11 @@ String? pushRoute(Map<String, String> data, {required bool isSeller}) {
       if (!isSeller) return '/subscription';
       final invoiceId = data['invoice_id'];
       return isUuid(invoiceId) ? '/seller/billing/invoices/$invoiceId' : '/seller/billing';
+    // 公司采购（第八步）：申请单的通知 → 那张申请单
+    case 'pr_submitted' || 'pr_approved' || 'pr_returned' || 'pr_rejected' || 'po_issued' || 'po_issue_blocked':
+      if (isSeller) return null;
+      final req = data['requisition_id'];
+      return isUuid(req) ? '/company/requisitions/$req' : '/company';
     case 'subscription_ending':
       return isSeller ? null : '/subscription';
     default:

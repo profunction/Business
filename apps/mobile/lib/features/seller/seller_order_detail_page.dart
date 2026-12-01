@@ -225,6 +225,19 @@ class _Header extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 6),
+            if (d.purchaseOrder != null) ...[
+              InfoLine(
+                key: const Key('order-po'),
+                icon: Icons.apartment,
+                text: l.companySellerPo(d.purchaseOrder!.poNo, d.purchaseOrder!.companyName),
+              ),
+              InfoLine(
+                icon: Icons.payments_outlined,
+                text: d.purchaseOrder!.creditDays == 0
+                    ? l.companySellerPoCod
+                    : l.companySellerPoCredit(d.purchaseOrder!.creditDays),
+              ),
+            ],
             InfoLine(icon: Icons.schedule, text: l.orderedAt(l.dateTime(d.createdAt))),
             if (d.status == OrderStatus.pending)
               InfoLine(

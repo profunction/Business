@@ -333,6 +333,29 @@ class OrderActions {
   final bool canMarkDelivered;
 }
 
+/// 订单带的采购单资料（公司的采购单 = 一张普通订单 + 采购单号）。小店的订单没有
+class PurchaseOrderRef {
+  const PurchaseOrderRef({required this.id, required this.poNo, required this.creditDays, required this.companyName});
+
+  static PurchaseOrderRef? fromJson(Object? v) {
+    final j = asJsonOrNull(v);
+    if (j == null || j['po_no'] == null) return null;
+    return PurchaseOrderRef(
+      id: asStringOrNull(j['id']) ?? '',
+      poNo: asStringOrNull(j['po_no']) ?? '',
+      creditDays: asInt(j['credit_days']),
+      companyName: asStringOrNull(j['company_name']) ?? '',
+    );
+  }
+
+  final String id;
+  final String poNo;
+
+  /// 赊账天数（0 = 货到付款）
+  final int creditDays;
+  final String companyName;
+}
+
 /// get_order()
 class OrderDetail {
   const OrderDetail({
@@ -361,6 +384,7 @@ class OrderDetail {
     required this.events,
     this.review,
     required this.actions,
+    this.purchaseOrder,
   });
 
   factory OrderDetail.fromJson(Json j) {
@@ -395,6 +419,7 @@ class OrderDetail {
       events: asJsonList(j['events']).map(OrderEvent.fromJson).toList(),
       review: r == null ? null : OrderReview.fromJson(r),
       actions: OrderActions.fromJson(asJson(j['actions'])),
+      purchaseOrder: PurchaseOrderRef.fromJson(j['purchase_order']),
     );
   }
 
@@ -429,6 +454,9 @@ class OrderDetail {
   final List<OrderEvent> events;
   final OrderReview? review;
   final OrderActions actions;
+
+  /// 公司的采购单（没有 = 小店的普通订单）
+  final PurchaseOrderRef? purchaseOrder;
 
   /// 某个状态是什么时候到的（进度条用）
   DateTime? reachedAt(OrderStatus s) {

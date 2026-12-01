@@ -32,7 +32,7 @@ void main() {
   test('示范资料的「现在」= 样本导出的那一刻，不是这台电脑的时间', () {
     final api = DemoProcureApi(delay: Duration.zero);
     expect(api.now().difference(DemoProcureApi.exportedAt), lessThan(const Duration(minutes: 1)));
-    expect(fmtDay(myt(api.now())), '2026-11-26');
+    expect(fmtDay(myt(api.now())), '2026-12-02');
   });
 
   test('马来西亚时间', () {
@@ -57,6 +57,11 @@ void main() {
       expect(l.roles({CompanyRole.requester, CompanyRole.admin}), startsWith(l.roleAdmin));
     }
     final zh = await L10n.delegate.load(const Locale('zh'));
-    expect(zh.inboxText(page.items.first).title, '方案账单 CI2611-0001');
+    expect(
+      zh.inboxText(page.items.firstWhere((i) => i.eventType == 'company_invoice_issued')).title,
+      '方案账单 CI2612-0001',
+    );
+    // 第 2 期：申请单的通知
+    expect(zh.inboxText(page.items.first).title, startsWith('申请单 PR'));
   });
 }

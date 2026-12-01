@@ -408,6 +408,82 @@ const PUSH = {
       ms: "Jumlah {amount} perlu dibayar pada {date} dan belum diterima. Tempoh tangguh hingga {grace}.",
     },
   },
+  // 公司采购（第八步第 2 期）：收件人是公司员工（每个人一条，只用推送 + 网页收件箱）
+  pr_submitted: {
+    title: {
+      zh: "申请单 {pr_no} 等你审批",
+      en: "Requisition {pr_no} needs your approval",
+      ms: "Permohonan {pr_no} menunggu kelulusan anda",
+    },
+    body: {
+      zh: "{requester_name}（{shop_name}）申请 {total}。",
+      en: "{requester_name} ({shop_name}) requested {total}.",
+      ms: "{requester_name} ({shop_name}) memohon {total}.",
+    },
+    flagged: {
+      zh: " 系统查到 {n} 个要留意的地方。",
+      en: " The system flagged {n} thing(s) to check.",
+      ms: " Sistem menanda {n} perkara untuk disemak.",
+    },
+  },
+  pr_approved: {
+    title: {
+      zh: "申请单 {pr_no} 批准了",
+      en: "Requisition {pr_no} approved",
+      ms: "Permohonan {pr_no} diluluskan",
+    },
+    body: { zh: "总额 {total}。", en: "Total {total}.", ms: "Jumlah {total}." },
+  },
+  pr_returned: {
+    title: {
+      zh: "申请单 {pr_no} 退回修改",
+      en: "Requisition {pr_no} returned for changes",
+      ms: "Permohonan {pr_no} dikembalikan untuk pembetulan",
+    },
+    body: { zh: "{by_name}：{reason}", en: "{by_name}: {reason}", ms: "{by_name}: {reason}" },
+  },
+  pr_rejected: {
+    title: {
+      zh: "申请单 {pr_no} 没有批准",
+      en: "Requisition {pr_no} not approved",
+      ms: "Permohonan {pr_no} tidak diluluskan",
+    },
+    body: { zh: "{by_name}：{reason}", en: "{by_name}: {reason}", ms: "{by_name}: {reason}" },
+  },
+  po_issued: {
+    title: {
+      zh: "申请单 {pr_no} 的采购单发出了",
+      en: "Purchase orders sent for {pr_no}",
+      ms: "Pesanan belian dihantar untuk {pr_no}",
+    },
+    body: {
+      zh: "{n} 张采购单：{po_nos}",
+      en: "{n} purchase order(s): {po_nos}",
+      ms: "{n} pesanan belian: {po_nos}",
+    },
+  },
+  po_issue_blocked: {
+    title: {
+      zh: "申请单 {pr_no} 有采购单没发出去",
+      en: "Requisition {pr_no}: purchase order not sent",
+      ms: "Permohonan {pr_no}: pesanan belian tidak dihantar",
+    },
+    reapproval: {
+      zh: "价钱涨了，超过批准的总额，要重新审批。",
+      en: "Prices went up beyond the approved total, so it needs approval again.",
+      ms: "Harga naik melebihi jumlah yang diluluskan, jadi perlu diluluskan semula.",
+    },
+    supplier_oos: {
+      zh: "{wholesaler_name} 说缺货，采购单 {po_no} 取消了。可以改跟别家买再发。",
+      en: "{wholesaler_name} is out of stock, so {po_no} was cancelled. You can switch supplier and send again.",
+      ms: "{wholesaler_name} kehabisan stok, jadi {po_no} dibatalkan. Anda boleh tukar pembekal dan hantar semula.",
+    },
+    skipped: {
+      zh: "有 {n} 家批发商没发成（缺货、不到最低消费或不送这一区），请打开申请单看。",
+      en: "{n} supplier(s) could not be ordered (out of stock, below minimum or not delivering). Open the requisition.",
+      ms: "{n} pembekal tidak dapat dipesan (habis stok, bawah minimum atau tiada penghantaran). Buka permohonan.",
+    },
+  },
   generic: {
     title: { zh: "新通知", en: "New notification", ms: "Pemberitahuan baharu" },
     body: {
@@ -599,6 +675,49 @@ export function pushContent(item: NotificationItem): PushContent {
       const invoiceId = str(item.payload?.invoice_id);
       if (invoiceId) data.company_invoice_id = invoiceId;
       tag = invoiceId ? `company-invoice-${invoiceId}` : null;
+      break;
+    }
+    case "pr_submitted":
+    case "pr_approved":
+    case "pr_returned":
+    case "pr_rejected":
+    case "po_issued":
+    case "po_issue_blocked": {
+      const p = item.payload ?? {};
+      const poNos = Array.isArray(p.po_nos) ? p.po_nos.map((x) => oneLine(x)).filter(Boolean) : [];
+      const skipped = Array.isArray(p.skipped) ? p.skipped.length : 0;
+      const vars = {
+        pr_no: str(p.pr_no) ?? "",
+        requester_name: str(p.requester_name) ?? FALLBACK.unknown[loc],
+        shop_name: str(p.shop_name) ?? FALLBACK.unknown[loc],
+        total: formatMoney(p.total_sen),
+        by_name: str(p.by_name) ?? FALLBACK.unknown[loc],
+        reason: str(p.reason) ?? FALLBACK.reason[loc],
+        po_nos: poNos.join(", "),
+        po_no: str(p.po_no) ?? "",
+        wholesaler_name: str(p.wholesaler_name) ?? FALLBACK.unknown[loc],
+        n: item.event_type === "po_issued"
+          ? (poNos.length || int(p.po_count) || 1)
+          : item.event_type === "pr_submitted"
+          ? (int(p.high_flag_count) ?? 0)
+          : Math.max(skipped, 1),
+      };
+      title = tpl(PUSH[item.event_type].title[loc], vars);
+      if (item.event_type === "pr_submitted") {
+        body = tpl(PUSH.pr_submitted.body[loc], vars) + (vars.n > 0 ? tpl(PUSH.pr_submitted.flagged[loc], vars) : "");
+      } else if (item.event_type === "po_issue_blocked") {
+        const key = p.reason === "REAPPROVAL_REQUIRED"
+          ? "reapproval"
+          : p.reason === "OUT_OF_STOCK" && vars.po_no
+          ? "supplier_oos"
+          : "skipped";
+        body = tpl(PUSH.po_issue_blocked[key][loc], vars);
+      } else {
+        body = tpl(PUSH[item.event_type].body[loc], vars);
+      }
+      const reqId = str(p.requisition_id);
+      if (reqId) data.requisition_id = reqId;
+      tag = reqId ? `pr-${reqId}` : null;
       break;
     }
     default: {

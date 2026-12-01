@@ -28,6 +28,9 @@ class InboxPage extends ConsumerWidget {
         i.eventType == 'payment_received' ||
         i.eventType == 'company_trial_ending') {
       context.go('/billing');
+    } else if (i.payload['requisition_id'] != null) {
+      // 申请单的通知（等你审批、批准了、退回、采购单发出……）：打开那张单
+      context.go('/requisitions/${i.payload['requisition_id']}');
     }
   }
 

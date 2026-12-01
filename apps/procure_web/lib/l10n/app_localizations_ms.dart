@@ -902,4 +902,990 @@ class L10nMs extends L10n {
 
   @override
   String get homeOverview => 'Ringkasan';
+
+  @override
+  String get navRequisitions => 'Permohonan';
+
+  @override
+  String get navApprovals => 'Kelulusan';
+
+  @override
+  String get navPurchaseOrders => 'Pesanan belian';
+
+  @override
+  String get navRules => 'Peraturan lulus';
+
+  @override
+  String get navBudgets => 'Bajet';
+
+  @override
+  String get open => 'Buka';
+
+  @override
+  String get remove => 'Buang';
+
+  @override
+  String get filterAll => 'Semua';
+
+  @override
+  String get filterMine => 'Saya punya';
+
+  @override
+  String get filterEnded => 'Ditolak / dibatal';
+
+  @override
+  String get colSite => 'Cawangan';
+
+  @override
+  String get colRequester => 'Pemohon';
+
+  @override
+  String get colItem => 'Barang';
+
+  @override
+  String get colQty => 'Kuantiti';
+
+  @override
+  String get colRequisition => 'Permohonan';
+
+  @override
+  String get colSubmitted => 'Dihantar';
+
+  @override
+  String get colPoNo => 'No. PO';
+
+  @override
+  String get colIssued => 'Dihantar';
+
+  @override
+  String get homeNotApprover => 'Anda bukan pelulus';
+
+  @override
+  String get homeMyRequisitions => 'Permohonan saya yang belum selesai';
+
+  @override
+  String get homeOpenPos => 'Pesanan belian belum sampai';
+
+  @override
+  String get browseAdd => 'Tambah ke permohonan';
+
+  @override
+  String browseAdded(String name) {
+    return 'Ditambah ke permohonan: $name';
+  }
+
+  @override
+  String get browseOpenDraft => 'Lihat';
+
+  @override
+  String get reqDraft => 'Draf';
+
+  @override
+  String get reqPending => 'Menunggu kelulusan';
+
+  @override
+  String get reqReturned => 'Dikembalikan';
+
+  @override
+  String get reqRejected => 'Ditolak';
+
+  @override
+  String get reqApproved => 'Diluluskan';
+
+  @override
+  String get reqPartiallyOrdered => 'Sebahagian dipesan';
+
+  @override
+  String get reqOrdered => 'Dipesan';
+
+  @override
+  String get reqClosed => 'Selesai';
+
+  @override
+  String get reqCancelled => 'Dibatalkan';
+
+  @override
+  String reqPendingStep(int step, int total) {
+    return 'Menunggu kelulusan (peringkat $step / $total)';
+  }
+
+  @override
+  String get poIssued => 'Dihantar, menunggu pembekal';
+
+  @override
+  String get poAcknowledged => 'Disahkan pembekal';
+
+  @override
+  String get poPartiallyReceived => 'Sebahagian diterima';
+
+  @override
+  String get poReceived => 'Diterima';
+
+  @override
+  String get poClosed => 'Selesai';
+
+  @override
+  String get poCancelled => 'Dibatalkan';
+
+  @override
+  String poSupplier(String status) {
+    return 'Pembekal: $status';
+  }
+
+  @override
+  String get orderPending => 'Belum disahkan';
+
+  @override
+  String get orderConfirmed => 'Disahkan';
+
+  @override
+  String get orderOutOfStock => 'Habis stok';
+
+  @override
+  String get orderDelivering => 'Dalam penghantaran';
+
+  @override
+  String get orderDelivered => 'Telah dihantar';
+
+  @override
+  String get orderCancelled => 'Dibatalkan';
+
+  @override
+  String get lineOpen => 'Belum dipesan';
+
+  @override
+  String get lineSourcing => 'Perlu sebut harga';
+
+  @override
+  String get lineOrdered => 'Dipesan';
+
+  @override
+  String get lineCancelled => 'Dibatalkan';
+
+  @override
+  String get lineNoSupplier => 'Belum ada pembekal';
+
+  @override
+  String get lineNoPrice => 'Tiada harga';
+
+  @override
+  String get lineFreeText => 'Tiada dalam katalog';
+
+  @override
+  String lineNo(int n) {
+    return 'Baris $n';
+  }
+
+  @override
+  String get sevHigh => 'Tinggi';
+
+  @override
+  String get sevMedium => 'Sederhana';
+
+  @override
+  String get sevLow => 'Nota';
+
+  @override
+  String get decPending => 'Belum';
+
+  @override
+  String get decApproved => 'Diluluskan';
+
+  @override
+  String get decRejected => 'Ditolak';
+
+  @override
+  String get decReturned => 'Dikembalikan';
+
+  @override
+  String get decSkipped => 'Dilangkau';
+
+  @override
+  String get probUnavailable => 'Tidak lagi tersedia';
+
+  @override
+  String get probNotDelivering => 'Tiada penghantaran ke sini';
+
+  @override
+  String get probLocked => 'Harga tersembunyi';
+
+  @override
+  String get probOutOfStock => 'Habis stok';
+
+  @override
+  String get probBelowMinQty => 'Bawah kuantiti minimum';
+
+  @override
+  String probBelowMinQtyN(int qty) {
+    return 'Min. $qty';
+  }
+
+  @override
+  String get probBelowMinOrder => 'Bawah pesanan minimum';
+
+  @override
+  String get probUnknown => 'Masalah';
+
+  @override
+  String get requisitionsHint =>
+      'Kakitangan membuat permohonan; selepas diluluskan mengikut peraturan, ia menjadi pesanan belian kepada pembekal.';
+
+  @override
+  String get requisitionsEmpty => 'Tiada permohonan';
+
+  @override
+  String get requisitionsEmptyNew =>
+      'Tiada permohonan. Tekan \"Permohonan baharu\", atau tambah barang dari halaman Banding.';
+
+  @override
+  String get reqNew => 'Permohonan baharu';
+
+  @override
+  String get reqNewHelp =>
+      'Pilih cawangan penghantaran. Kemudian pilih barang di halaman Banding, atau tambah barang yang tiada dalam katalog.';
+
+  @override
+  String get reqDeliverTo => 'Hantar ke';
+
+  @override
+  String get reqTitleLabel => 'Tajuk (pilihan)';
+
+  @override
+  String reqLineCount(int count) {
+    return '$count baris';
+  }
+
+  @override
+  String get reqNotSubmitted => 'Belum dihantar';
+
+  @override
+  String flagsHigh(int count) {
+    return '$count perlu disemak';
+  }
+
+  @override
+  String flagsSome(int count) {
+    return '$count nota';
+  }
+
+  @override
+  String get goApprove => 'Semak';
+
+  @override
+  String get approvalsHint =>
+      'Permohonan yang menunggu anda, yang terawal dahulu. Buka untuk lihat penemuan sistem, kemudian buat keputusan.';
+
+  @override
+  String get approvalsEmpty => 'Tiada yang menunggu kelulusan anda';
+
+  @override
+  String reqSubtitle(String site, String requester) {
+    return '$site · dimohon oleh $requester';
+  }
+
+  @override
+  String reqWaitingFor(int step, int total, String who) {
+    return 'Peringkat $step / $total · menunggu: $who';
+  }
+
+  @override
+  String get reqHasProblems => 'Ada baris bermasalah (lihat tanda merah); betulkan sebelum hantar';
+
+  @override
+  String get reqEmpty => 'Masih kosong: pilih barang atau tambah yang tiada dalam katalog';
+
+  @override
+  String get reqApprovedIssue => 'Diluluskan; pesanan belian boleh dihantar';
+
+  @override
+  String get reqPartiallyHint => 'Ada baris belum dipesan (menunggu sebut harga, atau pembekal tidak dapat dipesan)';
+
+  @override
+  String reqInclShipping(String amount) {
+    return 'termasuk penghantaran $amount';
+  }
+
+  @override
+  String get reqSubmit => 'Hantar untuk kelulusan';
+
+  @override
+  String reqSubmittedPending(int steps) {
+    return 'Dihantar; $steps peringkat kelulusan';
+  }
+
+  @override
+  String get reqSubmittedAuto => 'Jumlah kecil tanpa isu: diluluskan secara automatik';
+
+  @override
+  String get approve => 'Luluskan';
+
+  @override
+  String get returnForChanges => 'Kembalikan';
+
+  @override
+  String get reject => 'Tolak';
+
+  @override
+  String get issuePo => 'Hantar pesanan belian';
+
+  @override
+  String get cancelReq => 'Batal permohonan';
+
+  @override
+  String approveTitle(String no) {
+    return 'Luluskan $no?';
+  }
+
+  @override
+  String get approveComment => 'Ulasan (pilihan)';
+
+  @override
+  String get approveHighWarning => 'Permohonan ini ada penemuan penting. Sila baca pembantu dahulu.';
+
+  @override
+  String get approved => 'Diluluskan';
+
+  @override
+  String returnTitle(String no) {
+    return 'Kembalikan $no?';
+  }
+
+  @override
+  String rejectTitle(String no) {
+    return 'Tolak $no?';
+  }
+
+  @override
+  String get reasonLabel => 'Sebab';
+
+  @override
+  String get reasonRequired => 'Sila nyatakan sebab';
+
+  @override
+  String get returnHelp => 'Pemohon akan dimaklumkan dan boleh membetulkan serta hantar semula.';
+
+  @override
+  String get rejectHelp => 'Permohonan ini ditamatkan; pemohon akan dimaklumkan.';
+
+  @override
+  String get returned => 'Dikembalikan';
+
+  @override
+  String get rejected => 'Ditolak';
+
+  @override
+  String returnedBecause(String reason) {
+    return 'Dikembalikan: $reason';
+  }
+
+  @override
+  String rejectedBecause(String reason) {
+    return 'Ditolak: $reason';
+  }
+
+  @override
+  String cancelReqTitle(String no) {
+    return 'Batal $no?';
+  }
+
+  @override
+  String get cancelReqBody => 'Tindakan ini tidak boleh dibuat asal.';
+
+  @override
+  String get reqCancelledDone => 'Dibatalkan';
+
+  @override
+  String issueDone(int count) {
+    return '$count pesanan belian dihantar.';
+  }
+
+  @override
+  String issueSkipped(String supplier, String reason) {
+    return '$supplier tidak dipesan ($reason).';
+  }
+
+  @override
+  String get issueReapproval => 'Harga naik melebihi jumlah diluluskan: dihantar semula untuk kelulusan.';
+
+  @override
+  String get reqNeededBy => 'Diperlukan pada';
+
+  @override
+  String get reqNeededByNone => 'Tidak ditetapkan';
+
+  @override
+  String get reqSubmittedAt => 'Dihantar';
+
+  @override
+  String get reqRule => 'Peraturan';
+
+  @override
+  String get reqNote => 'Nota';
+
+  @override
+  String get reqLines => 'Barang';
+
+  @override
+  String get reqNoLines => 'Belum ada barang';
+
+  @override
+  String get reqAddProduct => 'Pilih barang';
+
+  @override
+  String get reqAddFreeText => 'Tambah barang luar katalog';
+
+  @override
+  String get reqEditHeader => 'Ubah tajuk, tarikh dan nota';
+
+  @override
+  String reqUnpriced(int count) {
+    return '$count baris tiada harga: tidak termasuk dalam jumlah; sebut harga diperlukan selepas kelulusan.';
+  }
+
+  @override
+  String reqGroupShort(String supplier, String amount) {
+    return '$supplier: kurang $amount daripada pesanan minimum';
+  }
+
+  @override
+  String get qtyLess => 'Kurang satu (buang jika tinggal satu)';
+
+  @override
+  String get qtyMore => 'Tambah satu';
+
+  @override
+  String get freeTextHelp =>
+      'Tulis barang yang tiada di platform. Anggaran harga adalah pilihan: sebut harga diminta selepas kelulusan.';
+
+  @override
+  String get freeTextDesc => 'Apa yang diperlukan (jenama, spesifikasi)';
+
+  @override
+  String get freeTextUnit => 'Unit';
+
+  @override
+  String get freeTextPrice => 'Anggaran harga seunit (pilihan)';
+
+  @override
+  String get freeTextNeedDesc => 'Sila terangkan barang';
+
+  @override
+  String get freeTextNeedQty => 'Kuantiti mesti 1 hingga 100000';
+
+  @override
+  String get freeTextBadPrice => 'Harga tidak difahami (cth. 12.50)';
+
+  @override
+  String get approvalSteps => 'Kelulusan';
+
+  @override
+  String stepLine(int n, String who) {
+    return 'Peringkat $n: $who';
+  }
+
+  @override
+  String stepNo(int n) {
+    return 'Peringkat $n';
+  }
+
+  @override
+  String get stepCurrent => 'Sedang menunggu di peringkat ini';
+
+  @override
+  String get stepWaiting => 'Belum tiba';
+
+  @override
+  String get stepAuto => 'Diluluskan automatik oleh peraturan';
+
+  @override
+  String get timeline => 'Sejarah';
+
+  @override
+  String get actorSystem => 'Sistem';
+
+  @override
+  String get evCreate => 'Draf dibuat';
+
+  @override
+  String get evSubmit => 'Dihantar untuk kelulusan';
+
+  @override
+  String get evSubmitAuto => 'Dihantar dan diluluskan automatik';
+
+  @override
+  String get evApprove => 'Peringkat diluluskan';
+
+  @override
+  String get evApproveFinal => 'Diluluskan';
+
+  @override
+  String get evReturn => 'Dikembalikan';
+
+  @override
+  String get evReject => 'Ditolak';
+
+  @override
+  String get evCancel => 'Dibatalkan';
+
+  @override
+  String get evIssue => 'Pesanan belian dihantar';
+
+  @override
+  String get evReapproval => 'Harga naik; kelulusan dimulakan semula';
+
+  @override
+  String get assistantTitle => 'Pembantu kelulusan';
+
+  @override
+  String get assistantHint => 'Ditemui oleh peraturan tetap sistem. Keputusan di tangan anda.';
+
+  @override
+  String get assistantNoFlags => 'Tiada perkara yang perlu disemak';
+
+  @override
+  String get assistantAutoBlocked =>
+      'Jumlah dalam had kelulusan automatik, tetapi ada penemuan penting, jadi perlu diluluskan oleh orang.';
+
+  @override
+  String budgetAfterLeft(String amount, String left) {
+    return 'Bajet bulan ini $amount; baki $left selepas ini';
+  }
+
+  @override
+  String budgetAfterOver(String amount, String over) {
+    return 'Bajet bulan ini $amount; ini akan melebihinya sebanyak $over';
+  }
+
+  @override
+  String get flagSplit => 'Mungkin dipecahkan';
+
+  @override
+  String flagSplitBody(int count, String list, String combined, String limit) {
+    return '$count permohonan berkaitan dalam 72 jam: $list. Jumlah $combined, melebihi had kelulusan $limit.';
+  }
+
+  @override
+  String get flagOverBudget => 'Melebihi bajet';
+
+  @override
+  String flagOverBudgetBody(String amount, String used, String over) {
+    return 'Bajet $amount, digunakan atau dikomit $used; ini akan melebihinya sebanyak $over.';
+  }
+
+  @override
+  String get flagAboveBenchmark => 'Harga melebihi pasaran';
+
+  @override
+  String flagAboveBenchmarkBody(String price, String median, String pct) {
+    return '$price sen sebiji; median pasaran $median sen; $pct% lebih tinggi.';
+  }
+
+  @override
+  String get flagAboveLastPaid => 'Lebih mahal daripada kali lepas';
+
+  @override
+  String flagAboveLastPaidBody(String price, String date, String last, String pct) {
+    return '$price sen sebiji; kali lepas $last sen pada $date; $pct% lebih tinggi.';
+  }
+
+  @override
+  String get flagCheaper => 'Lebih murah di tempat lain';
+
+  @override
+  String flagCheaperBody(String supplier, String best, String chosen, String pct) {
+    return '$supplier menawarkan $best sen sebiji, $pct% lebih rendah daripada $chosen sen yang dipilih.';
+  }
+
+  @override
+  String get flagUnusualQty => 'Kuantiti luar biasa';
+
+  @override
+  String flagUnusualQtyBody(int qty, int count, int median) {
+    return '$qty biji kali ini; biasanya $median (median $count pesanan).';
+  }
+
+  @override
+  String get flagNewSupplier => 'Pembekal baharu';
+
+  @override
+  String flagNewSupplierBody(String supplier) {
+    return 'Syarikat belum pernah membeli daripada $supplier.';
+  }
+
+  @override
+  String get flagFreeText => 'Baris tanpa harga';
+
+  @override
+  String flagFreeTextBody(int count) {
+    return '$count baris tiada harga dan perlu sebut harga dahulu.';
+  }
+
+  @override
+  String get aiTitle => 'Ringkasan AI';
+
+  @override
+  String aiSuggests(String what) {
+    return 'Cadangan AI: $what';
+  }
+
+  @override
+  String get aiApprove => 'luluskan';
+
+  @override
+  String get aiReview => 'semak dahulu';
+
+  @override
+  String get aiReject => 'jangan luluskan';
+
+  @override
+  String get aiYouDecide => 'Cadangan sahaja; anda yang memutuskan';
+
+  @override
+  String get aiWriting => 'AI sedang menulis ringkasan…';
+
+  @override
+  String get aiPending => 'AI masih menulis. Semak semula sebentar lagi.';
+
+  @override
+  String get aiAgain => 'Analisis semula';
+
+  @override
+  String get aiNotConfigured => 'Ringkasan AI belum disediakan (penemuan di atas masih terpakai)';
+
+  @override
+  String get aiTooMany => 'Terlalu banyak ringkasan AI; cuba lagi nanti';
+
+  @override
+  String get aiFailed => 'Ringkasan AI gagal; cuba lagi nanti (penemuan di atas masih terpakai)';
+
+  @override
+  String get aiNotInPlan => 'Pelan anda tidak termasuk ringkasan AI (penemuan di atas masih dipaparkan)';
+
+  @override
+  String get purchaseOrdersHint =>
+      'Selepas kelulusan, setiap pembekal menerima satu pesanan belian. Bagi mereka ia pesanan biasa untuk disahkan dan dihantar.';
+
+  @override
+  String get purchaseOrdersEmpty => 'Tiada pesanan belian';
+
+  @override
+  String poSubtitle(String supplier, String site) {
+    return '$supplier → $site';
+  }
+
+  @override
+  String get poCancel => 'Batal pesanan belian';
+
+  @override
+  String poCancelTitle(String no) {
+    return 'Batal $no?';
+  }
+
+  @override
+  String get poCancelHelp =>
+      'Pembekal akan dimaklumkan. Baris kembali ke \"belum dipesan\" supaya boleh dipesan daripada pembekal lain.';
+
+  @override
+  String get poCancelDone => 'Pesanan belian dibatalkan';
+
+  @override
+  String get poOrderNo => 'No. pesanan';
+
+  @override
+  String get poIssuedBy => 'Dihantar oleh';
+
+  @override
+  String get poTerms => 'Bayaran';
+
+  @override
+  String get poCod => 'Bayar semasa terima';
+
+  @override
+  String poCreditDays(int days) {
+    return 'Kredit $days hari';
+  }
+
+  @override
+  String get poExpected => 'Jangkaan penghantaran';
+
+  @override
+  String get poSupplierDelivered => 'Pembekal tanda telah dihantar';
+
+  @override
+  String get poClosedOos => 'Pembekal kehabisan stok';
+
+  @override
+  String get poReceivingLater => 'Penerimaan, invois dan padanan akan datang dalam keluaran seterusnya.';
+
+  @override
+  String get poProgress => 'Kemajuan pembekal';
+
+  @override
+  String get rulesHint =>
+      'Apabila permohonan dihantar, peraturan pertama (atas ke bawah) yang semua syaratnya dipenuhi menentukan pelulus. Jika tiada: satu peringkat, oleh pelulus.';
+
+  @override
+  String get rulesEmpty => 'Belum ada peraturan: setiap permohonan perlu satu kelulusan oleh pelulus.';
+
+  @override
+  String get rulesFooter =>
+      'Pemohon tidak boleh meluluskan permohonan sendiri; seorang hanya boleh meluluskan satu peringkat bagi setiap permohonan. Tiada kelulusan automatik jika ada penemuan penting.';
+
+  @override
+  String get rulesSingleTier => 'Pelan anda membenarkan satu peringkat bagi setiap peraturan.';
+
+  @override
+  String get rulesSaved => 'Peraturan disimpan';
+
+  @override
+  String get ruleAdd => 'Tambah peraturan';
+
+  @override
+  String get ruleEdit => 'Ubah peraturan';
+
+  @override
+  String get ruleOrder => 'Turutan';
+
+  @override
+  String get ruleName => 'Nama peraturan';
+
+  @override
+  String get ruleWhen => 'Bila digunakan';
+
+  @override
+  String get ruleWho => 'Siapa meluluskan';
+
+  @override
+  String get ruleAny => 'Semua permohonan';
+
+  @override
+  String ruleUpTo(String max) {
+    return 'Hingga $max';
+  }
+
+  @override
+  String ruleFrom(String min) {
+    return 'Dari $min';
+  }
+
+  @override
+  String ruleBetween(String min, String max) {
+    return '$min hingga $max';
+  }
+
+  @override
+  String get ruleOverBudget => 'Hanya jika melebihi bajet';
+
+  @override
+  String get ruleAuto => 'Lulus automatik';
+
+  @override
+  String ruleDeleteTitle(String name) {
+    return 'Buang peraturan \"$name\"?';
+  }
+
+  @override
+  String get rulePriority => 'Turutan';
+
+  @override
+  String get rulePriorityHelp => 'Nombor lebih kecil disemak dahulu.';
+
+  @override
+  String get ruleMin => 'Jumlah dari (pilihan)';
+
+  @override
+  String get ruleMax => 'Jumlah hingga (pilihan)';
+
+  @override
+  String get ruleSites => 'Cawangan ini sahaja (tiada = semua)';
+
+  @override
+  String get ruleCategories => 'Permohonan dengan kategori ini sahaja (tiada = semua)';
+
+  @override
+  String get ruleOverBudgetOnly => 'Guna peraturan ini hanya jika melebihi bajet';
+
+  @override
+  String get ruleNeedsBudgetPlan => 'Pelan anda tidak termasuk bajet';
+
+  @override
+  String get ruleAutoSwitch => 'Lulus secara automatik (tiada pelulus diperlukan)';
+
+  @override
+  String get ruleAutoHelp => 'Tidak digunakan jika ada penemuan penting (seperti pecahan); pelulus yang memutuskan.';
+
+  @override
+  String ruleStepRole(String role) {
+    return 'Peranan: $role';
+  }
+
+  @override
+  String get ruleAddStep => 'Tambah peringkat';
+
+  @override
+  String get ruleActive => 'Peraturan aktif';
+
+  @override
+  String get ruleNeedName => 'Sila namakan peraturan';
+
+  @override
+  String get ruleBadAmount => 'Jumlah tidak difahami, atau \"dari\" melebihi \"hingga\"';
+
+  @override
+  String get ruleNeedStep => 'Sekurang-kurangnya satu peringkat diperlukan';
+
+  @override
+  String get budgetsHint =>
+      'Tetapkan jumlah bulanan bagi cawangan atau kategori. Perbelanjaan yang dihantar dan dikomit dikira sebagai digunakan; pembantu menanda permohonan yang akan melebihinya.';
+
+  @override
+  String get budgetsNotInPlan => 'Pelan anda tidak termasuk bajet.';
+
+  @override
+  String get budgetsEmpty => 'Tiada bajet bulan ini';
+
+  @override
+  String get budgetsSaved => 'Bajet disimpan';
+
+  @override
+  String get budgetsFooter =>
+      'Jumlah ialah nilai barang tanpa penghantaran. Buat masa ini \"dihantar\" mengikut tanda pembekal; keluaran seterusnya menggunakan resit penerimaan.';
+
+  @override
+  String get budgetAdd => 'Tambah bajet';
+
+  @override
+  String budgetMonth(String month) {
+    return 'Bajet bagi $month';
+  }
+
+  @override
+  String get budgetScope => 'Meliputi';
+
+  @override
+  String get budgetAmount => 'Bajet';
+
+  @override
+  String get budgetReceived => 'Dihantar';
+
+  @override
+  String get budgetCommitted => 'Dikomit';
+
+  @override
+  String get budgetRemaining => 'Baki';
+
+  @override
+  String get budgetAllSites => 'Semua cawangan';
+
+  @override
+  String get budgetAllCategories => 'Semua kategori';
+
+  @override
+  String get budgetCategory => 'Kategori';
+
+  @override
+  String budgetOverBy(String amount) {
+    return 'Terlebih $amount';
+  }
+
+  @override
+  String get budgetEditTitle => 'Ubah bajet (RM)';
+
+  @override
+  String get budgetDeleteTitle => 'Buang bajet ini?';
+
+  @override
+  String get budgetBadAmount => 'Jumlah tidak difahami (cth. 5000)';
+
+  @override
+  String get budgetDuplicate => 'Cawangan dan kategori ini sudah ada bajet';
+
+  @override
+  String inboxPrSubmitted(String no) {
+    return 'Permohonan $no menunggu kelulusan anda';
+  }
+
+  @override
+  String inboxPrSubmittedBody(String requester, String site, String amount) {
+    return '$requester ($site) memohon $amount';
+  }
+
+  @override
+  String inboxPrApproved(String no) {
+    return 'Permohonan $no diluluskan';
+  }
+
+  @override
+  String inboxPrReturned(String no) {
+    return 'Permohonan $no dikembalikan';
+  }
+
+  @override
+  String inboxPrRejected(String no) {
+    return 'Permohonan $no tidak diluluskan';
+  }
+
+  @override
+  String inboxPrReason(String by, String reason) {
+    return '$by: $reason';
+  }
+
+  @override
+  String inboxPoIssued(String no) {
+    return 'Pesanan belian dihantar untuk $no';
+  }
+
+  @override
+  String inboxPoBlocked(String no) {
+    return 'Permohonan $no: pesanan belian tidak dihantar';
+  }
+
+  @override
+  String get inboxPoBlockedReapproval => 'Harga naik; perlu diluluskan semula';
+
+  @override
+  String inboxPoBlockedSupplier(String supplier, String po) {
+    return '$supplier kehabisan stok; $po dibatalkan';
+  }
+
+  @override
+  String get inboxPoBlockedSkipped => 'Ada pembekal tidak dapat dipesan; buka permohonan';
+
+  @override
+  String get errStateChanged => 'Dokumen ini telah berubah; sila muat semula';
+
+  @override
+  String get errReqEmpty => 'Permohonan kosong';
+
+  @override
+  String get errReqProblems => 'Ada baris bermasalah; betulkan dahulu';
+
+  @override
+  String get errPriceChanged => 'Harga baru berubah; sila semak jumlah semula';
+
+  @override
+  String errNoApprover(String step) {
+    return 'Tiada pelulus untuk peringkat $step; minta admin semak peraturan dan ahli';
+  }
+
+  @override
+  String get errStepDecided => 'Peringkat ini telah diputuskan';
+
+  @override
+  String get errApproveOwn => 'Anda tidak boleh meluluskan permohonan sendiri';
+
+  @override
+  String get errApprovedStep => 'Anda telah meluluskan peringkat lain permohonan ini';
+
+  @override
+  String get errNeedReason => 'Sila nyatakan sebab';
+
+  @override
+  String get errInvalidRules => 'Ada yang tidak sah dalam peraturan; sila semak';
+
+  @override
+  String get errLocked => 'Harga pembekal ini tersembunyi (pelan syarikat tidak aktif?)';
+
+  @override
+  String get errUsePo => 'Pesanan ini milik pesanan belian; batalkan di sana';
 }

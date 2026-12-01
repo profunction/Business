@@ -9,6 +9,7 @@ import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../app/theme.dart';
 import '../../widgets/common.dart';
+import '../company/company_home_page.dart';
 import '../orders/orders_page.dart';
 import '../voice/mic_button.dart';
 import '../voice/voice_draft_page.dart';
@@ -123,6 +124,8 @@ class _HomePageState extends ConsumerState<HomePage> {
             children: [
               _SubscriptionBanner(info: h.subscription),
               const _PendingDrafts(),
+              // 公司员工：公司采购（审批、申请）。小店老板没有这一块
+              const CompanyHomeEntry(),
               // 快捷动作：跟上次一样 + 按住说话下单（第六步：AI 做成草稿，老板确认后才下单）
               IntrinsicHeight(
                 child: Row(

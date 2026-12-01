@@ -14,7 +14,7 @@ WholesalerStatus wholesalerStatusFrom(Object? v) => switch (v?.toString()) {
 };
 
 /// 订单来源（跟数据库 order_source 一样）
-enum OrderSource { app, voice, whatsapp, admin, reorder }
+enum OrderSource { app, voice, whatsapp, admin, reorder, procurement }
 
 OrderSource orderSourceFrom(Object? v) =>
     OrderSource.values.firstWhere((e) => e.name == v?.toString(), orElse: () => OrderSource.app);

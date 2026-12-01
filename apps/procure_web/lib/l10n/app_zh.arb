@@ -555,5 +555,768 @@
   "colMinQty": "起订",
   "colShipping": "运费 / 送到",
   "statusInUse": "使用中",
-  "homeOverview": "概况"
+  "homeOverview": "概况",
+  "navRequisitions": "申请单",
+  "navApprovals": "待我审批",
+  "navPurchaseOrders": "采购单",
+  "navRules": "审批规则",
+  "navBudgets": "预算",
+  "open": "打开",
+  "remove": "删除",
+  "filterAll": "全部",
+  "filterMine": "我开的",
+  "filterEnded": "不批 / 取消",
+  "colSite": "分店",
+  "colRequester": "申请人",
+  "colItem": "商品",
+  "colQty": "数量",
+  "colRequisition": "申请单",
+  "colSubmitted": "送出时间",
+  "colPoNo": "采购单号",
+  "colIssued": "发出时间",
+  "homeNotApprover": "你不是审批人",
+  "homeMyRequisitions": "我没走完的申请单",
+  "homeOpenPos": "还没送到的采购单",
+  "browseAdd": "加入申请单",
+  "browseAdded": "已加入申请单：{name}",
+  "@browseAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "browseOpenDraft": "看申请单",
+  "reqDraft": "草稿",
+  "reqPending": "等审批",
+  "reqReturned": "退回修改",
+  "reqRejected": "不批",
+  "reqApproved": "已批准",
+  "reqPartiallyOrdered": "部分已下单",
+  "reqOrdered": "已下单",
+  "reqClosed": "已完成",
+  "reqCancelled": "已取消",
+  "reqPendingStep": "等审批（第 {step} / {total} 层）",
+  "@reqPendingStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "poIssued": "已发出，等批发商确认",
+  "poAcknowledged": "批发商已确认",
+  "poPartiallyReceived": "部分收货",
+  "poReceived": "已收货",
+  "poClosed": "已完成",
+  "poCancelled": "已取消",
+  "poSupplier": "批发商：{status}",
+  "@poSupplier": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPending": "待确认",
+  "orderConfirmed": "已确认",
+  "orderOutOfStock": "缺货",
+  "orderDelivering": "送货中",
+  "orderDelivered": "已送达",
+  "orderCancelled": "已取消",
+  "lineOpen": "还没下单",
+  "lineSourcing": "等询价",
+  "lineOrdered": "已下单",
+  "lineCancelled": "已取消",
+  "lineNoSupplier": "还没选批发商",
+  "lineNoPrice": "没价钱",
+  "lineFreeText": "没上架的货",
+  "lineNo": "第 {n} 行",
+  "@lineNo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sevHigh": "要留意",
+  "sevMedium": "看一下",
+  "sevLow": "提示",
+  "decPending": "还没批",
+  "decApproved": "批准",
+  "decRejected": "不批",
+  "decReturned": "退回",
+  "decSkipped": "不用批了",
+  "probUnavailable": "商品下架了",
+  "probNotDelivering": "不送这个分店",
+  "probLocked": "看不到价钱",
+  "probOutOfStock": "缺货",
+  "probBelowMinQty": "不到起订量",
+  "probBelowMinQtyN": "起订 {qty}",
+  "@probBelowMinQtyN": {
+    "placeholders": {
+      "qty": {
+        "type": "int"
+      }
+    }
+  },
+  "probBelowMinOrder": "不到最低消费",
+  "probUnknown": "有问题",
+  "requisitionsHint": "员工开申请单，照审批规则批了之后变成给批发商的采购单。",
+  "requisitionsEmpty": "没有申请单",
+  "requisitionsEmptyNew": "没有申请单。按「新申请单」，或在「比价」页把商品加入申请单。",
+  "reqNew": "新申请单",
+  "reqNewHelp": "选送到哪个分店。开好之后去「比价」页选商品，或加没上架的货。",
+  "reqDeliverTo": "送到",
+  "reqTitleLabel": "标题（可以不填）",
+  "reqLineCount": "{count} 行",
+  "@reqLineCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reqNotSubmitted": "还没送出",
+  "flagsHigh": "{count} 个要留意",
+  "@flagsHigh": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flagsSome": "{count} 个提示",
+  "@flagsSome": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goApprove": "去审批",
+  "approvalsHint": "轮到你批的申请单，先送出的在前面。打开看系统查到的地方，再决定。",
+  "approvalsEmpty": "现在没有要你批的申请单",
+  "reqSubtitle": "{site} · 申请人 {requester}",
+  "@reqSubtitle": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      },
+      "requester": {
+        "type": "String"
+      }
+    }
+  },
+  "reqWaitingFor": "第 {step} / {total} 层 · 轮到：{who}",
+  "@reqWaitingFor": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "reqHasProblems": "有几行有问题（看下面红色的），改好才能送出",
+  "reqEmpty": "还没有东西：去选商品，或加没上架的货",
+  "reqApprovedIssue": "已经批了，可以发采购单",
+  "reqPartiallyHint": "有些行还没下单（等询价，或那家批发商没发成）",
+  "reqInclShipping": "含运费 {amount}",
+  "@reqInclShipping": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reqSubmit": "送出审批",
+  "reqSubmittedPending": "送出了，要批 {steps} 层",
+  "@reqSubmittedPending": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "reqSubmittedAuto": "金额小、没有要留意的地方：自动批准了",
+  "approve": "批准",
+  "returnForChanges": "退回修改",
+  "reject": "不批",
+  "issuePo": "发采购单",
+  "cancelReq": "取消这张单",
+  "approveTitle": "批准 {no}？",
+  "@approveTitle": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "approveComment": "说明（可以不填）",
+  "approveHighWarning": "这张单有「要留意」的警告，请先看过审批助手。",
+  "approved": "批准了",
+  "returnTitle": "退回 {no}？",
+  "@returnTitle": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "rejectTitle": "不批 {no}？",
+  "@rejectTitle": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonLabel": "原因",
+  "reasonRequired": "请写原因",
+  "returnHelp": "申请人会收到通知，改好可以再送出。",
+  "rejectHelp": "这张单就结束了，申请人会收到通知。",
+  "returned": "退回了",
+  "rejected": "不批",
+  "returnedBecause": "退回修改：{reason}",
+  "@returnedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "rejectedBecause": "不批：{reason}",
+  "@rejectedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelReqTitle": "取消 {no}？",
+  "@cancelReqTitle": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelReqBody": "取消之后不能恢复。",
+  "reqCancelledDone": "取消了",
+  "issueDone": "发出 {count} 张采购单。",
+  "@issueDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "issueSkipped": "{supplier} 没发成（{reason}）。",
+  "@issueSkipped": {
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "issueReapproval": "价钱涨了，超过批准的总额：回到审批。",
+  "reqNeededBy": "哪天要",
+  "reqNeededByNone": "没有指定",
+  "reqSubmittedAt": "送出",
+  "reqRule": "审批规则",
+  "reqNote": "备注",
+  "reqLines": "要买的东西",
+  "reqNoLines": "还没有东西",
+  "reqAddProduct": "选商品",
+  "reqAddFreeText": "加没上架的货",
+  "reqEditHeader": "改标题、哪天要、备注",
+  "reqUnpriced": "{count} 行没有价钱：不算进总额，批了之后要先询价。",
+  "@reqUnpriced": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reqGroupShort": "{supplier}：还差 {amount} 才到最低消费",
+  "@reqGroupShort": {
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "qtyLess": "少一个（剩一个时 = 拿掉）",
+  "qtyMore": "多一个",
+  "freeTextHelp": "平台上找不到的货写在这里。估价可以不填：批了之后去询价。",
+  "freeTextDesc": "要什么（牌子、规格）",
+  "freeTextUnit": "单位",
+  "freeTextPrice": "估价，每个单位（可以不填）",
+  "freeTextNeedDesc": "请写要什么",
+  "freeTextNeedQty": "数量要是 1 到 100000",
+  "freeTextBadPrice": "价钱看不懂（例：12.50）",
+  "approvalSteps": "审批",
+  "stepLine": "第 {n} 层：{who}",
+  "@stepLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "stepNo": "第 {n} 层",
+  "@stepNo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stepCurrent": "轮到这一层",
+  "stepWaiting": "还没轮到",
+  "stepAuto": "规则自动批准",
+  "timeline": "记录",
+  "actorSystem": "系统",
+  "evCreate": "开草稿",
+  "evSubmit": "送出审批",
+  "evSubmitAuto": "送出，规则自动批准",
+  "evApprove": "批准这一层",
+  "evApproveFinal": "批准",
+  "evReturn": "退回修改",
+  "evReject": "不批",
+  "evCancel": "取消",
+  "evIssue": "发出采购单",
+  "evReapproval": "价钱涨了，重新审批",
+  "assistantTitle": "审批助手",
+  "assistantHint": "下面是系统照固定规则查到的。批不批由你决定。",
+  "assistantNoFlags": "没有发现要留意的地方",
+  "assistantAutoBlocked": "金额在自动批准的范围内，但有「要留意」的警告，所以要人批。",
+  "budgetAfterLeft": "这个月预算 {amount}，批了这张还剩 {left}",
+  "@budgetAfterLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetAfterOver": "这个月预算 {amount}，批了这张会超 {over}",
+  "@budgetAfterOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "flagSplit": "可能拆单",
+  "flagSplitBody": "72 小时内还有 {count} 张相关的申请单：{list}。加起来 {combined}，超过审批限额 {limit}。",
+  "@flagSplitBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "list": {
+        "type": "String"
+      },
+      "combined": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "flagOverBudget": "超预算",
+  "flagOverBudgetBody": "预算 {amount}，已用和已承诺 {used}，批了这张会超 {over}。",
+  "@flagOverBudgetBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "used": {
+        "type": "String"
+      },
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "flagAboveBenchmark": "价钱比市价高",
+  "flagAboveBenchmarkBody": "每个 {price} 仙，市价（中位数）{median} 仙，高 {pct}%。",
+  "@flagAboveBenchmarkBody": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "median": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "flagAboveLastPaid": "比上次买的贵",
+  "flagAboveLastPaidBody": "每个 {price} 仙，上次（{date}）{last} 仙，高 {pct}%。",
+  "@flagAboveLastPaidBody": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "flagCheaper": "别家更便宜",
+  "flagCheaperBody": "{supplier} 每个 {best} 仙，比现在选的 {chosen} 仙便宜 {pct}%。",
+  "@flagCheaperBody": {
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "best": {
+        "type": "String"
+      },
+      "chosen": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "flagUnusualQty": "数量比平常多",
+  "flagUnusualQtyBody": "这次 {qty} 个，平常（{count} 次的中位数）{median} 个。",
+  "@flagUnusualQtyBody": {
+    "placeholders": {
+      "qty": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "median": {
+        "type": "int"
+      }
+    }
+  },
+  "flagNewSupplier": "新的批发商",
+  "flagNewSupplierBody": "公司没跟 {supplier} 买过。",
+  "@flagNewSupplierBody": {
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "flagFreeText": "有没价钱的行",
+  "flagFreeTextBody": "{count} 行没有价钱，要先询价。",
+  "@flagFreeTextBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiTitle": "AI 说明",
+  "aiSuggests": "AI 建议：{what}",
+  "@aiSuggests": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "aiApprove": "可以批",
+  "aiReview": "再看一下",
+  "aiReject": "不要批",
+  "aiYouDecide": "只是建议，最后由你决定",
+  "aiWriting": "AI 在写说明……",
+  "aiPending": "AI 还在写，等一下再看。",
+  "aiAgain": "重新分析",
+  "aiNotConfigured": "AI 说明还没设定（上面的警告照样可以看）",
+  "aiTooMany": "AI 说明用太多次了，等一下再试",
+  "aiFailed": "AI 说明写不出来，等一下再试（上面的警告照样可以看）",
+  "aiNotInPlan": "你们的方案没有 AI 说明（上面的警告照样有）",
+  "purchaseOrdersHint": "申请单批了之后，每家批发商一张采购单。批发商那边就是一张订单，照常确认、送货。",
+  "purchaseOrdersEmpty": "没有采购单",
+  "poSubtitle": "{supplier} → {site}",
+  "@poSubtitle": {
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "poCancel": "取消采购单",
+  "poCancelTitle": "取消 {no}？",
+  "@poCancelTitle": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "poCancelHelp": "批发商会收到取消通知。申请单那几行回到「还没下单」，可以改跟别家买再发。",
+  "poCancelDone": "采购单取消了",
+  "poOrderNo": "订单号",
+  "poIssuedBy": "发出的人",
+  "poTerms": "付款",
+  "poCod": "货到付款",
+  "poCreditDays": "赊账 {days} 天",
+  "@poCreditDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "poExpected": "预计送到",
+  "poSupplierDelivered": "批发商说送到了",
+  "poClosedOos": "批发商缺货",
+  "poReceivingLater": "收货、发票和对账下一期才有。",
+  "poProgress": "批发商那边的进度",
+  "rulesHint": "申请单送出时，从上到下找第一条全部条件都符合的规则，照它的层去批。都不符合：一层，由审批人批。",
+  "rulesEmpty": "还没有规则：每张申请单都由审批人批一层。",
+  "rulesFooter": "申请人不能批自己的单；同一个人在一张单只能批一层。有「要留意」的警告时不会自动批准。",
+  "rulesSingleTier": "你们的方案每条规则只能一层。",
+  "rulesSaved": "规则存好了",
+  "ruleAdd": "加规则",
+  "ruleEdit": "改规则",
+  "ruleOrder": "顺序",
+  "ruleName": "规则名字",
+  "ruleWhen": "什么时候用",
+  "ruleWho": "谁批",
+  "ruleAny": "全部申请单",
+  "ruleUpTo": "{max} 以下",
+  "@ruleUpTo": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleFrom": "{min} 以上",
+  "@ruleFrom": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleBetween": "{min} 到 {max}",
+  "@ruleBetween": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleOverBudget": "超预算才用",
+  "ruleAuto": "自动批准",
+  "ruleDeleteTitle": "删除规则「{name}」？",
+  "@ruleDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rulePriority": "顺序",
+  "rulePriorityHelp": "数字小的先比。",
+  "ruleMin": "总额从（可以不填）",
+  "ruleMax": "总额到（可以不填）",
+  "ruleSites": "只管这些分店（不选 = 全部）",
+  "ruleCategories": "只管有这些分类的单（不选 = 全部）",
+  "ruleOverBudgetOnly": "超预算才用这条规则",
+  "ruleNeedsBudgetPlan": "你们的方案没有预算",
+  "ruleAutoSwitch": "自动批准（不用人批）",
+  "ruleAutoHelp": "有「要留意」的警告（例如拆单）时不会自动批准，改由审批人批。",
+  "ruleStepRole": "角色：{role}",
+  "@ruleStepRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleAddStep": "再加一层",
+  "ruleActive": "使用这条规则",
+  "ruleNeedName": "请填规则名字",
+  "ruleBadAmount": "金额看不懂，或「从」比「到」大",
+  "ruleNeedStep": "至少要一层",
+  "budgetsHint": "每个月给分店或分类一个数字。已送达的和已承诺的（批了还没下单、发出还没送到）算用掉；会超的申请单审批助手会标出来。",
+  "budgetsNotInPlan": "你们的方案没有预算功能。",
+  "budgetsEmpty": "这个月还没有预算",
+  "budgetsSaved": "预算存好了",
+  "budgetsFooter": "金额是货价，不含运费。这一期「已送达」看批发商按的已送达；下一期改成看收货单。",
+  "budgetAdd": "加预算",
+  "budgetMonth": "{month} 的预算",
+  "@budgetMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetScope": "管什么",
+  "budgetAmount": "预算",
+  "budgetReceived": "已送达",
+  "budgetCommitted": "已承诺",
+  "budgetRemaining": "剩下",
+  "budgetAllSites": "全部分店",
+  "budgetAllCategories": "全部分类",
+  "budgetCategory": "分类",
+  "budgetOverBy": "超了 {amount}",
+  "@budgetOverBy": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetEditTitle": "改预算（RM）",
+  "budgetDeleteTitle": "删除这个预算？",
+  "budgetBadAmount": "金额看不懂（例：5000）",
+  "budgetDuplicate": "这个分店 + 分类已经有预算了",
+  "inboxPrSubmitted": "申请单 {no} 等你审批",
+  "@inboxPrSubmitted": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxPrSubmittedBody": "{requester}（{site}）申请 {amount}",
+  "@inboxPrSubmittedBody": {
+    "placeholders": {
+      "requester": {
+        "type": "String"
+      },
+      "site": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxPrApproved": "申请单 {no} 批准了",
+  "@inboxPrApproved": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxPrReturned": "申请单 {no} 退回修改",
+  "@inboxPrReturned": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxPrRejected": "申请单 {no} 没有批准",
+  "@inboxPrRejected": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxPrReason": "{by}：{reason}",
+  "@inboxPrReason": {
+    "placeholders": {
+      "by": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxPoIssued": "申请单 {no} 的采购单发出了",
+  "@inboxPoIssued": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxPoBlocked": "申请单 {no} 有采购单没发出去",
+  "@inboxPoBlocked": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxPoBlockedReapproval": "价钱涨了，要重新审批",
+  "inboxPoBlockedSupplier": "{supplier} 说缺货，{po} 取消了",
+  "@inboxPoBlockedSupplier": {
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "po": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxPoBlockedSkipped": "有批发商没发成，请打开申请单看",
+  "errStateChanged": "这张单的状态变了，请重新整理",
+  "errReqEmpty": "申请单是空的",
+  "errReqProblems": "有几行有问题，改好才能送出",
+  "errPriceChanged": "价钱刚改了，请再看一次总额",
+  "errNoApprover": "第 {step} 层找不到能批的人，请 admin 看审批规则和成员",
+  "@errNoApprover": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "errStepDecided": "这一层已经有人批了",
+  "errApproveOwn": "不能批自己的申请单",
+  "errApprovedStep": "你已经批过这张单的另一层",
+  "errNeedReason": "请写原因",
+  "errInvalidRules": "规则有地方不对，请检查",
+  "errLocked": "看不到这家批发商的价钱（公司方案停了？）",
+  "errUsePo": "这张订单是采购单：请在采购单那里取消"
 }

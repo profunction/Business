@@ -1894,7 +1894,7 @@ class L10nMs extends L10n {
 
   @override
   String get companyComingSoon =>
-      'Perolehan syarikat (kelulusan, penerimaan, permohonan) akan datang ke aplikasi tidak lama lagi.';
+      'Kelulusan dan permohonan ada di \"Pembelian syarikat\"; penerimaan barang akan datang dalam versi seterusnya.';
 
   @override
   String get companyPlanManaged => 'Pelan diurus oleh syarikat anda';
@@ -1957,4 +1957,381 @@ class L10nMs extends L10n {
 
   @override
   String get addShort => 'Tambah';
+
+  @override
+  String get companyProcurement => 'Pembelian syarikat';
+
+  @override
+  String get companyOpenProcurement => 'Buka pembelian syarikat (kelulusan, permohonan)';
+
+  @override
+  String companyPendingCount(int count) {
+    return '$count permohonan menunggu kelulusan anda';
+  }
+
+  @override
+  String get companyApprovals => 'Menunggu kelulusan saya';
+
+  @override
+  String get companyApprovalsEmpty => 'Tiada yang menunggu kelulusan anda';
+
+  @override
+  String get companyMyRequisitions => 'Permohonan saya';
+
+  @override
+  String companyMyRequisitionsOf(String name) {
+    return 'Permohonan saya ($name)';
+  }
+
+  @override
+  String get companyMyRequisitionsEmpty => 'Belum ada permohonan';
+
+  @override
+  String get companyNewRequisition => 'Permohonan baharu';
+
+  @override
+  String get companyNewRequisitionHint => 'Pilih barang → tambah ke permohonan → hantar';
+
+  @override
+  String get companyPickSite => 'Hantar ke cawangan mana?';
+
+  @override
+  String get companyRequisition => 'Permohonan';
+
+  @override
+  String companyFlagsHigh(int count) {
+    return '$count perlu disemak';
+  }
+
+  @override
+  String get companyReqDraft => 'Draf';
+
+  @override
+  String get companyReqPending => 'Menunggu kelulusan';
+
+  @override
+  String get companyReqReturned => 'Dikembalikan';
+
+  @override
+  String get companyReqRejected => 'Ditolak';
+
+  @override
+  String get companyReqApproved => 'Diluluskan';
+
+  @override
+  String get companyReqPartiallyOrdered => 'Sebahagian dipesan';
+
+  @override
+  String get companyReqOrdered => 'Dipesan';
+
+  @override
+  String get companyReqClosed => 'Selesai';
+
+  @override
+  String get companyReqCancelled => 'Dibatalkan';
+
+  @override
+  String get companySevHigh => 'Tinggi';
+
+  @override
+  String get companySevMedium => 'Sederhana';
+
+  @override
+  String get companySevLow => 'Nota';
+
+  @override
+  String get companyAssistant => 'Pembantu kelulusan';
+
+  @override
+  String get companyAssistantHint => 'Ditemui oleh peraturan tetap sistem. Keputusan di tangan anda.';
+
+  @override
+  String get companyNoFlags => 'Tiada perkara yang perlu disemak';
+
+  @override
+  String get companyFlagSplit => 'Mungkin dipecahkan';
+
+  @override
+  String companyFlagSplitBody(int count, String combined, String limit) {
+    return '$count permohonan berkaitan dalam 72 jam; jumlah $combined, melebihi had kelulusan $limit.';
+  }
+
+  @override
+  String get companyFlagOverBudget => 'Melebihi bajet';
+
+  @override
+  String companyFlagOverBudgetBody(String amount, String over) {
+    return 'Bajet bulan ini $amount; ini akan melebihinya sebanyak $over.';
+  }
+
+  @override
+  String get companyFlagAboveBenchmark => 'Harga melebihi pasaran';
+
+  @override
+  String companyFlagAboveBenchmarkBody(String price, String median, String pct) {
+    return '$price sen sebiji; pasaran $median sen; $pct% lebih tinggi.';
+  }
+
+  @override
+  String get companyFlagAboveLastPaid => 'Lebih mahal daripada kali lepas';
+
+  @override
+  String companyFlagAboveLastPaidBody(String price, String last, String pct) {
+    return '$price sen sebiji; kali lepas $last sen; $pct% lebih tinggi.';
+  }
+
+  @override
+  String get companyFlagCheaper => 'Lebih murah di tempat lain';
+
+  @override
+  String companyFlagCheaperBody(String supplier, String best, String pct) {
+    return '$supplier: $best sen sebiji, $pct% lebih murah.';
+  }
+
+  @override
+  String get companyFlagUnusualQty => 'Kuantiti luar biasa';
+
+  @override
+  String companyFlagUnusualQtyBody(int qty, int median) {
+    return '$qty biji kali ini; biasanya $median.';
+  }
+
+  @override
+  String get companyFlagNewSupplier => 'Pembekal baharu';
+
+  @override
+  String companyFlagNewSupplierBody(String supplier) {
+    return 'Syarikat belum pernah membeli daripada $supplier.';
+  }
+
+  @override
+  String get companyFlagFreeText => 'Baris tanpa harga';
+
+  @override
+  String companyFlagFreeTextBody(int count) {
+    return '$count baris tiada harga dan perlu sebut harga dahulu.';
+  }
+
+  @override
+  String companyAiSuggests(String what) {
+    return 'Cadangan AI: $what';
+  }
+
+  @override
+  String get companyAiApprove => 'luluskan';
+
+  @override
+  String get companyAiReview => 'semak dahulu';
+
+  @override
+  String get companyAiReject => 'jangan luluskan';
+
+  @override
+  String get companyAiYouDecide => 'Cadangan sahaja; anda yang memutuskan';
+
+  @override
+  String get companyAiWriting => 'AI sedang menulis ringkasan…';
+
+  @override
+  String get companyAiUnavailable => 'Tiada ringkasan AI sekarang (penemuan di atas masih terpakai)';
+
+  @override
+  String get companyProbUnavailable => 'Tidak lagi tersedia';
+
+  @override
+  String get companyProbNotDelivering => 'Tiada penghantaran ke sini';
+
+  @override
+  String get companyProbLocked => 'Harga tersembunyi';
+
+  @override
+  String get companyProbOutOfStock => 'Habis stok';
+
+  @override
+  String get companyProbMinQty => 'Bawah kuantiti minimum';
+
+  @override
+  String get companyProbMinOrder => 'Bawah pesanan minimum';
+
+  @override
+  String get companyProbOther => 'Masalah';
+
+  @override
+  String get companyAdd => 'Tambah';
+
+  @override
+  String get companyAdded => 'Ditambah ke permohonan';
+
+  @override
+  String get companyBrowseEmpty => 'Tiada barang ditemui';
+
+  @override
+  String get companyPriceHidden => 'Harga tersembunyi';
+
+  @override
+  String companyMinQty(int qty, String unit) {
+    return 'Min. $qty $unit';
+  }
+
+  @override
+  String companyOpenDraft(int count) {
+    return 'Lihat permohonan ($count ditambah)';
+  }
+
+  @override
+  String get companyApprove => 'Luluskan';
+
+  @override
+  String get companyReturn => 'Kembalikan';
+
+  @override
+  String get companyReject => 'Tolak';
+
+  @override
+  String companyApproveTitle(String amount) {
+    return 'Luluskan permohonan $amount ini?';
+  }
+
+  @override
+  String get companyApproveHighWarning => 'Permohonan ini ada penemuan penting. Sila baca pembantu di atas dahulu.';
+
+  @override
+  String get companyApproved => 'Diluluskan';
+
+  @override
+  String get companyReturnTitle => 'Kembalikan kepada pemohon untuk pembetulan?';
+
+  @override
+  String get companyRejectTitle => 'Tolak permohonan ini?';
+
+  @override
+  String get companyReturnHelp => 'Pemohon boleh membetulkan dan hantar semula.';
+
+  @override
+  String get companyRejectHelp => 'Permohonan ini akan ditamatkan.';
+
+  @override
+  String get companyReason => 'Sebab';
+
+  @override
+  String get companyReasonRequired => 'Sila nyatakan sebab';
+
+  @override
+  String get companyReturned => 'Dikembalikan';
+
+  @override
+  String get companyRejected => 'Ditolak';
+
+  @override
+  String companyReturnedBecause(String reason) {
+    return 'Dikembalikan: $reason';
+  }
+
+  @override
+  String companyRejectedBecause(String reason) {
+    return 'Ditolak: $reason';
+  }
+
+  @override
+  String get companySubmit => 'Hantar untuk kelulusan';
+
+  @override
+  String get companySubmitted => 'Dihantar untuk kelulusan';
+
+  @override
+  String get companySubmittedAuto => 'Jumlah kecil: diluluskan automatik';
+
+  @override
+  String get companyTotal => 'Jumlah (termasuk penghantaran)';
+
+  @override
+  String get companyCancelShort => 'Buang';
+
+  @override
+  String get companyCancelTitle => 'Batal permohonan ini?';
+
+  @override
+  String get companyCancelConfirm => 'Batal permohonan';
+
+  @override
+  String get companyCancelled => 'Dibatalkan';
+
+  @override
+  String companyRequestedBy(String name) {
+    return 'Dimohon oleh $name';
+  }
+
+  @override
+  String companyNeededBy(String date) {
+    return 'Diperlukan pada $date';
+  }
+
+  @override
+  String companyStepOf(int step, int total) {
+    return 'Peringkat kelulusan $step / $total';
+  }
+
+  @override
+  String companyLines(int count) {
+    return 'Barang ($count)';
+  }
+
+  @override
+  String get companyNoPrice => 'Tiada harga; perlu sebut harga';
+
+  @override
+  String companyGroupShort(String supplier, String amount) {
+    return '$supplier: kurang $amount daripada pesanan minimum';
+  }
+
+  @override
+  String get companyAddMore => 'Tambah barang lagi';
+
+  @override
+  String get companyApprovalSteps => 'Kelulusan';
+
+  @override
+  String companyStepLine(int n, String who) {
+    return 'Peringkat $n: $who';
+  }
+
+  @override
+  String get companyStepAuto => 'Diluluskan automatik oleh peraturan';
+
+  @override
+  String get companyPurchaseOrders => 'Pesanan belian';
+
+  @override
+  String companySellerPo(String no, String company) {
+    return 'PO $no · $company';
+  }
+
+  @override
+  String get companySellerPoCod => 'Pesanan belian syarikat: bayar semasa terima';
+
+  @override
+  String companySellerPoCredit(int days) {
+    return 'Pesanan belian syarikat: kredit $days hari';
+  }
+
+  @override
+  String get companyErrStepDecided => 'Peringkat ini telah diputuskan';
+
+  @override
+  String get companyErrOwn => 'Anda tidak boleh meluluskan permohonan sendiri';
+
+  @override
+  String get companyErrState => 'Permohonan ini telah berubah; tarik untuk muat semula';
+
+  @override
+  String get companyErrNoApprover => 'Tiada pelulus; minta admin syarikat semak peraturan kelulusan';
+
+  @override
+  String get companyErrProblems => 'Ada barang bermasalah (lihat tanda merah); betulkan dahulu';
+
+  @override
+  String get companyErrPlan => 'Pelan syarikat anda tidak aktif; sila hubungi admin syarikat';
+
+  @override
+  String get companyErrUsePo => 'Ini pesanan belian syarikat; tidak boleh dibatalkan atau diterima di sini';
 }

@@ -3282,7 +3282,7 @@ abstract class L10n {
   /// No description provided for @companyComingSoon.
   ///
   /// In zh, this message translates to:
-  /// **'公司采购（审批、收货、申请）的功能即将在 App 里推出。'**
+  /// **'审批和申请在「公司采购」里；收货下一版推出。'**
   String get companyComingSoon;
 
   /// No description provided for @companyPlanManaged.
@@ -3404,6 +3404,660 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'加入'**
   String get addShort;
+
+  /// No description provided for @companyProcurement.
+  ///
+  /// In zh, this message translates to:
+  /// **'公司采购'**
+  String get companyProcurement;
+
+  /// No description provided for @companyOpenProcurement.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开公司采购（审批、申请）'**
+  String get companyOpenProcurement;
+
+  /// No description provided for @companyPendingCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 张申请单等你审批'**
+  String companyPendingCount(int count);
+
+  /// No description provided for @companyApprovals.
+  ///
+  /// In zh, this message translates to:
+  /// **'等我审批'**
+  String get companyApprovals;
+
+  /// No description provided for @companyApprovalsEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在没有要你批的申请单'**
+  String get companyApprovalsEmpty;
+
+  /// No description provided for @companyMyRequisitions.
+  ///
+  /// In zh, this message translates to:
+  /// **'我的申请单'**
+  String get companyMyRequisitions;
+
+  /// No description provided for @companyMyRequisitionsOf.
+  ///
+  /// In zh, this message translates to:
+  /// **'我的申请单（{name}）'**
+  String companyMyRequisitionsOf(String name);
+
+  /// No description provided for @companyMyRequisitionsEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有申请单'**
+  String get companyMyRequisitionsEmpty;
+
+  /// No description provided for @companyNewRequisition.
+  ///
+  /// In zh, this message translates to:
+  /// **'开新申请'**
+  String get companyNewRequisition;
+
+  /// No description provided for @companyNewRequisitionHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'选商品 → 加入申请单 → 送出审批'**
+  String get companyNewRequisitionHint;
+
+  /// No description provided for @companyPickSite.
+  ///
+  /// In zh, this message translates to:
+  /// **'送到哪个分店？'**
+  String get companyPickSite;
+
+  /// No description provided for @companyRequisition.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请单'**
+  String get companyRequisition;
+
+  /// No description provided for @companyFlagsHigh.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个要留意'**
+  String companyFlagsHigh(int count);
+
+  /// No description provided for @companyReqDraft.
+  ///
+  /// In zh, this message translates to:
+  /// **'草稿'**
+  String get companyReqDraft;
+
+  /// No description provided for @companyReqPending.
+  ///
+  /// In zh, this message translates to:
+  /// **'等审批'**
+  String get companyReqPending;
+
+  /// No description provided for @companyReqReturned.
+  ///
+  /// In zh, this message translates to:
+  /// **'退回修改'**
+  String get companyReqReturned;
+
+  /// No description provided for @companyReqRejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'不批'**
+  String get companyReqRejected;
+
+  /// No description provided for @companyReqApproved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已批准'**
+  String get companyReqApproved;
+
+  /// No description provided for @companyReqPartiallyOrdered.
+  ///
+  /// In zh, this message translates to:
+  /// **'部分已下单'**
+  String get companyReqPartiallyOrdered;
+
+  /// No description provided for @companyReqOrdered.
+  ///
+  /// In zh, this message translates to:
+  /// **'已下单'**
+  String get companyReqOrdered;
+
+  /// No description provided for @companyReqClosed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已完成'**
+  String get companyReqClosed;
+
+  /// No description provided for @companyReqCancelled.
+  ///
+  /// In zh, this message translates to:
+  /// **'已取消'**
+  String get companyReqCancelled;
+
+  /// No description provided for @companySevHigh.
+  ///
+  /// In zh, this message translates to:
+  /// **'要留意'**
+  String get companySevHigh;
+
+  /// No description provided for @companySevMedium.
+  ///
+  /// In zh, this message translates to:
+  /// **'看一下'**
+  String get companySevMedium;
+
+  /// No description provided for @companySevLow.
+  ///
+  /// In zh, this message translates to:
+  /// **'提示'**
+  String get companySevLow;
+
+  /// No description provided for @companyAssistant.
+  ///
+  /// In zh, this message translates to:
+  /// **'审批助手'**
+  String get companyAssistant;
+
+  /// No description provided for @companyAssistantHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'系统照固定规则查到的。批不批由你决定。'**
+  String get companyAssistantHint;
+
+  /// No description provided for @companyNoFlags.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有发现要留意的地方'**
+  String get companyNoFlags;
+
+  /// No description provided for @companyFlagSplit.
+  ///
+  /// In zh, this message translates to:
+  /// **'可能拆单'**
+  String get companyFlagSplit;
+
+  /// No description provided for @companyFlagSplitBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'72 小时内还有 {count} 张相关的申请单，加起来 {combined}，超过审批限额 {limit}。'**
+  String companyFlagSplitBody(int count, String combined, String limit);
+
+  /// No description provided for @companyFlagOverBudget.
+  ///
+  /// In zh, this message translates to:
+  /// **'超预算'**
+  String get companyFlagOverBudget;
+
+  /// No description provided for @companyFlagOverBudgetBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个月预算 {amount}，批了这张会超 {over}。'**
+  String companyFlagOverBudgetBody(String amount, String over);
+
+  /// No description provided for @companyFlagAboveBenchmark.
+  ///
+  /// In zh, this message translates to:
+  /// **'价钱比市价高'**
+  String get companyFlagAboveBenchmark;
+
+  /// No description provided for @companyFlagAboveBenchmarkBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'每个 {price} 仙，市价 {median} 仙，高 {pct}%。'**
+  String companyFlagAboveBenchmarkBody(String price, String median, String pct);
+
+  /// No description provided for @companyFlagAboveLastPaid.
+  ///
+  /// In zh, this message translates to:
+  /// **'比上次买的贵'**
+  String get companyFlagAboveLastPaid;
+
+  /// No description provided for @companyFlagAboveLastPaidBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'每个 {price} 仙，上次 {last} 仙，高 {pct}%。'**
+  String companyFlagAboveLastPaidBody(String price, String last, String pct);
+
+  /// No description provided for @companyFlagCheaper.
+  ///
+  /// In zh, this message translates to:
+  /// **'别家更便宜'**
+  String get companyFlagCheaper;
+
+  /// No description provided for @companyFlagCheaperBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'{supplier} 每个 {best} 仙，便宜 {pct}%。'**
+  String companyFlagCheaperBody(String supplier, String best, String pct);
+
+  /// No description provided for @companyFlagUnusualQty.
+  ///
+  /// In zh, this message translates to:
+  /// **'数量比平常多'**
+  String get companyFlagUnusualQty;
+
+  /// No description provided for @companyFlagUnusualQtyBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'这次 {qty} 个，平常 {median} 个。'**
+  String companyFlagUnusualQtyBody(int qty, int median);
+
+  /// No description provided for @companyFlagNewSupplier.
+  ///
+  /// In zh, this message translates to:
+  /// **'新的批发商'**
+  String get companyFlagNewSupplier;
+
+  /// No description provided for @companyFlagNewSupplierBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'公司没跟 {supplier} 买过。'**
+  String companyFlagNewSupplierBody(String supplier);
+
+  /// No description provided for @companyFlagFreeText.
+  ///
+  /// In zh, this message translates to:
+  /// **'有没价钱的行'**
+  String get companyFlagFreeText;
+
+  /// No description provided for @companyFlagFreeTextBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 行没有价钱，要先询价。'**
+  String companyFlagFreeTextBody(int count);
+
+  /// No description provided for @companyAiSuggests.
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 建议：{what}'**
+  String companyAiSuggests(String what);
+
+  /// No description provided for @companyAiApprove.
+  ///
+  /// In zh, this message translates to:
+  /// **'可以批'**
+  String get companyAiApprove;
+
+  /// No description provided for @companyAiReview.
+  ///
+  /// In zh, this message translates to:
+  /// **'再看一下'**
+  String get companyAiReview;
+
+  /// No description provided for @companyAiReject.
+  ///
+  /// In zh, this message translates to:
+  /// **'不要批'**
+  String get companyAiReject;
+
+  /// No description provided for @companyAiYouDecide.
+  ///
+  /// In zh, this message translates to:
+  /// **'只是建议，最后由你决定'**
+  String get companyAiYouDecide;
+
+  /// No description provided for @companyAiWriting.
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 在写说明……'**
+  String get companyAiWriting;
+
+  /// No description provided for @companyAiUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在没有 AI 说明（上面的警告照样可以看）'**
+  String get companyAiUnavailable;
+
+  /// No description provided for @companyProbUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'商品下架了'**
+  String get companyProbUnavailable;
+
+  /// No description provided for @companyProbNotDelivering.
+  ///
+  /// In zh, this message translates to:
+  /// **'不送这个分店'**
+  String get companyProbNotDelivering;
+
+  /// No description provided for @companyProbLocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'看不到价钱'**
+  String get companyProbLocked;
+
+  /// No description provided for @companyProbOutOfStock.
+  ///
+  /// In zh, this message translates to:
+  /// **'缺货'**
+  String get companyProbOutOfStock;
+
+  /// No description provided for @companyProbMinQty.
+  ///
+  /// In zh, this message translates to:
+  /// **'不到起订量'**
+  String get companyProbMinQty;
+
+  /// No description provided for @companyProbMinOrder.
+  ///
+  /// In zh, this message translates to:
+  /// **'不到最低消费'**
+  String get companyProbMinOrder;
+
+  /// No description provided for @companyProbOther.
+  ///
+  /// In zh, this message translates to:
+  /// **'有问题'**
+  String get companyProbOther;
+
+  /// No description provided for @companyAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'加入申请单'**
+  String get companyAdd;
+
+  /// No description provided for @companyAdded.
+  ///
+  /// In zh, this message translates to:
+  /// **'加入申请单了'**
+  String get companyAdded;
+
+  /// No description provided for @companyBrowseEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'找不到商品'**
+  String get companyBrowseEmpty;
+
+  /// No description provided for @companyPriceHidden.
+  ///
+  /// In zh, this message translates to:
+  /// **'看不到价钱'**
+  String get companyPriceHidden;
+
+  /// No description provided for @companyMinQty.
+  ///
+  /// In zh, this message translates to:
+  /// **'最少 {qty} {unit}'**
+  String companyMinQty(int qty, String unit);
+
+  /// No description provided for @companyOpenDraft.
+  ///
+  /// In zh, this message translates to:
+  /// **'看申请单（加了 {count} 样）'**
+  String companyOpenDraft(int count);
+
+  /// No description provided for @companyApprove.
+  ///
+  /// In zh, this message translates to:
+  /// **'批准'**
+  String get companyApprove;
+
+  /// No description provided for @companyReturn.
+  ///
+  /// In zh, this message translates to:
+  /// **'退回'**
+  String get companyReturn;
+
+  /// No description provided for @companyReject.
+  ///
+  /// In zh, this message translates to:
+  /// **'不批'**
+  String get companyReject;
+
+  /// No description provided for @companyApproveTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'批准这张 {amount} 的申请单？'**
+  String companyApproveTitle(String amount);
+
+  /// No description provided for @companyApproveHighWarning.
+  ///
+  /// In zh, this message translates to:
+  /// **'这张单有「要留意」的警告，请先看过上面的审批助手。'**
+  String get companyApproveHighWarning;
+
+  /// No description provided for @companyApproved.
+  ///
+  /// In zh, this message translates to:
+  /// **'批准了'**
+  String get companyApproved;
+
+  /// No description provided for @companyReturnTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'退回给申请人修改？'**
+  String get companyReturnTitle;
+
+  /// No description provided for @companyRejectTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'不批这张申请单？'**
+  String get companyRejectTitle;
+
+  /// No description provided for @companyReturnHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请人改好可以再送出。'**
+  String get companyReturnHelp;
+
+  /// No description provided for @companyRejectHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'这张单就结束了。'**
+  String get companyRejectHelp;
+
+  /// No description provided for @companyReason.
+  ///
+  /// In zh, this message translates to:
+  /// **'原因'**
+  String get companyReason;
+
+  /// No description provided for @companyReasonRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请写原因'**
+  String get companyReasonRequired;
+
+  /// No description provided for @companyReturned.
+  ///
+  /// In zh, this message translates to:
+  /// **'退回了'**
+  String get companyReturned;
+
+  /// No description provided for @companyRejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'不批'**
+  String get companyRejected;
+
+  /// No description provided for @companyReturnedBecause.
+  ///
+  /// In zh, this message translates to:
+  /// **'退回修改：{reason}'**
+  String companyReturnedBecause(String reason);
+
+  /// No description provided for @companyRejectedBecause.
+  ///
+  /// In zh, this message translates to:
+  /// **'不批：{reason}'**
+  String companyRejectedBecause(String reason);
+
+  /// No description provided for @companySubmit.
+  ///
+  /// In zh, this message translates to:
+  /// **'送出审批'**
+  String get companySubmit;
+
+  /// No description provided for @companySubmitted.
+  ///
+  /// In zh, this message translates to:
+  /// **'送出了，等审批'**
+  String get companySubmitted;
+
+  /// No description provided for @companySubmittedAuto.
+  ///
+  /// In zh, this message translates to:
+  /// **'金额小：自动批准了'**
+  String get companySubmittedAuto;
+
+  /// No description provided for @companyTotal.
+  ///
+  /// In zh, this message translates to:
+  /// **'总额（含运费）'**
+  String get companyTotal;
+
+  /// No description provided for @companyCancelShort.
+  ///
+  /// In zh, this message translates to:
+  /// **'不要了'**
+  String get companyCancelShort;
+
+  /// No description provided for @companyCancelTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消这张申请单？'**
+  String get companyCancelTitle;
+
+  /// No description provided for @companyCancelConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消申请单'**
+  String get companyCancelConfirm;
+
+  /// No description provided for @companyCancelled.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消了'**
+  String get companyCancelled;
+
+  /// No description provided for @companyRequestedBy.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请人：{name}'**
+  String companyRequestedBy(String name);
+
+  /// No description provided for @companyNeededBy.
+  ///
+  /// In zh, this message translates to:
+  /// **'{date} 要'**
+  String companyNeededBy(String date);
+
+  /// No description provided for @companyStepOf.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {step} / {total} 层审批'**
+  String companyStepOf(int step, int total);
+
+  /// No description provided for @companyLines.
+  ///
+  /// In zh, this message translates to:
+  /// **'要买的东西（{count}）'**
+  String companyLines(int count);
+
+  /// No description provided for @companyNoPrice.
+  ///
+  /// In zh, this message translates to:
+  /// **'没价钱，要先询价'**
+  String get companyNoPrice;
+
+  /// No description provided for @companyGroupShort.
+  ///
+  /// In zh, this message translates to:
+  /// **'{supplier}：还差 {amount} 才到最低消费'**
+  String companyGroupShort(String supplier, String amount);
+
+  /// No description provided for @companyAddMore.
+  ///
+  /// In zh, this message translates to:
+  /// **'再加商品'**
+  String get companyAddMore;
+
+  /// No description provided for @companyApprovalSteps.
+  ///
+  /// In zh, this message translates to:
+  /// **'审批'**
+  String get companyApprovalSteps;
+
+  /// No description provided for @companyStepLine.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {n} 层：{who}'**
+  String companyStepLine(int n, String who);
+
+  /// No description provided for @companyStepAuto.
+  ///
+  /// In zh, this message translates to:
+  /// **'规则自动批准'**
+  String get companyStepAuto;
+
+  /// No description provided for @companyPurchaseOrders.
+  ///
+  /// In zh, this message translates to:
+  /// **'采购单'**
+  String get companyPurchaseOrders;
+
+  /// No description provided for @companySellerPo.
+  ///
+  /// In zh, this message translates to:
+  /// **'采购单 {no} · {company}'**
+  String companySellerPo(String no, String company);
+
+  /// No description provided for @companySellerPoCod.
+  ///
+  /// In zh, this message translates to:
+  /// **'公司采购单：货到付款'**
+  String get companySellerPoCod;
+
+  /// No description provided for @companySellerPoCredit.
+  ///
+  /// In zh, this message translates to:
+  /// **'公司采购单：赊账 {days} 天'**
+  String companySellerPoCredit(int days);
+
+  /// No description provided for @companyErrStepDecided.
+  ///
+  /// In zh, this message translates to:
+  /// **'这一层已经有人批了'**
+  String get companyErrStepDecided;
+
+  /// No description provided for @companyErrOwn.
+  ///
+  /// In zh, this message translates to:
+  /// **'不能批自己的申请单'**
+  String get companyErrOwn;
+
+  /// No description provided for @companyErrState.
+  ///
+  /// In zh, this message translates to:
+  /// **'这张单的状态变了，请拉一下更新'**
+  String get companyErrState;
+
+  /// No description provided for @companyErrNoApprover.
+  ///
+  /// In zh, this message translates to:
+  /// **'找不到能批的人，请公司的管理员看审批规则'**
+  String get companyErrNoApprover;
+
+  /// No description provided for @companyErrProblems.
+  ///
+  /// In zh, this message translates to:
+  /// **'有几样有问题（看红色的），改好才能送出'**
+  String get companyErrProblems;
+
+  /// No description provided for @companyErrPlan.
+  ///
+  /// In zh, this message translates to:
+  /// **'公司的方案现在不能用，请找公司的管理员'**
+  String get companyErrPlan;
+
+  /// No description provided for @companyErrUsePo.
+  ///
+  /// In zh, this message translates to:
+  /// **'这是公司的采购单，不能在这里取消或收货'**
+  String get companyErrUsePo;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

@@ -62,6 +62,7 @@ extension L10nText on L10n {
     OrderSource.whatsapp => sourceWhatsapp,
     OrderSource.admin => sourceAdmin,
     OrderSource.reorder => sourceReorder,
+    OrderSource.procurement => sourceProcurement,
   };
 
   String unit(SellUnit u) => switch (u) {

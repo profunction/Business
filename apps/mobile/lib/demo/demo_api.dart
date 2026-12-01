@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:wholesale_core/demo.dart';
 import 'package:wholesale_core/wholesale_core.dart';
 
 import 'demo_data.dart';
@@ -170,6 +171,14 @@ class DemoApi extends WholesaleApi {
     String? categoryId,
     String? search,
   }) => _later(() {
+    // 公司的分店：公司采购网页的样本（价钱看公司的方案）
+    if (_isCompanySite(shopId)) {
+      final q = search?.trim().toLowerCase() ?? '';
+      return [
+        for (final o in asJsonList(_j('procure_offers')))
+          if (q.isEmpty || '${o['product_name']} ${o['wholesaler_name']}'.toLowerCase().contains(q)) Offer.fromJson(o),
+      ];
+    }
     final rows = asJsonList(_j(freeUser ? 'offers_free_user' : 'offers'));
     if (freeUser) {
       // 未付费的样本里，锁住的批发商本来就没有价钱（服务器没发）。解锁后从试用老板的样本补上
@@ -682,4 +691,107 @@ class DemoApi extends WholesaleApi {
   @override
   Future<InvoiceDetail> getCommissionInvoice(String invoiceId) =>
       _later(() => InvoiceDetail.fromJson(_invoiceJson(asJson(_j('commission_invoice')))));
+
+  // ---------------- 公司采购（第八步第 2 期）：公司员工才有 ----------------
+
+  /// 申请单 / 审批 / 采购单的示范（跟公司采购网页的示范共用同一份规则和样本）。示范里的公司员工 = 样本里的公司 admin
+  late final DemoRequisitionStore _company = () {
+    final me = asJson(_j('procure_my_context'));
+    final profile = asJson(me['profile']);
+    final co = asJsonList(me['companies']).first;
+    return DemoRequisitionStore(
+      details: asJsonList(_j('procure_requisition_details')),
+      purchaseOrders: asJsonList(_j('procure_purchase_order_details')),
+      offers: asJsonList(_j('procure_offers')),
+      rules: asJsonList(asJson(_j('procure_rules'))['rules']),
+      now: now,
+      userId: '${profile['id']}',
+      userName: '${profile['full_name'] ?? ''}',
+      roles: () => asStringList(co['roles']).toSet(),
+      companyId: '${co['id']}',
+      companyName: '${co['name']}',
+    );
+  }();
+
+  List<Json> get _companySites => companyStaff
+      ? [for (final c in asJsonList(asJson(_j('procure_my_context'))['companies'])) ...asJsonList(c['sites'])]
+      : const [];
+
+  bool _isCompanySite(String shopId) => _companySites.any((s) => s['id'] == shopId);
+
+  String _siteName(String shopId) =>
+      '${_companySites.firstWhere((s) => s['id'] == shopId, orElse: () => throw const AppError('NOT_ALLOWED'))['name']}';
+
+  @override
+  Future<List<RequisitionSummary>> listMyApprovals({String? companyId, int limit = 50}) => _later(
+    () => companyStaff ? _company.listMyApprovals().map(RequisitionSummary.fromJson).toList() : <RequisitionSummary>[],
+  );
+
+  @override
+  Future<List<RequisitionSummary>> listRequisitions(
+    String companyId, {
+    Set<RequisitionStatus> statuses = const {},
+    String? shopId,
+    bool mine = false,
+    int limit = 50,
+    String? after,
+  }) => _later(
+    () => _company
+        .listRequisitions(statuses: statuses.map(requisitionStatusCode).toSet(), shopId: shopId, mine: mine)
+        .map(RequisitionSummary.fromJson)
+        .toList(),
+  );
+
+  @override
+  Future<Requisition> getRequisition(String requisitionId) =>
+      _later(() => Requisition.fromJson(_company.getRequisition(requisitionId)));
+
+  @override
+  Future<String> addToRequisition(String shopId, String productId, int qty) => _later(() {
+    calls.add('addToRequisition $qty');
+    return _company.addTo(shopId, _siteName(shopId), productId, qty);
+  });
+
+  @override
+  Future<Requisition> saveRequisitionLines(String requisitionId, List<NewRequisitionLine> lines, {Json? header}) =>
+      _later(() {
+        calls.add('saveRequisitionLines ${lines.length}');
+        return Requisition.fromJson(
+          _company.saveLines(requisitionId, [for (final l in lines) l.toJson()], header: header),
+        );
+      });
+
+  @override
+  Future<SubmitResult> submitRequisition(String requisitionId, {required int expectedTotalSen}) => _later(() {
+    calls.add('submitRequisition $expectedTotalSen');
+    return SubmitResult.fromJson(_company.submit(requisitionId, expectedTotalSen));
+  });
+
+  @override
+  Future<Requisition> approveRequisition(String requisitionId, int stepNo, {String? comment}) => _later(() {
+    calls.add('approveRequisition $stepNo');
+    return Requisition.fromJson(_company.approve(requisitionId, stepNo, comment));
+  });
+
+  @override
+  Future<Requisition> returnRequisition(String requisitionId, int stepNo, String reason) => _later(() {
+    calls.add('returnRequisition $reason');
+    return Requisition.fromJson(_company.returnForChanges(requisitionId, stepNo, reason));
+  });
+
+  @override
+  Future<Requisition> rejectRequisition(String requisitionId, int stepNo, String reason) => _later(() {
+    calls.add('rejectRequisition $reason');
+    return Requisition.fromJson(_company.reject(requisitionId, stepNo, reason));
+  });
+
+  @override
+  Future<Requisition> cancelRequisition(String requisitionId, {String? reason}) => _later(() {
+    calls.add('cancelRequisition');
+    return Requisition.fromJson(_company.cancel(requisitionId, reason));
+  });
+
+  @override
+  Future<AiBriefResult> requestApproverBrief(String requisitionId, {bool force = false}) =>
+      _later(() => AiBriefResult.fromJson(_company.brief(requisitionId)));
 }

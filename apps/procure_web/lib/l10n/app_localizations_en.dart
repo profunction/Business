@@ -900,4 +900,991 @@ class L10nEn extends L10n {
 
   @override
   String get homeOverview => 'Overview';
+
+  @override
+  String get navRequisitions => 'Requisitions';
+
+  @override
+  String get navApprovals => 'Approvals';
+
+  @override
+  String get navPurchaseOrders => 'Purchase orders';
+
+  @override
+  String get navRules => 'Approval rules';
+
+  @override
+  String get navBudgets => 'Budgets';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterMine => 'Mine';
+
+  @override
+  String get filterEnded => 'Rejected / cancelled';
+
+  @override
+  String get colSite => 'Site';
+
+  @override
+  String get colRequester => 'Requester';
+
+  @override
+  String get colItem => 'Item';
+
+  @override
+  String get colQty => 'Qty';
+
+  @override
+  String get colRequisition => 'Requisition';
+
+  @override
+  String get colSubmitted => 'Submitted';
+
+  @override
+  String get colPoNo => 'PO no.';
+
+  @override
+  String get colIssued => 'Sent';
+
+  @override
+  String get homeNotApprover => 'You are not an approver';
+
+  @override
+  String get homeMyRequisitions => 'My open requisitions';
+
+  @override
+  String get homeOpenPos => 'Purchase orders on the way';
+
+  @override
+  String get browseAdd => 'Add to requisition';
+
+  @override
+  String browseAdded(String name) {
+    return 'Added to requisition: $name';
+  }
+
+  @override
+  String get browseOpenDraft => 'View';
+
+  @override
+  String get reqDraft => 'Draft';
+
+  @override
+  String get reqPending => 'Awaiting approval';
+
+  @override
+  String get reqReturned => 'Returned';
+
+  @override
+  String get reqRejected => 'Rejected';
+
+  @override
+  String get reqApproved => 'Approved';
+
+  @override
+  String get reqPartiallyOrdered => 'Partly ordered';
+
+  @override
+  String get reqOrdered => 'Ordered';
+
+  @override
+  String get reqClosed => 'Closed';
+
+  @override
+  String get reqCancelled => 'Cancelled';
+
+  @override
+  String reqPendingStep(int step, int total) {
+    return 'Awaiting approval (step $step of $total)';
+  }
+
+  @override
+  String get poIssued => 'Sent, awaiting supplier';
+
+  @override
+  String get poAcknowledged => 'Confirmed by supplier';
+
+  @override
+  String get poPartiallyReceived => 'Partly received';
+
+  @override
+  String get poReceived => 'Received';
+
+  @override
+  String get poClosed => 'Closed';
+
+  @override
+  String get poCancelled => 'Cancelled';
+
+  @override
+  String poSupplier(String status) {
+    return 'Supplier: $status';
+  }
+
+  @override
+  String get orderPending => 'Pending';
+
+  @override
+  String get orderConfirmed => 'Confirmed';
+
+  @override
+  String get orderOutOfStock => 'Out of stock';
+
+  @override
+  String get orderDelivering => 'Out for delivery';
+
+  @override
+  String get orderDelivered => 'Delivered';
+
+  @override
+  String get orderCancelled => 'Cancelled';
+
+  @override
+  String get lineOpen => 'Not ordered yet';
+
+  @override
+  String get lineSourcing => 'Needs quotation';
+
+  @override
+  String get lineOrdered => 'Ordered';
+
+  @override
+  String get lineCancelled => 'Cancelled';
+
+  @override
+  String get lineNoSupplier => 'No supplier yet';
+
+  @override
+  String get lineNoPrice => 'No price';
+
+  @override
+  String get lineFreeText => 'Not in catalogue';
+
+  @override
+  String lineNo(int n) {
+    return 'Line $n';
+  }
+
+  @override
+  String get sevHigh => 'High';
+
+  @override
+  String get sevMedium => 'Medium';
+
+  @override
+  String get sevLow => 'Note';
+
+  @override
+  String get decPending => 'Pending';
+
+  @override
+  String get decApproved => 'Approved';
+
+  @override
+  String get decRejected => 'Rejected';
+
+  @override
+  String get decReturned => 'Returned';
+
+  @override
+  String get decSkipped => 'Skipped';
+
+  @override
+  String get probUnavailable => 'No longer available';
+
+  @override
+  String get probNotDelivering => 'Does not deliver here';
+
+  @override
+  String get probLocked => 'Price hidden';
+
+  @override
+  String get probOutOfStock => 'Out of stock';
+
+  @override
+  String get probBelowMinQty => 'Below minimum quantity';
+
+  @override
+  String probBelowMinQtyN(int qty) {
+    return 'Min. $qty';
+  }
+
+  @override
+  String get probBelowMinOrder => 'Below minimum order';
+
+  @override
+  String get probUnknown => 'Problem';
+
+  @override
+  String get requisitionsHint =>
+      'Staff raise requisitions; once approved under your rules they become purchase orders to suppliers.';
+
+  @override
+  String get requisitionsEmpty => 'No requisitions';
+
+  @override
+  String get requisitionsEmptyNew => 'No requisitions. Press \"New requisition\", or add items from the Compare page.';
+
+  @override
+  String get reqNew => 'New requisition';
+
+  @override
+  String get reqNewHelp =>
+      'Choose the site to deliver to. Then pick items on the Compare page, or add items not in the catalogue.';
+
+  @override
+  String get reqDeliverTo => 'Deliver to';
+
+  @override
+  String get reqTitleLabel => 'Title (optional)';
+
+  @override
+  String reqLineCount(int count) {
+    return '$count lines';
+  }
+
+  @override
+  String get reqNotSubmitted => 'Not submitted';
+
+  @override
+  String flagsHigh(int count) {
+    return '$count to check';
+  }
+
+  @override
+  String flagsSome(int count) {
+    return '$count notes';
+  }
+
+  @override
+  String get goApprove => 'Review';
+
+  @override
+  String get approvalsHint =>
+      'Requisitions waiting for you, oldest first. Open one to see what the system found, then decide.';
+
+  @override
+  String get approvalsEmpty => 'Nothing is waiting for your approval';
+
+  @override
+  String reqSubtitle(String site, String requester) {
+    return '$site · requested by $requester';
+  }
+
+  @override
+  String reqWaitingFor(int step, int total, String who) {
+    return 'Step $step of $total · waiting for: $who';
+  }
+
+  @override
+  String get reqHasProblems => 'Some lines have problems (see the red tags); fix them before submitting';
+
+  @override
+  String get reqEmpty => 'Nothing here yet: pick items or add one not in the catalogue';
+
+  @override
+  String get reqApprovedIssue => 'Approved; purchase orders can be sent';
+
+  @override
+  String get reqPartiallyHint =>
+      'Some lines are not ordered yet (awaiting quotation, or the supplier could not be ordered)';
+
+  @override
+  String reqInclShipping(String amount) {
+    return 'incl. delivery $amount';
+  }
+
+  @override
+  String get reqSubmit => 'Submit for approval';
+
+  @override
+  String reqSubmittedPending(int steps) {
+    return 'Submitted; $steps approval step(s)';
+  }
+
+  @override
+  String get reqSubmittedAuto => 'Small amount with nothing to check: approved automatically';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get returnForChanges => 'Return for changes';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get issuePo => 'Send purchase orders';
+
+  @override
+  String get cancelReq => 'Cancel requisition';
+
+  @override
+  String approveTitle(String no) {
+    return 'Approve $no?';
+  }
+
+  @override
+  String get approveComment => 'Comment (optional)';
+
+  @override
+  String get approveHighWarning => 'This requisition has high-severity findings. Please read the assistant first.';
+
+  @override
+  String get approved => 'Approved';
+
+  @override
+  String returnTitle(String no) {
+    return 'Return $no?';
+  }
+
+  @override
+  String rejectTitle(String no) {
+    return 'Reject $no?';
+  }
+
+  @override
+  String get reasonLabel => 'Reason';
+
+  @override
+  String get reasonRequired => 'Please give a reason';
+
+  @override
+  String get returnHelp => 'The requester is notified and can fix and resubmit.';
+
+  @override
+  String get rejectHelp => 'This ends the requisition; the requester is notified.';
+
+  @override
+  String get returned => 'Returned';
+
+  @override
+  String get rejected => 'Rejected';
+
+  @override
+  String returnedBecause(String reason) {
+    return 'Returned for changes: $reason';
+  }
+
+  @override
+  String rejectedBecause(String reason) {
+    return 'Rejected: $reason';
+  }
+
+  @override
+  String cancelReqTitle(String no) {
+    return 'Cancel $no?';
+  }
+
+  @override
+  String get cancelReqBody => 'This cannot be undone.';
+
+  @override
+  String get reqCancelledDone => 'Cancelled';
+
+  @override
+  String issueDone(int count) {
+    return 'Sent $count purchase order(s).';
+  }
+
+  @override
+  String issueSkipped(String supplier, String reason) {
+    return '$supplier was not ordered ($reason).';
+  }
+
+  @override
+  String get issueReapproval => 'Prices went up beyond the approved total: sent back for approval.';
+
+  @override
+  String get reqNeededBy => 'Needed by';
+
+  @override
+  String get reqNeededByNone => 'Not set';
+
+  @override
+  String get reqSubmittedAt => 'Submitted';
+
+  @override
+  String get reqRule => 'Rule';
+
+  @override
+  String get reqNote => 'Note';
+
+  @override
+  String get reqLines => 'Items';
+
+  @override
+  String get reqNoLines => 'No items yet';
+
+  @override
+  String get reqAddProduct => 'Pick items';
+
+  @override
+  String get reqAddFreeText => 'Add item not in catalogue';
+
+  @override
+  String get reqEditHeader => 'Edit title, date and note';
+
+  @override
+  String reqUnpriced(int count) {
+    return '$count line(s) have no price: not in the total; a quotation is needed after approval.';
+  }
+
+  @override
+  String reqGroupShort(String supplier, String amount) {
+    return '$supplier: $amount short of the minimum order';
+  }
+
+  @override
+  String get qtyLess => 'One less (removes the last one)';
+
+  @override
+  String get qtyMore => 'One more';
+
+  @override
+  String get freeTextHelp =>
+      'Describe items you cannot find on the platform. The estimate is optional: you ask for quotations after approval.';
+
+  @override
+  String get freeTextDesc => 'What you need (brand, spec)';
+
+  @override
+  String get freeTextUnit => 'Unit';
+
+  @override
+  String get freeTextPrice => 'Estimated price per unit (optional)';
+
+  @override
+  String get freeTextNeedDesc => 'Please describe the item';
+
+  @override
+  String get freeTextNeedQty => 'Quantity must be 1 to 100000';
+
+  @override
+  String get freeTextBadPrice => 'Price not understood (e.g. 12.50)';
+
+  @override
+  String get approvalSteps => 'Approval';
+
+  @override
+  String stepLine(int n, String who) {
+    return 'Step $n: $who';
+  }
+
+  @override
+  String stepNo(int n) {
+    return 'Step $n';
+  }
+
+  @override
+  String get stepCurrent => 'Waiting at this step';
+
+  @override
+  String get stepWaiting => 'Not yet';
+
+  @override
+  String get stepAuto => 'Approved automatically by rule';
+
+  @override
+  String get timeline => 'History';
+
+  @override
+  String get actorSystem => 'System';
+
+  @override
+  String get evCreate => 'Draft created';
+
+  @override
+  String get evSubmit => 'Submitted for approval';
+
+  @override
+  String get evSubmitAuto => 'Submitted and approved automatically';
+
+  @override
+  String get evApprove => 'Step approved';
+
+  @override
+  String get evApproveFinal => 'Approved';
+
+  @override
+  String get evReturn => 'Returned for changes';
+
+  @override
+  String get evReject => 'Rejected';
+
+  @override
+  String get evCancel => 'Cancelled';
+
+  @override
+  String get evIssue => 'Purchase orders sent';
+
+  @override
+  String get evReapproval => 'Prices went up; approval restarted';
+
+  @override
+  String get assistantTitle => 'Approval assistant';
+
+  @override
+  String get assistantHint => 'Found by fixed system rules. The decision is yours.';
+
+  @override
+  String get assistantNoFlags => 'Nothing to check was found';
+
+  @override
+  String get assistantAutoBlocked =>
+      'The amount is within auto-approval, but a high-severity finding means a person must approve.';
+
+  @override
+  String budgetAfterLeft(String amount, String left) {
+    return 'This month\'s budget $amount; $left left after this';
+  }
+
+  @override
+  String budgetAfterOver(String amount, String over) {
+    return 'This month\'s budget $amount; this would exceed it by $over';
+  }
+
+  @override
+  String get flagSplit => 'Possible split';
+
+  @override
+  String flagSplitBody(int count, String list, String combined, String limit) {
+    return '$count related requisition(s) within 72 hours: $list. Together $combined, above the approval limit of $limit.';
+  }
+
+  @override
+  String get flagOverBudget => 'Over budget';
+
+  @override
+  String flagOverBudgetBody(String amount, String used, String over) {
+    return 'Budget $amount, used or committed $used; this would exceed it by $over.';
+  }
+
+  @override
+  String get flagAboveBenchmark => 'Price above market';
+
+  @override
+  String flagAboveBenchmarkBody(String price, String median, String pct) {
+    return '$price sen each; market median $median sen; $pct% higher.';
+  }
+
+  @override
+  String get flagAboveLastPaid => 'Dearer than last time';
+
+  @override
+  String flagAboveLastPaidBody(String price, String date, String last, String pct) {
+    return '$price sen each; last paid $last sen on $date; $pct% higher.';
+  }
+
+  @override
+  String get flagCheaper => 'Cheaper elsewhere';
+
+  @override
+  String flagCheaperBody(String supplier, String best, String chosen, String pct) {
+    return '$supplier lists $best sen each, $pct% below the chosen $chosen sen.';
+  }
+
+  @override
+  String get flagUnusualQty => 'Unusually large quantity';
+
+  @override
+  String flagUnusualQtyBody(int qty, int count, int median) {
+    return '$qty pieces this time; usually $median (median of $count orders).';
+  }
+
+  @override
+  String get flagNewSupplier => 'New supplier';
+
+  @override
+  String flagNewSupplierBody(String supplier) {
+    return 'The company has not bought from $supplier before.';
+  }
+
+  @override
+  String get flagFreeText => 'Lines without a price';
+
+  @override
+  String flagFreeTextBody(int count) {
+    return '$count line(s) have no price and need a quotation first.';
+  }
+
+  @override
+  String get aiTitle => 'AI summary';
+
+  @override
+  String aiSuggests(String what) {
+    return 'AI suggests: $what';
+  }
+
+  @override
+  String get aiApprove => 'approve';
+
+  @override
+  String get aiReview => 'take a closer look';
+
+  @override
+  String get aiReject => 'do not approve';
+
+  @override
+  String get aiYouDecide => 'A suggestion only; you decide';
+
+  @override
+  String get aiWriting => 'AI is writing the summary…';
+
+  @override
+  String get aiPending => 'AI is still writing. Check again shortly.';
+
+  @override
+  String get aiAgain => 'Analyse again';
+
+  @override
+  String get aiNotConfigured => 'AI summary is not set up yet (the findings above still apply)';
+
+  @override
+  String get aiTooMany => 'Too many AI summaries; try again later';
+
+  @override
+  String get aiFailed => 'The AI summary failed; try again later (the findings above still apply)';
+
+  @override
+  String get aiNotInPlan => 'Your plan does not include AI summaries (the findings above are still shown)';
+
+  @override
+  String get purchaseOrdersHint =>
+      'After approval each supplier gets one purchase order. On their side it is a normal order to confirm and deliver.';
+
+  @override
+  String get purchaseOrdersEmpty => 'No purchase orders';
+
+  @override
+  String poSubtitle(String supplier, String site) {
+    return '$supplier → $site';
+  }
+
+  @override
+  String get poCancel => 'Cancel purchase order';
+
+  @override
+  String poCancelTitle(String no) {
+    return 'Cancel $no?';
+  }
+
+  @override
+  String get poCancelHelp =>
+      'The supplier is told it is cancelled. The lines go back to \"not ordered\" so you can order elsewhere.';
+
+  @override
+  String get poCancelDone => 'Purchase order cancelled';
+
+  @override
+  String get poOrderNo => 'Order no.';
+
+  @override
+  String get poIssuedBy => 'Sent by';
+
+  @override
+  String get poTerms => 'Payment';
+
+  @override
+  String get poCod => 'Cash on delivery';
+
+  @override
+  String poCreditDays(int days) {
+    return '$days days credit';
+  }
+
+  @override
+  String get poExpected => 'Expected delivery';
+
+  @override
+  String get poSupplierDelivered => 'Supplier marked delivered';
+
+  @override
+  String get poClosedOos => 'Supplier out of stock';
+
+  @override
+  String get poReceivingLater => 'Receiving, invoices and matching come in the next release.';
+
+  @override
+  String get poProgress => 'Supplier progress';
+
+  @override
+  String get rulesHint =>
+      'When a requisition is submitted, the first rule (top to bottom) whose conditions all match decides who approves. If none match: one step, by an approver.';
+
+  @override
+  String get rulesEmpty => 'No rules yet: every requisition needs one approval by an approver.';
+
+  @override
+  String get rulesFooter =>
+      'Requesters cannot approve their own requisitions; one person can approve only one step per requisition. Nothing is auto-approved when there is a high-severity finding.';
+
+  @override
+  String get rulesSingleTier => 'Your plan allows one step per rule.';
+
+  @override
+  String get rulesSaved => 'Rules saved';
+
+  @override
+  String get ruleAdd => 'Add rule';
+
+  @override
+  String get ruleEdit => 'Edit rule';
+
+  @override
+  String get ruleOrder => 'Order';
+
+  @override
+  String get ruleName => 'Rule name';
+
+  @override
+  String get ruleWhen => 'When it applies';
+
+  @override
+  String get ruleWho => 'Who approves';
+
+  @override
+  String get ruleAny => 'All requisitions';
+
+  @override
+  String ruleUpTo(String max) {
+    return 'Up to $max';
+  }
+
+  @override
+  String ruleFrom(String min) {
+    return 'From $min';
+  }
+
+  @override
+  String ruleBetween(String min, String max) {
+    return '$min to $max';
+  }
+
+  @override
+  String get ruleOverBudget => 'Only when over budget';
+
+  @override
+  String get ruleAuto => 'Auto-approve';
+
+  @override
+  String ruleDeleteTitle(String name) {
+    return 'Remove rule \"$name\"?';
+  }
+
+  @override
+  String get rulePriority => 'Order';
+
+  @override
+  String get rulePriorityHelp => 'Lower numbers are checked first.';
+
+  @override
+  String get ruleMin => 'Total from (optional)';
+
+  @override
+  String get ruleMax => 'Total up to (optional)';
+
+  @override
+  String get ruleSites => 'Only these sites (none = all)';
+
+  @override
+  String get ruleCategories => 'Only requisitions with these categories (none = all)';
+
+  @override
+  String get ruleOverBudgetOnly => 'Use this rule only when over budget';
+
+  @override
+  String get ruleNeedsBudgetPlan => 'Your plan does not include budgets';
+
+  @override
+  String get ruleAutoSwitch => 'Approve automatically (nobody needs to approve)';
+
+  @override
+  String get ruleAutoHelp =>
+      'Not applied when there is a high-severity finding (such as a split); an approver decides instead.';
+
+  @override
+  String ruleStepRole(String role) {
+    return 'Role: $role';
+  }
+
+  @override
+  String get ruleAddStep => 'Add a step';
+
+  @override
+  String get ruleActive => 'Rule is active';
+
+  @override
+  String get ruleNeedName => 'Please name the rule';
+
+  @override
+  String get ruleBadAmount => 'Amount not understood, or \"from\" is above \"up to\"';
+
+  @override
+  String get ruleNeedStep => 'At least one step is needed';
+
+  @override
+  String get budgetsHint =>
+      'Give a site or category a monthly figure. Delivered and committed spend (approved but not ordered, or ordered but not delivered) counts as used; the assistant flags requisitions that would exceed it.';
+
+  @override
+  String get budgetsNotInPlan => 'Your plan does not include budgets.';
+
+  @override
+  String get budgetsEmpty => 'No budgets this month';
+
+  @override
+  String get budgetsSaved => 'Budgets saved';
+
+  @override
+  String get budgetsFooter =>
+      'Amounts are goods value without delivery. For now \"delivered\" follows the supplier marking it delivered; the next release uses goods receipts.';
+
+  @override
+  String get budgetAdd => 'Add budget';
+
+  @override
+  String budgetMonth(String month) {
+    return 'Budgets for $month';
+  }
+
+  @override
+  String get budgetScope => 'Covers';
+
+  @override
+  String get budgetAmount => 'Budget';
+
+  @override
+  String get budgetReceived => 'Delivered';
+
+  @override
+  String get budgetCommitted => 'Committed';
+
+  @override
+  String get budgetRemaining => 'Remaining';
+
+  @override
+  String get budgetAllSites => 'All sites';
+
+  @override
+  String get budgetAllCategories => 'All categories';
+
+  @override
+  String get budgetCategory => 'Category';
+
+  @override
+  String budgetOverBy(String amount) {
+    return 'Over by $amount';
+  }
+
+  @override
+  String get budgetEditTitle => 'Change budget (RM)';
+
+  @override
+  String get budgetDeleteTitle => 'Remove this budget?';
+
+  @override
+  String get budgetBadAmount => 'Amount not understood (e.g. 5000)';
+
+  @override
+  String get budgetDuplicate => 'This site and category already has a budget';
+
+  @override
+  String inboxPrSubmitted(String no) {
+    return 'Requisition $no needs your approval';
+  }
+
+  @override
+  String inboxPrSubmittedBody(String requester, String site, String amount) {
+    return '$requester ($site) requested $amount';
+  }
+
+  @override
+  String inboxPrApproved(String no) {
+    return 'Requisition $no approved';
+  }
+
+  @override
+  String inboxPrReturned(String no) {
+    return 'Requisition $no returned for changes';
+  }
+
+  @override
+  String inboxPrRejected(String no) {
+    return 'Requisition $no not approved';
+  }
+
+  @override
+  String inboxPrReason(String by, String reason) {
+    return '$by: $reason';
+  }
+
+  @override
+  String inboxPoIssued(String no) {
+    return 'Purchase orders sent for $no';
+  }
+
+  @override
+  String inboxPoBlocked(String no) {
+    return 'Requisition $no: purchase order not sent';
+  }
+
+  @override
+  String get inboxPoBlockedReapproval => 'Prices went up; it needs approval again';
+
+  @override
+  String inboxPoBlockedSupplier(String supplier, String po) {
+    return '$supplier is out of stock; $po was cancelled';
+  }
+
+  @override
+  String get inboxPoBlockedSkipped => 'A supplier could not be ordered; open the requisition';
+
+  @override
+  String get errStateChanged => 'This document has changed; please refresh';
+
+  @override
+  String get errReqEmpty => 'The requisition is empty';
+
+  @override
+  String get errReqProblems => 'Some lines have problems; fix them first';
+
+  @override
+  String get errPriceChanged => 'Prices just changed; please check the total again';
+
+  @override
+  String errNoApprover(String step) {
+    return 'Nobody can approve step $step; ask an admin to check the rules and members';
+  }
+
+  @override
+  String get errStepDecided => 'This step has already been decided';
+
+  @override
+  String get errApproveOwn => 'You cannot approve your own requisition';
+
+  @override
+  String get errApprovedStep => 'You already approved another step of this requisition';
+
+  @override
+  String get errNeedReason => 'Please give a reason';
+
+  @override
+  String get errInvalidRules => 'Something in the rules is not valid; please check';
+
+  @override
+  String get errLocked => 'This supplier\'s prices are hidden (company plan inactive?)';
+
+  @override
+  String get errUsePo => 'This order belongs to a purchase order; cancel it there';
 }

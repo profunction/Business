@@ -15,10 +15,12 @@ import 'models/common.dart';
 import 'models/company.dart';
 import 'models/drafts.dart';
 import 'models/orders.dart';
+import 'models/requisitions.dart';
 import 'models/seller.dart';
 
 part 'admin_api.dart';
 part 'procure_api.dart';
+part 'requisition_api.dart';
 
 /// 服务器返回的错误。code 是数据库函数 raise 的英文代码（见 docs/02-database.md 第 4 节），
 /// 另外还有 App 自己的：NETWORK（没网络）、AUTH（验证码错 / 登录过期）、UNKNOWN。
@@ -76,8 +78,8 @@ class AppError implements Exception {
     if (code == 'UNAUTHORIZED' || code == 'AUTH') {
       return AppError('AUTH', detail: sessionExpired, message: e.reasonPhrase);
     }
-    // parse-price-list / voice-order 用量满了（429）：detail 是要等几秒（body 的 retry_after），老板才知道要等多久
-    if (code == 'TOO_MANY_IMPORTS') {
+    // parse-price-list / voice-order / procurement-insights 用量满了（429）：detail 是要等几秒（body 的 retry_after）
+    if (code == 'TOO_MANY_IMPORTS' || code == 'TOO_MANY_AI_RUNS') {
       final after = details is Map ? details['retry_after'] : null;
       final sec = after is num ? after.ceil() : int.tryParse('${after ?? ''}');
       return AppError(code, detail: sec != null && sec > 0 ? '$sec' : null, message: e.reasonPhrase);
@@ -102,6 +104,18 @@ class AppError implements Exception {
     return sec == null || sec <= 0 ? null : Duration(seconds: sec);
   }
 
+  /// 申请单的 PRICE_CHANGED / REQUISITION_HAS_PROBLEMS：detail 是申请单最新的报价
+  RequisitionQuote? get requisitionQuote {
+    final d = detail;
+    if (d == null || !d.startsWith('{')) return null;
+    try {
+      final j = asJson(jsonDecode(d));
+      return j['catalog'] is Map ? RequisitionQuote.fromJson(j) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// PRICE_CHANGED / CART_HAS_PROBLEMS 时，detail 是服务器最新的报价
   CartQuote? get quote {
     final d = detail;
@@ -118,9 +132,10 @@ class AppError implements Exception {
 }
 
 /// 所有跟服务器打交道的地方。手机 App 和客服后台都用这个。
-class WholesaleApi {
+class WholesaleApi with RequisitionApi {
   WholesaleApi(this.client);
 
+  @override
   final SupabaseClient client;
 
   /// 现在几点。真正的 App = 这台机的时间。示范资料（各个 Demo…Api）换成「样本导出的那一刻开始走」的钟，
@@ -128,6 +143,7 @@ class WholesaleApi {
   /// App 里要用「现在」的地方都从这里拿（各 App 的 clockProvider），不要直接 DateTime.now()
   DateTime now() => DateTime.now();
 
+  @override
   Future<T> _call<T>(Future<T> Function() run) async {
     try {
       return await run();
@@ -153,9 +169,11 @@ class WholesaleApi {
     }
   }
 
+  @override
   Future<Json> _rpcJson(String fn, [Map<String, dynamic>? params]) =>
       _call(() async => asJson(await client.rpc<dynamic>(fn, params: params)));
 
+  @override
   Future<List<Json>> _rpcList(String fn, [Map<String, dynamic>? params]) =>
       _call(() async => asJsonList(await client.rpc<dynamic>(fn, params: params)));
 

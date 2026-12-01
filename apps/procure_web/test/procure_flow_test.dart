@@ -51,7 +51,7 @@ void main() {
         expect(tester.takeException(), isNull, reason: page);
       }
       await goTo(tester, 'billing');
-      expect(find.text('CI2611-0001'), findsOneWidget);
+      expect(find.text('CI2612-0001'), findsOneWidget);
       await tester.tap(find.byKey(const Key('company-switcher')));
       await tester.pumpAndSettle();
       expect(find.text('注册另一家公司'), findsOneWidget);
@@ -239,12 +239,12 @@ void main() {
     final r = await pumpProcure(tester);
     expect(find.text('1'), findsWidgets, reason: '上面的收件箱有 1 条没看');
     await goTo(tester, 'inbox');
-    expect(find.text('方案账单 CI2611-0001'), findsOneWidget);
+    expect(find.text('方案账单 CI2612-0001'), findsOneWidget);
     expect(find.text('没看'), findsOneWidget);
-    await tester.tap(find.text('方案账单 CI2611-0001'));
+    await tester.tap(find.text('方案账单 CI2612-0001'));
     await tester.pumpAndSettle();
     expect(r.api.calls, contains('markInboxRead 1'));
-    expect(find.text('CI2611-0001'), findsOneWidget, reason: '去了方案页');
+    expect(find.text('CI2612-0001'), findsOneWidget, reason: '去了方案页');
     await goTo(tester, 'inbox');
     expect(find.text('没看'), findsNothing);
     expect(find.byKey(const Key('inbox-read-all')), findsNothing);

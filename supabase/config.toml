@@ -338,6 +338,12 @@ enabled = true
 verify_jwt = false
 entrypoint = "./functions/_dist/payment-webhook/index.js"
 
+# 公司采购网页 / App 用 functions.invoke 叫（审批说明）：代码用 auth.getUser(jwt) 验用户，或 apikey = secret key
+[functions.procurement-insights]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/_dist/procurement-insights/index.js"
+
 [analytics]
 enabled = true
 port = 54327

@@ -16,6 +16,9 @@ import '../features/browse/wholesaler_products_page.dart';
 import '../features/cart/cart_page.dart';
 import '../features/cart/checkout_page.dart';
 import '../features/cart/order_placed_page.dart';
+import '../features/company/company_browse_page.dart';
+import '../features/company/company_home_page.dart';
+import '../features/company/company_requisition_page.dart';
 import '../features/home/home_page.dart';
 import '../features/onboarding/register_shop_page.dart';
 import '../features/orders/order_detail_page.dart';
@@ -62,6 +65,10 @@ GoRouter buildRouter(SessionController session) {
         if (isSellerPath(path)) return null;
         if (path == '/loading' && _isLocalPath(from) && isSellerPath(Uri.parse(from!).path)) return from;
         return '/seller';
+      }
+      // 公司员工（还没开自己的小店也一样）可以进公司采购的页面
+      if (stage == SessionStage.needsShop && isCompanyPath(path) && (session.context?.companies.isNotEmpty ?? false)) {
+        return null;
       }
       final target = _stagePages[stage];
       if (target != null) {
@@ -216,6 +223,16 @@ GoRouter buildRouter(SessionController session) {
         path: '/orders/:id/review',
         builder: (_, s) => ReviewPage(orderId: s.pathParameters['id']!),
       ),
+      // 公司采购（第八步第 2 期）：公司员工才进得来（首页 / 开店页的「公司采购」）
+      GoRoute(path: '/company', builder: (_, _) => const CompanyHomePage()),
+      GoRoute(
+        path: '/company/requisitions/:id',
+        builder: (_, s) => CompanyRequisitionPage(requisitionId: s.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/company/browse/:site',
+        builder: (_, s) => CompanyBrowsePage(siteId: s.pathParameters['site']!),
+      ),
       GoRoute(path: '/free-wholesalers', builder: (_, _) => const FreeWholesalersPage()),
       GoRoute(path: '/subscription', builder: (_, _) => const SubscriptionPage()),
     ],
@@ -233,6 +250,9 @@ Uri currentLocation(GoRouter router) {
     return config.uri; // 找不到页面（errorBuilder）时
   }
 }
+
+/// 公司采购的页面：/company 和底下的
+bool isCompanyPath(String path) => path == '/company' || path.startsWith('/company/');
 
 /// 批发商端的页面：/seller 和底下的
 bool isSellerPath(String path) => path == '/seller' || path.startsWith('/seller/');

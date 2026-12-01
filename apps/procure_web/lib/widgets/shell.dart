@@ -12,9 +12,16 @@ typedef _Dest = ({String path, IconData icon, String Function(L10n) label, Set<C
 
 const _billingRoles = {CompanyRole.admin, CompanyRole.finance};
 
+const _approverRoles = {CompanyRole.admin, CompanyRole.approver, CompanyRole.finance};
+
 final List<_Dest> _all = [
   (path: '/home', icon: Icons.dashboard_outlined, label: (l) => l.navHome, roles: null),
+  (path: '/approvals', icon: Icons.fact_check_outlined, label: (l) => l.navApprovals, roles: _approverRoles),
+  (path: '/requisitions', icon: Icons.assignment_outlined, label: (l) => l.navRequisitions, roles: null),
+  (path: '/purchase-orders', icon: Icons.receipt_long_outlined, label: (l) => l.navPurchaseOrders, roles: null),
   (path: '/browse', icon: Icons.compare_arrows, label: (l) => l.navBrowse, roles: null),
+  (path: '/budgets', icon: Icons.savings_outlined, label: (l) => l.navBudgets, roles: _billingRoles),
+  (path: '/rules', icon: Icons.rule_outlined, label: (l) => l.navRules, roles: {CompanyRole.admin}),
   (path: '/sites', icon: Icons.store_mall_directory_outlined, label: (l) => l.navSites, roles: null),
   (path: '/members', icon: Icons.group_outlined, label: (l) => l.navMembers, roles: _billingRoles),
   (path: '/billing', icon: Icons.workspace_premium_outlined, label: (l) => l.navBilling, roles: _billingRoles),
@@ -45,6 +52,7 @@ class ProcureShell extends ConsumerWidget {
     final narrow = width < 720;
     final wide = width >= 1100;
     final unread = ref.watch(inboxProvider).value?.unreadCount ?? 0;
+    final pending = company == null ? 0 : ref.watch(companyContextProvider(company.id)).value?.pendingApprovals ?? 0;
 
     final side = Container(
       width: wide ? 228 : 84,
@@ -62,7 +70,11 @@ class ProcureShell extends ConsumerWidget {
               label: d.label(l),
               selected: i == selected,
               wide: wide,
-              badge: d.path == '/inbox' ? unread : 0,
+              badge: d.path == '/inbox'
+                  ? unread
+                  : d.path == '/approvals'
+                  ? pending
+                  : 0,
               onTap: () => context.go(d.path),
             ),
         ],

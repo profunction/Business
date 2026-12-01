@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:wholesale_core/wholesale_core.dart';
 
 import '../../app/l10n_x.dart';
@@ -104,6 +105,13 @@ class _RegisterShopPageState extends ConsumerState<RegisterShopPage> {
               Text(l.companySectionTitle, style: t.titleMedium),
               const SizedBox(height: 8),
               CompanyMembershipCard(companies: ref.watch(sessionProvider).context!.companies),
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                key: const Key('open-company'),
+                onPressed: () => context.push('/company'),
+                icon: const Icon(Icons.apartment),
+                label: Text(l.companyOpenProcurement, textAlign: TextAlign.center),
+              ),
               const SizedBox(height: 24),
             ],
             Text(l.shopNameQuestion, style: t.headlineSmall),

@@ -892,4 +892,978 @@ class L10nZh extends L10n {
 
   @override
   String get homeOverview => '概况';
+
+  @override
+  String get navRequisitions => '申请单';
+
+  @override
+  String get navApprovals => '待我审批';
+
+  @override
+  String get navPurchaseOrders => '采购单';
+
+  @override
+  String get navRules => '审批规则';
+
+  @override
+  String get navBudgets => '预算';
+
+  @override
+  String get open => '打开';
+
+  @override
+  String get remove => '删除';
+
+  @override
+  String get filterAll => '全部';
+
+  @override
+  String get filterMine => '我开的';
+
+  @override
+  String get filterEnded => '不批 / 取消';
+
+  @override
+  String get colSite => '分店';
+
+  @override
+  String get colRequester => '申请人';
+
+  @override
+  String get colItem => '商品';
+
+  @override
+  String get colQty => '数量';
+
+  @override
+  String get colRequisition => '申请单';
+
+  @override
+  String get colSubmitted => '送出时间';
+
+  @override
+  String get colPoNo => '采购单号';
+
+  @override
+  String get colIssued => '发出时间';
+
+  @override
+  String get homeNotApprover => '你不是审批人';
+
+  @override
+  String get homeMyRequisitions => '我没走完的申请单';
+
+  @override
+  String get homeOpenPos => '还没送到的采购单';
+
+  @override
+  String get browseAdd => '加入申请单';
+
+  @override
+  String browseAdded(String name) {
+    return '已加入申请单：$name';
+  }
+
+  @override
+  String get browseOpenDraft => '看申请单';
+
+  @override
+  String get reqDraft => '草稿';
+
+  @override
+  String get reqPending => '等审批';
+
+  @override
+  String get reqReturned => '退回修改';
+
+  @override
+  String get reqRejected => '不批';
+
+  @override
+  String get reqApproved => '已批准';
+
+  @override
+  String get reqPartiallyOrdered => '部分已下单';
+
+  @override
+  String get reqOrdered => '已下单';
+
+  @override
+  String get reqClosed => '已完成';
+
+  @override
+  String get reqCancelled => '已取消';
+
+  @override
+  String reqPendingStep(int step, int total) {
+    return '等审批（第 $step / $total 层）';
+  }
+
+  @override
+  String get poIssued => '已发出，等批发商确认';
+
+  @override
+  String get poAcknowledged => '批发商已确认';
+
+  @override
+  String get poPartiallyReceived => '部分收货';
+
+  @override
+  String get poReceived => '已收货';
+
+  @override
+  String get poClosed => '已完成';
+
+  @override
+  String get poCancelled => '已取消';
+
+  @override
+  String poSupplier(String status) {
+    return '批发商：$status';
+  }
+
+  @override
+  String get orderPending => '待确认';
+
+  @override
+  String get orderConfirmed => '已确认';
+
+  @override
+  String get orderOutOfStock => '缺货';
+
+  @override
+  String get orderDelivering => '送货中';
+
+  @override
+  String get orderDelivered => '已送达';
+
+  @override
+  String get orderCancelled => '已取消';
+
+  @override
+  String get lineOpen => '还没下单';
+
+  @override
+  String get lineSourcing => '等询价';
+
+  @override
+  String get lineOrdered => '已下单';
+
+  @override
+  String get lineCancelled => '已取消';
+
+  @override
+  String get lineNoSupplier => '还没选批发商';
+
+  @override
+  String get lineNoPrice => '没价钱';
+
+  @override
+  String get lineFreeText => '没上架的货';
+
+  @override
+  String lineNo(int n) {
+    return '第 $n 行';
+  }
+
+  @override
+  String get sevHigh => '要留意';
+
+  @override
+  String get sevMedium => '看一下';
+
+  @override
+  String get sevLow => '提示';
+
+  @override
+  String get decPending => '还没批';
+
+  @override
+  String get decApproved => '批准';
+
+  @override
+  String get decRejected => '不批';
+
+  @override
+  String get decReturned => '退回';
+
+  @override
+  String get decSkipped => '不用批了';
+
+  @override
+  String get probUnavailable => '商品下架了';
+
+  @override
+  String get probNotDelivering => '不送这个分店';
+
+  @override
+  String get probLocked => '看不到价钱';
+
+  @override
+  String get probOutOfStock => '缺货';
+
+  @override
+  String get probBelowMinQty => '不到起订量';
+
+  @override
+  String probBelowMinQtyN(int qty) {
+    return '起订 $qty';
+  }
+
+  @override
+  String get probBelowMinOrder => '不到最低消费';
+
+  @override
+  String get probUnknown => '有问题';
+
+  @override
+  String get requisitionsHint => '员工开申请单，照审批规则批了之后变成给批发商的采购单。';
+
+  @override
+  String get requisitionsEmpty => '没有申请单';
+
+  @override
+  String get requisitionsEmptyNew => '没有申请单。按「新申请单」，或在「比价」页把商品加入申请单。';
+
+  @override
+  String get reqNew => '新申请单';
+
+  @override
+  String get reqNewHelp => '选送到哪个分店。开好之后去「比价」页选商品，或加没上架的货。';
+
+  @override
+  String get reqDeliverTo => '送到';
+
+  @override
+  String get reqTitleLabel => '标题（可以不填）';
+
+  @override
+  String reqLineCount(int count) {
+    return '$count 行';
+  }
+
+  @override
+  String get reqNotSubmitted => '还没送出';
+
+  @override
+  String flagsHigh(int count) {
+    return '$count 个要留意';
+  }
+
+  @override
+  String flagsSome(int count) {
+    return '$count 个提示';
+  }
+
+  @override
+  String get goApprove => '去审批';
+
+  @override
+  String get approvalsHint => '轮到你批的申请单，先送出的在前面。打开看系统查到的地方，再决定。';
+
+  @override
+  String get approvalsEmpty => '现在没有要你批的申请单';
+
+  @override
+  String reqSubtitle(String site, String requester) {
+    return '$site · 申请人 $requester';
+  }
+
+  @override
+  String reqWaitingFor(int step, int total, String who) {
+    return '第 $step / $total 层 · 轮到：$who';
+  }
+
+  @override
+  String get reqHasProblems => '有几行有问题（看下面红色的），改好才能送出';
+
+  @override
+  String get reqEmpty => '还没有东西：去选商品，或加没上架的货';
+
+  @override
+  String get reqApprovedIssue => '已经批了，可以发采购单';
+
+  @override
+  String get reqPartiallyHint => '有些行还没下单（等询价，或那家批发商没发成）';
+
+  @override
+  String reqInclShipping(String amount) {
+    return '含运费 $amount';
+  }
+
+  @override
+  String get reqSubmit => '送出审批';
+
+  @override
+  String reqSubmittedPending(int steps) {
+    return '送出了，要批 $steps 层';
+  }
+
+  @override
+  String get reqSubmittedAuto => '金额小、没有要留意的地方：自动批准了';
+
+  @override
+  String get approve => '批准';
+
+  @override
+  String get returnForChanges => '退回修改';
+
+  @override
+  String get reject => '不批';
+
+  @override
+  String get issuePo => '发采购单';
+
+  @override
+  String get cancelReq => '取消这张单';
+
+  @override
+  String approveTitle(String no) {
+    return '批准 $no？';
+  }
+
+  @override
+  String get approveComment => '说明（可以不填）';
+
+  @override
+  String get approveHighWarning => '这张单有「要留意」的警告，请先看过审批助手。';
+
+  @override
+  String get approved => '批准了';
+
+  @override
+  String returnTitle(String no) {
+    return '退回 $no？';
+  }
+
+  @override
+  String rejectTitle(String no) {
+    return '不批 $no？';
+  }
+
+  @override
+  String get reasonLabel => '原因';
+
+  @override
+  String get reasonRequired => '请写原因';
+
+  @override
+  String get returnHelp => '申请人会收到通知，改好可以再送出。';
+
+  @override
+  String get rejectHelp => '这张单就结束了，申请人会收到通知。';
+
+  @override
+  String get returned => '退回了';
+
+  @override
+  String get rejected => '不批';
+
+  @override
+  String returnedBecause(String reason) {
+    return '退回修改：$reason';
+  }
+
+  @override
+  String rejectedBecause(String reason) {
+    return '不批：$reason';
+  }
+
+  @override
+  String cancelReqTitle(String no) {
+    return '取消 $no？';
+  }
+
+  @override
+  String get cancelReqBody => '取消之后不能恢复。';
+
+  @override
+  String get reqCancelledDone => '取消了';
+
+  @override
+  String issueDone(int count) {
+    return '发出 $count 张采购单。';
+  }
+
+  @override
+  String issueSkipped(String supplier, String reason) {
+    return '$supplier 没发成（$reason）。';
+  }
+
+  @override
+  String get issueReapproval => '价钱涨了，超过批准的总额：回到审批。';
+
+  @override
+  String get reqNeededBy => '哪天要';
+
+  @override
+  String get reqNeededByNone => '没有指定';
+
+  @override
+  String get reqSubmittedAt => '送出';
+
+  @override
+  String get reqRule => '审批规则';
+
+  @override
+  String get reqNote => '备注';
+
+  @override
+  String get reqLines => '要买的东西';
+
+  @override
+  String get reqNoLines => '还没有东西';
+
+  @override
+  String get reqAddProduct => '选商品';
+
+  @override
+  String get reqAddFreeText => '加没上架的货';
+
+  @override
+  String get reqEditHeader => '改标题、哪天要、备注';
+
+  @override
+  String reqUnpriced(int count) {
+    return '$count 行没有价钱：不算进总额，批了之后要先询价。';
+  }
+
+  @override
+  String reqGroupShort(String supplier, String amount) {
+    return '$supplier：还差 $amount 才到最低消费';
+  }
+
+  @override
+  String get qtyLess => '少一个（剩一个时 = 拿掉）';
+
+  @override
+  String get qtyMore => '多一个';
+
+  @override
+  String get freeTextHelp => '平台上找不到的货写在这里。估价可以不填：批了之后去询价。';
+
+  @override
+  String get freeTextDesc => '要什么（牌子、规格）';
+
+  @override
+  String get freeTextUnit => '单位';
+
+  @override
+  String get freeTextPrice => '估价，每个单位（可以不填）';
+
+  @override
+  String get freeTextNeedDesc => '请写要什么';
+
+  @override
+  String get freeTextNeedQty => '数量要是 1 到 100000';
+
+  @override
+  String get freeTextBadPrice => '价钱看不懂（例：12.50）';
+
+  @override
+  String get approvalSteps => '审批';
+
+  @override
+  String stepLine(int n, String who) {
+    return '第 $n 层：$who';
+  }
+
+  @override
+  String stepNo(int n) {
+    return '第 $n 层';
+  }
+
+  @override
+  String get stepCurrent => '轮到这一层';
+
+  @override
+  String get stepWaiting => '还没轮到';
+
+  @override
+  String get stepAuto => '规则自动批准';
+
+  @override
+  String get timeline => '记录';
+
+  @override
+  String get actorSystem => '系统';
+
+  @override
+  String get evCreate => '开草稿';
+
+  @override
+  String get evSubmit => '送出审批';
+
+  @override
+  String get evSubmitAuto => '送出，规则自动批准';
+
+  @override
+  String get evApprove => '批准这一层';
+
+  @override
+  String get evApproveFinal => '批准';
+
+  @override
+  String get evReturn => '退回修改';
+
+  @override
+  String get evReject => '不批';
+
+  @override
+  String get evCancel => '取消';
+
+  @override
+  String get evIssue => '发出采购单';
+
+  @override
+  String get evReapproval => '价钱涨了，重新审批';
+
+  @override
+  String get assistantTitle => '审批助手';
+
+  @override
+  String get assistantHint => '下面是系统照固定规则查到的。批不批由你决定。';
+
+  @override
+  String get assistantNoFlags => '没有发现要留意的地方';
+
+  @override
+  String get assistantAutoBlocked => '金额在自动批准的范围内，但有「要留意」的警告，所以要人批。';
+
+  @override
+  String budgetAfterLeft(String amount, String left) {
+    return '这个月预算 $amount，批了这张还剩 $left';
+  }
+
+  @override
+  String budgetAfterOver(String amount, String over) {
+    return '这个月预算 $amount，批了这张会超 $over';
+  }
+
+  @override
+  String get flagSplit => '可能拆单';
+
+  @override
+  String flagSplitBody(int count, String list, String combined, String limit) {
+    return '72 小时内还有 $count 张相关的申请单：$list。加起来 $combined，超过审批限额 $limit。';
+  }
+
+  @override
+  String get flagOverBudget => '超预算';
+
+  @override
+  String flagOverBudgetBody(String amount, String used, String over) {
+    return '预算 $amount，已用和已承诺 $used，批了这张会超 $over。';
+  }
+
+  @override
+  String get flagAboveBenchmark => '价钱比市价高';
+
+  @override
+  String flagAboveBenchmarkBody(String price, String median, String pct) {
+    return '每个 $price 仙，市价（中位数）$median 仙，高 $pct%。';
+  }
+
+  @override
+  String get flagAboveLastPaid => '比上次买的贵';
+
+  @override
+  String flagAboveLastPaidBody(String price, String date, String last, String pct) {
+    return '每个 $price 仙，上次（$date）$last 仙，高 $pct%。';
+  }
+
+  @override
+  String get flagCheaper => '别家更便宜';
+
+  @override
+  String flagCheaperBody(String supplier, String best, String chosen, String pct) {
+    return '$supplier 每个 $best 仙，比现在选的 $chosen 仙便宜 $pct%。';
+  }
+
+  @override
+  String get flagUnusualQty => '数量比平常多';
+
+  @override
+  String flagUnusualQtyBody(int qty, int count, int median) {
+    return '这次 $qty 个，平常（$count 次的中位数）$median 个。';
+  }
+
+  @override
+  String get flagNewSupplier => '新的批发商';
+
+  @override
+  String flagNewSupplierBody(String supplier) {
+    return '公司没跟 $supplier 买过。';
+  }
+
+  @override
+  String get flagFreeText => '有没价钱的行';
+
+  @override
+  String flagFreeTextBody(int count) {
+    return '$count 行没有价钱，要先询价。';
+  }
+
+  @override
+  String get aiTitle => 'AI 说明';
+
+  @override
+  String aiSuggests(String what) {
+    return 'AI 建议：$what';
+  }
+
+  @override
+  String get aiApprove => '可以批';
+
+  @override
+  String get aiReview => '再看一下';
+
+  @override
+  String get aiReject => '不要批';
+
+  @override
+  String get aiYouDecide => '只是建议，最后由你决定';
+
+  @override
+  String get aiWriting => 'AI 在写说明……';
+
+  @override
+  String get aiPending => 'AI 还在写，等一下再看。';
+
+  @override
+  String get aiAgain => '重新分析';
+
+  @override
+  String get aiNotConfigured => 'AI 说明还没设定（上面的警告照样可以看）';
+
+  @override
+  String get aiTooMany => 'AI 说明用太多次了，等一下再试';
+
+  @override
+  String get aiFailed => 'AI 说明写不出来，等一下再试（上面的警告照样可以看）';
+
+  @override
+  String get aiNotInPlan => '你们的方案没有 AI 说明（上面的警告照样有）';
+
+  @override
+  String get purchaseOrdersHint => '申请单批了之后，每家批发商一张采购单。批发商那边就是一张订单，照常确认、送货。';
+
+  @override
+  String get purchaseOrdersEmpty => '没有采购单';
+
+  @override
+  String poSubtitle(String supplier, String site) {
+    return '$supplier → $site';
+  }
+
+  @override
+  String get poCancel => '取消采购单';
+
+  @override
+  String poCancelTitle(String no) {
+    return '取消 $no？';
+  }
+
+  @override
+  String get poCancelHelp => '批发商会收到取消通知。申请单那几行回到「还没下单」，可以改跟别家买再发。';
+
+  @override
+  String get poCancelDone => '采购单取消了';
+
+  @override
+  String get poOrderNo => '订单号';
+
+  @override
+  String get poIssuedBy => '发出的人';
+
+  @override
+  String get poTerms => '付款';
+
+  @override
+  String get poCod => '货到付款';
+
+  @override
+  String poCreditDays(int days) {
+    return '赊账 $days 天';
+  }
+
+  @override
+  String get poExpected => '预计送到';
+
+  @override
+  String get poSupplierDelivered => '批发商说送到了';
+
+  @override
+  String get poClosedOos => '批发商缺货';
+
+  @override
+  String get poReceivingLater => '收货、发票和对账下一期才有。';
+
+  @override
+  String get poProgress => '批发商那边的进度';
+
+  @override
+  String get rulesHint => '申请单送出时，从上到下找第一条全部条件都符合的规则，照它的层去批。都不符合：一层，由审批人批。';
+
+  @override
+  String get rulesEmpty => '还没有规则：每张申请单都由审批人批一层。';
+
+  @override
+  String get rulesFooter => '申请人不能批自己的单；同一个人在一张单只能批一层。有「要留意」的警告时不会自动批准。';
+
+  @override
+  String get rulesSingleTier => '你们的方案每条规则只能一层。';
+
+  @override
+  String get rulesSaved => '规则存好了';
+
+  @override
+  String get ruleAdd => '加规则';
+
+  @override
+  String get ruleEdit => '改规则';
+
+  @override
+  String get ruleOrder => '顺序';
+
+  @override
+  String get ruleName => '规则名字';
+
+  @override
+  String get ruleWhen => '什么时候用';
+
+  @override
+  String get ruleWho => '谁批';
+
+  @override
+  String get ruleAny => '全部申请单';
+
+  @override
+  String ruleUpTo(String max) {
+    return '$max 以下';
+  }
+
+  @override
+  String ruleFrom(String min) {
+    return '$min 以上';
+  }
+
+  @override
+  String ruleBetween(String min, String max) {
+    return '$min 到 $max';
+  }
+
+  @override
+  String get ruleOverBudget => '超预算才用';
+
+  @override
+  String get ruleAuto => '自动批准';
+
+  @override
+  String ruleDeleteTitle(String name) {
+    return '删除规则「$name」？';
+  }
+
+  @override
+  String get rulePriority => '顺序';
+
+  @override
+  String get rulePriorityHelp => '数字小的先比。';
+
+  @override
+  String get ruleMin => '总额从（可以不填）';
+
+  @override
+  String get ruleMax => '总额到（可以不填）';
+
+  @override
+  String get ruleSites => '只管这些分店（不选 = 全部）';
+
+  @override
+  String get ruleCategories => '只管有这些分类的单（不选 = 全部）';
+
+  @override
+  String get ruleOverBudgetOnly => '超预算才用这条规则';
+
+  @override
+  String get ruleNeedsBudgetPlan => '你们的方案没有预算';
+
+  @override
+  String get ruleAutoSwitch => '自动批准（不用人批）';
+
+  @override
+  String get ruleAutoHelp => '有「要留意」的警告（例如拆单）时不会自动批准，改由审批人批。';
+
+  @override
+  String ruleStepRole(String role) {
+    return '角色：$role';
+  }
+
+  @override
+  String get ruleAddStep => '再加一层';
+
+  @override
+  String get ruleActive => '使用这条规则';
+
+  @override
+  String get ruleNeedName => '请填规则名字';
+
+  @override
+  String get ruleBadAmount => '金额看不懂，或「从」比「到」大';
+
+  @override
+  String get ruleNeedStep => '至少要一层';
+
+  @override
+  String get budgetsHint => '每个月给分店或分类一个数字。已送达的和已承诺的（批了还没下单、发出还没送到）算用掉；会超的申请单审批助手会标出来。';
+
+  @override
+  String get budgetsNotInPlan => '你们的方案没有预算功能。';
+
+  @override
+  String get budgetsEmpty => '这个月还没有预算';
+
+  @override
+  String get budgetsSaved => '预算存好了';
+
+  @override
+  String get budgetsFooter => '金额是货价，不含运费。这一期「已送达」看批发商按的已送达；下一期改成看收货单。';
+
+  @override
+  String get budgetAdd => '加预算';
+
+  @override
+  String budgetMonth(String month) {
+    return '$month 的预算';
+  }
+
+  @override
+  String get budgetScope => '管什么';
+
+  @override
+  String get budgetAmount => '预算';
+
+  @override
+  String get budgetReceived => '已送达';
+
+  @override
+  String get budgetCommitted => '已承诺';
+
+  @override
+  String get budgetRemaining => '剩下';
+
+  @override
+  String get budgetAllSites => '全部分店';
+
+  @override
+  String get budgetAllCategories => '全部分类';
+
+  @override
+  String get budgetCategory => '分类';
+
+  @override
+  String budgetOverBy(String amount) {
+    return '超了 $amount';
+  }
+
+  @override
+  String get budgetEditTitle => '改预算（RM）';
+
+  @override
+  String get budgetDeleteTitle => '删除这个预算？';
+
+  @override
+  String get budgetBadAmount => '金额看不懂（例：5000）';
+
+  @override
+  String get budgetDuplicate => '这个分店 + 分类已经有预算了';
+
+  @override
+  String inboxPrSubmitted(String no) {
+    return '申请单 $no 等你审批';
+  }
+
+  @override
+  String inboxPrSubmittedBody(String requester, String site, String amount) {
+    return '$requester（$site）申请 $amount';
+  }
+
+  @override
+  String inboxPrApproved(String no) {
+    return '申请单 $no 批准了';
+  }
+
+  @override
+  String inboxPrReturned(String no) {
+    return '申请单 $no 退回修改';
+  }
+
+  @override
+  String inboxPrRejected(String no) {
+    return '申请单 $no 没有批准';
+  }
+
+  @override
+  String inboxPrReason(String by, String reason) {
+    return '$by：$reason';
+  }
+
+  @override
+  String inboxPoIssued(String no) {
+    return '申请单 $no 的采购单发出了';
+  }
+
+  @override
+  String inboxPoBlocked(String no) {
+    return '申请单 $no 有采购单没发出去';
+  }
+
+  @override
+  String get inboxPoBlockedReapproval => '价钱涨了，要重新审批';
+
+  @override
+  String inboxPoBlockedSupplier(String supplier, String po) {
+    return '$supplier 说缺货，$po 取消了';
+  }
+
+  @override
+  String get inboxPoBlockedSkipped => '有批发商没发成，请打开申请单看';
+
+  @override
+  String get errStateChanged => '这张单的状态变了，请重新整理';
+
+  @override
+  String get errReqEmpty => '申请单是空的';
+
+  @override
+  String get errReqProblems => '有几行有问题，改好才能送出';
+
+  @override
+  String get errPriceChanged => '价钱刚改了，请再看一次总额';
+
+  @override
+  String errNoApprover(String step) {
+    return '第 $step 层找不到能批的人，请 admin 看审批规则和成员';
+  }
+
+  @override
+  String get errStepDecided => '这一层已经有人批了';
+
+  @override
+  String get errApproveOwn => '不能批自己的申请单';
+
+  @override
+  String get errApprovedStep => '你已经批过这张单的另一层';
+
+  @override
+  String get errNeedReason => '请写原因';
+
+  @override
+  String get errInvalidRules => '规则有地方不对，请检查';
+
+  @override
+  String get errLocked => '看不到这家批发商的价钱（公司方案停了？）';
+
+  @override
+  String get errUsePo => '这张订单是采购单：请在采购单那里取消';
 }

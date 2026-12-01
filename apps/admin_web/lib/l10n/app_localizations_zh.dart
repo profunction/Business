@@ -1366,4 +1366,7 @@ class L10nZh extends L10n {
 
   @override
   String get auditActCompanyEdit => '代公司改资料 / 分店 / 成员';
+
+  @override
+  String get sourceProcurement => '公司采购单';
 }

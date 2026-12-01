@@ -660,5 +660,7 @@
   "auditActCompanyTrial": "延长公司试用",
   "auditActCompanyInvoice": "开公司账单",
   "auditActCompanyInvoicePaid": "公司账单已付",
-  "auditActCompanyEdit": "代公司改资料 / 分店 / 成员"
+  "auditActCompanyEdit": "代公司改资料 / 分店 / 成员",
+
+  "sourceProcurement": "公司采购单"
 }

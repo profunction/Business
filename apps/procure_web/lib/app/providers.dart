@@ -39,3 +39,61 @@ typedef OfferQuery = ({String shopId, String search});
 final offersProvider = FutureProvider.autoDispose.family<List<Offer>, OfferQuery>(
   (ref, q) => ref.watch(apiProvider).getOffers(q.shopId, search: q.search.trim().isEmpty ? null : q.search.trim()),
 );
+
+// ---------------- 第 2 期：申请单、审批、采购单、审批规则、预算 ----------------
+
+/// status = null：全部
+typedef RequisitionQuery = ({String companyId, RequisitionStatus? status, bool mine});
+
+final requisitionsProvider = FutureProvider.autoDispose.family<List<RequisitionSummary>, RequisitionQuery>(
+  (ref, q) => ref.watch(apiProvider).listRequisitions(q.companyId, statuses: {?q.status}, mine: q.mine),
+);
+
+/// 轮到我批的
+final approvalsProvider = FutureProvider.autoDispose.family<List<RequisitionSummary>, String>(
+  (ref, companyId) => ref.watch(apiProvider).listMyApprovals(companyId: companyId),
+);
+
+final requisitionProvider = FutureProvider.autoDispose.family<Requisition, String>(
+  (ref, id) => ref.watch(apiProvider).getRequisition(id),
+);
+
+/// 审批助手的 AI 说明（Edge Function procurement-insights）。申请单里已经有说明就不用叫
+final approverBriefProvider = FutureProvider.autoDispose.family<AiBriefResult, String>(
+  (ref, id) => ref.watch(apiProvider).requestApproverBrief(id),
+);
+
+typedef PurchaseOrderQuery = ({String companyId, PoStatus? status});
+
+final purchaseOrdersProvider = FutureProvider.autoDispose.family<List<PurchaseOrderSummary>, PurchaseOrderQuery>(
+  (ref, q) => ref.watch(apiProvider).listPurchaseOrders(q.companyId, statuses: {?q.status}),
+);
+
+final purchaseOrderProvider = FutureProvider.autoDispose.family<PurchaseOrder, String>(
+  (ref, id) => ref.watch(apiProvider).getPurchaseOrder(id),
+);
+
+final approvalRulesProvider = FutureProvider.autoDispose.family<ApprovalRulesData, String>(
+  (ref, companyId) => ref.watch(apiProvider).getApprovalRules(companyId),
+);
+
+/// 这个月的预算
+final budgetsProvider = FutureProvider.autoDispose.family<BudgetStatus, String>(
+  (ref, companyId) => ref.watch(apiProvider).getBudgetStatus(companyId),
+);
+
+/// 申请单 / 采购单变了：列表、待我审批、首页的数字、预算都重读
+void refreshProcurement(WidgetRef ref, {String? requisitionId}) {
+  ref.invalidate(requisitionsProvider);
+  ref.invalidate(approvalsProvider);
+  ref.invalidate(purchaseOrdersProvider);
+  ref.invalidate(purchaseOrderProvider);
+  ref.invalidate(budgetsProvider);
+  ref.invalidate(companyContextProvider);
+  if (requisitionId != null) {
+    ref.invalidate(requisitionProvider(requisitionId));
+    ref.invalidate(approverBriefProvider(requisitionId));
+  } else {
+    ref.invalidate(requisitionProvider);
+  }
+}

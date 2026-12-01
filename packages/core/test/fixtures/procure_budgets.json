@@ -1,0 +1,42 @@
+{
+    "budgets": [
+        {
+            "id": "274fc6ab-4815-429e-915e-9fb200354baf",
+            "shop_id": null,
+            "shop_name": null,
+            "amount_sen": 1000000,
+            "category_id": "46e19bd2-3735-4ecf-8231-057ccf2b1740",
+            "received_sen": 0,
+            "category_name": {
+                "en": "Cups",
+                "ms": "Cawan",
+                "zh": "杯子"
+            },
+            "committed_sen": 0,
+            "remaining_sen": 1000000
+        },
+        {
+            "id": "a2844724-5be6-4195-9e0e-9049b08d2771",
+            "shop_id": "b613a2d9-6144-41b7-ae78-fa957d34a130",
+            "shop_name": "Grand Hotel 中央厨房",
+            "amount_sen": 800000,
+            "category_id": null,
+            "received_sen": 0,
+            "category_name": null,
+            "committed_sen": 0,
+            "remaining_sen": 800000
+        },
+        {
+            "id": "46c7aeb0-0ca8-4ed5-b108-0be0dd95e6f4",
+            "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+            "shop_name": "Grand Hotel 宴会厅",
+            "amount_sen": 400000,
+            "category_id": null,
+            "received_sen": 0,
+            "category_name": null,
+            "committed_sen": 6600,
+            "remaining_sen": 393400
+        }
+    ],
+    "period_month": "2026-12-01"
+}

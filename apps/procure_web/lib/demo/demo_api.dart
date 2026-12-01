@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:wholesale_core/demo.dart';
 import 'package:wholesale_core/wholesale_core.dart';
 
 import 'demo_data.dart';
@@ -48,6 +49,50 @@ class DemoProcureApi extends ProcureApi {
     _offers = asJsonList(_j('procure_offers'));
     _zones = asJsonList(_j('procure_zones'));
     _regions = asJsonList(_j('procure_regions'));
+    // 第 2 期：申请单、审批、采购单（样本是这家公司的）
+    _fixtureCompanyId = id;
+    _rules = _j('procure_rules') as Json;
+    _budgets = _j('procure_budgets') as Json;
+    // 用 requester / finance 的角色看：就当作样本里的那一位（Aisyah / Rajesh），才看得到「我的申请单」、轮到财务批的
+    if (role == 'requester' || role == 'finance') {
+      final aisyah = asJsonList(_members[id]!['members'])
+          .where((m) => asStringList(m['roles']).join() == role)
+          .firstOrNull;
+      if (aisyah != null) {
+        _me['profile'] = {...asJson(_me['profile']), 'id': aisyah['user_id'], 'full_name': aisyah['full_name']};
+      }
+    }
+    final profile = asJson(_me['profile']);
+    _store = DemoRequisitionStore(
+      details: asJsonList(_j('procure_requisition_details')),
+      purchaseOrders: asJsonList(_j('procure_purchase_order_details')),
+      offers: _offers,
+      rules: asJsonList(_rules['rules']),
+      now: now,
+      userId: '${profile['id']}',
+      userName: '${profile['full_name'] ?? ''}',
+      roles: () => _myRoles(id),
+      companyId: id,
+      companyName: '${asJson(ctx['company'])['name']}',
+      autoIssuePo: asJson(ctx['company'])['auto_issue_po'] != false,
+    );
+  }
+
+  late final String _fixtureCompanyId;
+  late final DemoRequisitionStore _store;
+  late Json _rules;
+  late Json _budgets;
+
+  /// 申请单的样本只有那一家公司的；示范里新注册的公司是空的
+  DemoRequisitionStore? _storeOf(String companyId) => companyId == _fixtureCompanyId ? _store : null;
+
+  String _siteName(String shopId) {
+    for (final c in _contexts.values) {
+      for (final s in asJsonList(c['sites'])) {
+        if (s['id'] == shopId) return '${s['name']}';
+      }
+    }
+    return '';
   }
 
   /// null = admin（全部角色）；'finance' / 'requester' = 用这个角色看
@@ -63,7 +108,7 @@ class DemoProcureApi extends ProcureApi {
   bool loggedIn = true;
 
   /// 样本导出的那一刻。示范的「现在」从这里开始走（试用到期日、邀请到期日、账单日期不会跟着真正的日期变）
-  static final exportedAt = DateTime.utc(2026, 11, 26, 14, 41, 21);
+  static final exportedAt = DateTime.utc(2026, 12, 1, 17, 5, 23);
 
   late final Clock _clock = clockFrom(exportedAt);
 
@@ -272,7 +317,15 @@ class DemoProcureApi extends ProcureApi {
   @override
   Future<CompanyContext> getCompanyContext(String companyId) => _later('getCompanyContext', () {
     _recount(companyId);
-    return CompanyContext.fromJson(jsonDecode(jsonEncode(_ctx(companyId))) as Json);
+    final s = _storeOf(companyId);
+    final ctx = _ctx(companyId);
+    ctx['pending_approvals'] = s?.pendingApprovals ?? 0;
+    ctx['counts'] = {
+      ...asJson(ctx['counts']),
+      'my_open_requisitions': s?.myOpenRequisitions ?? 0,
+      'open_purchase_orders': s?.openPurchaseOrders ?? 0,
+    };
+    return CompanyContext.fromJson(jsonDecode(jsonEncode(ctx)) as Json);
   });
 
   @override
@@ -661,4 +714,229 @@ class DemoProcureApi extends ProcureApi {
           ),
     ];
   });
+
+  // ---------------- 第 2 期：申请单、审批、采购单 ----------------
+
+  @override
+  Future<String> createRequisition(String shopId, {String? title, DateTime? neededBy, String? note}) =>
+      _later('createRequisition', () {
+        final companyId = _companyOfSite(shopId);
+        _need(companyId, {'requester', 'admin'});
+        if (_sub(companyId)['has_access'] != true) throw const AppError('COMPANY_PLAN_INACTIVE');
+        return _store.create(
+          shopId,
+          _siteName(shopId),
+          title: title,
+          neededBy: neededBy == null
+              ? null
+              : RequisitionApi.requisitionHeader(neededBy: neededBy)['needed_by'] as String?,
+          note: note,
+        );
+      });
+
+  @override
+  Future<Requisition> saveRequisitionLines(String requisitionId, List<NewRequisitionLine> lines, {Json? header}) =>
+      _later(
+        'saveRequisitionLines ${lines.length}',
+        () =>
+            Requisition.fromJson(_store.saveLines(requisitionId, [for (final l in lines) l.toJson()], header: header)),
+      );
+
+  @override
+  Future<String> addToRequisition(String shopId, String productId, int qty) => _later('addToRequisition $qty', () {
+    final companyId = _companyOfSite(shopId);
+    _need(companyId, {'requester', 'admin'});
+    if (_sub(companyId)['has_access'] != true) throw const AppError('WHOLESALER_LOCKED');
+    return _store.addTo(shopId, _siteName(shopId), productId, qty);
+  });
+
+  @override
+  Future<Requisition> getRequisition(String requisitionId) =>
+      _later('getRequisition', () => Requisition.fromJson(_store.getRequisition(requisitionId)));
+
+  @override
+  Future<List<RequisitionSummary>> listRequisitions(
+    String companyId, {
+    Set<RequisitionStatus> statuses = const {},
+    String? shopId,
+    bool mine = false,
+    int limit = 50,
+    String? after,
+  }) => _later('listRequisitions', () {
+    _ctx(companyId);
+    final rows =
+        _storeOf(companyId)
+            ?.listRequisitions(statuses: statuses.map(requisitionStatusCode).toSet(), shopId: shopId, mine: mine) ??
+        const <Json>[];
+    return rows.map(RequisitionSummary.fromJson).toList();
+  });
+
+  @override
+  Future<List<RequisitionSummary>> listMyApprovals({String? companyId, int limit = 50}) => _later(
+    'listMyApprovals',
+    () => companyId != null && companyId != _fixtureCompanyId
+        ? <RequisitionSummary>[]
+        : _store.listMyApprovals().map(RequisitionSummary.fromJson).toList(),
+  );
+
+  @override
+  Future<SubmitResult> submitRequisition(String requisitionId, {required int expectedTotalSen}) => _later(
+    'submitRequisition $expectedTotalSen',
+    () => SubmitResult.fromJson(_store.submit(requisitionId, expectedTotalSen)),
+  );
+
+  @override
+  Future<Requisition> approveRequisition(String requisitionId, int stepNo, {String? comment}) =>
+      _later('approveRequisition $stepNo', () => Requisition.fromJson(_store.approve(requisitionId, stepNo, comment)));
+
+  @override
+  Future<Requisition> returnRequisition(String requisitionId, int stepNo, String reason) => _later(
+    'returnRequisition $reason',
+    () => Requisition.fromJson(_store.returnForChanges(requisitionId, stepNo, reason)),
+  );
+
+  @override
+  Future<Requisition> rejectRequisition(String requisitionId, int stepNo, String reason) =>
+      _later('rejectRequisition $reason', () => Requisition.fromJson(_store.reject(requisitionId, stepNo, reason)));
+
+  @override
+  Future<Requisition> cancelRequisition(String requisitionId, {String? reason}) =>
+      _later('cancelRequisition', () => Requisition.fromJson(_store.cancel(requisitionId, reason)));
+
+  @override
+  Future<AiBriefResult> requestApproverBrief(String requisitionId, {bool force = false}) =>
+      _later('requestApproverBrief${force ? ' force' : ''}', () {
+        if (!asStringList(_sub(_fixtureCompanyId)['features']).contains(CompanyFeature.aiInsights)) {
+          throw const AppError('PLAN_FEATURE_REQUIRED');
+        }
+        return AiBriefResult.fromJson(_store.brief(requisitionId));
+      });
+
+  @override
+  Future<IssueResult> issuePurchaseOrders(String requisitionId) =>
+      _later('issuePurchaseOrders', () => IssueResult.fromJson(_store.issue(requisitionId)));
+
+  @override
+  Future<PurchaseOrder> getPurchaseOrder(String poId) =>
+      _later('getPurchaseOrder', () => PurchaseOrder.fromJson(_store.getPurchaseOrder(poId)));
+
+  @override
+  Future<List<PurchaseOrderSummary>> listPurchaseOrders(
+    String companyId, {
+    Set<PoStatus> statuses = const {},
+    String? shopId,
+    String? wholesalerId,
+    int limit = 50,
+    String? after,
+  }) => _later('listPurchaseOrders', () {
+    _ctx(companyId);
+    final all = _myRoles(companyId).any(const {'admin', 'finance'}.contains);
+    final mySites = _sites(companyId).map((s) => s['id']).toSet();
+    final rows =
+        _storeOf(companyId)?.listPurchaseOrders(statuses: statuses.map(poStatusCode).toSet(), shopId: shopId) ??
+        const <Json>[];
+    return rows.where((p) => all || mySites.contains(p['shop_id'])).map(PurchaseOrderSummary.fromJson).toList();
+  });
+
+  @override
+  Future<PurchaseOrder> cancelPurchaseOrder(String poId, {String? reason}) =>
+      _later('cancelPurchaseOrder', () => PurchaseOrder.fromJson(_store.cancelPurchaseOrder(poId, reason)));
+
+  // ---------------- 审批规则、预算 ----------------
+
+  Json _rulesOf(String companyId) => companyId == _fixtureCompanyId
+      ? _rules
+      : {'rules': <Json>[], 'multi_tier': true, 'budgets': true, 'categories': _rules['categories']};
+
+  @override
+  Future<ApprovalRulesData> getApprovalRules(String companyId) => _later('getApprovalRules', () {
+    _ctx(companyId);
+    return ApprovalRulesData.fromJson(jsonDecode(jsonEncode(_rulesOf(companyId))) as Json);
+  });
+
+  @override
+  Future<ApprovalRulesData> setApprovalRules(String companyId, List<ApprovalRule> rules) =>
+      _later('setApprovalRules ${rules.length}', () {
+        _need(companyId, {'admin'});
+        final features = asStringList(_sub(companyId)['features']);
+        final members = asJsonList(_members[companyId]?['members']);
+        final out = <Json>[];
+        for (final r in rules) {
+          if (r.name.trim().isEmpty) throw const AppError('INVALID_RULES', detail: 'name');
+          if (!r.autoApprove && r.steps.isEmpty) throw const AppError('INVALID_RULES', detail: 'steps');
+          if (r.steps.length > 1 && !features.contains(CompanyFeature.multiTier)) {
+            throw const AppError('PLAN_FEATURE_REQUIRED', detail: 'multi_tier');
+          }
+          out.add({
+            ...r.toJson(),
+            'id': r.id ?? _id('rule'),
+            'min_total_sen': r.minTotalSen,
+            'max_total_sen': r.maxTotalSen,
+            'steps': [
+              if (!r.autoApprove)
+                for (final (i, s) in r.steps.indexed)
+                  {
+                    'step_no': i + 1,
+                    'approver_user_id': s.approverUserId,
+                    'approver_name': members
+                        .where((m) => m['user_id'] == s.approverUserId)
+                        .map((m) => m['full_name'] ?? m['phone'])
+                        .firstOrNull,
+                    'approver_role': s.approverUserId == null ? (s.approverRole ?? CompanyRole.approver).name : null,
+                  },
+            ],
+          });
+        }
+        out.sort((a, b) => asInt(a['priority']).compareTo(asInt(b['priority'])));
+        if (companyId == _fixtureCompanyId) {
+          _rules = {..._rules, 'rules': out};
+          _store.rules = out;
+        }
+        return ApprovalRulesData.fromJson(jsonDecode(jsonEncode({..._rulesOf(companyId), 'rules': out})) as Json);
+      });
+
+  Json _budgetsOf(String companyId) =>
+      companyId == _fixtureCompanyId ? _budgets : {'period_month': _budgets['period_month'], 'budgets': <Json>[]};
+
+  @override
+  Future<BudgetStatus> getBudgetStatus(String companyId, {DateTime? month, String? shopId}) =>
+      _later('getBudgetStatus', () {
+        _ctx(companyId);
+        if (!asStringList(_sub(companyId)['features']).contains(CompanyFeature.budgets)) {
+          throw const AppError('PLAN_FEATURE_REQUIRED', detail: 'budgets');
+        }
+        return BudgetStatus.fromJson(jsonDecode(jsonEncode(_budgetsOf(companyId))) as Json);
+      });
+
+  @override
+  Future<BudgetStatus> setCompanyBudgets(String companyId, DateTime month, List<BudgetLine> budgets) =>
+      _later('setCompanyBudgets ${budgets.length}', () {
+        _need(companyId, {'admin', 'finance'});
+        final before = asJsonList(_budgetsOf(companyId)['budgets']);
+        final cats = asJsonList(_rules['categories']);
+        final out = <Json>[];
+        for (final b in budgets) {
+          if (b.amountSen <= 0) throw const AppError('INVALID_VALUE', detail: 'amount_sen');
+          if (out.any((x) => x['shop_id'] == b.shopId && x['category_id'] == b.categoryId)) {
+            throw const AppError('INVALID_VALUE', detail: 'duplicate');
+          }
+          // 用掉多少：样本里同一个分店 + 分类的那一行照旧，新加的当作还没用
+          final old = before.where((x) => x['shop_id'] == b.shopId && x['category_id'] == b.categoryId).firstOrNull;
+          final received = asInt(old?['received_sen']), committed = asInt(old?['committed_sen']);
+          out.add({
+            'id': old?['id'] ?? _id('budg'),
+            'shop_id': b.shopId,
+            'shop_name': b.shopId == null ? null : _siteName(b.shopId!),
+            'category_id': b.categoryId,
+            'category_name': cats.where((c) => c['id'] == b.categoryId).map((c) => c['name']).firstOrNull,
+            'amount_sen': b.amountSen,
+            'received_sen': received,
+            'committed_sen': committed,
+            'remaining_sen': b.amountSen - received - committed,
+          });
+        }
+        final next = {'period_month': _budgetsOf(companyId)['period_month'], 'budgets': out};
+        if (companyId == _fixtureCompanyId) _budgets = next;
+        return BudgetStatus.fromJson(jsonDecode(jsonEncode(next)) as Json);
+      });
 }
