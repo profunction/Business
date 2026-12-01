@@ -1,27 +1,27 @@
 {
-    "id": "40fc5765-090b-46d8-896c-632a773b1d87",
+    "id": "1aaf8cdf-eb45-4f91-b2ed-eb05d7976d5a",
     "note": null,
     "shop": {
-        "id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
-        "name": "Grand Hotel 宴会厅",
-        "phone": "60123334002",
-        "address": "Jalan Skudai 8",
+        "id": "07515ba9-41ce-41e1-b286-4f317ac9144b",
+        "name": "Grand Hotel 中央厨房",
+        "phone": "60123334001",
+        "address": "Jalan Molek 1, Taman Molek",
         "zone_name": {
-            "en": "Skudai",
-            "ms": "Skudai",
-            "zh": "士古来"
+            "en": "Tebrau / Johor Jaya / Mount Austin",
+            "ms": "Tebrau / Johor Jaya / Mount Austin",
+            "zh": "地不佬 / 柔佛再也 / 奥斯汀"
         },
-        "contact_name": "Ms Tan",
+        "contact_name": "Chef Lim",
         "whatsapp_phone": null
     },
     "items": [
         {
-            "id": "a7c7f1b5-ca3b-4cd6-9ecf-438f91736ea7",
+            "id": "afa7e96d-bf2a-4001-acbd-1e08937f6a8f",
             "qty": 30,
             "name": "Tisu Napkin 1 lapis",
             "unit": "pack",
             "pack_qty": 100,
-            "product_id": "ac9f2f90-7acc-408a-8c22-3eb7bd83dd34",
+            "product_id": "60a7e385-6ca6-431b-b011-7abdda5714ad",
             "line_total_sen": 6600,
             "unit_price_sen": 220,
             "is_out_of_stock": false
@@ -32,7 +32,7 @@
             "note": null,
             "channel": "system",
             "to_status": "pending",
-            "created_at": "2026-12-01T17:05:22.324183+00:00",
+            "created_at": "2026-12-01T18:33:30.832071+00:00",
             "from_status": null
         }
     ],
@@ -47,9 +47,9 @@
         "can_mark_delivered": false,
         "can_mark_delivering": false
     },
-    "order_no": "JHB261202-00003",
-    "total_sen": 7100,
-    "created_at": "2026-12-01T17:05:22.324183+00:00",
+    "order_no": "JHB261202-00006",
+    "total_sen": 7400,
+    "created_at": "2026-12-01T18:33:30.832071+00:00",
     "wholesaler": {
         "id": "00000000-0000-4000-a000-00000000000c",
         "name": "Demo Pemborong C: Skudai Plastik",
@@ -59,19 +59,19 @@
         ],
         "whatsapp_phone": "60129990003"
     },
-    "checkout_id": "d5098ea4-bd51-41fc-9137-6cf53019e81b",
+    "checkout_id": "4bb927fa-1f0b-4ccd-818e-9d83d5456140",
     "cancelled_at": null,
     "confirmed_at": null,
     "delivered_at": null,
     "cancel_reason": null,
     "delivering_at": null,
     "purchase_order": {
-        "id": "dfe4a6be-5c5e-4cfc-a941-83778a3da623",
-        "po_no": "PO2612-00002",
+        "id": "fbeebce8-c0e2-4d37-b7ff-77121198d229",
+        "po_no": "PO2612-00005",
         "credit_days": 0,
         "company_name": "Grand Hotel Johor Bahru"
     },
-    "shipping_fee_sen": 500,
+    "shipping_fee_sen": 800,
     "goods_subtotal_sen": 6600,
     "expected_delivery_date": "2026-12-04"
 }

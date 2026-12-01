@@ -1,6 +1,6 @@
 [
     {
-        "id": "d5bc4cea-684a-45b2-8300-a8527d87c7c5",
+        "id": "188564de-9ce3-4b32-8647-0e44f2d028e4",
         "code": "jb_city",
         "name": {
             "en": "JB City Centre",
@@ -9,7 +9,7 @@
         }
     },
     {
-        "id": "02ebdd78-969d-417d-b614-6ed110f7e24c",
+        "id": "c74c4076-8bf4-4100-b280-719b97bc402b",
         "code": "tebrau",
         "name": {
             "en": "Tebrau / Johor Jaya / Mount Austin",
@@ -18,7 +18,7 @@
         }
     },
     {
-        "id": "a9ce94d6-96bb-4268-8b6e-0b11fee90661",
+        "id": "d68fed18-bc76-4b19-b97e-9423f7c87aff",
         "code": "skudai",
         "name": {
             "en": "Skudai",
@@ -27,7 +27,7 @@
         }
     },
     {
-        "id": "cbdd675f-c040-4fd5-9a01-f5f5df770b8f",
+        "id": "59646b11-c2eb-4d02-ba16-bc48b0bfb52d",
         "code": "bukit_indah",
         "name": {
             "en": "Bukit Indah / Tampoi",
@@ -36,7 +36,7 @@
         }
     },
     {
-        "id": "6d01865e-587a-43df-a0e4-f9935989d1e2",
+        "id": "06645556-8e3a-4bb8-8691-603137b5e5b6",
         "code": "permas_masai",
         "name": {
             "en": "Permas Jaya / Masai",
@@ -45,7 +45,7 @@
         }
     },
     {
-        "id": "3bb8d84e-4488-49eb-88ed-571470b37690",
+        "id": "4db82df2-38b0-4fa3-9167-b5d2e2285f0a",
         "code": "pasir_gudang",
         "name": {
             "en": "Pasir Gudang",
@@ -54,7 +54,7 @@
         }
     },
     {
-        "id": "31e7153f-57eb-4aef-8084-8c423d468f8f",
+        "id": "0e222e86-a9f1-4459-9346-142b4e6658c6",
         "code": "kulai",
         "name": {
             "en": "Kulai",
@@ -63,7 +63,7 @@
         }
     },
     {
-        "id": "cffa91dc-64cb-4c45-a2cc-e40d29982a08",
+        "id": "db36ee20-3b6e-485e-989c-6ef08f488742",
         "code": "iskandar_puteri",
         "name": {
             "en": "Iskandar Puteri",

@@ -1866,4 +1866,613 @@ class L10nZh extends L10n {
 
   @override
   String get errUsePo => '这张订单是采购单：请在采购单那里取消';
+
+  @override
+  String get navReceiving => '收货';
+
+  @override
+  String get navInvoices => '发票和对账';
+
+  @override
+  String get navSuppliers => '供应商和记账';
+
+  @override
+  String get navStatements => '月结单和付款';
+
+  @override
+  String get recvHint => '批发商确认了的采购单。货到了在这里开收货单：可以分几次收，坏的、送错的可以拒收。';
+
+  @override
+  String get recvFilterOpen => '等收货';
+
+  @override
+  String get recvFilterDone => '已收完';
+
+  @override
+  String get recvEmpty => '没有等收货的采购单';
+
+  @override
+  String get recvEmptyDone => '还没有收完的采购单';
+
+  @override
+  String get recvColReceived => '已收货';
+
+  @override
+  String recvProgress(String received, String total) {
+    return '$received / $total';
+  }
+
+  @override
+  String get recvReceive => '收货';
+
+  @override
+  String recvTitle(String no) {
+    return '收货 $no';
+  }
+
+  @override
+  String get recvNotAllowed => '这张采购单现在不能收货（批发商还没确认、已经收完，或你管不到这个分店）。';
+
+  @override
+  String get recvLinesTitle => '这次到了什么';
+
+  @override
+  String get recvAllArrived => '全部到齐';
+
+  @override
+  String get recvDoNo => '送货单号码（可不填）';
+
+  @override
+  String get recvNote => '备注（可不填）';
+
+  @override
+  String get recvConfirm => '确认收货';
+
+  @override
+  String get recvFinal => '送出后不能改；写错了请管理员作废再开。';
+
+  @override
+  String get recvNeedReason => '拒收的要选原因';
+
+  @override
+  String get recvDone => '收货单开好了';
+
+  @override
+  String recvLineInfo(int qty, String unit, int received, int remaining) {
+    return '订 $qty $unit · 已到 $received · 还差 $remaining';
+  }
+
+  @override
+  String get recvArrived => '到了';
+
+  @override
+  String get recvRejected => '拒收';
+
+  @override
+  String get recvReason => '拒收原因';
+
+  @override
+  String recvVoidTitle(String no) {
+    return '作废收货单 $no？';
+  }
+
+  @override
+  String get recvVoidHelp => '作废后数量退回去，可以重新收。批准过的发票用到的数量不能作废。';
+
+  @override
+  String get recvVoidDone => '收货单作废了';
+
+  @override
+  String get recvReceipts => '收货单';
+
+  @override
+  String get recvColGrn => '收货单号';
+
+  @override
+  String get recvColWhen => '时间';
+
+  @override
+  String get recvColBy => '谁收的';
+
+  @override
+  String get recvColItems => '收了什么';
+
+  @override
+  String get recvVoided => '已作废';
+
+  @override
+  String get recvAuto => '系统自动';
+
+  @override
+  String recvLineRejected(String name, int accepted, int rejected, String reason) {
+    return '$name：接受 $accepted，拒收 $rejected（$reason）';
+  }
+
+  @override
+  String recvLineAccepted(String name, int n) {
+    return '$name：接受 $n';
+  }
+
+  @override
+  String get recvVoid => '作废';
+
+  @override
+  String get rejectDamaged => '坏了 / 压坏';
+
+  @override
+  String get rejectWrongItem => '送错货';
+
+  @override
+  String get rejectExpired => '过期';
+
+  @override
+  String get rejectQuality => '品质不对';
+
+  @override
+  String get rejectOther => '其他';
+
+  @override
+  String get invHint => '批发商的发票。系统已经跟采购单、收货单逐行对过：对得上的可以直接批，对不上的请先看清楚。';
+
+  @override
+  String get invEmpty => '没有发票';
+
+  @override
+  String get invColNo => '发票号码';
+
+  @override
+  String get invColMatch => '对账';
+
+  @override
+  String get invColDue => '到期日';
+
+  @override
+  String invExceptionLines(int n) {
+    return '$n 行对不上';
+  }
+
+  @override
+  String invApproveTitle(String no) {
+    return '批准发票 $no？';
+  }
+
+  @override
+  String get invApproveExceptionHelp => '这张发票跟采购单或收货数量不一样。要批准请写下原因（例如：批发商已经补送）。';
+
+  @override
+  String invApproveBody(String amount, String date) {
+    return '金额 $amount，$date 到期。批准后会列进月结单。';
+  }
+
+  @override
+  String get invApprove => '批准';
+
+  @override
+  String get invApproved => '发票批准了';
+
+  @override
+  String invDisputeTitle(String no) {
+    return '对发票 $no 有疑问？';
+  }
+
+  @override
+  String get invDisputeHelp => '写下哪里不对。批发商会收到通知，要作废后重开。';
+
+  @override
+  String get invDisputed => '已经通知批发商';
+
+  @override
+  String get invDispute => '有疑问';
+
+  @override
+  String invTitle(String no) {
+    return '发票 $no';
+  }
+
+  @override
+  String invSubtitle(String supplier, String po) {
+    return '$supplier · 采购单 $po';
+  }
+
+  @override
+  String invBreakdown(String goods, String shipping, String tax) {
+    return '货 $goods + 运费 $shipping + 税 $tax';
+  }
+
+  @override
+  String get invDate => '发票日期';
+
+  @override
+  String get invApprovedBy => '批准';
+
+  @override
+  String get invExceptionNote => '批准原因';
+
+  @override
+  String get invDisputeReason => '疑问';
+
+  @override
+  String get invVoidReason => '作废原因';
+
+  @override
+  String get invMatchTitle => '三方对账：采购单 / 收货 / 发票';
+
+  @override
+  String get invColOrdered => '订的';
+
+  @override
+  String get invColReceived => '收的';
+
+  @override
+  String get invColInvoiced => '开票';
+
+  @override
+  String get invColPoPrice => '采购单价';
+
+  @override
+  String get invColPrice => '发票单价';
+
+  @override
+  String get invColResult => '结果';
+
+  @override
+  String invShippingOver(String invoiced, String allowed) {
+    return '运费开了 $invoiced，采购单只剩 $allowed 可以开（运费只算一次）。';
+  }
+
+  @override
+  String get invMatchFooter => '「开票」括号里的是别张发票已经开过的数量。超过公司设定的容许差额才算对不上。';
+
+  @override
+  String get invStDraft => '草稿';
+
+  @override
+  String get invStSubmitted => '已送出';
+
+  @override
+  String get invStMatched => '对得上';
+
+  @override
+  String get invStException => '对不上';
+
+  @override
+  String get invStApproved => '已批准';
+
+  @override
+  String get invStDisputed => '有疑问';
+
+  @override
+  String get invStPaid => '已付清';
+
+  @override
+  String get invStVoid => '已作废';
+
+  @override
+  String get matchMatched => '对得上';
+
+  @override
+  String get matchPrice => '单价偏高';
+
+  @override
+  String get matchQty => '数量多过收的';
+
+  @override
+  String get matchNotReceived => '还没收货';
+
+  @override
+  String get matchNotOrdered => '采购单没有这一行';
+
+  @override
+  String get creditHint => '每一家买过的批发商：货到付款，还是记账几天。记账要批发商同意才生效；平台不经手货款。';
+
+  @override
+  String get creditEmpty => '还没有跟批发商买过东西';
+
+  @override
+  String get creditColTerms => '付款条件';
+
+  @override
+  String get creditColLimit => '额度';
+
+  @override
+  String get creditColUsed => '已经欠';
+
+  @override
+  String get creditColPending => '申请';
+
+  @override
+  String creditPoCount(int n) {
+    return '$n 张采购单';
+  }
+
+  @override
+  String get creditNoLimit => '不限';
+
+  @override
+  String creditPending(int days, String limit) {
+    return '等回复：$days 天，额度 $limit';
+  }
+
+  @override
+  String get creditDeclined => '批发商不同意';
+
+  @override
+  String get creditRevokedState => '已取消记账';
+
+  @override
+  String get creditChange => '改条件';
+
+  @override
+  String get creditRequest => '申请记账';
+
+  @override
+  String get creditRevoke => '取消记账';
+
+  @override
+  String get creditFooter => '「已经欠」= 已批准还没付清的发票 + 发出了还没开发票的采购单。超过额度时，新的采购单发不出去。';
+
+  @override
+  String get creditRequested => '申请送给批发商了';
+
+  @override
+  String creditRevokeTitle(String name) {
+    return '取消跟 $name 的记账？';
+  }
+
+  @override
+  String get creditRevokeBody => '之后发的采购单改成货到付款；已经发的照原来的天数。';
+
+  @override
+  String get creditRevoked => '记账取消了';
+
+  @override
+  String creditRequestTitle(String name) {
+    return '向 $name 申请记账';
+  }
+
+  @override
+  String get creditRequestHelp => '批发商同意以前照现在的条件。批发商可以改天数和额度。';
+
+  @override
+  String creditDaysOption(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String get creditLimitLabel => '额度（可不填）';
+
+  @override
+  String get creditLimitHelp => '不填 = 不限';
+
+  @override
+  String get creditSend => '送出申请';
+
+  @override
+  String get stmtHint => '每个月每家批发商一张：已经批准、还没付清的发票。钱是公司自己转给批发商的，这里只是记录；批发商确认收到才算付了。';
+
+  @override
+  String get stmtEmpty => '还没有月结单（每月 1 号开上个月的）';
+
+  @override
+  String get stmtColNo => '月结单号';
+
+  @override
+  String get stmtColMonth => '月份';
+
+  @override
+  String get stmtColTotal => '总额';
+
+  @override
+  String get stmtColDue => '还欠';
+
+  @override
+  String get stmtSettled => '已付清';
+
+  @override
+  String get stmtOpen => '还没付清';
+
+  @override
+  String stmtSubtitle(String supplier, String month) {
+    return '$supplier · $month';
+  }
+
+  @override
+  String stmtTotals(String total, String paid) {
+    return '总额 $total，已付 $paid';
+  }
+
+  @override
+  String get stmtInvoices => '这张月结单的发票';
+
+  @override
+  String get payTitle => '付款记录';
+
+  @override
+  String get payEmpty => '还没有付款记录';
+
+  @override
+  String get payColDate => '付款日期';
+
+  @override
+  String get payColReference => '参考号';
+
+  @override
+  String payUnallocated(String amount) {
+    return '多付了 $amount';
+  }
+
+  @override
+  String get payFooter => '平台不经手货款。批发商按「确认收到」之后，才会从最早到期的发票开始扣。';
+
+  @override
+  String get payRecorded => '记下了，等批发商确认';
+
+  @override
+  String get payRecord => '记录付款';
+
+  @override
+  String payRecordTitle(String name) {
+    return '记录付给 $name 的款';
+  }
+
+  @override
+  String get payRecordHelp => '请先用银行转给批发商，再在这里记下来。批发商确认收到才算。';
+
+  @override
+  String get payReferenceHelp => '例如银行转账的参考号';
+
+  @override
+  String get payStRecorded => '等批发商确认';
+
+  @override
+  String get payStConfirmed => '批发商确认收到';
+
+  @override
+  String get payStDisputed => '批发商说没收到';
+
+  @override
+  String get poColReceived => '收 / 拒';
+
+  @override
+  String get poColInvoiced => '开票';
+
+  @override
+  String get poCloseShort => '剩下的不要了';
+
+  @override
+  String poCloseShortTitle(String no) {
+    return '$no：剩下的不要了？';
+  }
+
+  @override
+  String get poCloseShortHelp => '还没到的货不再等，采购单当作收完。批发商会收到通知。';
+
+  @override
+  String get poCloseShortDone => '采购单当作收完了';
+
+  @override
+  String get poClose => '关掉采购单';
+
+  @override
+  String poCloseTitle(String no) {
+    return '关掉 $no？';
+  }
+
+  @override
+  String get poCloseHelp => '已经收完的采购单不再等发票（例如批发商不开发票）。请写原因。';
+
+  @override
+  String get poCloseDone => '采购单关了';
+
+  @override
+  String get poInvoices => '发票';
+
+  @override
+  String get poShortClosed => '剩下的不要了';
+
+  @override
+  String poReceivedValue(String amount) {
+    return '已收货 $amount';
+  }
+
+  @override
+  String get poLinesFooter => '「收 / 拒」是收货单接受和拒收的数量；「开票」是批发商已经开发票的数量。';
+
+  @override
+  String get homeToReceive => '等收货';
+
+  @override
+  String get homeInvoicesToReview => '发票等批准';
+
+  @override
+  String get homeStatementsDue => '月结单还没付清';
+
+  @override
+  String inboxInvoiceSubmitted(String no) {
+    return '发票 $no 等批准';
+  }
+
+  @override
+  String inboxInvoiceBody(String supplier, String amount, String po) {
+    return '$supplier，$amount，采购单 $po';
+  }
+
+  @override
+  String inboxInvoiceException(String no) {
+    return '发票 $no 对不上';
+  }
+
+  @override
+  String inboxInvoiceDue(String no) {
+    return '发票 $no 快到期了';
+  }
+
+  @override
+  String inboxInvoiceDueBody(String supplier, String amount, String date) {
+    return '$supplier，还欠 $amount，$date 到期';
+  }
+
+  @override
+  String inboxStatement(String no) {
+    return '月结单 $no';
+  }
+
+  @override
+  String inboxStatementBody(String supplier, String amount) {
+    return '$supplier，还欠 $amount';
+  }
+
+  @override
+  String inboxCreditDecided(String supplier) {
+    return '$supplier 回复了记账申请';
+  }
+
+  @override
+  String inboxCreditApproved(int days) {
+    return '同意：$days 天';
+  }
+
+  @override
+  String get inboxCreditDeclined => '不同意，照原来的条件';
+
+  @override
+  String get inboxCreditRevoked => '取消了记账';
+
+  @override
+  String inboxPaymentConfirmed(String supplier, String amount) {
+    return '$supplier 确认收到 $amount';
+  }
+
+  @override
+  String inboxPaymentDisputed(String supplier, String amount) {
+    return '$supplier 说没收到 $amount';
+  }
+
+  @override
+  String inboxAutoReceived(String po) {
+    return '$po 已自动当成收到';
+  }
+
+  @override
+  String inboxAutoReceivedBody(String site) {
+    return '$site 超过期限没有开收货单';
+  }
+
+  @override
+  String get errOverReceipt => '收的数量超过订的了，请重新看一下';
+
+  @override
+  String get errNothingToInvoice => '没有可以开发票的数量';
+
+  @override
+  String get errDuplicateInvoiceNo => '这个发票号码用过了';
+
+  @override
+  String get errInvoiceState => '这张发票的状态变了，请重新整理';
+
+  @override
+  String get errInvalidDays => '天数只能选 7、14、30、45、60';
+
+  @override
+  String get errInvalidAmount => '金额不对';
 }

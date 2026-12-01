@@ -11,6 +11,7 @@ import '../../l10n/app_localizations.dart';
 import '../../push/push_prompt.dart';
 import '../../widgets/common.dart';
 import 'seller_device.dart';
+import 'seller_procurement_page.dart';
 
 /// 批发商首页：四个大按钮（新订单、今天要送、商品和价钱、上传价目表）。
 /// 新订单一进来（Realtime）、App 回到前台，数字就自己更新；价目表还在读的话首页自己等，读好了马上显示。
@@ -71,6 +72,8 @@ class _SellerHomePageState extends ConsumerState<SellerHomePage> {
     // 订单一有变化（新订单、WhatsApp 按了确认、买家取消）、App 回到前台就刷新首页
     ref.watch(sellerRealtimeProvider);
     final home = ref.watch(sellerHomeProvider);
+    // 公司采购的数字跟首页一起读（不等首页读完才开始）
+    ref.watch(sellerProcurementProvider);
     final reading = home.value?.latestImport;
     if (reading != null && reading.status == ImportStatus.processing) _watchImport(reading.id);
     final sessionName = ref.watch(sessionProvider.select((s) => s.wholesaler?.name));
@@ -139,6 +142,8 @@ class _SellerHomePageState extends ConsumerState<SellerHomePage> {
                   });
                 },
               ),
+              // 公司采购（有公司客户才出现）：要开发票、记账申请、月结单
+              const SellerProcurementEntry(),
             ],
           ),
         ),

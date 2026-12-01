@@ -1,11 +1,11 @@
 {
     "sites": [
         {
-            "id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+            "id": "4c503f10-1422-44d9-a925-452d360ef3a4",
             "name": "Grand Hotel 宴会厅",
             "phone": "60123334002",
             "address": "Jalan Skudai 8",
-            "zone_id": "a9ce94d6-96bb-4268-8b6e-0b11fee90661",
+            "zone_id": "d68fed18-bc76-4b19-b97e-9423f7c87aff",
             "is_active": true,
             "site_code": "BQ",
             "zone_name": {
@@ -13,8 +13,8 @@
                 "ms": "Skudai",
                 "zh": "士古来"
             },
-            "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
-            "created_at": "2026-12-01T17:05:22.092175+00:00",
+            "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+            "created_at": "2026-12-01T18:33:30.304475+00:00",
             "cost_center": "CC-200",
             "contact_name": "Ms Tan"
         }
@@ -22,13 +22,17 @@
     "counts": {
         "sites": 2,
         "members": 3,
+        "to_receive": 2,
         "open_invites": 1,
-        "unread_inbox": 3,
+        "unread_inbox": 7,
+        "statements_due": 0,
+        "payments_disputed": 0,
+        "invoices_to_review": 0,
         "my_open_requisitions": 4,
         "open_purchase_orders": 1
     },
     "company": {
-        "id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+        "id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
         "tin": "C2581234560",
         "name": "Grand Hotel Johor Bahru",
         "phone": "60120000005",
@@ -36,11 +40,11 @@
         "ssm_no": "2023010123451234567X",
         "sst_no": null,
         "status": "active",
-        "region_id": "a6a08356-6b0b-4c22-b31c-a5250f96f8c2",
-        "created_at": "2026-12-01T17:05:22.083403+00:00",
+        "region_id": "6621dfe1-ac53-4c93-bbb6-71df5e607f41",
+        "created_at": "2026-12-01T18:33:30.296603+00:00",
         "created_by": "22222222-2222-4222-8222-222222222201",
         "legal_name": "Grand Hotel JB Sdn Bhd",
-        "updated_at": "2026-12-01T17:05:22.096492+00:00",
+        "updated_at": "2026-12-01T18:33:30.307523+00:00",
         "region_name": {
             "en": "Johor Bahru",
             "ms": "Johor Bahru",
@@ -63,7 +67,7 @@
     ],
     "all_sites": false,
     "subscription": {
-        "id": "caccf952-2a8e-4167-b507-de572b576ca7",
+        "id": "9930621f-afd5-4bc1-bf85-aec532540fd9",
         "status": "trialing",
         "features": [
             "requisitions",
@@ -85,16 +89,16 @@
             "zh": "试用"
         },
         "has_access": true,
-        "started_at": "2026-12-01T17:05:22.083403+00:00",
+        "started_at": "2026-12-01T18:33:30.296603+00:00",
         "grace_until": null,
         "custom_price": false,
         "billing_cycle": "monthly",
-        "trial_ends_at": "2026-12-06T17:05:22.122178+00:00",
+        "trial_ends_at": "2026-12-06T18:33:30.324719+00:00",
         "locked_price_sen": 0,
         "pending_plan_code": "co_pro",
         "pending_price_sen": 79000,
         "current_period_end": null,
-        "current_period_start": "2026-12-01T17:05:22.083403+00:00",
+        "current_period_start": "2026-12-01T18:33:30.296603+00:00",
         "pending_billing_cycle": "monthly"
     },
     "acting_as_admin": false,

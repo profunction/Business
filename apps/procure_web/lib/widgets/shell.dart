@@ -19,6 +19,10 @@ final List<_Dest> _all = [
   (path: '/approvals', icon: Icons.fact_check_outlined, label: (l) => l.navApprovals, roles: _approverRoles),
   (path: '/requisitions', icon: Icons.assignment_outlined, label: (l) => l.navRequisitions, roles: null),
   (path: '/purchase-orders', icon: Icons.receipt_long_outlined, label: (l) => l.navPurchaseOrders, roles: null),
+  (path: '/receiving', icon: Icons.inventory_2_outlined, label: (l) => l.navReceiving, roles: null),
+  (path: '/invoices', icon: Icons.request_quote_outlined, label: (l) => l.navInvoices, roles: _billingRoles),
+  (path: '/statements', icon: Icons.account_balance_outlined, label: (l) => l.navStatements, roles: _billingRoles),
+  (path: '/suppliers', icon: Icons.handshake_outlined, label: (l) => l.navSuppliers, roles: _billingRoles),
   (path: '/browse', icon: Icons.compare_arrows, label: (l) => l.navBrowse, roles: null),
   (path: '/budgets', icon: Icons.savings_outlined, label: (l) => l.navBudgets, roles: _billingRoles),
   (path: '/rules', icon: Icons.rule_outlined, label: (l) => l.navRules, roles: {CompanyRole.admin}),
@@ -158,7 +162,8 @@ class ProcureShell extends ConsumerWidget {
                 for (final d in dests)
                   NavigationDrawerDestination(
                     icon: Icon(d.icon, key: Key('nav-${d.path.substring(1)}')),
-                    label: Text(d.label(l)),
+                    // 马来文的名字比较长：排不下就省略，不要跑版
+                    label: Flexible(child: Text(d.label(l), maxLines: 1, overflow: TextOverflow.ellipsis)),
                   ),
               ],
             )

@@ -28,6 +28,39 @@ extension ProcureText on L10n {
     PoStatus.cancelled => poCancelled,
   };
 
+  String supplierInvoiceStatus(SupplierInvoiceStatus s) => switch (s) {
+    SupplierInvoiceStatus.draft => invStDraft,
+    SupplierInvoiceStatus.submitted => invStSubmitted,
+    SupplierInvoiceStatus.matched => invStMatched,
+    SupplierInvoiceStatus.exception => invStException,
+    SupplierInvoiceStatus.approved => invStApproved,
+    SupplierInvoiceStatus.disputed => invStDisputed,
+    SupplierInvoiceStatus.paid => invStPaid,
+    SupplierInvoiceStatus.voided => invStVoid,
+  };
+
+  String matchResult(MatchResult r) => switch (r) {
+    MatchResult.matched => matchMatched,
+    MatchResult.priceVariance => matchPrice,
+    MatchResult.qtyVariance => matchQty,
+    MatchResult.notReceived => matchNotReceived,
+    MatchResult.notOrdered => matchNotOrdered,
+  };
+
+  String rejectReason(RejectReason? r) => switch (r) {
+    RejectReason.damaged => rejectDamaged,
+    RejectReason.wrongItem => rejectWrongItem,
+    RejectReason.expired => rejectExpired,
+    RejectReason.quality => rejectQuality,
+    RejectReason.other || null => rejectOther,
+  };
+
+  String supplierPaymentStatus(PaymentRecordStatus s) => switch (s) {
+    PaymentRecordStatus.recorded => payStRecorded,
+    PaymentRecordStatus.confirmed => payStConfirmed,
+    PaymentRecordStatus.disputed => payStDisputed,
+  };
+
   /// 批发商那边的订单状态
   String orderStatus(OrderStatus s) => switch (s) {
     OrderStatus.pending => orderPending,
@@ -179,6 +212,14 @@ extension ProcureColors on ProcureTheme {
     PoStatus.received => ProcureTheme.good,
     PoStatus.closed => ProcureTheme.neutral,
     PoStatus.cancelled => ProcureTheme.neutral,
+  };
+
+  static Color invoice(SupplierInvoiceStatus s) => switch (s) {
+    SupplierInvoiceStatus.draft || SupplierInvoiceStatus.submitted => ProcureTheme.neutral,
+    SupplierInvoiceStatus.matched => ProcureTheme.info,
+    SupplierInvoiceStatus.exception || SupplierInvoiceStatus.disputed => ProcureTheme.problem,
+    SupplierInvoiceStatus.approved || SupplierInvoiceStatus.paid => ProcureTheme.good,
+    SupplierInvoiceStatus.voided => ProcureTheme.neutral,
   };
 
   static Color order(OrderStatus s) => switch (s) {

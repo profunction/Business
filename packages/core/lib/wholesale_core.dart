@@ -15,6 +15,7 @@ export 'src/models/common.dart';
 export 'src/models/company.dart';
 export 'src/models/drafts.dart';
 export 'src/models/orders.dart';
+export 'src/models/receiving.dart';
 export 'src/models/requisitions.dart';
 export 'src/models/seller.dart';
 export 'src/money.dart';

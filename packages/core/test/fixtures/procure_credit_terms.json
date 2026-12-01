@@ -1,0 +1,36 @@
+[
+    {
+        "status": "requested",
+        "po_count": 3,
+        "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+        "decided_at": null,
+        "credit_days": 0,
+        "has_pending": true,
+        "company_name": "Grand Hotel Johor Bahru",
+        "exposure_sen": 23800,
+        "requested_at": "2026-12-01T18:33:30.703096+00:00",
+        "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+        "wholesaler_name": "Demo Pemborong C: Skudai Plastik",
+        "credit_limit_sen": null,
+        "requested_by_name": "Rajesh Kumar",
+        "pending_credit_days": 14,
+        "pending_credit_limit_sen": null
+    },
+    {
+        "status": "approved",
+        "po_count": 2,
+        "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+        "decided_at": "2026-12-01T18:33:30.699048+00:00",
+        "credit_days": 30,
+        "has_pending": true,
+        "company_name": "Grand Hotel Johor Bahru",
+        "exposure_sen": 73500,
+        "requested_at": "2026-12-01T18:33:30.70133+00:00",
+        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+        "wholesaler_name": "示范批发 A：新山包装行",
+        "credit_limit_sen": 2000000,
+        "requested_by_name": "Rajesh Kumar",
+        "pending_credit_days": 45,
+        "pending_credit_limit_sen": 3000000
+    }
+]

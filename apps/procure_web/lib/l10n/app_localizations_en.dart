@@ -1887,4 +1887,628 @@ class L10nEn extends L10n {
 
   @override
   String get errUsePo => 'This order belongs to a purchase order; cancel it there';
+
+  @override
+  String get navReceiving => 'Receiving';
+
+  @override
+  String get navInvoices => 'Invoices';
+
+  @override
+  String get navSuppliers => 'Suppliers & credit';
+
+  @override
+  String get navStatements => 'Statements';
+
+  @override
+  String get recvHint =>
+      'Purchase orders the supplier has confirmed. Record what arrived here: you can receive in several deliveries and reject damaged or wrong items.';
+
+  @override
+  String get recvFilterOpen => 'To receive';
+
+  @override
+  String get recvFilterDone => 'Received';
+
+  @override
+  String get recvEmpty => 'No purchase orders waiting to be received';
+
+  @override
+  String get recvEmptyDone => 'No received purchase orders yet';
+
+  @override
+  String get recvColReceived => 'Received';
+
+  @override
+  String recvProgress(String received, String total) {
+    return '$received of $total';
+  }
+
+  @override
+  String get recvReceive => 'Receive';
+
+  @override
+  String recvTitle(String no) {
+    return 'Receive $no';
+  }
+
+  @override
+  String get recvNotAllowed =>
+      'This purchase order cannot be received now (not confirmed yet, already complete, or not your site).';
+
+  @override
+  String get recvLinesTitle => 'What arrived this time';
+
+  @override
+  String get recvAllArrived => 'Everything arrived';
+
+  @override
+  String get recvDoNo => 'Delivery order no. (optional)';
+
+  @override
+  String get recvNote => 'Note (optional)';
+
+  @override
+  String get recvConfirm => 'Confirm receipt';
+
+  @override
+  String get recvFinal => 'Cannot be changed once posted; ask an admin to void it if it is wrong.';
+
+  @override
+  String get recvNeedReason => 'Choose a reason for rejected items';
+
+  @override
+  String get recvDone => 'Receipt recorded';
+
+  @override
+  String recvLineInfo(int qty, String unit, int received, int remaining) {
+    return 'Ordered $qty $unit · arrived $received · $remaining to come';
+  }
+
+  @override
+  String get recvArrived => 'Arrived';
+
+  @override
+  String get recvRejected => 'Rejected';
+
+  @override
+  String get recvReason => 'Reason';
+
+  @override
+  String recvVoidTitle(String no) {
+    return 'Void receipt $no?';
+  }
+
+  @override
+  String get recvVoidHelp =>
+      'The quantities go back so you can receive again. Quantities already on an approved invoice cannot be voided.';
+
+  @override
+  String get recvVoidDone => 'Receipt voided';
+
+  @override
+  String get recvReceipts => 'Receipts';
+
+  @override
+  String get recvColGrn => 'Receipt no.';
+
+  @override
+  String get recvColWhen => 'When';
+
+  @override
+  String get recvColBy => 'Received by';
+
+  @override
+  String get recvColItems => 'Items';
+
+  @override
+  String get recvVoided => 'Voided';
+
+  @override
+  String get recvAuto => 'Automatic';
+
+  @override
+  String recvLineRejected(String name, int accepted, int rejected, String reason) {
+    return '$name: $accepted accepted, $rejected rejected ($reason)';
+  }
+
+  @override
+  String recvLineAccepted(String name, int n) {
+    return '$name: $n accepted';
+  }
+
+  @override
+  String get recvVoid => 'Void';
+
+  @override
+  String get rejectDamaged => 'Damaged';
+
+  @override
+  String get rejectWrongItem => 'Wrong item';
+
+  @override
+  String get rejectExpired => 'Expired';
+
+  @override
+  String get rejectQuality => 'Quality problem';
+
+  @override
+  String get rejectOther => 'Other';
+
+  @override
+  String get invHint =>
+      'Supplier invoices. Each line has been checked against the purchase order and what was received: approve the ones that match, look closely at the ones that do not.';
+
+  @override
+  String get invEmpty => 'No invoices';
+
+  @override
+  String get invColNo => 'Invoice no.';
+
+  @override
+  String get invColMatch => 'Match';
+
+  @override
+  String get invColDue => 'Due date';
+
+  @override
+  String invExceptionLines(int n) {
+    return '$n line(s) differ';
+  }
+
+  @override
+  String invApproveTitle(String no) {
+    return 'Approve invoice $no?';
+  }
+
+  @override
+  String get invApproveExceptionHelp =>
+      'This invoice differs from the purchase order or the goods received. Write why you are approving it (for example: supplier delivered the rest).';
+
+  @override
+  String invApproveBody(String amount, String date) {
+    return 'Amount $amount, due $date. Once approved it goes on the monthly statement.';
+  }
+
+  @override
+  String get invApprove => 'Approve';
+
+  @override
+  String get invApproved => 'Invoice approved';
+
+  @override
+  String invDisputeTitle(String no) {
+    return 'Query invoice $no?';
+  }
+
+  @override
+  String get invDisputeHelp => 'Say what is wrong. The supplier is notified and has to void and reissue it.';
+
+  @override
+  String get invDisputed => 'Supplier notified';
+
+  @override
+  String get invDispute => 'Query';
+
+  @override
+  String invTitle(String no) {
+    return 'Invoice $no';
+  }
+
+  @override
+  String invSubtitle(String supplier, String po) {
+    return '$supplier · purchase order $po';
+  }
+
+  @override
+  String invBreakdown(String goods, String shipping, String tax) {
+    return 'Goods $goods + delivery $shipping + tax $tax';
+  }
+
+  @override
+  String get invDate => 'Invoice date';
+
+  @override
+  String get invApprovedBy => 'Approved by';
+
+  @override
+  String get invExceptionNote => 'Approval note';
+
+  @override
+  String get invDisputeReason => 'Query';
+
+  @override
+  String get invVoidReason => 'Void reason';
+
+  @override
+  String get invMatchTitle => '3-way match: order / received / invoice';
+
+  @override
+  String get invColOrdered => 'Ordered';
+
+  @override
+  String get invColReceived => 'Received';
+
+  @override
+  String get invColInvoiced => 'Invoiced';
+
+  @override
+  String get invColPoPrice => 'Order price';
+
+  @override
+  String get invColPrice => 'Invoice price';
+
+  @override
+  String get invColResult => 'Result';
+
+  @override
+  String invShippingOver(String invoiced, String allowed) {
+    return 'Delivery charged $invoiced, but only $allowed of the order\'s delivery fee is left to invoice.';
+  }
+
+  @override
+  String get invMatchFooter =>
+      'The number in brackets is what other invoices already billed. A line only differs when it is outside the company\'s tolerance.';
+
+  @override
+  String get invStDraft => 'Draft';
+
+  @override
+  String get invStSubmitted => 'Submitted';
+
+  @override
+  String get invStMatched => 'Matched';
+
+  @override
+  String get invStException => 'Does not match';
+
+  @override
+  String get invStApproved => 'Approved';
+
+  @override
+  String get invStDisputed => 'Queried';
+
+  @override
+  String get invStPaid => 'Paid';
+
+  @override
+  String get invStVoid => 'Voided';
+
+  @override
+  String get matchMatched => 'Matches';
+
+  @override
+  String get matchPrice => 'Price too high';
+
+  @override
+  String get matchQty => 'More than received';
+
+  @override
+  String get matchNotReceived => 'Not received yet';
+
+  @override
+  String get matchNotOrdered => 'Not on the order';
+
+  @override
+  String get creditHint =>
+      'Every supplier you have ordered from: cash on delivery or credit days. Credit terms apply only after the supplier agrees; the platform never handles the money.';
+
+  @override
+  String get creditEmpty => 'You have not ordered from any supplier yet';
+
+  @override
+  String get creditColTerms => 'Payment terms';
+
+  @override
+  String get creditColLimit => 'Credit limit';
+
+  @override
+  String get creditColUsed => 'Outstanding';
+
+  @override
+  String get creditColPending => 'Request';
+
+  @override
+  String creditPoCount(int n) {
+    return '$n purchase order(s)';
+  }
+
+  @override
+  String get creditNoLimit => 'No limit';
+
+  @override
+  String creditPending(int days, String limit) {
+    return 'Waiting: $days days, limit $limit';
+  }
+
+  @override
+  String get creditDeclined => 'Supplier declined';
+
+  @override
+  String get creditRevokedState => 'Credit withdrawn';
+
+  @override
+  String get creditChange => 'Change terms';
+
+  @override
+  String get creditRequest => 'Request credit';
+
+  @override
+  String get creditRevoke => 'Withdraw';
+
+  @override
+  String get creditFooter =>
+      'Outstanding = approved invoices not fully paid + purchase orders sent but not invoiced yet. New purchase orders are held when the limit would be exceeded.';
+
+  @override
+  String get creditRequested => 'Request sent to the supplier';
+
+  @override
+  String creditRevokeTitle(String name) {
+    return 'Withdraw credit terms with $name?';
+  }
+
+  @override
+  String get creditRevokeBody => 'New purchase orders become cash on delivery; ones already sent keep their terms.';
+
+  @override
+  String get creditRevoked => 'Credit terms withdrawn';
+
+  @override
+  String creditRequestTitle(String name) {
+    return 'Request credit from $name';
+  }
+
+  @override
+  String get creditRequestHelp =>
+      'Current terms stay until the supplier agrees. The supplier may change the days and the limit.';
+
+  @override
+  String creditDaysOption(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get creditLimitLabel => 'Credit limit (optional)';
+
+  @override
+  String get creditLimitHelp => 'Empty = no limit';
+
+  @override
+  String get creditSend => 'Send request';
+
+  @override
+  String get stmtHint =>
+      'One per supplier each month: approved invoices not yet fully paid. You pay the supplier directly; this is only a record, and a payment counts once the supplier confirms it.';
+
+  @override
+  String get stmtEmpty => 'No statements yet (issued on the 1st for the previous month)';
+
+  @override
+  String get stmtColNo => 'Statement no.';
+
+  @override
+  String get stmtColMonth => 'Month';
+
+  @override
+  String get stmtColTotal => 'Total';
+
+  @override
+  String get stmtColDue => 'Outstanding';
+
+  @override
+  String get stmtSettled => 'Settled';
+
+  @override
+  String get stmtOpen => 'Outstanding';
+
+  @override
+  String stmtSubtitle(String supplier, String month) {
+    return '$supplier · $month';
+  }
+
+  @override
+  String stmtTotals(String total, String paid) {
+    return 'Total $total, paid $paid';
+  }
+
+  @override
+  String get stmtInvoices => 'Invoices on this statement';
+
+  @override
+  String get payTitle => 'Payment records';
+
+  @override
+  String get payEmpty => 'No payments recorded yet';
+
+  @override
+  String get payColDate => 'Paid on';
+
+  @override
+  String get payColReference => 'Reference';
+
+  @override
+  String payUnallocated(String amount) {
+    return '$amount overpaid';
+  }
+
+  @override
+  String get payFooter =>
+      'The platform never handles the money. After the supplier confirms receipt, the amount is applied to the earliest due invoices first.';
+
+  @override
+  String get payRecorded => 'Recorded; waiting for the supplier to confirm';
+
+  @override
+  String get payRecord => 'Record payment';
+
+  @override
+  String payRecordTitle(String name) {
+    return 'Record a payment to $name';
+  }
+
+  @override
+  String get payRecordHelp =>
+      'Pay the supplier by bank transfer first, then record it here. It counts once the supplier confirms.';
+
+  @override
+  String get payReferenceHelp => 'For example the bank transfer reference';
+
+  @override
+  String get payStRecorded => 'Waiting for supplier';
+
+  @override
+  String get payStConfirmed => 'Confirmed by supplier';
+
+  @override
+  String get payStDisputed => 'Supplier has not received it';
+
+  @override
+  String get poColReceived => 'Recv / rej';
+
+  @override
+  String get poColInvoiced => 'Invoiced';
+
+  @override
+  String get poCloseShort => 'Cancel the rest';
+
+  @override
+  String poCloseShortTitle(String no) {
+    return '$no: cancel what has not arrived?';
+  }
+
+  @override
+  String get poCloseShortHelp =>
+      'Stop waiting for what has not arrived and treat the order as complete. The supplier is notified.';
+
+  @override
+  String get poCloseShortDone => 'Purchase order completed';
+
+  @override
+  String get poClose => 'Close order';
+
+  @override
+  String poCloseTitle(String no) {
+    return 'Close $no?';
+  }
+
+  @override
+  String get poCloseHelp =>
+      'Stop waiting for invoices on a completed order (for example the supplier will not invoice). Give a reason.';
+
+  @override
+  String get poCloseDone => 'Purchase order closed';
+
+  @override
+  String get poInvoices => 'Invoices';
+
+  @override
+  String get poShortClosed => 'Rest cancelled';
+
+  @override
+  String poReceivedValue(String amount) {
+    return 'Received $amount';
+  }
+
+  @override
+  String get poLinesFooter =>
+      'Recv / rej are the quantities accepted and rejected on receipts; Invoiced is what the supplier has billed.';
+
+  @override
+  String get homeToReceive => 'To receive';
+
+  @override
+  String get homeInvoicesToReview => 'Invoices to review';
+
+  @override
+  String get homeStatementsDue => 'Statements outstanding';
+
+  @override
+  String inboxInvoiceSubmitted(String no) {
+    return 'Invoice $no needs approval';
+  }
+
+  @override
+  String inboxInvoiceBody(String supplier, String amount, String po) {
+    return '$supplier, $amount, purchase order $po';
+  }
+
+  @override
+  String inboxInvoiceException(String no) {
+    return 'Invoice $no does not match';
+  }
+
+  @override
+  String inboxInvoiceDue(String no) {
+    return 'Invoice $no is due soon';
+  }
+
+  @override
+  String inboxInvoiceDueBody(String supplier, String amount, String date) {
+    return '$supplier: $amount outstanding, due $date';
+  }
+
+  @override
+  String inboxStatement(String no) {
+    return 'Statement $no';
+  }
+
+  @override
+  String inboxStatementBody(String supplier, String amount) {
+    return '$supplier: $amount outstanding';
+  }
+
+  @override
+  String inboxCreditDecided(String supplier) {
+    return '$supplier replied to your credit request';
+  }
+
+  @override
+  String inboxCreditApproved(int days) {
+    return 'Agreed: $days days';
+  }
+
+  @override
+  String get inboxCreditDeclined => 'Declined; the previous terms stay';
+
+  @override
+  String get inboxCreditRevoked => 'Credit terms withdrawn';
+
+  @override
+  String inboxPaymentConfirmed(String supplier, String amount) {
+    return '$supplier confirmed $amount';
+  }
+
+  @override
+  String inboxPaymentDisputed(String supplier, String amount) {
+    return '$supplier has not received $amount';
+  }
+
+  @override
+  String inboxAutoReceived(String po) {
+    return '$po was marked received automatically';
+  }
+
+  @override
+  String inboxAutoReceivedBody(String site) {
+    return '$site did not record a receipt in time';
+  }
+
+  @override
+  String get errOverReceipt => 'That is more than was ordered; please check the quantities';
+
+  @override
+  String get errNothingToInvoice => 'Nothing left to invoice';
+
+  @override
+  String get errDuplicateInvoiceNo => 'That invoice number is already used';
+
+  @override
+  String get errInvoiceState => 'This invoice has changed; please refresh';
+
+  @override
+  String get errInvalidDays => 'Days must be 7, 14, 30, 45 or 60';
+
+  @override
+  String get errInvalidAmount => 'The amount is not valid';
 }

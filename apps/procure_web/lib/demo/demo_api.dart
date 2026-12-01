@@ -9,7 +9,7 @@ import 'demo_data.dart';
 /// 示范模式 / 自动测试用的公司采购网页：不连服务器，资料来自本机数据库导出的真实样本（demo_data.dart，
 /// tool/export_fixtures.sh 产生）。按了按钮会跟着变（注册公司、加分店、邀请成员、换方案……），规则照数据库函数简单做一份，
 /// 只放在记忆体里，重新整理网页就回到原样。只有 main_demo.dart 和测试会用到。
-class DemoProcureApi extends ProcureApi {
+class DemoProcureApi extends ProcureApi with DemoReceivingApi {
   DemoProcureApi({
     this.role,
     this.noCompany = false,
@@ -76,7 +76,29 @@ class DemoProcureApi extends ProcureApi {
       companyName: '${asJson(ctx['company'])['name']}',
       autoIssuePo: asJson(ctx['company'])['auto_issue_po'] != false,
     );
+    // 第 3 期：收货、发票、赊账、月结单、付款
+    _receiving = DemoReceivingStore(
+      requisitions: _store,
+      invoices: asJsonList(_j('procure_invoice_details')),
+      statements: asJsonList(_j('procure_statement_details')),
+      terms: asJsonList(_j('procure_credit_terms')),
+      payments: asJsonList(_j('procure_payments')),
+      now: now,
+      userName: '${profile['full_name'] ?? ''}',
+      roles: () => _myRoles(id),
+      priceToleranceBp: asInt(asJson(ctx['company'])['match_price_tolerance_bp']),
+      qtyToleranceBp: asInt(asJson(ctx['company'])['match_qty_tolerance_bp']),
+    );
   }
+
+  late final DemoReceivingStore _receiving;
+
+  /// 现在看的是不是样本那一家公司（示范里新注册的公司没有收货 / 发票的资料）
+  @override
+  DemoReceivingStore? get receivingStore => _contexts.containsKey(_fixtureCompanyId) ? _receiving : null;
+
+  @override
+  Future<T> demoRun<T>(String name, T Function() run) => _later(name, run);
 
   late final String _fixtureCompanyId;
   late final DemoRequisitionStore _store;
@@ -108,7 +130,7 @@ class DemoProcureApi extends ProcureApi {
   bool loggedIn = true;
 
   /// 样本导出的那一刻。示范的「现在」从这里开始走（试用到期日、邀请到期日、账单日期不会跟着真正的日期变）
-  static final exportedAt = DateTime.utc(2026, 12, 1, 17, 5, 23);
+  static final exportedAt = DateTime.utc(2026, 12, 1, 18, 33, 31);
 
   late final Clock _clock = clockFrom(exportedAt);
 
@@ -151,6 +173,8 @@ class DemoProcureApi extends ProcureApi {
   Json _ctx(String companyId) => _contexts[companyId] ?? (throw const AppError('COMPANY_NOT_FOUND'));
 
   Set<String> _myRoles(String companyId) => asStringList(_ctx(companyId)['my_roles']).toSet();
+
+  bool _billingRole(String companyId) => _myRoles(companyId).any(const {'admin', 'finance'}.contains);
 
   void _need(String companyId, Set<String> roles) {
     if (!_myRoles(companyId).any(roles.contains)) throw const AppError('NOT_ALLOWED');
@@ -324,6 +348,10 @@ class DemoProcureApi extends ProcureApi {
       ...asJson(ctx['counts']),
       'my_open_requisitions': s?.myOpenRequisitions ?? 0,
       'open_purchase_orders': s?.openPurchaseOrders ?? 0,
+      'to_receive': s == null ? 0 : _receiving.toReceive,
+      'invoices_to_review': s == null || !_billingRole(companyId) ? 0 : _receiving.invoicesToReview,
+      'statements_due': s == null || !_billingRole(companyId) ? 0 : _receiving.statementsDue,
+      'payments_disputed': s == null || !_billingRole(companyId) ? 0 : _receiving.paymentsDisputed,
     };
     return CompanyContext.fromJson(jsonDecode(jsonEncode(ctx)) as Json);
   });
@@ -818,7 +846,7 @@ class DemoProcureApi extends ProcureApi {
 
   @override
   Future<PurchaseOrder> getPurchaseOrder(String poId) =>
-      _later('getPurchaseOrder', () => PurchaseOrder.fromJson(_store.getPurchaseOrder(poId)));
+      _later('getPurchaseOrder', () => PurchaseOrder.fromJson(_receiving.getPurchaseOrder(poId)));
 
   @override
   Future<List<PurchaseOrderSummary>> listPurchaseOrders(

@@ -10,7 +10,7 @@ import 'demo_seller.dart';
 
 /// 示范模式 / 自动测试用：不连服务器，数据来自本机数据库导出的真实样本（demo_data.dart）。
 /// 只有 main_demo.dart 和测试会用到，正式 App（main.dart）不会打包进去。
-class DemoApi extends WholesaleApi {
+class DemoApi extends WholesaleApi with DemoReceivingApi {
   DemoApi({
     this.freeUser = false,
     this.newUser = false,
@@ -48,6 +48,10 @@ class DemoApi extends WholesaleApi {
   /// 买家：buyer_home 的试用到 2026-12-09 00:41 UTC，样本是整整 14 天前导出的
   static final buyerExportedAt = DateTime.utc(2026, 11, 25, 0, 41, 13);
   static final sellerExportedAt = DateTime.utc(2026, 11, 25, 2, 1, 4);
+
+  /// 公司采购的样本（procure_*）是另外导出的：收货单、发票、月结单的日期都在这一刻附近，
+  /// 所以收货 / 发票的示范用自己的钟（新开的收货单、发票的日期才不会比样本里的还早）
+  static final procureExportedAt = DateTime.utc(2026, 12, 1, 18, 33, 31);
 
   late final Clock _clock = clockFrom(seller ? sellerExportedAt : buyerExportedAt);
 
@@ -712,6 +716,56 @@ class DemoApi extends WholesaleApi {
       companyName: '${co['name']}',
     );
   }();
+
+  // ---------------- 公司采购第 3 期：收货、发票、月结单、赊账（公司员工和批发商两边） ----------------
+
+  /// 跟公司采购网页的示范共用同一份规则和样本。公司员工 = 样本里的公司 admin；批发商 = 样本里的批发商 A（只看到自己那一家的）
+  late final DemoReceivingStore _receiving = () {
+    final profile = asJson(asJson(_j('procure_my_context'))['profile']);
+    final co = asJsonList(asJson(_j('procure_my_context'))['companies']).first;
+    return DemoReceivingStore(
+      requisitions: _company,
+      invoices: asJsonList(_j('procure_invoice_details')),
+      statements: asJsonList(_j('procure_statement_details')),
+      terms: asJsonList(_j('procure_credit_terms')),
+      payments: asJsonList(_j('procure_payments')),
+      now: clockFrom(procureExportedAt),
+      userName: '${profile['full_name'] ?? ''}',
+      roles: () => seller ? const <String>{} : asStringList(co['roles']).toSet(),
+      sellerWholesalerId: seller ? sellerData.wholesalerId : null,
+    );
+  }();
+
+  @override
+  DemoReceivingStore? get receivingStore => seller || companyStaff ? _receiving : null;
+
+  @override
+  Future<T> demoRun<T>(String name, T Function() run) => _later(() {
+    calls.add(name);
+    return run();
+  });
+
+  @override
+  Future<List<PurchaseOrderSummary>> listPurchaseOrders(
+    String companyId, {
+    Set<PoStatus> statuses = const {},
+    String? shopId,
+    String? wholesalerId,
+    int limit = 50,
+    String? after,
+  }) => _later(
+    () => [
+      if (companyStaff)
+        for (final p in _company.listPurchaseOrders(statuses: statuses.map(poStatusCode).toSet(), shopId: shopId))
+          PurchaseOrderSummary.fromJson(p),
+    ],
+  );
+
+  @override
+  Future<PurchaseOrder> getPurchaseOrder(String poId) => _later(() {
+    if (receivingStore == null) throw const AppError('NOT_ALLOWED');
+    return PurchaseOrder.fromJson(_receiving.getPurchaseOrder(poId));
+  });
 
   List<Json> get _companySites => companyStaff
       ? [for (final c in asJsonList(asJson(_j('procure_my_context'))['companies'])) ...asJsonList(c['sites'])]

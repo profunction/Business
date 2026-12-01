@@ -13,6 +13,11 @@ import 'package:wholesale_core/wholesale_core.dart';
 /// | payment_received | /seller/billing（有 invoice_id 就到那张账单） | /subscription |
 /// | subscription_ending | — | /subscription |
 /// | pr_submitted、pr_approved、pr_returned、pr_rejected、po_issued、po_issue_blocked | — | /company/requisitions/{requisition_id} |
+/// | po_auto_received | — | /company/receive/{purchase_order_id} |
+/// | invoice_submitted、invoice_exception、supplier_invoice_due、credit_terms_decided、supplier_payment_confirmed / disputed | — | /company |
+/// | grn_posted、po_closed_short、credit_terms_requested、supplier_payment_recorded | /seller/procurement | — |
+/// | invoice_approved、invoice_disputed | /seller/procurement/invoices/{invoice_id} | — |
+/// | statement_issued | /seller/procurement/statements/{statement_id} | /company |
 ///
 /// 批发商的通知带 data.wholesaler_id 的话，PushNavigator 先换到那一家（一个人可以是几家批发商的成员）
 String? pushRoute(Map<String, String> data, {required bool isSeller}) {
@@ -46,6 +51,31 @@ String? pushRoute(Map<String, String> data, {required bool isSeller}) {
       if (isSeller) return null;
       final req = data['requisition_id'];
       return isUuid(req) ? '/company/requisitions/$req' : '/company';
+    // 第 3 期：公司员工 → 收货 / 公司采购；批发商 → 那张发票、月结单，或「公司采购」
+    case 'po_auto_received':
+      if (isSeller) return null;
+      final po = data['purchase_order_id'];
+      return isUuid(po) ? '/company/receive/$po' : '/company';
+    case 'invoice_submitted' ||
+        'invoice_exception' ||
+        'supplier_invoice_due' ||
+        'credit_terms_decided' ||
+        'supplier_payment_confirmed' ||
+        'supplier_payment_disputed':
+      return isSeller ? null : '/company';
+    case 'grn_posted' ||
+        'po_closed_short' ||
+        'credit_terms_requested' ||
+        'supplier_payment_recorded' ||
+        'invoice_approved' ||
+        'invoice_disputed':
+      if (!isSeller) return null;
+      final invoice = data['invoice_id'];
+      return isUuid(invoice) ? '/seller/procurement/invoices/$invoice' : '/seller/procurement';
+    case 'statement_issued':
+      if (!isSeller) return '/company';
+      final statement = data['statement_id'];
+      return isUuid(statement) ? '/seller/procurement/statements/$statement' : '/seller/procurement';
     case 'subscription_ending':
       return isSeller ? null : '/subscription';
     default:

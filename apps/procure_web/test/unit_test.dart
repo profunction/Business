@@ -62,6 +62,19 @@ void main() {
       '方案账单 CI2612-0001',
     );
     // 第 2 期：申请单的通知
-    expect(zh.inboxText(page.items.first).title, startsWith('申请单 PR'));
+    expect(zh.inboxText(page.items.firstWhere((i) => i.eventType == 'pr_submitted')).title, startsWith('申请单 PR'));
+    // 第 3 期：发票、月结单、记账的通知
+    expect(zh.inboxText(page.items.firstWhere((i) => i.eventType == 'invoice_exception')).title, '发票 KP-10702 对不上');
+    expect(zh.inboxText(page.items.firstWhere((i) => i.eventType == 'statement_issued')).title, startsWith('月结单 ST'));
+    expect(zh.inboxText(page.items.firstWhere((i) => i.eventType == 'credit_terms_decided')).body, '同意：30 天');
+    for (final code in [
+      'OVER_RECEIPT',
+      'NOTHING_TO_INVOICE',
+      'DUPLICATE_INVOICE_NO',
+      'INVALID_DAYS',
+      'INVALID_AMOUNT',
+    ]) {
+      expect(zh.error(AppError(code)), isNot(zh.error(const AppError('UNKNOWN'))), reason: code);
+    }
   });
 }

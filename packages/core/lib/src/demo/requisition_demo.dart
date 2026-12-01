@@ -633,9 +633,17 @@ class DemoRequisitionStore {
       'item_count',
       'expected_delivery_date',
       'issued_at',
+      'accepted_value_sen',
+      'invoiced_total_sen',
+      'received_at',
+      'supplier_delivered_at',
+      'receipt_count',
     ])
       k: p[k],
   };
+
+  /// 采购单的资料（就是存着的那一份）：收货、发票的示范（DemoReceivingStore）直接改这里
+  List<Json> get purchaseOrderData => _pos;
 
   void _refreshStatus(Json r) {
     if (!const ['approved', 'partially_ordered', 'ordered'].contains(r['status'])) return;

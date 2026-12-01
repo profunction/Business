@@ -2334,4 +2334,435 @@ class L10nMs extends L10n {
 
   @override
   String get companyErrUsePo => 'Ini pesanan belian syarikat; tidak boleh dibatalkan atau diterima di sini';
+
+  @override
+  String get companySend => 'Hantar';
+
+  @override
+  String get companyTermsCod => 'Bayar semasa terima';
+
+  @override
+  String companyTermsCredit(int days) {
+    return 'Kredit $days hari';
+  }
+
+  @override
+  String companyReceiving(int n) {
+    return 'Terima barang ($n)';
+  }
+
+  @override
+  String get companyReceivingHint => 'Tekan apabila barang sampai untuk kira';
+
+  @override
+  String get companyReceivingNone => 'Tiada pesanan belian menunggu penerimaan';
+
+  @override
+  String get companyReceivingTitle => 'Terima barang';
+
+  @override
+  String get companyReceivingEmpty => 'Tiada untuk diterima. Pesanan muncul di sini selepas pembekal mengesahkan.';
+
+  @override
+  String get companyPoPartly => 'Diterima sebahagian';
+
+  @override
+  String get companyPoToReceive => 'Belum diterima';
+
+  @override
+  String get companyPoSupplierDelivered => 'Pembekal kata dihantar';
+
+  @override
+  String get companyPoOnTheWay => 'Dalam penghantaran';
+
+  @override
+  String get companyReceiveNotAllowed =>
+      'Pesanan ini tidak boleh diterima sekarang (belum disahkan, atau sudah lengkap).';
+
+  @override
+  String get companyScanDo => 'Ambil gambar DO (AI isi dahulu)';
+
+  @override
+  String get companyAiReading => 'AI sedang membaca…';
+
+  @override
+  String companyAiFilled(int n) {
+    return 'AI mengisi $n baris. Semak kuantiti sebelum sahkan.';
+  }
+
+  @override
+  String companyAiFilledUnmatched(int n, int m) {
+    return 'AI mengisi $n baris; $m baris pada DO tiada dalam pesanan ini. Sila semak.';
+  }
+
+  @override
+  String get companyAiNotConfigured => 'AI belum disediakan; sila masukkan kuantiti sendiri';
+
+  @override
+  String get companyAiFailed => 'AI tidak dapat membaca; sila masukkan kuantiti sendiri';
+
+  @override
+  String get companyReceiveLines => 'Apa yang sampai kali ini';
+
+  @override
+  String get companyReceiveAll => 'Semua sampai';
+
+  @override
+  String get companyReceiveDone => 'Sudah diterima';
+
+  @override
+  String companyLineInfo(int qty, String unit, int remaining) {
+    return 'Dipesan $qty $unit · baki $remaining';
+  }
+
+  @override
+  String get companyArrived => 'Sampai';
+
+  @override
+  String get companyRecvRejected => 'Ditolak';
+
+  @override
+  String get companyRejectDamaged => 'Rosak';
+
+  @override
+  String get companyRejectWrongItem => 'Barang salah';
+
+  @override
+  String get companyRejectExpired => 'Tamat tempoh';
+
+  @override
+  String get companyRejectQuality => 'Kualiti teruk';
+
+  @override
+  String get companyRejectOther => 'Lain-lain';
+
+  @override
+  String get companyRejectNeedReason => 'Pilih sebab untuk barang ditolak';
+
+  @override
+  String companyLineAccepted(int n) {
+    return '$n diterima';
+  }
+
+  @override
+  String companyLineAcceptedRejected(int n, int m) {
+    return '$n diterima, $m ditolak';
+  }
+
+  @override
+  String companyDoNo(String no) {
+    return 'No. DO: $no';
+  }
+
+  @override
+  String get companyConfirmReceipt => 'Sahkan penerimaan';
+
+  @override
+  String get companyReceivedPartly => 'Direkod. Terima baki apabila sampai';
+
+  @override
+  String get companyReceivedAll => 'Semua telah diterima';
+
+  @override
+  String get companyErrOverReceipt => 'Melebihi kuantiti dipesan';
+
+  @override
+  String get companyErrPoState => 'Pesanan ini telah berubah; tarik ke bawah untuk muat semula';
+
+  @override
+  String get companyErrNothingToInvoice => 'Tiada kuantiti untuk diinvois';
+
+  @override
+  String get companyErrDuplicateInvoiceNo => 'Nombor invois itu sudah digunakan';
+
+  @override
+  String get companyErrInvoiceState => 'Invois ini telah berubah; sila muat semula';
+
+  @override
+  String get companyErrInvoiceNo => 'Masukkan nombor invois dahulu';
+
+  @override
+  String get companySellerProcurement => 'Belian syarikat';
+
+  @override
+  String get companySellerProcurementHint => 'Invois, penyata dan kredit pelanggan syarikat';
+
+  @override
+  String companySellerToInvoice(int n) {
+    return 'Perlu invois ($n)';
+  }
+
+  @override
+  String get companySellerToInvoiceEmpty => 'Tiada untuk diinvois. Pesanan muncul selepas syarikat menerima barang.';
+
+  @override
+  String companySellerCreditCount(int n) {
+    return '$n permohonan kredit';
+  }
+
+  @override
+  String companySellerPaymentCount(int n) {
+    return '$n bayaran perlu disahkan';
+  }
+
+  @override
+  String companySellerStatementCount(int n) {
+    return '$n penyata';
+  }
+
+  @override
+  String get companySellerUninvoicedHint => 'Barang yang diterima syarikat tetapi belum diinvois';
+
+  @override
+  String get companySellerInvoiceFromGrn => 'Invois ikut kuantiti diterima';
+
+  @override
+  String get companySellerInvoicePhoto => 'Ambil gambar invois saya';
+
+  @override
+  String get companySellerCreditRequests => 'Permohonan kredit';
+
+  @override
+  String companyCreditAsk(int days, String limit) {
+    return 'Memohon kredit $days hari, had $limit';
+  }
+
+  @override
+  String get companyCreditNoLimit => 'tiada had';
+
+  @override
+  String companyCreditNow(String terms, String amount) {
+    return 'Sekarang: $terms; berhutang $amount';
+  }
+
+  @override
+  String companyCreditNowCod(String amount) {
+    return 'Sekarang: bayar semasa terima; berhutang $amount';
+  }
+
+  @override
+  String get companyCreditAgree => 'Setuju';
+
+  @override
+  String get companyCreditDecline => 'Tolak';
+
+  @override
+  String companyCreditAgreeTitle(String name) {
+    return 'Beri kredit kepada $name?';
+  }
+
+  @override
+  String companyCreditAgreeBody(int days, String limit) {
+    return 'Kredit $days hari, had $limit. Terpakai untuk pesanan baharu. Platform tidak mengendalikan wang; kutipan bayaran antara anda dan syarikat.';
+  }
+
+  @override
+  String companyCreditDeclineTitle(String name) {
+    return 'Tolak permohonan $name?';
+  }
+
+  @override
+  String get companyCreditDeclineBody => 'Terma semasa kekal.';
+
+  @override
+  String get companyCreditAgreed => 'Dipersetujui. Syarikat dimaklumkan';
+
+  @override
+  String get companyCreditDeclined => 'Ditolak';
+
+  @override
+  String get companySellerPayments => 'Bayaran untuk disahkan';
+
+  @override
+  String companyPayInfo(String date, String reference) {
+    return '$date · ruj. $reference';
+  }
+
+  @override
+  String get companyPayConfirm => 'Sudah terima';
+
+  @override
+  String get companyPayNotReceived => 'Belum terima';
+
+  @override
+  String companyPayConfirmTitle(String amount) {
+    return 'Sahkan terima $amount?';
+  }
+
+  @override
+  String companyPayConfirmBody(String name) {
+    return 'Dibayar oleh $name. Semak akaun bank dahulu. Ia ditolak daripada invois paling awal.';
+  }
+
+  @override
+  String get companyPayConfirmedDone => 'Disahkan';
+
+  @override
+  String get companyPayDisputeTitle => 'Tidak terima bayaran ini?';
+
+  @override
+  String get companyPayDisputeHint => 'Nyatakan sebab, cth. belum masuk akaun';
+
+  @override
+  String get companyPayDisputedDone => 'Syarikat dimaklumkan';
+
+  @override
+  String get companyPayRecorded => 'Perlu disahkan';
+
+  @override
+  String get companyPayConfirmed => 'Disahkan';
+
+  @override
+  String get companyPayDisputed => 'Belum terima';
+
+  @override
+  String get companySellerStatements => 'Penyata bulanan';
+
+  @override
+  String companyStatementInvoices(int n) {
+    return '$n invois';
+  }
+
+  @override
+  String get companyStatementTotal => 'Jumlah';
+
+  @override
+  String get companyStatementPaid => 'Dibayar';
+
+  @override
+  String get companyStatementDue => 'Baki';
+
+  @override
+  String get companySellerInvoices => 'Invois';
+
+  @override
+  String get companySellerInvoicesEmpty => 'Belum ada invois';
+
+  @override
+  String get companySellerPaymentRecords => 'Rekod bayaran';
+
+  @override
+  String get companySellerPaymentsEmpty => 'Belum ada rekod bayaran';
+
+  @override
+  String get companySellerNoMoney =>
+      'Platform tidak mengendalikan wang: syarikat bayar terus kepada anda dan ini hanya rekod.';
+
+  @override
+  String get companyInvTitle => 'Invois';
+
+  @override
+  String get companyInvNoNumber => '(belum ada nombor)';
+
+  @override
+  String get companyInvDraft => 'Draf';
+
+  @override
+  String get companyInvSubmitted => 'Dihantar';
+
+  @override
+  String get companyInvMatched => 'Sepadan; menunggu kelulusan';
+
+  @override
+  String get companyInvException => 'Tidak sepadan; syarikat sedang semak';
+
+  @override
+  String get companyInvApproved => 'Diluluskan';
+
+  @override
+  String get companyInvDisputed => 'Syarikat ada pertanyaan';
+
+  @override
+  String get companyInvPaid => 'Dibayar';
+
+  @override
+  String get companyInvVoid => 'Batal';
+
+  @override
+  String get companyMatchOk => 'Sepadan';
+
+  @override
+  String get companyMatchPrice => 'Harga lebih tinggi daripada pesanan';
+
+  @override
+  String get companyMatchQty => 'Lebih daripada yang diterima syarikat';
+
+  @override
+  String get companyMatchNotReceived => 'Belum diterima syarikat';
+
+  @override
+  String get companyMatchNotOrdered => 'Tiada dalam pesanan belian';
+
+  @override
+  String get companyInvDraftHint => 'Semak, tukar kepada nombor invois anda sendiri, kemudian hantar.';
+
+  @override
+  String get companyInvExceptionHint =>
+      'Berbeza daripada pesanan belian atau barang diterima. Kewangan syarikat akan semak; untuk ubah, batalkan dan keluarkan semula.';
+
+  @override
+  String companyInvDisputeHint(String reason) {
+    return 'Pertanyaan syarikat: $reason. Sila batalkan dan keluarkan semula.';
+  }
+
+  @override
+  String get companyInvChangeNo => 'Tukar no.';
+
+  @override
+  String get companyInvNoTitle => 'Nombor invois';
+
+  @override
+  String get companyInvNoHint => 'Nombor invois anda sendiri';
+
+  @override
+  String get companyInvLines => 'Butiran invois';
+
+  @override
+  String companyInvLineQty(int qty, String price) {
+    return '$qty × $price';
+  }
+
+  @override
+  String get companyInvGoods => 'Barang';
+
+  @override
+  String get companyInvShipping => 'Hantaran';
+
+  @override
+  String get companyInvTax => 'Cukai';
+
+  @override
+  String get companyInvTotal => 'Jumlah';
+
+  @override
+  String get companyInvDate => 'Tarikh invois';
+
+  @override
+  String get companyInvDue => 'Tarikh akhir';
+
+  @override
+  String companyInvDueOn(String date) {
+    return 'akhir $date';
+  }
+
+  @override
+  String get companyInvPaidAmount => 'Dibayar';
+
+  @override
+  String get companyInvSubmit => 'Hantar invois';
+
+  @override
+  String get companyInvSubmittedDone => 'Invois dihantar';
+
+  @override
+  String get companyInvVoidTitle => 'Batalkan invois ini?';
+
+  @override
+  String get companyInvVoidHint => 'Sebab, cth. kuantiti salah';
+
+  @override
+  String get companyInvVoided => 'Invois dibatalkan';
+
+  @override
+  String get companyInvTerms => 'Terma bayaran';
 }

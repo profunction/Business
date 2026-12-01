@@ -322,6 +322,10 @@ class CompanyContext {
     required this.unreadInbox,
     this.myOpenRequisitions = 0,
     this.openPurchaseOrders = 0,
+    this.toReceive = 0,
+    this.invoicesToReview = 0,
+    this.statementsDue = 0,
+    this.paymentsDisputed = 0,
   });
 
   factory CompanyContext.fromJson(Json j) {
@@ -341,6 +345,10 @@ class CompanyContext {
       unreadInbox: asInt(c['unread_inbox']),
       myOpenRequisitions: asInt(c['my_open_requisitions']),
       openPurchaseOrders: asInt(c['open_purchase_orders']),
+      toReceive: asInt(c['to_receive']),
+      invoicesToReview: asInt(c['invoices_to_review']),
+      statementsDue: asInt(c['statements_due']),
+      paymentsDisputed: asInt(c['payments_disputed']),
     );
   }
 
@@ -365,6 +373,14 @@ class CompanyContext {
 
   /// 发出了还没送到的采购单（我看得到的分店）
   final int openPurchaseOrders;
+
+  /// 可以收货的采购单（我看得到的分店）
+  final int toReceive;
+
+  /// 等 finance 看的发票、还没付清的月结单、批发商说没收到的付款（只有 admin / finance 有数字）
+  final int invoicesToReview;
+  final int statementsDue;
+  final int paymentsDisputed;
 
   bool has(CompanyRole r) => actingAsAdmin || myRoles.contains(r);
 

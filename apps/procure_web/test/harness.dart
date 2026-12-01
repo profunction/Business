@@ -63,7 +63,15 @@ Future<void> goTo(WidgetTester tester, String path) async {
     await tester.tap(menu);
     await tester.pumpAndSettle();
   }
-  await tester.tap(find.byKey(Key('nav-$path')));
+  final item = find.byKey(Key('nav-$path'));
+  // 第 3 期多了几页：手机的选单比画面长，下面的要先滚到看得到
+  final drawer = find.descendant(of: find.byType(NavigationDrawer), matching: find.byType(Scrollable));
+  if (drawer.evaluate().isNotEmpty) {
+    await tester.scrollUntilVisible(item, 120, scrollable: drawer.first);
+    await tester.ensureVisible(item);
+    await tester.pumpAndSettle();
+  }
+  await tester.tap(item);
   await tester.pumpAndSettle();
 }
 

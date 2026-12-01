@@ -8,14 +8,18 @@ import '../features/browse/browse_page.dart';
 import '../features/company/company_page.dart';
 import '../features/home/home_page.dart';
 import '../features/inbox/inbox_page.dart';
+import '../features/invoices/invoices_page.dart';
 import '../features/budgets/budgets_page.dart';
 import '../features/members/members_page.dart';
 import '../features/purchase_orders/purchase_orders_page.dart';
+import '../features/receiving/receiving_page.dart';
 import '../features/requisitions/approvals_page.dart';
 import '../features/requisitions/requisition_page.dart';
 import '../features/requisitions/requisitions_page.dart';
 import '../features/rules/rules_page.dart';
 import '../features/sites/sites_page.dart';
+import '../features/statements/statements_page.dart';
+import '../features/suppliers/suppliers_page.dart';
 import '../widgets/shell.dart';
 import 'session.dart';
 
@@ -33,10 +37,14 @@ const _shellPaths = {
   '/purchase-orders',
   '/rules',
   '/budgets',
+  '/receiving',
+  '/invoices',
+  '/suppliers',
+  '/statements',
 };
 
-/// 有详情页的（`/requisitions/<id>`、`/purchase-orders/<id>`）
-final _detailPath = RegExp(r'^/(requisitions|purchase-orders)/[0-9A-Za-z-]{1,64}$');
+/// 有详情页的（`/requisitions/<id>`、`/purchase-orders/<id>`、`/receiving/<采购单 id>`、`/invoices/<id>`、`/statements/<id>`）
+final _detailPath = RegExp(r'^/(requisitions|purchase-orders|receiving|invoices|statements)/[0-9A-Za-z-]{1,64}$');
 
 /// 读好了要回去的页面：只接受网页里面的页面，其他一律回首页
 String safeReturnTarget(String? from) {
@@ -108,6 +116,37 @@ GoRouter buildRouter(ProcureSession session, {bool demo = false}) {
               GoRoute(
                 path: ':id',
                 builder: (_, state) => PurchaseOrderPage(poId: state.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/receiving',
+            builder: (_, _) => const ReceivingPage(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (_, state) => ReceivePage(poId: state.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/invoices',
+            builder: (_, _) => const InvoicesPage(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (_, state) => InvoicePage(invoiceId: state.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(path: '/suppliers', builder: (_, _) => const SuppliersPage()),
+          GoRoute(
+            path: '/statements',
+            builder: (_, _) => const StatementsPage(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (_, state) => StatementPage(statementId: state.pathParameters['id']!),
               ),
             ],
           ),

@@ -15,11 +15,13 @@ import 'models/common.dart';
 import 'models/company.dart';
 import 'models/drafts.dart';
 import 'models/orders.dart';
+import 'models/receiving.dart';
 import 'models/requisitions.dart';
 import 'models/seller.dart';
 
 part 'admin_api.dart';
 part 'procure_api.dart';
+part 'receiving_api.dart';
 part 'requisition_api.dart';
 
 /// 服务器返回的错误。code 是数据库函数 raise 的英文代码（见 docs/02-database.md 第 4 节），
@@ -132,7 +134,7 @@ class AppError implements Exception {
 }
 
 /// 所有跟服务器打交道的地方。手机 App 和客服后台都用这个。
-class WholesaleApi with RequisitionApi {
+class WholesaleApi with RequisitionApi, ReceivingApi {
   WholesaleApi(this.client);
 
   @override

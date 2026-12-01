@@ -5,6 +5,7 @@ import '../json.dart';
 import 'common.dart';
 import 'company.dart';
 import 'orders.dart';
+import 'receiving.dart';
 
 enum RequisitionStatus {
   draft,
@@ -743,6 +744,7 @@ class PurchaseOrderSummary {
     required this.id,
     required this.poNo,
     required this.status,
+    this.companyId = '',
     required this.shopId,
     required this.shopName,
     required this.wholesalerId,
@@ -759,6 +761,11 @@ class PurchaseOrderSummary {
     required this.itemCount,
     this.expectedDeliveryDate,
     required this.issuedAt,
+    this.acceptedValueSen = 0,
+    this.invoicedTotalSen = 0,
+    this.receivedAt,
+    this.supplierDeliveredAt,
+    this.receiptCount = 0,
     this.cursor,
   });
 
@@ -766,6 +773,7 @@ class PurchaseOrderSummary {
     id: asStringOrNull(j['id']) ?? '',
     poNo: asStringOrNull(j['po_no']) ?? '',
     status: poStatusFrom(j['status']),
+    companyId: asStringOrNull(j['company_id']) ?? '',
     shopId: asStringOrNull(j['shop_id']) ?? '',
     shopName: asStringOrNull(j['shop_name']) ?? '',
     wholesalerId: asStringOrNull(j['wholesaler_id']) ?? '',
@@ -782,12 +790,18 @@ class PurchaseOrderSummary {
     itemCount: asInt(j['item_count']),
     expectedDeliveryDate: asDateOrNull(j['expected_delivery_date']),
     issuedAt: asDateTimeOrNull(j['issued_at']) ?? DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+    acceptedValueSen: asInt(j['accepted_value_sen']),
+    invoicedTotalSen: asInt(j['invoiced_total_sen']),
+    receivedAt: asDateTimeOrNull(j['received_at']),
+    supplierDeliveredAt: asDateTimeOrNull(j['supplier_delivered_at']),
+    receiptCount: asInt(j['receipt_count']),
     cursor: asStringOrNull(j['cursor']),
   );
 
   final String id;
   final String poNo;
   final PoStatus status;
+  final String companyId;
   final String shopId;
   final String shopName;
   final String wholesalerId;
@@ -808,7 +822,27 @@ class PurchaseOrderSummary {
   final int itemCount;
   final DateTime? expectedDeliveryDate;
   final DateTime issuedAt;
+
+  /// 实收的货价（接受的数量 × 采购单价，不含运费）、已送出的发票总额
+  final int acceptedValueSen;
+  final int invoicedTotalSen;
+
+  /// 收完的时间（还没收完 = null）
+  final DateTime? receivedAt;
+
+  /// 批发商按「已送达」的时间
+  final DateTime? supplierDeliveredAt;
+
+  /// 没作废的收货单有几张
+  final int receiptCount;
   final String? cursor;
+
+  /// 可以开收货单：批发商确认了、还没收完
+  bool get isReceivable =>
+      (status == PoStatus.acknowledged || status == PoStatus.partiallyReceived) &&
+      (orderStatus == OrderStatus.confirmed ||
+          orderStatus == OrderStatus.delivering ||
+          orderStatus == OrderStatus.delivered);
 }
 
 class PurchaseOrderLine {
@@ -824,6 +858,7 @@ class PurchaseOrderLine {
     required this.acceptedQty,
     required this.rejectedQty,
     required this.invoicedQty,
+    this.remainingQty = 0,
   });
 
   factory PurchaseOrderLine.fromJson(Json j) => PurchaseOrderLine(
@@ -838,6 +873,7 @@ class PurchaseOrderLine {
     acceptedQty: asInt(j['accepted_qty']),
     rejectedQty: asInt(j['rejected_qty']),
     invoicedQty: asInt(j['invoiced_qty']),
+    remainingQty: asInt(j['remaining_qty']),
   );
 
   final String id;
@@ -849,10 +885,13 @@ class PurchaseOrderLine {
   final int lineTotalSen;
   final bool isOutOfStock;
 
-  /// 接受 / 拒收 / 开票数量：第 3 期（收货单、发票）才有，现在都是 0
+  /// 接受 / 拒收（没作废的收货单）、已送出的发票数量
   final int acceptedQty;
   final int rejectedQty;
   final int invoicedQty;
+
+  /// 还没到的数量（订的 − 接受 − 拒收；缺货的行 = 0）
+  final int remainingQty;
 }
 
 /// get_purchase_order()
@@ -869,10 +908,19 @@ class PurchaseOrder {
     required this.lines,
     required this.events,
     required this.canCancel,
+    this.receipts = const [],
+    this.invoices = const [],
+    this.shortCloseReason,
+    this.canReceive = false,
+    this.canCloseShort = false,
+    this.canClose = false,
+    this.canVoidReceipt = false,
+    this.canInvoice = false,
   });
 
   factory PurchaseOrder.fromJson(Json j) {
     final site = asJsonOrNull(j['shop']);
+    final a = asJson(j['actions']);
     return PurchaseOrder(
       summary: PurchaseOrderSummary.fromJson(j),
       companyName: asStringOrNull(j['company_name']) ?? '',
@@ -884,7 +932,15 @@ class PurchaseOrder {
       closeReason: asStringOrNull(j['close_reason']),
       lines: asJsonList(j['lines']).map(PurchaseOrderLine.fromJson).toList(),
       events: asJsonList(j['events']).map(OrderEvent.fromJson).toList(),
-      canCancel: asBool(asJson(j['actions'])['can_cancel']),
+      canCancel: asBool(a['can_cancel']),
+      receipts: asJsonList(j['receipts']).map(GoodsReceipt.fromJson).toList(),
+      invoices: asJsonList(j['invoices']).map(SupplierInvoiceSummary.fromJson).toList(),
+      shortCloseReason: asStringOrNull(j['short_close_reason']),
+      canReceive: asBool(a['can_receive']),
+      canCloseShort: asBool(a['can_close_short']),
+      canClose: asBool(a['can_close']),
+      canVoidReceipt: asBool(a['can_void_receipt']),
+      canInvoice: asBool(a['can_invoice']),
     );
   }
 
@@ -901,6 +957,20 @@ class PurchaseOrder {
   final List<PurchaseOrderLine> lines;
   final List<OrderEvent> events;
   final bool canCancel;
+
+  /// 收货单（包括作废的）、发票（看得到的）
+  final List<GoodsReceipt> receipts;
+  final List<SupplierInvoiceSummary> invoices;
+
+  /// 「剩下的不要了」的原因
+  final String? shortCloseReason;
+  final bool canReceive;
+  final bool canCloseShort;
+  final bool canClose;
+  final bool canVoidReceipt;
+
+  /// 批发商：有已经收货、还没开发票的数量
+  final bool canInvoice;
 }
 
 /// issue_purchase_orders() 的回传

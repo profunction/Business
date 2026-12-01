@@ -134,6 +134,12 @@ Flutter 里用 `supabase.rpc('函数名', params: {...})` 调用。每个函数�
 `_quote_cart` / `place_order` 里的报价和建订单抽成 `_quote_items` / `_insert_orders`（行为不变）。函数、规则和错误代码见
 [`08-procurement-spec.md`](08-procurement-spec.md) 第 4.1、4.2、5、7.2 节和第 15 节（实现备注），测试 `13_requisitions.test.sql`。
 
+### 收货、发票、三方对账、赊账、月结单（第八步第 3 期，`…20261204000100_receiving_matching.sql`）
+
+收货单（可以分几次收、可以拒收、超过 N 天自动收）、批发商发票跟采购单和收货单逐行对账、每家批发商的赊账天数和额度、
+每月月结单、付款记录（平台不经手货款）。公司订单的佣金改成收货完成时按实收的货算。AI（`parse-procurement-doc`）只出草稿。
+函数、规则见 [`08-procurement-spec.md`](08-procurement-spec.md) 第 4.2–4.4、7.3 节和第 16 节（实现备注），测试 `14_receiving_matching.test.sql`。
+
 ## 4. 错误代码
 
 函数出错时返回英文代码，App 按代码显示三语提示（第三步会做）。

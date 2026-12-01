@@ -1,122 +1,251 @@
 {
     "items": [
         {
-            "id": "95f4e0f1-afce-41b7-b42f-8719676a63fd",
+            "id": "0da9b05f-cdb4-418c-adeb-2fe7bb76fdb9",
+            "payload": {
+                "pr_no": "PR2612-00010",
+                "title": "中央厨房纸巾",
+                "po_nos": [
+                    "PO2612-00005"
+                ],
+                "po_count": 1,
+                "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+                "company_name": "Grand Hotel Johor Bahru",
+                "requisition_id": "70b47979-9f6d-476e-bd5e-4fdb42ec9e09"
+            },
+            "read_at": "2026-12-01T18:33:30.851902+00:00",
+            "created_at": "2026-12-01T18:33:30.832071+00:00",
+            "event_type": "po_issued"
+        },
+        {
+            "id": "7cce0642-cf7a-4350-8299-c1ffa205681a",
+            "payload": {
+                "pr_no": "PR2612-00010",
+                "title": "中央厨房纸巾",
+                "total_sen": 7400,
+                "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+                "company_name": "Grand Hotel Johor Bahru",
+                "requisition_id": "70b47979-9f6d-476e-bd5e-4fdb42ec9e09"
+            },
+            "read_at": "2026-12-01T18:33:30.851902+00:00",
+            "created_at": "2026-12-01T18:33:30.832071+00:00",
+            "event_type": "pr_approved"
+        },
+        {
+            "id": "364264ba-9592-448d-9fd0-a28fb9488b3b",
+            "payload": {
+                "po_no": "PO2612-00003",
+                "total_sen": 35200,
+                "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+                "invoice_id": "8103b416-bc80-4f2e-a613-344aee77b5d0",
+                "invoice_no": "KP-10702",
+                "company_name": "Grand Hotel Johor Bahru",
+                "wholesaler_name": "示范批发 A：新山包装行",
+                "purchase_order_id": "aadda3ad-2c0a-4027-99cc-10fbc40c626b"
+            },
+            "read_at": "2026-12-01T18:33:30.851902+00:00",
+            "created_at": "2026-12-01T18:33:30.783577+00:00",
+            "event_type": "invoice_exception"
+        },
+        {
+            "id": "103a7435-f0f8-43fd-b3bc-2b62dffb3616",
+            "payload": {
+                "pr_no": "PR2612-00008",
+                "title": "宴会厅杯和盖补货",
+                "step_no": 1,
+                "shop_name": "Grand Hotel 宴会厅",
+                "total_sen": 47500,
+                "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+                "company_name": "Grand Hotel Johor Bahru",
+                "requester_name": "Aisyah",
+                "requisition_id": "93cd627e-0958-4f2e-a502-1f65a9ba75e7",
+                "high_flag_count": 1
+            },
+            "read_at": "2026-12-01T18:33:30.851902+00:00",
+            "created_at": "2026-12-01T18:33:30.742713+00:00",
+            "event_type": "pr_submitted"
+        },
+        {
+            "id": "68d0ab82-eccc-4125-8238-6dc14795a695",
+            "payload": {
+                "po_no": "PO2612-00002",
+                "total_sen": 7100,
+                "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+                "invoice_id": "e5135d44-cdea-43b2-a68a-fe03b4f7bbb6",
+                "invoice_no": "SP/2612/0457",
+                "company_name": "Grand Hotel Johor Bahru",
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik",
+                "purchase_order_id": "161560bb-cc01-4fec-9941-f1bb95d46ff2"
+            },
+            "read_at": "2026-12-01T18:33:30.851902+00:00",
+            "created_at": "2026-12-01T18:33:30.726703+00:00",
+            "event_type": "invoice_submitted"
+        },
+        {
+            "id": "f342cd74-170e-454d-bea9-09a95986d053",
+            "payload": {
+                "status": "approved",
+                "approved": true,
+                "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+                "credit_days": 30,
+                "company_name": "Grand Hotel Johor Bahru",
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "wholesaler_name": "示范批发 A：新山包装行",
+                "credit_limit_sen": 2000000
+            },
+            "read_at": "2026-12-01T18:33:30.851902+00:00",
+            "created_at": "2026-12-01T18:33:30.699048+00:00",
+            "event_type": "credit_terms_decided"
+        },
+        {
+            "id": "3d22c1b2-3cce-4197-ab19-ce87924ebd1d",
+            "payload": {
+                "due_sen": 26000,
+                "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+                "company_name": "Grand Hotel Johor Bahru",
+                "period_month": "2026-11-01",
+                "statement_id": "9a3f5439-5ab0-45fb-9a6c-e4690505fe4b",
+                "statement_no": "ST2612-0001",
+                "invoice_count": 1,
+                "wholesaler_name": "示范批发 A：新山包装行"
+            },
+            "read_at": "2026-12-01T18:33:30.851902+00:00",
+            "created_at": "2026-12-01T18:33:30.677646+00:00",
+            "event_type": "statement_issued"
+        },
+        {
+            "id": "a447dcba-4393-49ad-b661-89e1ed26473c",
             "payload": {
                 "pr_no": "PR2612-00006",
                 "title": "22 安士杯补货",
                 "step_no": 1,
                 "shop_name": "Grand Hotel 宴会厅",
                 "total_sen": 196000,
-                "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+                "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
                 "company_name": "Grand Hotel Johor Bahru",
                 "requester_name": "Aisyah",
-                "requisition_id": "30fd8960-cc1c-40ef-9a3d-db89058eab66",
+                "requisition_id": "e80480b0-b5bd-455c-bf9b-b049846d5ba7",
                 "high_flag_count": 1
             },
-            "read_at": "2026-12-01T17:05:22.467346+00:00",
-            "created_at": "2026-12-01T17:05:22.430648+00:00",
+            "read_at": "2026-12-01T18:33:30.851902+00:00",
+            "created_at": "2026-12-01T18:33:30.578969+00:00",
             "event_type": "pr_submitted"
         },
         {
-            "id": "b726e459-ce19-4d95-946d-c35018fec08d",
+            "id": "a56ac8eb-2d68-4cb4-b3cd-9ab71ba28ab0",
             "payload": {
                 "pr_no": "PR2612-00005",
                 "title": "圣诞晚宴用的杯和饭盒",
                 "step_no": 1,
                 "shop_name": "Grand Hotel 宴会厅",
                 "total_sen": 411000,
-                "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+                "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
                 "company_name": "Grand Hotel Johor Bahru",
                 "requester_name": "Aisyah",
-                "requisition_id": "86f6af91-edb1-4320-a65c-76b3ba31bc05",
+                "requisition_id": "a96a111d-8774-4887-9374-893192e95213",
                 "high_flag_count": 0
             },
-            "read_at": "2026-12-01T17:05:22.467346+00:00",
-            "created_at": "2026-12-01T17:05:22.401456+00:00",
+            "read_at": "2026-12-01T18:33:30.851902+00:00",
+            "created_at": "2026-12-01T18:33:30.550308+00:00",
             "event_type": "pr_submitted"
         },
         {
-            "id": "5a3ffc3f-4f11-499f-aeb1-1f9a4c5ac670",
+            "id": "6c5d7a22-3fed-4973-9daf-2b88f1c3a5a8",
             "payload": {
                 "pr_no": "PR2612-00004",
                 "title": "圣诞旺季备货",
                 "step_no": 1,
                 "shop_name": "Grand Hotel 宴会厅",
                 "total_sen": 573500,
-                "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+                "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
                 "company_name": "Grand Hotel Johor Bahru",
                 "requester_name": "Aisyah",
-                "requisition_id": "085d2a38-a3a1-4aa5-9f78-77b00d861afd",
+                "requisition_id": "fd91e02f-5bcb-4fd1-a4bf-afe5117fa672",
                 "high_flag_count": 1
             },
-            "read_at": "2026-12-01T17:05:22.467346+00:00",
-            "created_at": "2026-12-01T17:05:22.370023+00:00",
+            "read_at": "2026-12-01T18:33:30.851902+00:00",
+            "created_at": "2026-12-01T18:33:30.515652+00:00",
             "event_type": "pr_submitted"
         },
         {
-            "id": "b8ec25c0-8d5b-475a-b2c3-58c7c05f1c96",
+            "id": "1d64f467-166f-4e7d-aef0-d582fb2d3212",
             "payload": {
                 "pr_no": "PR2612-00002",
                 "title": "打包饭盒",
                 "step_no": 1,
                 "shop_name": "Grand Hotel 宴会厅",
                 "total_sen": 39000,
-                "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+                "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
                 "company_name": "Grand Hotel Johor Bahru",
                 "requester_name": "Aisyah",
-                "requisition_id": "1194170d-cabd-44ca-b457-d68a0124cca0",
+                "requisition_id": "70d33e9e-184c-4cef-aa4f-2ff66aa17868",
                 "high_flag_count": 0
             },
-            "read_at": "2026-12-01T17:05:22.467346+00:00",
-            "created_at": "2026-12-01T17:05:22.234272+00:00",
+            "read_at": "2026-12-01T18:33:30.851902+00:00",
+            "created_at": "2026-12-01T18:33:30.406025+00:00",
             "event_type": "pr_submitted"
         },
         {
-            "id": "63194e72-d720-4c33-8055-17dffce9d14c",
+            "id": "696185ff-8296-46fa-8f5d-48d5e0734f52",
             "payload": {
                 "days": 7,
-                "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+                "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
                 "plan_chosen": true,
                 "company_name": "Grand Hotel Johor Bahru",
-                "trial_ends_at": "2026-12-06T17:05:22.122178+00:00",
-                "subscription_id": "caccf952-2a8e-4167-b507-de572b576ca7"
+                "trial_ends_at": "2026-12-06T18:33:30.324719+00:00",
+                "subscription_id": "9930621f-afd5-4bc1-bf85-aec532540fd9"
             },
-            "read_at": "2026-12-01T17:05:22.129274+00:00",
-            "created_at": "2026-12-01T17:05:22.122592+00:00",
+            "read_at": "2026-12-01T18:33:30.333372+00:00",
+            "created_at": "2026-12-01T18:33:30.325055+00:00",
             "event_type": "company_trial_ending"
         },
         {
-            "id": "ae8018ed-24c4-4e82-bcc9-90adeb00b7af",
+            "id": "69f74606-7326-4fc9-b400-7387bd58f834",
             "payload": {
                 "due_date": "2026-12-07",
                 "plan_code": "co_pro",
                 "amount_sen": 79000,
-                "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
-                "invoice_id": "546cce80-4a38-4e26-9725-3261368c2b3c",
+                "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+                "invoice_id": "e894c1fd-436a-41f4-8fde-358c3ba4cc93",
                 "invoice_no": "CI2612-0001",
                 "company_name": "Grand Hotel Johor Bahru"
             },
             "read_at": null,
-            "created_at": "2026-12-01T17:05:22.122592+00:00",
+            "created_at": "2026-12-01T18:33:30.325055+00:00",
             "event_type": "company_invoice_issued"
         },
         {
-            "id": "c528bae1-de68-4170-b8e5-cda85eb93a6c",
+            "id": "34f70e13-0455-4387-ab85-13339705b0aa",
+            "payload": {
+                "po_no": "PO2610-00001",
+                "total_sen": 26000,
+                "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+                "invoice_id": "e6fb0e9f-ee65-4477-8d70-654ee6ba6370",
+                "invoice_no": "KP-10611",
+                "company_name": "Grand Hotel Johor Bahru",
+                "wholesaler_name": "示范批发 A：新山包装行",
+                "purchase_order_id": "bc576340-535c-4ff2-972d-1d29ab04e90f"
+            },
+            "read_at": "2026-12-01T18:33:30.851902+00:00",
+            "created_at": "2026-10-25T18:33:30.652921+00:00",
+            "event_type": "invoice_submitted"
+        },
+        {
+            "id": "7bb3d258-e94d-45b2-b493-74296540e733",
             "payload": {
                 "pr_no": "PR2612-00001",
                 "title": "宴会厅每周补货",
                 "step_no": 1,
                 "shop_name": "Grand Hotel 宴会厅",
                 "total_sen": 26000,
-                "company_id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+                "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
                 "company_name": "Grand Hotel Johor Bahru",
                 "requester_name": "Aisyah",
-                "requisition_id": "95affe86-6662-4fe9-acb9-3319a218963c",
+                "requisition_id": "c130a820-44ee-4c2b-bf9d-84e798cec30d",
                 "high_flag_count": 0
             },
-            "read_at": "2026-12-01T17:05:22.467346+00:00",
-            "created_at": "2026-10-22T17:05:22.183143+00:00",
+            "read_at": "2026-12-01T18:33:30.851902+00:00",
+            "created_at": "2026-10-22T18:33:30.37159+00:00",
             "event_type": "pr_submitted"
         }
     ],

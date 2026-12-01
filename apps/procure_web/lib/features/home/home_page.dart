@@ -57,6 +57,29 @@ class HomePage extends ConsumerWidget {
                         onTap: () => context.go('/purchase-orders'),
                       ),
                       _Tile(
+                        key: const Key('tile-receiving'),
+                        icon: Icons.inventory_2_outlined,
+                        label: l.homeToReceive,
+                        value: '${c.toReceive}',
+                        onTap: () => context.go('/receiving'),
+                      ),
+                      if (c.canSeeBilling) ...[
+                        _Tile(
+                          key: const Key('tile-invoices'),
+                          icon: Icons.request_quote_outlined,
+                          label: l.homeInvoicesToReview,
+                          value: '${c.invoicesToReview}',
+                          onTap: () => context.go('/invoices'),
+                        ),
+                        _Tile(
+                          key: const Key('tile-statements'),
+                          icon: Icons.account_balance_outlined,
+                          label: l.homeStatementsDue,
+                          value: '${c.statementsDue}',
+                          onTap: () => context.go('/statements'),
+                        ),
+                      ],
+                      _Tile(
                         key: const Key('tile-sites'),
                         icon: Icons.store_mall_directory_outlined,
                         label: l.navSites,

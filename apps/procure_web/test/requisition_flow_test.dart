@@ -231,6 +231,12 @@ void main() {
   testWidgets('收件箱：申请单的通知 → 打开那张单；英文、马来文也排得下', (tester) async {
     await pumpProcure(tester, locale: 'ms', size: phone);
     await goTo(tester, 'inbox');
+    // 第 3 期的样本：最新的几条是发票、月结单的通知，申请单的在下面一点
+    await tester.scrollUntilVisible(
+      find.textContaining('menunggu kelulusan anda').first,
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.textContaining('menunggu kelulusan anda'), findsWidgets);
     await tester.tap(find.textContaining('menunggu kelulusan anda').first);
     await tester.pumpAndSettle();

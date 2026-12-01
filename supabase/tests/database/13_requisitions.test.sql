@@ -303,7 +303,9 @@ select public.set_order_status(:'o1', 'delivering');
 select public.set_order_status(:'o1', 'delivered');
 select ok((tests.po_of(:'r1', 'W1')).supplier_delivered_at is not null and (tests.po_of(:'r1', 'W1')).status = 'acknowledged',
   '批发商按已送达：只记 supplier_delivered_at');
-select is((select base_amount_sen from public.commission_records where order_id = :'o1'), 17000, '这一期佣金照旧在已送达时建');
+-- 第 3 期改了：有采购单的订单在已送达时不建佣金，收货完成时才按实收的货建（14_receiving_matching.test.sql）
+select is((select count(*)::int from public.commission_records where order_id = :'o1'), 0,
+  '有采购单的订单：已送达时还不建佣金（收货完成才建）');
 -- 批发商缺货 → 采购单取消、行回到 open
 select tests.login_as(tests.uid('seller2'));
 select public.set_order_status((select order_id from public.purchase_orders where id = :'po2'), 'out_of_stock');

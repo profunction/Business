@@ -31,8 +31,9 @@ class PickedFile {
 /// 价目表、商品照片可以从哪里来
 enum PickSource { camera, gallery, file }
 
-/// 选照片 / 文件是要做什么（Android 把 App 关掉再打开时，只有价目表要拿回来）
-enum PickPurpose { priceList, productPhoto }
+/// 选照片 / 文件是要做什么（Android 把 App 关掉再打开时，只有价目表要拿回来）。
+/// document = 公司采购的送货单 / 发票照片（交给 AI 读）
+enum PickPurpose { priceList, productPhoto, document }
 
 /// 批发商端用到手机功能的地方：拍照 / 选照片 / 选文件、分享文字、打印 PDF。
 /// 集中在这里，测试换成假的（不会碰到 platform channel）

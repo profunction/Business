@@ -1318,5 +1318,524 @@
   "errNeedReason": "请写原因",
   "errInvalidRules": "规则有地方不对，请检查",
   "errLocked": "看不到这家批发商的价钱（公司方案停了？）",
-  "errUsePo": "这张订单是采购单：请在采购单那里取消"
+  "errUsePo": "这张订单是采购单：请在采购单那里取消",
+  "navReceiving": "收货",
+  "navInvoices": "发票和对账",
+  "navSuppliers": "供应商和记账",
+  "navStatements": "月结单和付款",
+  "recvHint": "批发商确认了的采购单。货到了在这里开收货单：可以分几次收，坏的、送错的可以拒收。",
+  "recvFilterOpen": "等收货",
+  "recvFilterDone": "已收完",
+  "recvEmpty": "没有等收货的采购单",
+  "recvEmptyDone": "还没有收完的采购单",
+  "recvColReceived": "已收货",
+  "recvProgress": "{received} / {total}",
+  "@recvProgress": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "recvReceive": "收货",
+  "recvTitle": "收货 {no}",
+  "@recvTitle": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "recvNotAllowed": "这张采购单现在不能收货（批发商还没确认、已经收完，或你管不到这个分店）。",
+  "recvLinesTitle": "这次到了什么",
+  "recvAllArrived": "全部到齐",
+  "recvDoNo": "送货单号码（可不填）",
+  "recvNote": "备注（可不填）",
+  "recvConfirm": "确认收货",
+  "recvFinal": "送出后不能改；写错了请管理员作废再开。",
+  "recvNeedReason": "拒收的要选原因",
+  "recvDone": "收货单开好了",
+  "recvLineInfo": "订 {qty} {unit} · 已到 {received} · 还差 {remaining}",
+  "@recvLineInfo": {
+    "placeholders": {
+      "qty": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "received": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "recvArrived": "到了",
+  "recvRejected": "拒收",
+  "recvReason": "拒收原因",
+  "recvVoidTitle": "作废收货单 {no}？",
+  "@recvVoidTitle": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "recvVoidHelp": "作废后数量退回去，可以重新收。批准过的发票用到的数量不能作废。",
+  "recvVoidDone": "收货单作废了",
+  "recvReceipts": "收货单",
+  "recvColGrn": "收货单号",
+  "recvColWhen": "时间",
+  "recvColBy": "谁收的",
+  "recvColItems": "收了什么",
+  "recvVoided": "已作废",
+  "recvAuto": "系统自动",
+  "recvLineRejected": "{name}：接受 {accepted}，拒收 {rejected}（{reason}）",
+  "@recvLineRejected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "accepted": {
+        "type": "int"
+      },
+      "rejected": {
+        "type": "int"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "recvLineAccepted": "{name}：接受 {n}",
+  "@recvLineAccepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recvVoid": "作废",
+  "rejectDamaged": "坏了 / 压坏",
+  "rejectWrongItem": "送错货",
+  "rejectExpired": "过期",
+  "rejectQuality": "品质不对",
+  "rejectOther": "其他",
+  "invHint": "批发商的发票。系统已经跟采购单、收货单逐行对过：对得上的可以直接批，对不上的请先看清楚。",
+  "invEmpty": "没有发票",
+  "invColNo": "发票号码",
+  "invColMatch": "对账",
+  "invColDue": "到期日",
+  "invExceptionLines": "{n} 行对不上",
+  "@invExceptionLines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "invApproveTitle": "批准发票 {no}？",
+  "@invApproveTitle": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "invApproveExceptionHelp": "这张发票跟采购单或收货数量不一样。要批准请写下原因（例如：批发商已经补送）。",
+  "invApproveBody": "金额 {amount}，{date} 到期。批准后会列进月结单。",
+  "@invApproveBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "invApprove": "批准",
+  "invApproved": "发票批准了",
+  "invDisputeTitle": "对发票 {no} 有疑问？",
+  "@invDisputeTitle": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "invDisputeHelp": "写下哪里不对。批发商会收到通知，要作废后重开。",
+  "invDisputed": "已经通知批发商",
+  "invDispute": "有疑问",
+  "invTitle": "发票 {no}",
+  "@invTitle": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "invSubtitle": "{supplier} · 采购单 {po}",
+  "@invSubtitle": {
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "po": {
+        "type": "String"
+      }
+    }
+  },
+  "invBreakdown": "货 {goods} + 运费 {shipping} + 税 {tax}",
+  "@invBreakdown": {
+    "placeholders": {
+      "goods": {
+        "type": "String"
+      },
+      "shipping": {
+        "type": "String"
+      },
+      "tax": {
+        "type": "String"
+      }
+    }
+  },
+  "invDate": "发票日期",
+  "invApprovedBy": "批准",
+  "invExceptionNote": "批准原因",
+  "invDisputeReason": "疑问",
+  "invVoidReason": "作废原因",
+  "invMatchTitle": "三方对账：采购单 / 收货 / 发票",
+  "invColOrdered": "订的",
+  "invColReceived": "收的",
+  "invColInvoiced": "开票",
+  "invColPoPrice": "采购单价",
+  "invColPrice": "发票单价",
+  "invColResult": "结果",
+  "invShippingOver": "运费开了 {invoiced}，采购单只剩 {allowed} 可以开（运费只算一次）。",
+  "@invShippingOver": {
+    "placeholders": {
+      "invoiced": {
+        "type": "String"
+      },
+      "allowed": {
+        "type": "String"
+      }
+    }
+  },
+  "invMatchFooter": "「开票」括号里的是别张发票已经开过的数量。超过公司设定的容许差额才算对不上。",
+  "invStDraft": "草稿",
+  "invStSubmitted": "已送出",
+  "invStMatched": "对得上",
+  "invStException": "对不上",
+  "invStApproved": "已批准",
+  "invStDisputed": "有疑问",
+  "invStPaid": "已付清",
+  "invStVoid": "已作废",
+  "matchMatched": "对得上",
+  "matchPrice": "单价偏高",
+  "matchQty": "数量多过收的",
+  "matchNotReceived": "还没收货",
+  "matchNotOrdered": "采购单没有这一行",
+  "creditHint": "每一家买过的批发商：货到付款，还是记账几天。记账要批发商同意才生效；平台不经手货款。",
+  "creditEmpty": "还没有跟批发商买过东西",
+  "creditColTerms": "付款条件",
+  "creditColLimit": "额度",
+  "creditColUsed": "已经欠",
+  "creditColPending": "申请",
+  "creditPoCount": "{n} 张采购单",
+  "@creditPoCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "creditNoLimit": "不限",
+  "creditPending": "等回复：{days} 天，额度 {limit}",
+  "@creditPending": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "creditDeclined": "批发商不同意",
+  "creditRevokedState": "已取消记账",
+  "creditChange": "改条件",
+  "creditRequest": "申请记账",
+  "creditRevoke": "取消记账",
+  "creditFooter": "「已经欠」= 已批准还没付清的发票 + 发出了还没开发票的采购单。超过额度时，新的采购单发不出去。",
+  "creditRequested": "申请送给批发商了",
+  "creditRevokeTitle": "取消跟 {name} 的记账？",
+  "@creditRevokeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "creditRevokeBody": "之后发的采购单改成货到付款；已经发的照原来的天数。",
+  "creditRevoked": "记账取消了",
+  "creditRequestTitle": "向 {name} 申请记账",
+  "@creditRequestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "creditRequestHelp": "批发商同意以前照现在的条件。批发商可以改天数和额度。",
+  "creditDaysOption": "{days} 天",
+  "@creditDaysOption": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "creditLimitLabel": "额度（可不填）",
+  "creditLimitHelp": "不填 = 不限",
+  "creditSend": "送出申请",
+  "stmtHint": "每个月每家批发商一张：已经批准、还没付清的发票。钱是公司自己转给批发商的，这里只是记录；批发商确认收到才算付了。",
+  "stmtEmpty": "还没有月结单（每月 1 号开上个月的）",
+  "stmtColNo": "月结单号",
+  "stmtColMonth": "月份",
+  "stmtColTotal": "总额",
+  "stmtColDue": "还欠",
+  "stmtSettled": "已付清",
+  "stmtOpen": "还没付清",
+  "stmtSubtitle": "{supplier} · {month}",
+  "@stmtSubtitle": {
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "stmtTotals": "总额 {total}，已付 {paid}",
+  "@stmtTotals": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      }
+    }
+  },
+  "stmtInvoices": "这张月结单的发票",
+  "payTitle": "付款记录",
+  "payEmpty": "还没有付款记录",
+  "payColDate": "付款日期",
+  "payColReference": "参考号",
+  "payUnallocated": "多付了 {amount}",
+  "@payUnallocated": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payFooter": "平台不经手货款。批发商按「确认收到」之后，才会从最早到期的发票开始扣。",
+  "payRecorded": "记下了，等批发商确认",
+  "payRecord": "记录付款",
+  "payRecordTitle": "记录付给 {name} 的款",
+  "@payRecordTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "payRecordHelp": "请先用银行转给批发商，再在这里记下来。批发商确认收到才算。",
+  "payReferenceHelp": "例如银行转账的参考号",
+  "payStRecorded": "等批发商确认",
+  "payStConfirmed": "批发商确认收到",
+  "payStDisputed": "批发商说没收到",
+  "poColReceived": "收 / 拒",
+  "poColInvoiced": "开票",
+  "poCloseShort": "剩下的不要了",
+  "poCloseShortTitle": "{no}：剩下的不要了？",
+  "@poCloseShortTitle": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "poCloseShortHelp": "还没到的货不再等，采购单当作收完。批发商会收到通知。",
+  "poCloseShortDone": "采购单当作收完了",
+  "poClose": "关掉采购单",
+  "poCloseTitle": "关掉 {no}？",
+  "@poCloseTitle": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "poCloseHelp": "已经收完的采购单不再等发票（例如批发商不开发票）。请写原因。",
+  "poCloseDone": "采购单关了",
+  "poInvoices": "发票",
+  "poShortClosed": "剩下的不要了",
+  "poReceivedValue": "已收货 {amount}",
+  "@poReceivedValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "poLinesFooter": "「收 / 拒」是收货单接受和拒收的数量；「开票」是批发商已经开发票的数量。",
+  "homeToReceive": "等收货",
+  "homeInvoicesToReview": "发票等批准",
+  "homeStatementsDue": "月结单还没付清",
+  "inboxInvoiceSubmitted": "发票 {no} 等批准",
+  "@inboxInvoiceSubmitted": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxInvoiceBody": "{supplier}，{amount}，采购单 {po}",
+  "@inboxInvoiceBody": {
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "po": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxInvoiceException": "发票 {no} 对不上",
+  "@inboxInvoiceException": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxInvoiceDue": "发票 {no} 快到期了",
+  "@inboxInvoiceDue": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxInvoiceDueBody": "{supplier}，还欠 {amount}，{date} 到期",
+  "@inboxInvoiceDueBody": {
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxStatement": "月结单 {no}",
+  "@inboxStatement": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxStatementBody": "{supplier}，还欠 {amount}",
+  "@inboxStatementBody": {
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxCreditDecided": "{supplier} 回复了记账申请",
+  "@inboxCreditDecided": {
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxCreditApproved": "同意：{days} 天",
+  "@inboxCreditApproved": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxCreditDeclined": "不同意，照原来的条件",
+  "inboxCreditRevoked": "取消了记账",
+  "inboxPaymentConfirmed": "{supplier} 确认收到 {amount}",
+  "@inboxPaymentConfirmed": {
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxPaymentDisputed": "{supplier} 说没收到 {amount}",
+  "@inboxPaymentDisputed": {
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxAutoReceived": "{po} 已自动当成收到",
+  "@inboxAutoReceived": {
+    "placeholders": {
+      "po": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxAutoReceivedBody": "{site} 超过期限没有开收货单",
+  "@inboxAutoReceivedBody": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "errOverReceipt": "收的数量超过订的了，请重新看一下",
+  "errNothingToInvoice": "没有可以开发票的数量",
+  "errDuplicateInvoiceNo": "这个发票号码用过了",
+  "errInvoiceState": "这张发票的状态变了，请重新整理",
+  "errInvalidDays": "天数只能选 7、14、30、45、60",
+  "errInvalidAmount": "金额不对"
 }

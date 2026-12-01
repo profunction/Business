@@ -134,6 +134,15 @@ extension L10nText on L10n {
       'WHOLESALER_LOCKED' => companyErrPlan,
       'INVALID_NOTE' => companyReasonRequired,
       'USE_PURCHASE_ORDER' || 'USE_GOODS_RECEIPT' => companyErrUsePo,
+      // 第 3 期：收货、发票
+      'OVER_RECEIPT' => companyErrOverReceipt,
+      'INVALID_PO_STATE' || 'PO_NOT_FOUND' => companyErrPoState,
+      'NOTHING_TO_INVOICE' => companyErrNothingToInvoice,
+      'DUPLICATE_INVOICE_NO' => companyErrDuplicateInvoiceNo,
+      'INVALID_SUPPLIER_INVOICE_STATE' ||
+      'INVOICE_NOT_FOUND' ||
+      'TERMS_NOT_FOUND' ||
+      'SUPPLIER_PAYMENT_NOT_FOUND' => companyErrInvoiceState,
       // 付款（第七步）
       'PAYMENT_NOT_CONFIGURED' => payErrNotReady,
       'NOTHING_DUE' => payErrNothingDue,

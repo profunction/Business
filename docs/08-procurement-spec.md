@@ -2,7 +2,7 @@
 
 > 这份是给实现用的「合同」：表、数据库函数、Edge Functions、画面之间的接口都以这里为准。分 5 期做（第 12 节），每一期自己能测。
 > 参考的是别人平台的**功能**（`ref/*.txt` 只当资料），名字、文字、样子都不照抄。
-> 状态：第 1 期（公司账号和方案）、第 2 期（申请单、审批、审批助手、采购单）已实现，实现时的小决定见第 14、15 节；第 3–5 期还是设计稿。
+> 状态：第 1 期（公司账号和方案）、第 2 期（申请单、审批、审批助手、采购单）、第 3 期（收货、发票、三方对账、赊账、月结单）已实现，实现时的小决定见第 14、15、16 节；第 4–5 期还是设计稿。
 
 ## 0. 要做什么（一句话）
 
@@ -695,3 +695,49 @@ Realtime：publication 加 `rfq_live_status`。
 - **示范资料**：`apps/procure_web/tool/procure_fixtures.sql` 多了规则、预算、7 张申请单、2 张采购单；审批说明是照 Edge Function 的格式手写两份存进去的样本。
   示范模式的申请单规则在 `packages/core/lib/demo.dart`（`DemoRequisitionStore`，网页和 App 的示范共用）。重新导出后示范的「现在」和账单号码跟着换了月份
   （`CI2612-0001`），所以 `apps/procure_web/test` 里这几个写死的号码 / 日期跟着改。
+
+## 16. 实现备注（第 3 期，写代码时定的）
+
+迁移 `20261204000100_receiving_matching.sql`，测试 `14_receiving_matching.test.sql`（212 项）。
+
+- **佣金**：`orders_after_change` 只多一个条件——有采购单的订单在 `delivered` 时不建佣金；`_po_refresh` 在采购单第一次到 `received` 时建一条
+  （`base = accepted_value_sen`，`on conflict (order_id) do nothing`：第 2 期已经在 `delivered` 时建过的旧订单不会再算一次）。实收是 0 就不建。
+  作废收货单让采购单离开 `received` 时，**还没进佣金账单**的那条删掉、再收完时照新的实收重建；已经进账单的留着。
+  第 13 号测试里「这一期佣金照旧在已送达时建」那一项因此改成「已送达时还不建」。
+  `auto_receive_days` 设成空的公司不会自动收货：批发商送到了、公司一直不开收货单的话佣金不会产生（客服要跟进，或公司 admin 按「剩下的不要了」）。
+- **采购单**多两栏 `short_closed_at / short_close_reason`。`close_po_short` → 当成 `received`（佣金只算已经接受的）。
+  自动收货只管「一张收货单都没有」的采购单；收了一部分、其余一直不来的要 admin 按「剩下的不要了」。
+  全部采购单 `closed`（或取消）时申请单变 `closed`。
+- **对账**：`goods_sen`、`total_sen` 是数据库从行算的（不收画面给的总额），所以整张的检查只剩「运费 ≤ 采购单运费里还没被别的发票开掉的部分」；
+  累计数量只算已送出、没作废的发票（别人的草稿不算）。`match` 多存 `shipping {allowed_sen, over_sen}` 和容差。
+  发票号码的 unique 不算作废的（作废后可以用同一个号码重开）；草稿可以先没有号码，送出时一定要有。
+  `create_invoice_from_po` 先给一个号码（`INV-<采购单号>`，批发商可以改）；没有可以开的 → 新代码 `NOTHING_TO_INVOICE`。
+  多一个读的函数 `get_supplier_invoice`。对方还没送出的草稿看不到（RLS 和函数都一样）。批准、有疑问只有 `finance`（和客服）。
+- **赊账**：一对（公司、批发商）一行。已经有生效的条件时再申请，新的放在 `pending_credit_days / pending_credit_limit_sen`，
+  批发商回之前（或不同意）旧条件照用。申请只能选 7 / 14 / 30 / 45 / 60 天。多 `list_credit_terms`（公司：每家买过的批发商一行；批发商：每家公司一行）。
+  额度用了多少 = 已批没付清的发票 + 还没关的采购单里还没批发票的金额（收完的用实收货价 + 运费）。超过的那一家不发，
+  `skipped.reason = CREDIT_LIMIT_EXCEEDED`（跟第 2 期其他「不发」的原因同一个做法，不丢错）。
+- **月结单**：列的是「那个月底以前批的、还没付清」的发票（包括以前月结单留下来的）；`total / paid / due` 跟着发票现在的数字走。
+  `run_procurement_daily` 每天都叫 `generate_supplier_statements()`（同一对同一个月只有一张，不会重复；1 号那天没跑到也补得回来）。
+  付款多 `unallocated_sen`（多付的）、`dispute_reason`；批发商说没收到之后还可以再按确认。记录付款只有 `finance`。多 `list_supplier_payments`。
+- **AI 文件**跟第 9 节不一样的地方：
+  - 没有 `reserve_procurement_doc_run`：占位和用量都在第 2 期的 `reserve_procurement_ai_run`（多两种 `p_kind`：`invoice`、`delivery_order`，`p_ref_id` = 文件 id）。
+  - 文件不让 App 直接 insert（没有 guard trigger）：用 `create_procurement_document`、`get_procurement_document`、`mark_procurement_document_failed`
+    三个函数，表只开 select。
+  - `parse-procurement-doc` 跟 `procurement-insights` 一样同步做（最多等 40 秒，超过回 202、背景做完，画面再查），不是马上回 202。
+    这一期只收照片和 PDF（发票、送货单），Excel / CSV 回 `UNSUPPORTED_FILE`；`quote` 第 4 期才加。
+  - 送货单的预填存在 `procurement_documents.ai_raw.result`（数量夹在还没收的范围里），不建收货单；发票建 `draft`（单价没读到用行总额 ÷ 数量，
+    再没有就用采购单价；数量没读到 = 1；文件上的总额对不上会标 `total_mismatch`）。
+  - 多一个每 5 分钟的定时任务 `procurement-docs-sweep`（`fail_stuck_procurement_docs`）。
+- **通知**多几种：`po_closed_short`（给批发商）、`supplier_payment_confirmed / supplier_payment_disputed`、`supplier_invoice_due`（给 finance，到期前 3 天一次）。
+- **预算**：有采购单的订单「已收货」= 那个月收货单接受的数量 × 采购单价，「已承诺」= 还没收的数量；`get_company_context.counts` 多
+  `to_receive`、`invoices_to_review`、`statements_due`、`payments_disputed`。
+- **画面**：调用在 `packages/core/lib/src/receiving_api.dart`（mixin），示范模式的规则在 `DemoReceivingStore` / `DemoReceivingApi`（三个 App 共用）。
+  `procure_web`：`/receiving`（列表、收货表格）、`/invoices`（列表、三方对账）、`/statements`（月结单、付款记录、记录付款）、`/suppliers`（供应商和记账），
+  采购单页多收货单、发票、「剩下的不要了」「关掉采购单」。网页没有拍照上传（没有加选档案的套件）：AI 读送货单 / 发票在手机 App。
+  手机 App 买家端：公司采购 →「收货（N）」→ 采购单 → 每行 ＋／－、拒收原因、拍送货单 →「确认收货」。
+  批发商端：首页「要开发票（N）」→ 用收货数量开发票 / 拍照上传、记账申请「同意」「不同意」、确认收到付款、月结单、发票。
+  客服后台这一期没有新画面（第 10 节没有列）；客服可以用同一批函数代操作（写 audit）。
+- **示范资料**：`procure_fixtures.sql` 多了收货单、三张发票（已批、对得上、对不上）、上个月的月结单、一笔等确认的付款、赊账条件，
+  多三张申请单 / 采购单。重新导出后 `procure_web` 示范的「现在」是 2026-12-01 18:33:31 UTC；手机 App 的收货 / 发票示范用同一刻
+  （`DemoApi.procureExportedAt`）。因为样本多了，`packages/core` 和 `apps/procure_web` 里几个写死的数量 / 第一张单跟着改。

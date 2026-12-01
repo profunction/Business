@@ -34,8 +34,23 @@ final companyOffersProvider = FutureProvider.autoDispose.family<List<Offer>, Sit
   (ref, q) => ref.watch(apiProvider).getOffers(q.siteId, search: q.search.trim().isEmpty ? null : q.search.trim()),
 );
 
+// ---------------- 第 3 期：收货 ----------------
+
+/// 可以收货的采购单（我看得到的分店；批发商确认了、还没收完）
+final companyReceivablePosProvider = FutureProvider.autoDispose.family<List<PurchaseOrderSummary>, String>(
+  (ref, companyId) => ref
+      .watch(apiProvider)
+      .listPurchaseOrders(companyId, statuses: {PoStatus.acknowledged, PoStatus.partiallyReceived}),
+);
+
+final companyPurchaseOrderProvider = FutureProvider.autoDispose.family<PurchaseOrder, String>(
+  (ref, id) => ref.watch(apiProvider).getPurchaseOrder(id),
+);
+
 /// 申请单变了：列表、待我审批、那一张都重读
 void refreshCompany(WidgetRef ref, {String? requisitionId}) {
+  ref.invalidate(companyReceivablePosProvider);
+  ref.invalidate(companyPurchaseOrderProvider);
   ref.invalidate(companyApprovalsProvider);
   ref.invalidate(companyMyRequisitionsProvider);
   if (requisitionId != null) {

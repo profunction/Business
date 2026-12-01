@@ -1,0 +1,57 @@
+[
+    {
+        "id": "9a3f5439-5ab0-45fb-9a6c-e4690505fe4b",
+        "lines": [
+            {
+                "po_no": "PO2610-00001",
+                "status": "approved",
+                "due_sen": 26000,
+                "due_date": "2026-10-26",
+                "paid_sen": 0,
+                "total_sen": 26000,
+                "amount_sen": 26000,
+                "invoice_id": "e6fb0e9f-ee65-4477-8d70-654ee6ba6370",
+                "invoice_no": "KP-10611",
+                "invoice_date": "2026-10-26"
+            }
+        ],
+        "status": "issued",
+        "actions": {
+            "can_record_payment": true
+        },
+        "due_sen": 26000,
+        "paid_sen": 0,
+        "payments": [
+            {
+                "id": "d736423a-5b35-4ecd-b37e-3877df7c4baf",
+                "status": "recorded",
+                "paid_on": "2026-12-02",
+                "reference": "IBG 2612-0188",
+                "amount_sen": 20000,
+                "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+                "created_at": "2026-12-01T18:33:30.683095+00:00",
+                "disputed_at": null,
+                "company_name": "Grand Hotel Johor Bahru",
+                "confirmed_at": null,
+                "statement_id": "9a3f5439-5ab0-45fb-9a6c-e4690505fe4b",
+                "statement_no": "ST2612-0001",
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "dispute_reason": null,
+                "unallocated_sen": 0,
+                "wholesaler_name": "示范批发 A：新山包装行",
+                "recorded_by_name": "Rajesh Kumar"
+            }
+        ],
+        "issued_at": "2026-12-01T18:33:30.677646+00:00",
+        "total_sen": 26000,
+        "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+        "settled_at": null,
+        "company_name": "Grand Hotel Johor Bahru",
+        "period_month": "2026-11-01",
+        "statement_no": "ST2612-0001",
+        "invoice_count": 1,
+        "next_due_date": "2026-10-26",
+        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+        "wholesaler_name": "示范批发 A：新山包装行"
+    }
+]

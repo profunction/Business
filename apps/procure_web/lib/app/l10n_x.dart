@@ -48,6 +48,13 @@ extension L10nText on L10n {
       'CANNOT_APPROVE_OWN' => errApproveOwn,
       'ALREADY_APPROVED_STEP' => errApprovedStep,
       'INVALID_NOTE' => errNeedReason,
+      'OVER_RECEIPT' => errOverReceipt,
+      'NOTHING_TO_INVOICE' => errNothingToInvoice,
+      'DUPLICATE_INVOICE_NO' => errDuplicateInvoiceNo,
+      'INVALID_SUPPLIER_INVOICE_STATE' => errInvoiceState,
+      'INVALID_DAYS' => errInvalidDays,
+      'INVALID_AMOUNT' => errInvalidAmount,
+      'GRN_NOT_FOUND' || 'INVOICE_NOT_FOUND' || 'STATEMENT_NOT_FOUND' || 'TERMS_NOT_FOUND' => errNotFound,
       'INVALID_RULES' => errInvalidRules,
       'WHOLESALER_LOCKED' => errLocked,
       'USE_PURCHASE_ORDER' || 'USE_GOODS_RECEIPT' => errUsePo,
@@ -193,6 +200,39 @@ extension L10nText on L10n {
           _ => inboxPoBlockedSkipped,
         },
       ),
+      'invoice_submitted' => (
+        title: inboxInvoiceSubmitted(s('invoice_no')),
+        body: inboxInvoiceBody(s('wholesaler_name'), money('total_sen'), s('po_no')),
+      ),
+      'invoice_exception' => (
+        title: inboxInvoiceException(s('invoice_no')),
+        body: inboxInvoiceBody(s('wholesaler_name'), money('total_sen'), s('po_no')),
+      ),
+      'supplier_invoice_due' => (
+        title: inboxInvoiceDue(s('invoice_no')),
+        body: inboxInvoiceDueBody(s('wholesaler_name'), money('due_sen'), fmtDay(asDateOrNull(p['due_date']))),
+      ),
+      'statement_issued' => (
+        title: inboxStatement(s('statement_no')),
+        body: inboxStatementBody(s('wholesaler_name'), money('due_sen')),
+      ),
+      'credit_terms_decided' => (
+        title: inboxCreditDecided(s('wholesaler_name')),
+        body: p['status'] == 'revoked'
+            ? inboxCreditRevoked
+            : p['approved'] == true
+            ? inboxCreditApproved(asInt(p['credit_days']))
+            : inboxCreditDeclined,
+      ),
+      'supplier_payment_confirmed' => (
+        title: inboxPaymentConfirmed(s('wholesaler_name'), money('amount_sen')),
+        body: fmtDay(asDateOrNull(p['paid_on'])),
+      ),
+      'supplier_payment_disputed' => (
+        title: inboxPaymentDisputed(s('wholesaler_name'), money('amount_sen')),
+        body: s('reason'),
+      ),
+      'po_auto_received' => (title: inboxAutoReceived(s('po_no')), body: inboxAutoReceivedBody(s('shop_name'))),
       _ => (title: inboxGeneric, body: s('message')),
     };
   }
@@ -212,6 +252,9 @@ String fmtDateTime(DateTime? t) {
   final m = myt(t);
   return '${fmtDate(m)} ${_two(m.hour)}:${_two(m.minute)}';
 }
+
+/// '2026-11'（月结单的月份）
+String fmtMonth(DateTime d) => '${d.year}-${_two(d.month)}';
 
 /// 日期（服务器传的是马来西亚日期，不用转时区）
 String fmtDay(DateTime? d) => fmtDate(d);

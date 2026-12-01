@@ -4058,6 +4058,762 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'这是公司的采购单，不能在这里取消或收货'**
   String get companyErrUsePo;
+
+  /// No description provided for @companySend.
+  ///
+  /// In zh, this message translates to:
+  /// **'送出'**
+  String get companySend;
+
+  /// No description provided for @companyTermsCod.
+  ///
+  /// In zh, this message translates to:
+  /// **'货到付款'**
+  String get companyTermsCod;
+
+  /// No description provided for @companyTermsCredit.
+  ///
+  /// In zh, this message translates to:
+  /// **'记账 {days} 天'**
+  String companyTermsCredit(int days);
+
+  /// No description provided for @companyReceiving.
+  ///
+  /// In zh, this message translates to:
+  /// **'收货（{n}）'**
+  String companyReceiving(int n);
+
+  /// No description provided for @companyReceivingHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'货到了，按进去点数量'**
+  String get companyReceivingHint;
+
+  /// No description provided for @companyReceivingNone.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在没有等收货的采购单'**
+  String get companyReceivingNone;
+
+  /// No description provided for @companyReceivingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'收货'**
+  String get companyReceivingTitle;
+
+  /// No description provided for @companyReceivingEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有等收货的采购单。批发商确认了订单才会出现在这里。'**
+  String get companyReceivingEmpty;
+
+  /// No description provided for @companyPoPartly.
+  ///
+  /// In zh, this message translates to:
+  /// **'收了一部分'**
+  String get companyPoPartly;
+
+  /// No description provided for @companyPoToReceive.
+  ///
+  /// In zh, this message translates to:
+  /// **'等收货'**
+  String get companyPoToReceive;
+
+  /// No description provided for @companyPoSupplierDelivered.
+  ///
+  /// In zh, this message translates to:
+  /// **'批发商说已送达'**
+  String get companyPoSupplierDelivered;
+
+  /// No description provided for @companyPoOnTheWay.
+  ///
+  /// In zh, this message translates to:
+  /// **'送货中'**
+  String get companyPoOnTheWay;
+
+  /// No description provided for @companyReceiveNotAllowed.
+  ///
+  /// In zh, this message translates to:
+  /// **'这张采购单现在不能收货（批发商还没确认，或已经收完了）。'**
+  String get companyReceiveNotAllowed;
+
+  /// No description provided for @companyScanDo.
+  ///
+  /// In zh, this message translates to:
+  /// **'拍送货单（AI 先填好）'**
+  String get companyScanDo;
+
+  /// No description provided for @companyAiReading.
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 在读…'**
+  String get companyAiReading;
+
+  /// No description provided for @companyAiFilled.
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 填好了 {n} 行。请对一下数量再按「确认收货」。'**
+  String companyAiFilled(int n);
+
+  /// No description provided for @companyAiFilledUnmatched.
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 填好了 {n} 行；送货单上有 {m} 行对不到这张采购单，请自己看。'**
+  String companyAiFilledUnmatched(int n, int m);
+
+  /// No description provided for @companyAiNotConfigured.
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 还没设定，请自己点数量'**
+  String get companyAiNotConfigured;
+
+  /// No description provided for @companyAiFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 读不到，请自己点数量'**
+  String get companyAiFailed;
+
+  /// No description provided for @companyReceiveLines.
+  ///
+  /// In zh, this message translates to:
+  /// **'这次到了几个'**
+  String get companyReceiveLines;
+
+  /// No description provided for @companyReceiveAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部到齐'**
+  String get companyReceiveAll;
+
+  /// No description provided for @companyReceiveDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'已经收完的'**
+  String get companyReceiveDone;
+
+  /// No description provided for @companyLineInfo.
+  ///
+  /// In zh, this message translates to:
+  /// **'订 {qty} {unit} · 还差 {remaining}'**
+  String companyLineInfo(int qty, String unit, int remaining);
+
+  /// No description provided for @companyArrived.
+  ///
+  /// In zh, this message translates to:
+  /// **'到了'**
+  String get companyArrived;
+
+  /// No description provided for @companyRecvRejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'其中拒收'**
+  String get companyRecvRejected;
+
+  /// No description provided for @companyRejectDamaged.
+  ///
+  /// In zh, this message translates to:
+  /// **'坏了'**
+  String get companyRejectDamaged;
+
+  /// No description provided for @companyRejectWrongItem.
+  ///
+  /// In zh, this message translates to:
+  /// **'送错货'**
+  String get companyRejectWrongItem;
+
+  /// No description provided for @companyRejectExpired.
+  ///
+  /// In zh, this message translates to:
+  /// **'过期'**
+  String get companyRejectExpired;
+
+  /// No description provided for @companyRejectQuality.
+  ///
+  /// In zh, this message translates to:
+  /// **'品质不对'**
+  String get companyRejectQuality;
+
+  /// No description provided for @companyRejectOther.
+  ///
+  /// In zh, this message translates to:
+  /// **'其他'**
+  String get companyRejectOther;
+
+  /// No description provided for @companyRejectNeedReason.
+  ///
+  /// In zh, this message translates to:
+  /// **'拒收的请选原因'**
+  String get companyRejectNeedReason;
+
+  /// No description provided for @companyLineAccepted.
+  ///
+  /// In zh, this message translates to:
+  /// **'收 {n}'**
+  String companyLineAccepted(int n);
+
+  /// No description provided for @companyLineAcceptedRejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'收 {n}，拒收 {m}'**
+  String companyLineAcceptedRejected(int n, int m);
+
+  /// No description provided for @companyDoNo.
+  ///
+  /// In zh, this message translates to:
+  /// **'送货单号码：{no}'**
+  String companyDoNo(String no);
+
+  /// No description provided for @companyConfirmReceipt.
+  ///
+  /// In zh, this message translates to:
+  /// **'确认收货'**
+  String get companyConfirmReceipt;
+
+  /// No description provided for @companyReceivedPartly.
+  ///
+  /// In zh, this message translates to:
+  /// **'收货单开好了，剩下的到了再收'**
+  String get companyReceivedPartly;
+
+  /// No description provided for @companyReceivedAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部收完了'**
+  String get companyReceivedAll;
+
+  /// No description provided for @companyErrOverReceipt.
+  ///
+  /// In zh, this message translates to:
+  /// **'收的数量超过订的了'**
+  String get companyErrOverReceipt;
+
+  /// No description provided for @companyErrPoState.
+  ///
+  /// In zh, this message translates to:
+  /// **'这张采购单的状态变了，请拉下来刷新'**
+  String get companyErrPoState;
+
+  /// No description provided for @companyErrNothingToInvoice.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有可以开发票的数量'**
+  String get companyErrNothingToInvoice;
+
+  /// No description provided for @companyErrDuplicateInvoiceNo.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个发票号码用过了'**
+  String get companyErrDuplicateInvoiceNo;
+
+  /// No description provided for @companyErrInvoiceState.
+  ///
+  /// In zh, this message translates to:
+  /// **'这张发票的状态变了，请刷新'**
+  String get companyErrInvoiceState;
+
+  /// No description provided for @companyErrInvoiceNo.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先填发票号码'**
+  String get companyErrInvoiceNo;
+
+  /// No description provided for @companySellerProcurement.
+  ///
+  /// In zh, this message translates to:
+  /// **'公司采购'**
+  String get companySellerProcurement;
+
+  /// No description provided for @companySellerProcurementHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'公司客户的发票、月结单、记账'**
+  String get companySellerProcurementHint;
+
+  /// No description provided for @companySellerToInvoice.
+  ///
+  /// In zh, this message translates to:
+  /// **'要开发票（{n}）'**
+  String companySellerToInvoice(int n);
+
+  /// No description provided for @companySellerToInvoiceEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有要开发票的。公司收货以后会出现在这里。'**
+  String get companySellerToInvoiceEmpty;
+
+  /// No description provided for @companySellerCreditCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 个记账申请'**
+  String companySellerCreditCount(int n);
+
+  /// No description provided for @companySellerPaymentCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 笔付款等确认'**
+  String companySellerPaymentCount(int n);
+
+  /// No description provided for @companySellerStatementCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 张月结单'**
+  String companySellerStatementCount(int n);
+
+  /// No description provided for @companySellerUninvoicedHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'公司已经收货、还没开发票的货'**
+  String get companySellerUninvoicedHint;
+
+  /// No description provided for @companySellerInvoiceFromGrn.
+  ///
+  /// In zh, this message translates to:
+  /// **'用收货数量开发票'**
+  String get companySellerInvoiceFromGrn;
+
+  /// No description provided for @companySellerInvoicePhoto.
+  ///
+  /// In zh, this message translates to:
+  /// **'拍我的发票上传'**
+  String get companySellerInvoicePhoto;
+
+  /// No description provided for @companySellerCreditRequests.
+  ///
+  /// In zh, this message translates to:
+  /// **'记账申请'**
+  String get companySellerCreditRequests;
+
+  /// No description provided for @companyCreditAsk.
+  ///
+  /// In zh, this message translates to:
+  /// **'想要记账 {days} 天，额度 {limit}'**
+  String companyCreditAsk(int days, String limit);
+
+  /// No description provided for @companyCreditNoLimit.
+  ///
+  /// In zh, this message translates to:
+  /// **'不限'**
+  String get companyCreditNoLimit;
+
+  /// No description provided for @companyCreditNow.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在：{terms}；已经欠 {amount}'**
+  String companyCreditNow(String terms, String amount);
+
+  /// No description provided for @companyCreditNowCod.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在：货到付款；已经欠 {amount}'**
+  String companyCreditNowCod(String amount);
+
+  /// No description provided for @companyCreditAgree.
+  ///
+  /// In zh, this message translates to:
+  /// **'同意'**
+  String get companyCreditAgree;
+
+  /// No description provided for @companyCreditDecline.
+  ///
+  /// In zh, this message translates to:
+  /// **'不同意'**
+  String get companyCreditDecline;
+
+  /// No description provided for @companyCreditAgreeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'同意让 {name} 记账？'**
+  String companyCreditAgreeTitle(String name);
+
+  /// No description provided for @companyCreditAgreeBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'记账 {days} 天，额度 {limit}。之后的采购单生效。平台不经手货款，收款是你和公司之间的事。'**
+  String companyCreditAgreeBody(int days, String limit);
+
+  /// No description provided for @companyCreditDeclineTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'不同意 {name} 的申请？'**
+  String companyCreditDeclineTitle(String name);
+
+  /// No description provided for @companyCreditDeclineBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'照原来的条件。'**
+  String get companyCreditDeclineBody;
+
+  /// No description provided for @companyCreditAgreed.
+  ///
+  /// In zh, this message translates to:
+  /// **'同意了，公司会收到通知'**
+  String get companyCreditAgreed;
+
+  /// No description provided for @companyCreditDeclined.
+  ///
+  /// In zh, this message translates to:
+  /// **'已经回复不同意'**
+  String get companyCreditDeclined;
+
+  /// No description provided for @companySellerPayments.
+  ///
+  /// In zh, this message translates to:
+  /// **'公司说付了，请确认'**
+  String get companySellerPayments;
+
+  /// No description provided for @companyPayInfo.
+  ///
+  /// In zh, this message translates to:
+  /// **'{date} · 参考号 {reference}'**
+  String companyPayInfo(String date, String reference);
+
+  /// No description provided for @companyPayConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'确认收到'**
+  String get companyPayConfirm;
+
+  /// No description provided for @companyPayNotReceived.
+  ///
+  /// In zh, this message translates to:
+  /// **'没收到'**
+  String get companyPayNotReceived;
+
+  /// No description provided for @companyPayConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'确认收到 {amount}？'**
+  String companyPayConfirmTitle(String amount);
+
+  /// No description provided for @companyPayConfirmBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'{name} 付的款。请先看银行户口。确认后会从最早到期的发票扣。'**
+  String companyPayConfirmBody(String name);
+
+  /// No description provided for @companyPayConfirmedDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'确认了'**
+  String get companyPayConfirmedDone;
+
+  /// No description provided for @companyPayDisputeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'没收到这笔钱？'**
+  String get companyPayDisputeTitle;
+
+  /// No description provided for @companyPayDisputeHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'写一下，例如：户口还没看到'**
+  String get companyPayDisputeHint;
+
+  /// No description provided for @companyPayDisputedDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'已经告诉公司'**
+  String get companyPayDisputedDone;
+
+  /// No description provided for @companyPayRecorded.
+  ///
+  /// In zh, this message translates to:
+  /// **'等确认'**
+  String get companyPayRecorded;
+
+  /// No description provided for @companyPayConfirmed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已确认收到'**
+  String get companyPayConfirmed;
+
+  /// No description provided for @companyPayDisputed.
+  ///
+  /// In zh, this message translates to:
+  /// **'没收到'**
+  String get companyPayDisputed;
+
+  /// No description provided for @companySellerStatements.
+  ///
+  /// In zh, this message translates to:
+  /// **'月结单'**
+  String get companySellerStatements;
+
+  /// No description provided for @companyStatementInvoices.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 张发票'**
+  String companyStatementInvoices(int n);
+
+  /// No description provided for @companyStatementTotal.
+  ///
+  /// In zh, this message translates to:
+  /// **'总额'**
+  String get companyStatementTotal;
+
+  /// No description provided for @companyStatementPaid.
+  ///
+  /// In zh, this message translates to:
+  /// **'已付'**
+  String get companyStatementPaid;
+
+  /// No description provided for @companyStatementDue.
+  ///
+  /// In zh, this message translates to:
+  /// **'还欠'**
+  String get companyStatementDue;
+
+  /// No description provided for @companySellerInvoices.
+  ///
+  /// In zh, this message translates to:
+  /// **'发票'**
+  String get companySellerInvoices;
+
+  /// No description provided for @companySellerInvoicesEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有开过发票'**
+  String get companySellerInvoicesEmpty;
+
+  /// No description provided for @companySellerPaymentRecords.
+  ///
+  /// In zh, this message translates to:
+  /// **'付款记录'**
+  String get companySellerPaymentRecords;
+
+  /// No description provided for @companySellerPaymentsEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有付款记录'**
+  String get companySellerPaymentsEmpty;
+
+  /// No description provided for @companySellerNoMoney.
+  ///
+  /// In zh, this message translates to:
+  /// **'平台不经手货款：付款是公司直接转给你的，这里只是记录。'**
+  String get companySellerNoMoney;
+
+  /// No description provided for @companyInvTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'发票'**
+  String get companyInvTitle;
+
+  /// No description provided for @companyInvNoNumber.
+  ///
+  /// In zh, this message translates to:
+  /// **'（还没有号码）'**
+  String get companyInvNoNumber;
+
+  /// No description provided for @companyInvDraft.
+  ///
+  /// In zh, this message translates to:
+  /// **'草稿'**
+  String get companyInvDraft;
+
+  /// No description provided for @companyInvSubmitted.
+  ///
+  /// In zh, this message translates to:
+  /// **'已送出'**
+  String get companyInvSubmitted;
+
+  /// No description provided for @companyInvMatched.
+  ///
+  /// In zh, this message translates to:
+  /// **'对得上，等公司批准'**
+  String get companyInvMatched;
+
+  /// No description provided for @companyInvException.
+  ///
+  /// In zh, this message translates to:
+  /// **'对不上，等公司看'**
+  String get companyInvException;
+
+  /// No description provided for @companyInvApproved.
+  ///
+  /// In zh, this message translates to:
+  /// **'公司批准了'**
+  String get companyInvApproved;
+
+  /// No description provided for @companyInvDisputed.
+  ///
+  /// In zh, this message translates to:
+  /// **'公司有疑问'**
+  String get companyInvDisputed;
+
+  /// No description provided for @companyInvPaid.
+  ///
+  /// In zh, this message translates to:
+  /// **'已付清'**
+  String get companyInvPaid;
+
+  /// No description provided for @companyInvVoid.
+  ///
+  /// In zh, this message translates to:
+  /// **'作废'**
+  String get companyInvVoid;
+
+  /// No description provided for @companyMatchOk.
+  ///
+  /// In zh, this message translates to:
+  /// **'对得上'**
+  String get companyMatchOk;
+
+  /// No description provided for @companyMatchPrice.
+  ///
+  /// In zh, this message translates to:
+  /// **'单价比采购单高'**
+  String get companyMatchPrice;
+
+  /// No description provided for @companyMatchQty.
+  ///
+  /// In zh, this message translates to:
+  /// **'数量多过公司收的'**
+  String get companyMatchQty;
+
+  /// No description provided for @companyMatchNotReceived.
+  ///
+  /// In zh, this message translates to:
+  /// **'公司还没收货'**
+  String get companyMatchNotReceived;
+
+  /// No description provided for @companyMatchNotOrdered.
+  ///
+  /// In zh, this message translates to:
+  /// **'采购单没有这一样'**
+  String get companyMatchNotOrdered;
+
+  /// No description provided for @companyInvDraftHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'看一下对不对，改成你自己的发票号码，再按「送出发票」。'**
+  String get companyInvDraftHint;
+
+  /// No description provided for @companyInvExceptionHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'跟采购单或公司收货的数量不一样。公司的财务会看；要改的话请作废后重开。'**
+  String get companyInvExceptionHint;
+
+  /// No description provided for @companyInvDisputeHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'公司的疑问：{reason}。请作废后重开。'**
+  String companyInvDisputeHint(String reason);
+
+  /// No description provided for @companyInvChangeNo.
+  ///
+  /// In zh, this message translates to:
+  /// **'改号码'**
+  String get companyInvChangeNo;
+
+  /// No description provided for @companyInvNoTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'发票号码'**
+  String get companyInvNoTitle;
+
+  /// No description provided for @companyInvNoHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'你自己的发票号码'**
+  String get companyInvNoHint;
+
+  /// No description provided for @companyInvLines.
+  ///
+  /// In zh, this message translates to:
+  /// **'发票内容'**
+  String get companyInvLines;
+
+  /// No description provided for @companyInvLineQty.
+  ///
+  /// In zh, this message translates to:
+  /// **'{qty} × {price}'**
+  String companyInvLineQty(int qty, String price);
+
+  /// No description provided for @companyInvGoods.
+  ///
+  /// In zh, this message translates to:
+  /// **'货价'**
+  String get companyInvGoods;
+
+  /// No description provided for @companyInvShipping.
+  ///
+  /// In zh, this message translates to:
+  /// **'运费'**
+  String get companyInvShipping;
+
+  /// No description provided for @companyInvTax.
+  ///
+  /// In zh, this message translates to:
+  /// **'税'**
+  String get companyInvTax;
+
+  /// No description provided for @companyInvTotal.
+  ///
+  /// In zh, this message translates to:
+  /// **'总额'**
+  String get companyInvTotal;
+
+  /// No description provided for @companyInvDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'发票日期'**
+  String get companyInvDate;
+
+  /// No description provided for @companyInvDue.
+  ///
+  /// In zh, this message translates to:
+  /// **'到期日'**
+  String get companyInvDue;
+
+  /// No description provided for @companyInvDueOn.
+  ///
+  /// In zh, this message translates to:
+  /// **'{date} 到期'**
+  String companyInvDueOn(String date);
+
+  /// No description provided for @companyInvPaidAmount.
+  ///
+  /// In zh, this message translates to:
+  /// **'已付'**
+  String get companyInvPaidAmount;
+
+  /// No description provided for @companyInvSubmit.
+  ///
+  /// In zh, this message translates to:
+  /// **'送出发票'**
+  String get companyInvSubmit;
+
+  /// No description provided for @companyInvSubmittedDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'发票送出了'**
+  String get companyInvSubmittedDone;
+
+  /// No description provided for @companyInvVoidTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'作废这张发票？'**
+  String get companyInvVoidTitle;
+
+  /// No description provided for @companyInvVoidHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'原因，例如：数量开错了'**
+  String get companyInvVoidHint;
+
+  /// No description provided for @companyInvVoided.
+  ///
+  /// In zh, this message translates to:
+  /// **'发票作废了'**
+  String get companyInvVoided;
+
+  /// No description provided for @companyInvTerms.
+  ///
+  /// In zh, this message translates to:
+  /// **'付款条件'**
+  String get companyInvTerms;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

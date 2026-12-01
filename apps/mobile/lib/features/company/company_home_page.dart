@@ -7,6 +7,7 @@ import '../../app/l10n_x.dart';
 import '../../app/theme.dart';
 import '../../widgets/common.dart';
 import 'company_providers.dart';
+import 'company_receiving_page.dart';
 import 'company_text.dart';
 
 /// 首页的「公司采购」入口（公司员工才有；小店老板看不到）：待我审批几张，按进去
@@ -72,6 +73,9 @@ class CompanyHomePage extends ConsumerWidget {
             ],
             for (final c in companies) ...[
               SectionHeader(title: companies.length > 1 ? l.companyMyRequisitionsOf(c.name) : l.companyMyRequisitions),
+              // 收货：admin / approver / requester（finance 不收货）
+              if (c.has(CompanyRole.requester) || c.has(CompanyRole.admin) || c.has(CompanyRole.approver))
+                CompanyReceivingEntry(company: c),
               if (c.has(CompanyRole.requester) || c.has(CompanyRole.admin))
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),

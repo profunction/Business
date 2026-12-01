@@ -10,7 +10,7 @@
     },
     "companies": [
         {
-            "id": "150465f5-f20c-4760-b0bc-11346f1e636b",
+            "id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
             "name": "Grand Hotel Johor Bahru",
             "roles": [
                 "admin",
@@ -20,11 +20,11 @@
             ],
             "sites": [
                 {
-                    "id": "b613a2d9-6144-41b7-ae78-fa957d34a130",
+                    "id": "07515ba9-41ce-41e1-b286-4f317ac9144b",
                     "name": "Grand Hotel 中央厨房"
                 },
                 {
-                    "id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+                    "id": "4c503f10-1422-44d9-a925-452d360ef3a4",
                     "name": "Grand Hotel 宴会厅"
                 }
             ],

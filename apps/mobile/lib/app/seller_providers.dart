@@ -301,3 +301,30 @@ class SellerActions {
 }
 
 final sellerActionsProvider = Provider<SellerActions>(SellerActions.new);
+
+// ---------------- 公司采购（第八步第 3 期）：发票、月结单、付款、赊账申请 ----------------
+
+/// 要开发票的采购单、等确认的付款、月结单、赊账申请（没有公司客户的批发商 = 空的）
+final sellerProcurementProvider = FutureProvider.autoDispose<SellerProcurementHome>(
+  (ref) => ref.watch(apiProvider).getSellerProcurementHome(ref.watch(wholesalerIdProvider)),
+);
+
+final sellerInvoicesProvider = FutureProvider.autoDispose<List<SupplierInvoiceSummary>>(
+  (ref) => ref.watch(apiProvider).listSupplierInvoices(wholesalerId: ref.watch(wholesalerIdProvider)),
+);
+
+final sellerInvoiceProvider = FutureProvider.autoDispose.family<SupplierInvoice, String>(
+  (ref, id) => ref.watch(apiProvider).getSupplierInvoice(id),
+);
+
+final sellerStatementProvider = FutureProvider.autoDispose.family<SupplierStatement, String>(
+  (ref, id) => ref.watch(apiProvider).getSupplierStatement(id),
+);
+
+/// 发票 / 付款 / 赊账变了：都重读
+void refreshSellerProcurement(WidgetRef ref) {
+  ref.invalidate(sellerProcurementProvider);
+  ref.invalidate(sellerInvoicesProvider);
+  ref.invalidate(sellerInvoiceProvider);
+  ref.invalidate(sellerStatementProvider);
+}

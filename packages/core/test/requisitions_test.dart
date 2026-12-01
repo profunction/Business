@@ -51,14 +51,16 @@ DemoRequisitionStore store({Set<String> roles = const {'admin', 'approver', 'fin
 void main() {
   test('申请单列表、待我审批', () {
     final list = asJsonList(fixture('procure_requisitions')).map(RequisitionSummary.fromJson).toList();
-    expect(list, hasLength(7));
-    expect(list.first.status, RequisitionStatus.draft);
-    expect(list.first.totalSen, greaterThan(0), reason: '草稿的总额是现在的报价');
+    expect(list, hasLength(10));
+    // 第 3 期的样本多了两张已经发采购单的；草稿不再是最新的那一张
+    final draft = list.firstWhere((r) => r.status == RequisitionStatus.draft);
+    expect(draft.totalSen, greaterThan(0), reason: '草稿的总额是现在的报价');
     expect(list.map((r) => r.status).toSet(), {
       RequisitionStatus.draft,
       RequisitionStatus.pendingApproval,
       RequisitionStatus.returned,
       RequisitionStatus.ordered,
+      RequisitionStatus.closed,
     });
     expect(list.every((r) => RegExp(r'^PR\d{4}-\d{5}$').hasMatch(r.prNo) && r.cursor != null), isTrue);
     final split = list.firstWhere((r) => r.title == '22 安士杯补货');
@@ -147,7 +149,8 @@ void main() {
       (auto.status, auto.approvals.single.isAuto, auto.approvals.single.comment),
       (RequisitionStatus.ordered, true, 'AUTO_APPROVED'),
     );
-    expect(auto.purchaseOrders.single.status, PoStatus.issued);
+    // 第 3 期的样本：这张采购单已经收完货了（发票等 finance 批）
+    expect(auto.purchaseOrders.single.status, PoStatus.received);
     expect(auto.lines.single.poNo, auto.purchaseOrders.single.poNo);
     final big = byTitle('圣诞旺季备货');
     expect(big.approvals.map((a) => a.decision), [ApprovalDecision.approved, ApprovalDecision.pending]);
@@ -160,16 +163,20 @@ void main() {
     final list = asJsonList(fixture('procure_purchase_orders')).map(PurchaseOrderSummary.fromJson).toList();
     expect(list.map((p) => (p.status, p.orderStatus)), [
       (PoStatus.issued, OrderStatus.pending),
-      (PoStatus.acknowledged, OrderStatus.delivered),
+      (PoStatus.acknowledged, OrderStatus.delivering),
+      (PoStatus.partiallyReceived, OrderStatus.delivering),
+      (PoStatus.received, OrderStatus.delivered),
+      (PoStatus.closed, OrderStatus.delivered),
     ]);
     final po = asJsonList(fixture('procure_purchase_order_details')).map(PurchaseOrder.fromJson).first;
     expect(po.summary.poNo, startsWith('PO'));
     expect(po.companyName, 'Grand Hotel Johor Bahru');
     expect(po.issuedByName, isNull, reason: '自动批准后系统发的');
+    // 最新的一张：中央厨房的纸巾（刚发出，批发商还没确认：可以取消，还不能收货）
     expect(po.lines.single.qty, 30);
-    expect(po.lines.single.acceptedQty, 0);
-    expect((po.summary.totalSen, po.summary.creditDays, po.canCancel), (7100, 0, true));
-    expect(po.site?.name, 'Grand Hotel 宴会厅');
+    expect((po.lines.single.acceptedQty, po.lines.single.remainingQty), (0, 30));
+    expect((po.summary.totalSen, po.summary.creditDays, po.canCancel, po.canReceive), (7400, 0, true, false));
+    expect(po.site?.name, 'Grand Hotel 中央厨房');
 
     final order = OrderDetail.fromJson(asJson(fixture('procure_po_order')));
     expect(order.purchaseOrder?.poNo, po.summary.poNo);
@@ -204,11 +211,11 @@ void main() {
     final b = BudgetStatus.fromJson(asJson(fixture('procure_budgets')));
     expect(b.budgets, hasLength(3));
     final bq = b.budgets.firstWhere((x) => x.shopName == 'Grand Hotel 宴会厅');
-    expect((bq.amountSen, bq.committedSen, bq.receivedSen, bq.remainingSen), (400000, 6600, 0, 393400));
+    expect((bq.amountSen, bq.committedSen, bq.receivedSen, bq.remainingSen), (400000, 17800, 36600, 345600));
     expect(b.budgets.first.categoryName?.zh, '杯子');
     expect(BudgetLine(shopId: 's1', amountSen: 500).toJson(), {'shop_id': 's1', 'amount_sen': 500});
     final ctx = CompanyContext.fromJson(asJson(fixture('procure_context')));
-    expect((ctx.pendingApprovals, ctx.myOpenRequisitions, ctx.openPurchaseOrders), (2, 1, 1));
+    expect((ctx.pendingApprovals, ctx.myOpenRequisitions, ctx.openPurchaseOrders), (2, 1, 2));
     expect(ctx.canRequest && ctx.canApprove && ctx.hasFeature(CompanyFeature.budgets), isTrue);
   });
 

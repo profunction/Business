@@ -2364,4 +2364,435 @@ class L10nEn extends L10n {
 
   @override
   String get companyErrUsePo => 'This is a company purchase order; it cannot be cancelled or received here';
+
+  @override
+  String get companySend => 'Send';
+
+  @override
+  String get companyTermsCod => 'Cash on delivery';
+
+  @override
+  String companyTermsCredit(int days) {
+    return '$days days credit';
+  }
+
+  @override
+  String companyReceiving(int n) {
+    return 'Receive goods ($n)';
+  }
+
+  @override
+  String get companyReceivingHint => 'Tap when goods arrive to count them';
+
+  @override
+  String get companyReceivingNone => 'No purchase orders waiting to be received';
+
+  @override
+  String get companyReceivingTitle => 'Receive goods';
+
+  @override
+  String get companyReceivingEmpty => 'Nothing to receive. Orders appear here once the supplier confirms them.';
+
+  @override
+  String get companyPoPartly => 'Partly received';
+
+  @override
+  String get companyPoToReceive => 'To receive';
+
+  @override
+  String get companyPoSupplierDelivered => 'Supplier says delivered';
+
+  @override
+  String get companyPoOnTheWay => 'On the way';
+
+  @override
+  String get companyReceiveNotAllowed => 'This order cannot be received now (not confirmed yet, or already complete).';
+
+  @override
+  String get companyScanDo => 'Photograph delivery order (AI pre-fills)';
+
+  @override
+  String get companyAiReading => 'AI is reading…';
+
+  @override
+  String companyAiFilled(int n) {
+    return 'AI filled in $n line(s). Check the quantities before you confirm.';
+  }
+
+  @override
+  String companyAiFilledUnmatched(int n, int m) {
+    return 'AI filled in $n line(s); $m line(s) on the delivery order are not on this order. Please check.';
+  }
+
+  @override
+  String get companyAiNotConfigured => 'AI is not set up yet; please enter the quantities yourself';
+
+  @override
+  String get companyAiFailed => 'AI could not read it; please enter the quantities yourself';
+
+  @override
+  String get companyReceiveLines => 'What arrived this time';
+
+  @override
+  String get companyReceiveAll => 'All arrived';
+
+  @override
+  String get companyReceiveDone => 'Already received';
+
+  @override
+  String companyLineInfo(int qty, String unit, int remaining) {
+    return 'Ordered $qty $unit · $remaining to come';
+  }
+
+  @override
+  String get companyArrived => 'Arrived';
+
+  @override
+  String get companyRecvRejected => 'Rejected';
+
+  @override
+  String get companyRejectDamaged => 'Damaged';
+
+  @override
+  String get companyRejectWrongItem => 'Wrong item';
+
+  @override
+  String get companyRejectExpired => 'Expired';
+
+  @override
+  String get companyRejectQuality => 'Poor quality';
+
+  @override
+  String get companyRejectOther => 'Other';
+
+  @override
+  String get companyRejectNeedReason => 'Choose a reason for rejected items';
+
+  @override
+  String companyLineAccepted(int n) {
+    return '$n received';
+  }
+
+  @override
+  String companyLineAcceptedRejected(int n, int m) {
+    return '$n received, $m rejected';
+  }
+
+  @override
+  String companyDoNo(String no) {
+    return 'Delivery order no.: $no';
+  }
+
+  @override
+  String get companyConfirmReceipt => 'Confirm receipt';
+
+  @override
+  String get companyReceivedPartly => 'Recorded. Receive the rest when it arrives';
+
+  @override
+  String get companyReceivedAll => 'Everything received';
+
+  @override
+  String get companyErrOverReceipt => 'That is more than was ordered';
+
+  @override
+  String get companyErrPoState => 'This order has changed; pull down to refresh';
+
+  @override
+  String get companyErrNothingToInvoice => 'Nothing left to invoice';
+
+  @override
+  String get companyErrDuplicateInvoiceNo => 'That invoice number is already used';
+
+  @override
+  String get companyErrInvoiceState => 'This invoice has changed; please refresh';
+
+  @override
+  String get companyErrInvoiceNo => 'Enter the invoice number first';
+
+  @override
+  String get companySellerProcurement => 'Company purchasing';
+
+  @override
+  String get companySellerProcurementHint => 'Invoices, statements and credit for company customers';
+
+  @override
+  String companySellerToInvoice(int n) {
+    return 'To invoice ($n)';
+  }
+
+  @override
+  String get companySellerToInvoiceEmpty =>
+      'Nothing to invoice. Orders appear here after the company receives the goods.';
+
+  @override
+  String companySellerCreditCount(int n) {
+    return '$n credit request(s)';
+  }
+
+  @override
+  String companySellerPaymentCount(int n) {
+    return '$n payment(s) to confirm';
+  }
+
+  @override
+  String companySellerStatementCount(int n) {
+    return '$n statement(s)';
+  }
+
+  @override
+  String get companySellerUninvoicedHint => 'Goods the company has received that are not invoiced yet';
+
+  @override
+  String get companySellerInvoiceFromGrn => 'Invoice the received quantities';
+
+  @override
+  String get companySellerInvoicePhoto => 'Photograph my invoice';
+
+  @override
+  String get companySellerCreditRequests => 'Credit requests';
+
+  @override
+  String companyCreditAsk(int days, String limit) {
+    return 'Asks for $days days credit, limit $limit';
+  }
+
+  @override
+  String get companyCreditNoLimit => 'no limit';
+
+  @override
+  String companyCreditNow(String terms, String amount) {
+    return 'Now: $terms; owes $amount';
+  }
+
+  @override
+  String companyCreditNowCod(String amount) {
+    return 'Now: cash on delivery; owes $amount';
+  }
+
+  @override
+  String get companyCreditAgree => 'Agree';
+
+  @override
+  String get companyCreditDecline => 'Decline';
+
+  @override
+  String companyCreditAgreeTitle(String name) {
+    return 'Give $name credit?';
+  }
+
+  @override
+  String companyCreditAgreeBody(int days, String limit) {
+    return '$days days credit, limit $limit. Applies to new purchase orders. The platform does not handle the money; collecting payment is between you and the company.';
+  }
+
+  @override
+  String companyCreditDeclineTitle(String name) {
+    return 'Decline the request from $name?';
+  }
+
+  @override
+  String get companyCreditDeclineBody => 'The current terms stay.';
+
+  @override
+  String get companyCreditAgreed => 'Agreed. The company has been told';
+
+  @override
+  String get companyCreditDeclined => 'Declined';
+
+  @override
+  String get companySellerPayments => 'Payments to confirm';
+
+  @override
+  String companyPayInfo(String date, String reference) {
+    return '$date · ref $reference';
+  }
+
+  @override
+  String get companyPayConfirm => 'Received';
+
+  @override
+  String get companyPayNotReceived => 'Not received';
+
+  @override
+  String companyPayConfirmTitle(String amount) {
+    return 'Confirm you received $amount?';
+  }
+
+  @override
+  String companyPayConfirmBody(String name) {
+    return 'Paid by $name. Check your bank account first. It is applied to the earliest due invoices.';
+  }
+
+  @override
+  String get companyPayConfirmedDone => 'Confirmed';
+
+  @override
+  String get companyPayDisputeTitle => 'Did not receive this payment?';
+
+  @override
+  String get companyPayDisputeHint => 'Say why, e.g. not in the account yet';
+
+  @override
+  String get companyPayDisputedDone => 'The company has been told';
+
+  @override
+  String get companyPayRecorded => 'To confirm';
+
+  @override
+  String get companyPayConfirmed => 'Confirmed';
+
+  @override
+  String get companyPayDisputed => 'Not received';
+
+  @override
+  String get companySellerStatements => 'Monthly statements';
+
+  @override
+  String companyStatementInvoices(int n) {
+    return '$n invoice(s)';
+  }
+
+  @override
+  String get companyStatementTotal => 'Total';
+
+  @override
+  String get companyStatementPaid => 'Paid';
+
+  @override
+  String get companyStatementDue => 'Outstanding';
+
+  @override
+  String get companySellerInvoices => 'Invoices';
+
+  @override
+  String get companySellerInvoicesEmpty => 'No invoices yet';
+
+  @override
+  String get companySellerPaymentRecords => 'Payment records';
+
+  @override
+  String get companySellerPaymentsEmpty => 'No payments recorded yet';
+
+  @override
+  String get companySellerNoMoney =>
+      'The platform does not handle the money: companies pay you directly and this is only a record.';
+
+  @override
+  String get companyInvTitle => 'Invoice';
+
+  @override
+  String get companyInvNoNumber => '(no number yet)';
+
+  @override
+  String get companyInvDraft => 'Draft';
+
+  @override
+  String get companyInvSubmitted => 'Sent';
+
+  @override
+  String get companyInvMatched => 'Matches; waiting for approval';
+
+  @override
+  String get companyInvException => 'Does not match; company is checking';
+
+  @override
+  String get companyInvApproved => 'Approved';
+
+  @override
+  String get companyInvDisputed => 'Company has a question';
+
+  @override
+  String get companyInvPaid => 'Paid';
+
+  @override
+  String get companyInvVoid => 'Void';
+
+  @override
+  String get companyMatchOk => 'Matches';
+
+  @override
+  String get companyMatchPrice => 'Price higher than the order';
+
+  @override
+  String get companyMatchQty => 'More than the company received';
+
+  @override
+  String get companyMatchNotReceived => 'Not received by the company yet';
+
+  @override
+  String get companyMatchNotOrdered => 'Not on the purchase order';
+
+  @override
+  String get companyInvDraftHint => 'Check it, change the number to your own invoice number, then send it.';
+
+  @override
+  String get companyInvExceptionHint =>
+      'It differs from the purchase order or what the company received. Their finance team will check; to change it, void it and issue a new one.';
+
+  @override
+  String companyInvDisputeHint(String reason) {
+    return 'The company asks: $reason. Please void it and issue a new one.';
+  }
+
+  @override
+  String get companyInvChangeNo => 'Change no.';
+
+  @override
+  String get companyInvNoTitle => 'Invoice number';
+
+  @override
+  String get companyInvNoHint => 'Your own invoice number';
+
+  @override
+  String get companyInvLines => 'Invoice lines';
+
+  @override
+  String companyInvLineQty(int qty, String price) {
+    return '$qty × $price';
+  }
+
+  @override
+  String get companyInvGoods => 'Goods';
+
+  @override
+  String get companyInvShipping => 'Delivery';
+
+  @override
+  String get companyInvTax => 'Tax';
+
+  @override
+  String get companyInvTotal => 'Total';
+
+  @override
+  String get companyInvDate => 'Invoice date';
+
+  @override
+  String get companyInvDue => 'Due date';
+
+  @override
+  String companyInvDueOn(String date) {
+    return 'due $date';
+  }
+
+  @override
+  String get companyInvPaidAmount => 'Paid';
+
+  @override
+  String get companyInvSubmit => 'Send invoice';
+
+  @override
+  String get companyInvSubmittedDone => 'Invoice sent';
+
+  @override
+  String get companyInvVoidTitle => 'Void this invoice?';
+
+  @override
+  String get companyInvVoidHint => 'Reason, e.g. wrong quantity';
+
+  @override
+  String get companyInvVoided => 'Invoice voided';
+
+  @override
+  String get companyInvTerms => 'Payment terms';
 }

@@ -9,6 +9,8 @@ import '../../app/providers.dart';
 import '../../app/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/company_scope.dart';
+import '../invoices/invoices_page.dart' show InvoiceStatusTag;
+import '../receiving/receiving_page.dart' show ReceiptsPanel;
 import '../requisitions/requisition_page.dart' show PoStatusTags;
 
 /// 采购单列表：发给批发商的单（每家一张）。批发商那边就是一张普通订单
@@ -37,7 +39,15 @@ class _PurchaseOrdersPageState extends ConsumerState<PurchaseOrdersPage> {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  for (final s in <PoStatus?>[null, PoStatus.issued, PoStatus.acknowledged, PoStatus.cancelled])
+                  for (final s in <PoStatus?>[
+                    null,
+                    PoStatus.issued,
+                    PoStatus.acknowledged,
+                    PoStatus.partiallyReceived,
+                    PoStatus.received,
+                    PoStatus.closed,
+                    PoStatus.cancelled,
+                  ])
                     ChoiceChip(
                       key: Key('po-filter-${s?.name ?? 'all'}'),
                       label: Text(s == null ? l.filterAll : l.poStatus(s)),
@@ -126,6 +136,26 @@ class PurchaseOrderPage extends ConsumerWidget {
     refreshProcurement(ref);
   }
 
+  Future<void> _close(BuildContext context, WidgetRef ref, PurchaseOrder po, {required bool short}) async {
+    final l = context.l10n;
+    final reason = await showInputDialog(
+      context,
+      title: short ? l.poCloseShortTitle(po.summary.poNo) : l.poCloseTitle(po.summary.poNo),
+      label: l.reasonLabel,
+      help: short ? l.poCloseShortHelp : l.poCloseHelp,
+      maxLines: 2,
+      validator: (v) => v.trim().isEmpty ? l.errNeedReason : null,
+    );
+    if (reason == null || !context.mounted) return;
+    final api = ref.read(apiProvider);
+    await runAction(
+      context,
+      () => short ? api.closePoShort(po.summary.id, reason) : api.closePurchaseOrder(po.summary.id, reason),
+      success: short ? l.poCloseShortDone : l.poCloseDone,
+    );
+    refreshReceiving(ref);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
@@ -170,6 +200,7 @@ class PurchaseOrderPage extends ConsumerWidget {
                               PoStatusTags(po: s),
                               Text(formatRm(s.totalSen), key: const Key('po-total'), style: t.titleLarge),
                               Muted(l.reqInclShipping(formatRm(s.shippingFeeSen))),
+                              if (s.receiptCount > 0) Muted(l.poReceivedValue(formatRm(s.acceptedValueSen))),
                             ],
                           ),
                           Wrap(
@@ -180,6 +211,25 @@ class PurchaseOrderPage extends ConsumerWidget {
                                   key: const Key('po-open-req'),
                                   onPressed: () => context.go('/requisitions/${s.requisitionId}'),
                                   child: Text(s.prNo ?? l.navRequisitions),
+                                ),
+                              if (po.canReceive)
+                                FilledButton.icon(
+                                  key: const Key('po-receive'),
+                                  onPressed: () => context.go('/receiving/${s.id}'),
+                                  icon: const Icon(Icons.inventory_2_outlined, size: 18),
+                                  label: Text(l.recvReceive),
+                                ),
+                              if (po.canCloseShort)
+                                OutlinedButton(
+                                  key: const Key('po-close-short'),
+                                  onPressed: () => _close(context, ref, po, short: true),
+                                  child: Text(l.poCloseShort),
+                                ),
+                              if (po.canClose)
+                                OutlinedButton(
+                                  key: const Key('po-close'),
+                                  onPressed: () => _close(context, ref, po, short: false),
+                                  child: Text(l.poClose),
                                 ),
                               if (po.canCancel)
                                 OutlinedButton(
@@ -218,6 +268,9 @@ class PurchaseOrderPage extends ConsumerWidget {
                               'CANCELLED' => l.poCancelled,
                               final r => r,
                             }),
+                          if (po.shortCloseReason != null) InfoLine(l.poShortClosed, po.shortCloseReason!),
+                          if (po.closeReason != null && s.status == PoStatus.closed && po.closeReason != 'INVOICED')
+                            InfoLine(l.poClose, po.closeReason!),
                           if (po.note != null) InfoLine(l.reqNote, po.note!),
                         ],
                       ),
@@ -231,6 +284,8 @@ class PurchaseOrderPage extends ConsumerWidget {
                       DataCol(l.colQty, flex: 2),
                       DataCol(l.colPrice, flex: 2, end: true),
                       DataCol(l.colAmount, flex: 2, end: true),
+                      DataCol(l.poColReceived, flex: 2, end: true),
+                      DataCol(l.poColInvoiced, flex: 2, end: true),
                       const DataCol('', flex: 2),
                     ],
                     rows: [
@@ -249,12 +304,46 @@ class PurchaseOrderPage extends ConsumerWidget {
                             Text('${i.qty} ${l.unit(i.unit)}'),
                             Text(formatRm(i.unitPriceSen)),
                             Text(formatRm(i.lineTotalSen), style: const TextStyle(fontWeight: FontWeight.w600)),
+                            Text(
+                              '${i.acceptedQty} / ${i.rejectedQty}',
+                              style: TextStyle(color: i.rejectedQty > 0 ? ProcureTheme.problem : null),
+                            ),
+                            Text('${i.invoicedQty}'),
                             i.isOutOfStock ? Tag(l.browseOutOfStock, color: ProcureTheme.problem) : emptyCell,
                           ],
                         ),
                     ],
-                    footer: l.poReceivingLater,
+                    footer: l.poLinesFooter,
                   ),
+                  if (po.receipts.isNotEmpty) ...[const SizedBox(height: 12), ReceiptsPanel(po: po)],
+                  if (po.invoices.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    DataPanel(
+                      key: const Key('po-invoices'),
+                      title: l.poInvoices,
+                      actionsWidth: 90,
+                      columns: [
+                        DataCol(l.invColNo, flex: 3),
+                        DataCol(l.colAmount, flex: 3, end: true),
+                        DataCol(l.invColMatch, flex: 5),
+                        DataCol(l.invColDue, flex: 3),
+                      ],
+                      rows: [
+                        for (final v in po.invoices)
+                          DataLine(
+                            cells: [
+                              Text(v.invoiceNo ?? '—', style: const TextStyle(fontWeight: FontWeight.w600)),
+                              Text(formatRm(v.totalSen)),
+                              InvoiceStatusTag(status: v.status, exceptionCount: v.exceptionCount),
+                              Text(fmtDay(v.dueDate)),
+                            ],
+                            actions: [
+                              TextButton(onPressed: () => context.go('/invoices/${v.id}'), child: Text(l.open)),
+                            ],
+                          ),
+                      ],
+                    ),
+                  ],
                   const SizedBox(height: 12),
                   Section(
                     title: l.poProgress,

@@ -484,6 +484,181 @@ const PUSH = {
       ms: "{n} pembekal tidak dapat dipesan (habis stok, bawah minimum atau tiada penghantaran). Buka permohonan.",
     },
   },
+  // 公司采购第 3 期：收货、发票、月结、赊账。给批发商的只用推送；给公司员工的是推送 + 网页收件箱
+  grn_posted: {
+    title: {
+      zh: "{company_name} 收货了：{po_no}",
+      en: "{company_name} received goods: {po_no}",
+      ms: "{company_name} telah terima barang: {po_no}",
+    },
+    body: {
+      zh: "接受 {accepted} 样，拒收 {rejected} 样。可以开发票了。",
+      en: "{accepted} item(s) accepted, {rejected} rejected. You can invoice now.",
+      ms: "{accepted} item diterima, {rejected} ditolak. Anda boleh keluarkan invois.",
+    },
+    auto: {
+      zh: "超过收货期限，系统当成全部收到。可以开发票了。",
+      en: "The receiving period passed, so everything was treated as received. You can invoice now.",
+      ms: "Tempoh penerimaan tamat, jadi semua dianggap diterima. Anda boleh keluarkan invois.",
+    },
+  },
+  po_closed_short: {
+    title: {
+      zh: "{company_name}：{po_no} 剩下的不要了",
+      en: "{company_name}: rest of {po_no} cancelled",
+      ms: "{company_name}: baki {po_no} dibatalkan",
+    },
+    body: { zh: "原因：{reason}", en: "Reason: {reason}", ms: "Sebab: {reason}" },
+  },
+  po_auto_received: {
+    title: {
+      zh: "{po_no} 已自动当成收到",
+      en: "{po_no} was marked received automatically",
+      ms: "{po_no} ditanda diterima secara automatik",
+    },
+    body: {
+      zh: "{shop_name} 超过期限没有开收货单，系统当成全部收到。有问题请联系管理员。",
+      en:
+        "{shop_name} did not record a receipt in time, so everything was treated as received. Contact your admin if this is wrong.",
+      ms:
+        "{shop_name} tidak merekod penerimaan dalam tempoh, jadi semua dianggap diterima. Hubungi admin jika tidak betul.",
+    },
+  },
+  invoice_submitted: {
+    title: {
+      zh: "{wholesaler_name} 的发票 {invoice_no}",
+      en: "Invoice {invoice_no} from {wholesaler_name}",
+      ms: "Invois {invoice_no} daripada {wholesaler_name}",
+    },
+    body: {
+      zh: "{total}，跟采购单 {po_no} 和收货单对得上，等你批准。",
+      en: "{total}. It matches {po_no} and the goods received. Waiting for your approval.",
+      ms: "{total}. Sepadan dengan {po_no} dan barang diterima. Menunggu kelulusan anda.",
+    },
+  },
+  invoice_exception: {
+    title: {
+      zh: "发票 {invoice_no} 对不上",
+      en: "Invoice {invoice_no} does not match",
+      ms: "Invois {invoice_no} tidak sepadan",
+    },
+    body: {
+      zh: "{wholesaler_name}，{total}。跟采购单 {po_no} 或收货数量不一样，请看一下。",
+      en: "{wholesaler_name}, {total}. It differs from {po_no} or the goods received. Please check.",
+      ms: "{wholesaler_name}, {total}. Berbeza daripada {po_no} atau barang diterima. Sila semak.",
+    },
+  },
+  invoice_approved: {
+    title: {
+      zh: "{company_name} 批准了发票 {invoice_no}",
+      en: "{company_name} approved invoice {invoice_no}",
+      ms: "{company_name} meluluskan invois {invoice_no}",
+    },
+    body: { zh: "{total}，{date} 到期。", en: "{total}, due {date}.", ms: "{total}, perlu dibayar {date}." },
+  },
+  invoice_disputed: {
+    title: {
+      zh: "{company_name} 对发票 {invoice_no} 有疑问",
+      en: "{company_name} has a question about invoice {invoice_no}",
+      ms: "{company_name} ada pertanyaan tentang invois {invoice_no}",
+    },
+    body: {
+      zh: "{reason}。请作废后重开。",
+      en: "{reason}. Please void it and issue a new one.",
+      ms: "{reason}. Sila batalkan dan keluarkan semula.",
+    },
+  },
+  supplier_invoice_due: {
+    title: {
+      zh: "发票 {invoice_no} 快到期了",
+      en: "Invoice {invoice_no} is due soon",
+      ms: "Invois {invoice_no} hampir tamat tempoh",
+    },
+    body: {
+      zh: "{wholesaler_name}，还欠 {amount}，{date} 到期。",
+      en: "{wholesaler_name}: {amount} outstanding, due {date}.",
+      ms: "{wholesaler_name}: baki {amount}, perlu dibayar {date}.",
+    },
+  },
+  statement_issued: {
+    title: {
+      zh: "{month}月结单 {statement_no}",
+      en: "{month} statement {statement_no}",
+      ms: "Penyata {month} {statement_no}",
+    },
+    company: {
+      zh: "{wholesaler_name}：{n} 张发票，还欠 {amount}。",
+      en: "{wholesaler_name}: {n} invoice(s), {amount} outstanding.",
+      ms: "{wholesaler_name}: {n} invois, baki {amount}.",
+    },
+    seller: {
+      zh: "{company_name}：{n} 张发票，还欠 {amount}。",
+      en: "{company_name}: {n} invoice(s), {amount} outstanding.",
+      ms: "{company_name}: {n} invois, baki {amount}.",
+    },
+  },
+  supplier_payment_recorded: {
+    title: {
+      zh: "{company_name} 说付了 {amount}",
+      en: "{company_name} recorded a payment of {amount}",
+      ms: "{company_name} merekod bayaran {amount}",
+    },
+    body: {
+      zh: "付款日期 {date}，参考号 {reference}。收到了请按「确认收到」。",
+      en: "Paid on {date}, reference {reference}. Please confirm when you have received it.",
+      ms: "Dibayar pada {date}, rujukan {reference}. Sila sahkan apabila diterima.",
+    },
+  },
+  supplier_payment_confirmed: {
+    title: {
+      zh: "{wholesaler_name} 确认收到 {amount}",
+      en: "{wholesaler_name} confirmed {amount}",
+      ms: "{wholesaler_name} mengesahkan {amount}",
+    },
+    body: { zh: "付款日期 {date}。", en: "Paid on {date}.", ms: "Dibayar pada {date}." },
+  },
+  supplier_payment_disputed: {
+    title: {
+      zh: "{wholesaler_name} 说没收到 {amount}",
+      en: "{wholesaler_name} has not received {amount}",
+      ms: "{wholesaler_name} belum terima {amount}",
+    },
+    body: { zh: "{reason}", en: "{reason}", ms: "{reason}" },
+  },
+  credit_terms_requested: {
+    title: {
+      zh: "{company_name} 申请记账",
+      en: "{company_name} asked for credit terms",
+      ms: "{company_name} memohon terma kredit",
+    },
+    body: {
+      zh: "{days} 天，额度 {limit}。请按「同意」或「不同意」。",
+      en: "{days} days, limit {limit}. Please agree or decline.",
+      ms: "{days} hari, had {limit}. Sila setuju atau tolak.",
+    },
+  },
+  credit_terms_decided: {
+    title: {
+      zh: "{wholesaler_name} 回复了记账申请",
+      en: "{wholesaler_name} replied to your credit request",
+      ms: "{wholesaler_name} membalas permohonan kredit",
+    },
+    approved: {
+      zh: "同意：{days} 天，额度 {limit}。之后发的采购单生效。",
+      en: "Agreed: {days} days, limit {limit}. Applies to purchase orders sent from now on.",
+      ms: "Setuju: {days} hari, had {limit}. Terpakai untuk pesanan belian selepas ini.",
+    },
+    declined: {
+      zh: "不同意。照原来的条件。",
+      en: "Declined. The previous terms stay.",
+      ms: "Ditolak. Terma sebelum ini kekal.",
+    },
+    revoked: {
+      zh: "取消了记账，之后的采购单货到付款。",
+      en: "Credit terms were withdrawn. New purchase orders are cash on delivery.",
+      ms: "Terma kredit ditarik balik. Pesanan belian baharu bayar semasa terima.",
+    },
+  },
   generic: {
     title: { zh: "新通知", en: "New notification", ms: "Pemberitahuan baharu" },
     body: {
@@ -718,6 +893,67 @@ export function pushContent(item: NotificationItem): PushContent {
       const reqId = str(p.requisition_id);
       if (reqId) data.requisition_id = reqId;
       tag = reqId ? `pr-${reqId}` : null;
+      break;
+    }
+    case "grn_posted":
+    case "po_closed_short":
+    case "po_auto_received":
+    case "invoice_submitted":
+    case "invoice_exception":
+    case "invoice_approved":
+    case "invoice_disputed":
+    case "supplier_invoice_due":
+    case "statement_issued":
+    case "supplier_payment_recorded":
+    case "supplier_payment_confirmed":
+    case "supplier_payment_disputed":
+    case "credit_terms_requested":
+    case "credit_terms_decided": {
+      const p = item.payload ?? {};
+      const noLimit = { zh: "不限", en: "none", ms: "tiada" }[loc];
+      const vars = {
+        company_name: str(p.company_name) ?? FALLBACK.unknown[loc],
+        wholesaler_name: str(p.wholesaler_name) ?? FALLBACK.unknown[loc],
+        shop_name: str(p.shop_name) ?? FALLBACK.unknown[loc],
+        po_no: str(p.po_no) ?? "",
+        invoice_no: str(p.invoice_no) ?? "",
+        statement_no: str(p.statement_no) ?? "",
+        accepted: int(p.accepted_lines) ?? 0,
+        rejected: int(p.rejected_lines) ?? 0,
+        total: formatMoney(p.total_sen),
+        amount: formatMoney(p.amount_sen ?? p.due_sen),
+        date: formatDate(p.due_date ?? p.paid_on, loc) ?? FALLBACK.date[loc],
+        month: monthLabel(p.period_month, loc),
+        n: int(p.invoice_count) ?? 0,
+        reason: str(p.reason) ?? FALLBACK.reason[loc],
+        reference: str(p.reference) ?? "-",
+        days: int(p.credit_days) ?? 0,
+        limit: p.credit_limit_sen == null ? noLimit : formatMoney(p.credit_limit_sen),
+      };
+      const t = PUSH[item.event_type];
+      title = tpl(t.title[loc], vars);
+      switch (item.event_type) {
+        case "grn_posted":
+          body = tpl(PUSH.grn_posted[p.is_auto === true ? "auto" : "body"][loc], vars);
+          break;
+        case "statement_issued":
+          // 给批发商的没有 wholesaler_name（payload 只有公司）
+          body = tpl(PUSH.statement_issued[str(p.wholesaler_name) ? "company" : "seller"][loc], vars);
+          break;
+        case "credit_terms_decided": {
+          const key = p.status === "revoked" ? "revoked" : p.approved === true ? "approved" : "declined";
+          body = tpl(PUSH.credit_terms_decided[key][loc], vars);
+          break;
+        }
+        default:
+          body = tpl(PUSH[item.event_type].body[loc], vars);
+      }
+      for (const k of ["purchase_order_id", "invoice_id", "statement_id", "payment_id", "order_id"]) {
+        const v = str(p[k]);
+        if (v) data[k] = v;
+      }
+      const ref = data.invoice_id ?? data.statement_id ?? data.payment_id ?? data.purchase_order_id;
+      tag = ref ? `procure-${ref}` : null;
       break;
     }
     default: {

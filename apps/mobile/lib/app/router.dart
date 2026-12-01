@@ -18,6 +18,7 @@ import '../features/cart/checkout_page.dart';
 import '../features/cart/order_placed_page.dart';
 import '../features/company/company_browse_page.dart';
 import '../features/company/company_home_page.dart';
+import '../features/company/company_receiving_page.dart';
 import '../features/company/company_requisition_page.dart';
 import '../features/home/home_page.dart';
 import '../features/onboarding/register_shop_page.dart';
@@ -33,6 +34,7 @@ import '../features/seller/seller_device.dart';
 import '../features/seller/seller_home_page.dart';
 import '../features/seller/seller_order_detail_page.dart';
 import '../features/seller/seller_orders_page.dart';
+import '../features/seller/seller_procurement_page.dart';
 import '../features/seller/seller_settings_page.dart';
 import '../features/settings/free_wholesalers_page.dart';
 import '../features/settings/settings_page.dart';
@@ -115,6 +117,21 @@ GoRouter buildRouter(SessionController session) {
             builder: (_, s) => SellerOrderDetailPage(orderId: s.pathParameters['id']!),
           ),
           GoRoute(path: 'settings', builder: (_, _) => const SellerSettingsPage()),
+          // 公司采购（第八步第 3 期）：要开发票、月结单、记账申请
+          GoRoute(
+            path: 'procurement',
+            builder: (_, _) => const SellerProcurementPage(),
+            routes: [
+              GoRoute(
+                path: 'invoices/:id',
+                builder: (_, s) => SellerInvoicePage(invoiceId: s.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: 'statements/:id',
+                builder: (_, s) => SellerStatementPage(statementId: s.pathParameters['id']!),
+              ),
+            ],
+          ),
           GoRoute(
             path: 'billing',
             builder: (_, _) => const SellerBillingPage(),
@@ -225,6 +242,14 @@ GoRouter buildRouter(SessionController session) {
       ),
       // 公司采购（第八步第 2 期）：公司员工才进得来（首页 / 开店页的「公司采购」）
       GoRoute(path: '/company', builder: (_, _) => const CompanyHomePage()),
+      GoRoute(
+        path: '/company/receiving/:company',
+        builder: (_, s) => CompanyReceivingPage(companyId: s.pathParameters['company']!),
+      ),
+      GoRoute(
+        path: '/company/receive/:po',
+        builder: (_, s) => CompanyReceivePage(poId: s.pathParameters['po']!),
+      ),
       GoRoute(
         path: '/company/requisitions/:id',
         builder: (_, s) => CompanyRequisitionPage(requisitionId: s.pathParameters['id']!),

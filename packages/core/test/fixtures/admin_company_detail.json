@@ -1,14 +1,14 @@
 {
-    "id": "bfb532d1-4c14-43c5-b817-5b178482e9bb",
+    "id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
     "name": "Grand Hotel Johor Bahru",
     "phone": "60120000005",
     "sites": [
         {
-            "id": "5b941de8-0f38-4279-bbe5-fc3c71e77c08",
+            "id": "07515ba9-41ce-41e1-b286-4f317ac9144b",
             "name": "Grand Hotel 中央厨房",
             "phone": "60123334001",
             "address": "Jalan Molek 1, Taman Molek",
-            "zone_id": "d9a50cf9-02cc-40cc-b2f6-da2bd4b91193",
+            "zone_id": "c74c4076-8bf4-4100-b280-719b97bc402b",
             "is_active": true,
             "site_code": "CK",
             "zone_name": {
@@ -16,17 +16,17 @@
                 "ms": "Tebrau / Johor Jaya / Mount Austin",
                 "zh": "地不佬 / 柔佛再也 / 奥斯汀"
             },
-            "company_id": "bfb532d1-4c14-43c5-b817-5b178482e9bb",
-            "created_at": "2026-11-26T14:41:15.474943+00:00",
+            "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+            "created_at": "2026-12-01T18:33:30.296603+00:00",
             "cost_center": "CC-100",
             "contact_name": "Chef Lim"
         },
         {
-            "id": "ac429339-14e1-4dde-b31d-a64b13e0cead",
+            "id": "4c503f10-1422-44d9-a925-452d360ef3a4",
             "name": "Grand Hotel 宴会厅",
             "phone": "60123334002",
             "address": "Jalan Skudai 8",
-            "zone_id": "6d9b7022-95fe-4a27-8e50-63732afb3916",
+            "zone_id": "d68fed18-bc76-4b19-b97e-9423f7c87aff",
             "is_active": true,
             "site_code": "BQ",
             "zone_name": {
@@ -34,8 +34,8 @@
                 "ms": "Skudai",
                 "zh": "士古来"
             },
-            "company_id": "bfb532d1-4c14-43c5-b817-5b178482e9bb",
-            "created_at": "2026-11-26T14:41:15.485488+00:00",
+            "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+            "created_at": "2026-12-01T18:33:30.304475+00:00",
             "cost_center": "CC-200",
             "contact_name": "Ms Tan"
         }
@@ -43,7 +43,7 @@
     "ssm_no": "2023010123451234567X",
     "status": "active",
     "company": {
-        "id": "bfb532d1-4c14-43c5-b817-5b178482e9bb",
+        "id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
         "tin": "C2581234560",
         "name": "Grand Hotel Johor Bahru",
         "phone": "60120000005",
@@ -51,11 +51,11 @@
         "ssm_no": "2023010123451234567X",
         "sst_no": null,
         "status": "active",
-        "region_id": "4beaf60a-212b-48c1-997b-8d25101307e0",
-        "created_at": "2026-11-26T14:41:15.474943+00:00",
+        "region_id": "6621dfe1-ac53-4c93-bbb6-71df5e607f41",
+        "created_at": "2026-12-01T18:33:30.296603+00:00",
         "created_by": "22222222-2222-4222-8222-222222222201",
         "legal_name": "Grand Hotel JB Sdn Bhd",
-        "updated_at": "2026-11-26T14:41:15.490097+00:00",
+        "updated_at": "2026-12-01T18:33:30.307523+00:00",
         "region_name": {
             "en": "Johor Bahru",
             "ms": "Johor Bahru",
@@ -75,7 +75,7 @@
     },
     "invites": [
         {
-            "id": "e10c1867-c750-45a8-af2f-6c7dfb630558",
+            "id": "a37c6c3d-f2e4-487d-a67f-2ad9aa95cc4a",
             "phone": "60123334444",
             "roles": [
                 "approver"
@@ -85,8 +85,8 @@
             "shop_ids": [
             ],
             "all_sites": true,
-            "created_at": "2026-11-26T14:41:15.50586+00:00",
-            "expires_at": "2026-12-10T14:41:15.50586+00:00",
+            "created_at": "2026-12-01T18:33:30.317879+00:00",
+            "expires_at": "2026-12-15T18:33:30.317879+00:00",
             "invited_by_name": "林美玲"
         }
     ],
@@ -106,7 +106,7 @@
             "all_sites": true,
             "full_name": "林美玲",
             "is_active": true,
-            "created_at": "2026-11-26T14:41:15.474943+00:00"
+            "created_at": "2026-12-01T18:33:30.296603+00:00"
         },
         {
             "phone": "60120000006",
@@ -120,7 +120,7 @@
             "all_sites": true,
             "full_name": "Rajesh Kumar",
             "is_active": true,
-            "created_at": "2026-11-26T14:41:15.493424+00:00"
+            "created_at": "2026-12-01T18:33:30.309685+00:00"
         },
         {
             "phone": "60120000007",
@@ -130,23 +130,23 @@
             "title": null,
             "user_id": "22222222-2222-4222-8222-222222222203",
             "shop_ids": [
-                "ac429339-14e1-4dde-b31d-a64b13e0cead"
+                "4c503f10-1422-44d9-a925-452d360ef3a4"
             ],
             "all_sites": false,
             "full_name": "Aisyah",
             "is_active": true,
-            "created_at": "2026-11-26T14:41:15.499536+00:00"
+            "created_at": "2026-12-01T18:33:30.31378+00:00"
         }
     ],
     "invoices": [
         {
-            "id": "1c166807-0c09-42d0-be64-1f71e0dfc47d",
+            "id": "e894c1fd-436a-41f4-8fde-358c3ba4cc93",
             "status": "issued",
             "paid_at": null,
             "sst_sen": 0,
-            "due_date": "2026-12-01",
+            "due_date": "2026-12-07",
             "pdf_path": null,
-            "issued_at": "2026-11-26T14:41:15.514994+00:00",
+            "issued_at": "2026-12-01T18:33:30.325055+00:00",
             "plan_code": "co_pro",
             "plan_name": {
                 "en": "Pro",
@@ -155,27 +155,27 @@
             },
             "total_sen": 79000,
             "amount_sen": 79000,
-            "company_id": "bfb532d1-4c14-43c5-b817-5b178482e9bb",
-            "created_at": "2026-11-26T14:41:15.514994+00:00",
-            "invoice_no": "CI2611-0001",
-            "period_end": "2027-01-01T14:41:15.514475+00:00",
+            "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+            "created_at": "2026-12-01T18:33:30.325055+00:00",
+            "invoice_no": "CI2612-0001",
+            "period_end": "2027-01-06T18:33:30.324719+00:00",
             "void_reason": null,
-            "period_start": "2026-12-01T14:41:15.514475+00:00",
+            "period_start": "2026-12-06T18:33:30.324719+00:00",
             "billing_cycle": "monthly",
-            "subscription_id": "a346f9ad-0fa9-4687-a843-708480103a7e"
+            "subscription_id": "9930621f-afd5-4bc1-bf85-aec532540fd9"
         }
     ],
     "payments": [
     ],
-    "region_id": "4beaf60a-212b-48c1-997b-8d25101307e0",
-    "created_at": "2026-11-26T14:41:15.474943+00:00",
+    "region_id": "6621dfe1-ac53-4c93-bbb6-71df5e607f41",
+    "created_at": "2026-12-01T18:33:30.296603+00:00",
     "legal_name": "Grand Hotel JB Sdn Bhd",
     "site_count": 2,
     "status_note": null,
     "company_type": "hotel",
     "member_count": 3,
     "subscription": {
-        "id": "a346f9ad-0fa9-4687-a843-708480103a7e",
+        "id": "9930621f-afd5-4bc1-bf85-aec532540fd9",
         "status": "trialing",
         "features": [
             "requisitions",
@@ -197,33 +197,33 @@
             "zh": "试用"
         },
         "has_access": true,
-        "started_at": "2026-11-26T14:41:15.474943+00:00",
+        "started_at": "2026-12-01T18:33:30.296603+00:00",
         "grace_until": null,
         "custom_price": false,
         "billing_cycle": "monthly",
-        "trial_ends_at": "2026-12-01T14:41:15.514475+00:00",
+        "trial_ends_at": "2026-12-06T18:33:30.324719+00:00",
         "locked_price_sen": 0,
         "pending_plan_code": "co_pro",
         "pending_price_sen": 79000,
         "current_period_end": null,
-        "current_period_start": "2026-11-26T14:41:15.474943+00:00",
+        "current_period_start": "2026-12-01T18:33:30.296603+00:00",
         "pending_billing_cycle": "monthly"
     },
     "billing_email": "ap@grandhotel.example",
     "subscriptions": [
         {
-            "id": "a346f9ad-0fa9-4687-a843-708480103a7e",
+            "id": "9930621f-afd5-4bc1-bf85-aec532540fd9",
             "status": "trialing",
             "lapsed_at": null,
             "plan_code": "co_trial",
-            "company_id": "bfb532d1-4c14-43c5-b817-5b178482e9bb",
-            "created_at": "2026-11-26T14:41:15.474943+00:00",
-            "started_at": "2026-11-26T14:41:15.474943+00:00",
-            "updated_at": "2026-11-26T14:41:15.514994+00:00",
+            "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+            "created_at": "2026-12-01T18:33:30.296603+00:00",
+            "started_at": "2026-12-01T18:33:30.296603+00:00",
+            "updated_at": "2026-12-01T18:33:30.325055+00:00",
             "grace_until": null,
             "custom_price": false,
             "billing_cycle": "monthly",
-            "trial_ends_at": "2026-12-01T14:41:15.514475+00:00",
+            "trial_ends_at": "2026-12-06T18:33:30.324719+00:00",
             "trial_reminded": [
                 7
             ],
@@ -231,7 +231,7 @@
             "pending_plan_code": "co_pro",
             "pending_price_sen": 79000,
             "current_period_end": null,
-            "current_period_start": "2026-11-26T14:41:15.474943+00:00",
+            "current_period_start": "2026-12-01T18:33:30.296603+00:00",
             "pending_billing_cycle": "monthly"
         }
     ],

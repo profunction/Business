@@ -15,6 +15,7 @@ export const FUNCTIONS = [
   "create-payment",
   "payment-webhook",
   "procurement-insights",
+  "parse-procurement-doc",
 ] as const;
 export const DIST = "_dist";
 

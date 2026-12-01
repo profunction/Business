@@ -82,6 +82,49 @@ final budgetsProvider = FutureProvider.autoDispose.family<BudgetStatus, String>(
   (ref, companyId) => ref.watch(apiProvider).getBudgetStatus(companyId),
 );
 
+// ---------------- 第 3 期：收货、发票和对账、赊账、月结单、付款 ----------------
+
+/// status = null：全部
+typedef InvoiceQuery = ({String companyId, SupplierInvoiceStatus? status});
+
+final supplierInvoicesProvider = FutureProvider.autoDispose.family<List<SupplierInvoiceSummary>, InvoiceQuery>(
+  (ref, q) => ref.watch(apiProvider).listSupplierInvoices(companyId: q.companyId, statuses: {?q.status}),
+);
+
+final supplierInvoiceProvider = FutureProvider.autoDispose.family<SupplierInvoice, String>(
+  (ref, id) => ref.watch(apiProvider).getSupplierInvoice(id),
+);
+
+final creditTermsProvider = FutureProvider.autoDispose.family<List<CreditTerms>, String>(
+  (ref, companyId) => ref.watch(apiProvider).listCreditTerms(companyId: companyId),
+);
+
+final supplierStatementsProvider = FutureProvider.autoDispose.family<List<SupplierStatementSummary>, String>(
+  (ref, companyId) => ref.watch(apiProvider).listSupplierStatements(companyId: companyId),
+);
+
+final supplierStatementProvider = FutureProvider.autoDispose.family<SupplierStatement, String>(
+  (ref, id) => ref.watch(apiProvider).getSupplierStatement(id),
+);
+
+final supplierPaymentsProvider = FutureProvider.autoDispose.family<List<SupplierPayment>, String>(
+  (ref, companyId) => ref.watch(apiProvider).listSupplierPayments(companyId: companyId),
+);
+
+/// 收货单 / 发票 / 付款 / 赊账变了：相关的列表和首页的数字都重读
+void refreshReceiving(WidgetRef ref) {
+  ref.invalidate(purchaseOrdersProvider);
+  ref.invalidate(purchaseOrderProvider);
+  ref.invalidate(supplierInvoicesProvider);
+  ref.invalidate(supplierInvoiceProvider);
+  ref.invalidate(creditTermsProvider);
+  ref.invalidate(supplierStatementsProvider);
+  ref.invalidate(supplierStatementProvider);
+  ref.invalidate(supplierPaymentsProvider);
+  ref.invalidate(budgetsProvider);
+  ref.invalidate(companyContextProvider);
+}
+
 /// 申请单 / 采购单变了：列表、待我审批、首页的数字、预算都重读
 void refreshProcurement(WidgetRef ref, {String? requisitionId}) {
   ref.invalidate(requisitionsProvider);

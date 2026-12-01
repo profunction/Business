@@ -2281,4 +2281,432 @@ class L10nZh extends L10n {
 
   @override
   String get companyErrUsePo => '这是公司的采购单，不能在这里取消或收货';
+
+  @override
+  String get companySend => '送出';
+
+  @override
+  String get companyTermsCod => '货到付款';
+
+  @override
+  String companyTermsCredit(int days) {
+    return '记账 $days 天';
+  }
+
+  @override
+  String companyReceiving(int n) {
+    return '收货（$n）';
+  }
+
+  @override
+  String get companyReceivingHint => '货到了，按进去点数量';
+
+  @override
+  String get companyReceivingNone => '现在没有等收货的采购单';
+
+  @override
+  String get companyReceivingTitle => '收货';
+
+  @override
+  String get companyReceivingEmpty => '没有等收货的采购单。批发商确认了订单才会出现在这里。';
+
+  @override
+  String get companyPoPartly => '收了一部分';
+
+  @override
+  String get companyPoToReceive => '等收货';
+
+  @override
+  String get companyPoSupplierDelivered => '批发商说已送达';
+
+  @override
+  String get companyPoOnTheWay => '送货中';
+
+  @override
+  String get companyReceiveNotAllowed => '这张采购单现在不能收货（批发商还没确认，或已经收完了）。';
+
+  @override
+  String get companyScanDo => '拍送货单（AI 先填好）';
+
+  @override
+  String get companyAiReading => 'AI 在读…';
+
+  @override
+  String companyAiFilled(int n) {
+    return 'AI 填好了 $n 行。请对一下数量再按「确认收货」。';
+  }
+
+  @override
+  String companyAiFilledUnmatched(int n, int m) {
+    return 'AI 填好了 $n 行；送货单上有 $m 行对不到这张采购单，请自己看。';
+  }
+
+  @override
+  String get companyAiNotConfigured => 'AI 还没设定，请自己点数量';
+
+  @override
+  String get companyAiFailed => 'AI 读不到，请自己点数量';
+
+  @override
+  String get companyReceiveLines => '这次到了几个';
+
+  @override
+  String get companyReceiveAll => '全部到齐';
+
+  @override
+  String get companyReceiveDone => '已经收完的';
+
+  @override
+  String companyLineInfo(int qty, String unit, int remaining) {
+    return '订 $qty $unit · 还差 $remaining';
+  }
+
+  @override
+  String get companyArrived => '到了';
+
+  @override
+  String get companyRecvRejected => '其中拒收';
+
+  @override
+  String get companyRejectDamaged => '坏了';
+
+  @override
+  String get companyRejectWrongItem => '送错货';
+
+  @override
+  String get companyRejectExpired => '过期';
+
+  @override
+  String get companyRejectQuality => '品质不对';
+
+  @override
+  String get companyRejectOther => '其他';
+
+  @override
+  String get companyRejectNeedReason => '拒收的请选原因';
+
+  @override
+  String companyLineAccepted(int n) {
+    return '收 $n';
+  }
+
+  @override
+  String companyLineAcceptedRejected(int n, int m) {
+    return '收 $n，拒收 $m';
+  }
+
+  @override
+  String companyDoNo(String no) {
+    return '送货单号码：$no';
+  }
+
+  @override
+  String get companyConfirmReceipt => '确认收货';
+
+  @override
+  String get companyReceivedPartly => '收货单开好了，剩下的到了再收';
+
+  @override
+  String get companyReceivedAll => '全部收完了';
+
+  @override
+  String get companyErrOverReceipt => '收的数量超过订的了';
+
+  @override
+  String get companyErrPoState => '这张采购单的状态变了，请拉下来刷新';
+
+  @override
+  String get companyErrNothingToInvoice => '没有可以开发票的数量';
+
+  @override
+  String get companyErrDuplicateInvoiceNo => '这个发票号码用过了';
+
+  @override
+  String get companyErrInvoiceState => '这张发票的状态变了，请刷新';
+
+  @override
+  String get companyErrInvoiceNo => '请先填发票号码';
+
+  @override
+  String get companySellerProcurement => '公司采购';
+
+  @override
+  String get companySellerProcurementHint => '公司客户的发票、月结单、记账';
+
+  @override
+  String companySellerToInvoice(int n) {
+    return '要开发票（$n）';
+  }
+
+  @override
+  String get companySellerToInvoiceEmpty => '没有要开发票的。公司收货以后会出现在这里。';
+
+  @override
+  String companySellerCreditCount(int n) {
+    return '$n 个记账申请';
+  }
+
+  @override
+  String companySellerPaymentCount(int n) {
+    return '$n 笔付款等确认';
+  }
+
+  @override
+  String companySellerStatementCount(int n) {
+    return '$n 张月结单';
+  }
+
+  @override
+  String get companySellerUninvoicedHint => '公司已经收货、还没开发票的货';
+
+  @override
+  String get companySellerInvoiceFromGrn => '用收货数量开发票';
+
+  @override
+  String get companySellerInvoicePhoto => '拍我的发票上传';
+
+  @override
+  String get companySellerCreditRequests => '记账申请';
+
+  @override
+  String companyCreditAsk(int days, String limit) {
+    return '想要记账 $days 天，额度 $limit';
+  }
+
+  @override
+  String get companyCreditNoLimit => '不限';
+
+  @override
+  String companyCreditNow(String terms, String amount) {
+    return '现在：$terms；已经欠 $amount';
+  }
+
+  @override
+  String companyCreditNowCod(String amount) {
+    return '现在：货到付款；已经欠 $amount';
+  }
+
+  @override
+  String get companyCreditAgree => '同意';
+
+  @override
+  String get companyCreditDecline => '不同意';
+
+  @override
+  String companyCreditAgreeTitle(String name) {
+    return '同意让 $name 记账？';
+  }
+
+  @override
+  String companyCreditAgreeBody(int days, String limit) {
+    return '记账 $days 天，额度 $limit。之后的采购单生效。平台不经手货款，收款是你和公司之间的事。';
+  }
+
+  @override
+  String companyCreditDeclineTitle(String name) {
+    return '不同意 $name 的申请？';
+  }
+
+  @override
+  String get companyCreditDeclineBody => '照原来的条件。';
+
+  @override
+  String get companyCreditAgreed => '同意了，公司会收到通知';
+
+  @override
+  String get companyCreditDeclined => '已经回复不同意';
+
+  @override
+  String get companySellerPayments => '公司说付了，请确认';
+
+  @override
+  String companyPayInfo(String date, String reference) {
+    return '$date · 参考号 $reference';
+  }
+
+  @override
+  String get companyPayConfirm => '确认收到';
+
+  @override
+  String get companyPayNotReceived => '没收到';
+
+  @override
+  String companyPayConfirmTitle(String amount) {
+    return '确认收到 $amount？';
+  }
+
+  @override
+  String companyPayConfirmBody(String name) {
+    return '$name 付的款。请先看银行户口。确认后会从最早到期的发票扣。';
+  }
+
+  @override
+  String get companyPayConfirmedDone => '确认了';
+
+  @override
+  String get companyPayDisputeTitle => '没收到这笔钱？';
+
+  @override
+  String get companyPayDisputeHint => '写一下，例如：户口还没看到';
+
+  @override
+  String get companyPayDisputedDone => '已经告诉公司';
+
+  @override
+  String get companyPayRecorded => '等确认';
+
+  @override
+  String get companyPayConfirmed => '已确认收到';
+
+  @override
+  String get companyPayDisputed => '没收到';
+
+  @override
+  String get companySellerStatements => '月结单';
+
+  @override
+  String companyStatementInvoices(int n) {
+    return '$n 张发票';
+  }
+
+  @override
+  String get companyStatementTotal => '总额';
+
+  @override
+  String get companyStatementPaid => '已付';
+
+  @override
+  String get companyStatementDue => '还欠';
+
+  @override
+  String get companySellerInvoices => '发票';
+
+  @override
+  String get companySellerInvoicesEmpty => '还没有开过发票';
+
+  @override
+  String get companySellerPaymentRecords => '付款记录';
+
+  @override
+  String get companySellerPaymentsEmpty => '还没有付款记录';
+
+  @override
+  String get companySellerNoMoney => '平台不经手货款：付款是公司直接转给你的，这里只是记录。';
+
+  @override
+  String get companyInvTitle => '发票';
+
+  @override
+  String get companyInvNoNumber => '（还没有号码）';
+
+  @override
+  String get companyInvDraft => '草稿';
+
+  @override
+  String get companyInvSubmitted => '已送出';
+
+  @override
+  String get companyInvMatched => '对得上，等公司批准';
+
+  @override
+  String get companyInvException => '对不上，等公司看';
+
+  @override
+  String get companyInvApproved => '公司批准了';
+
+  @override
+  String get companyInvDisputed => '公司有疑问';
+
+  @override
+  String get companyInvPaid => '已付清';
+
+  @override
+  String get companyInvVoid => '作废';
+
+  @override
+  String get companyMatchOk => '对得上';
+
+  @override
+  String get companyMatchPrice => '单价比采购单高';
+
+  @override
+  String get companyMatchQty => '数量多过公司收的';
+
+  @override
+  String get companyMatchNotReceived => '公司还没收货';
+
+  @override
+  String get companyMatchNotOrdered => '采购单没有这一样';
+
+  @override
+  String get companyInvDraftHint => '看一下对不对，改成你自己的发票号码，再按「送出发票」。';
+
+  @override
+  String get companyInvExceptionHint => '跟采购单或公司收货的数量不一样。公司的财务会看；要改的话请作废后重开。';
+
+  @override
+  String companyInvDisputeHint(String reason) {
+    return '公司的疑问：$reason。请作废后重开。';
+  }
+
+  @override
+  String get companyInvChangeNo => '改号码';
+
+  @override
+  String get companyInvNoTitle => '发票号码';
+
+  @override
+  String get companyInvNoHint => '你自己的发票号码';
+
+  @override
+  String get companyInvLines => '发票内容';
+
+  @override
+  String companyInvLineQty(int qty, String price) {
+    return '$qty × $price';
+  }
+
+  @override
+  String get companyInvGoods => '货价';
+
+  @override
+  String get companyInvShipping => '运费';
+
+  @override
+  String get companyInvTax => '税';
+
+  @override
+  String get companyInvTotal => '总额';
+
+  @override
+  String get companyInvDate => '发票日期';
+
+  @override
+  String get companyInvDue => '到期日';
+
+  @override
+  String companyInvDueOn(String date) {
+    return '$date 到期';
+  }
+
+  @override
+  String get companyInvPaidAmount => '已付';
+
+  @override
+  String get companyInvSubmit => '送出发票';
+
+  @override
+  String get companyInvSubmittedDone => '发票送出了';
+
+  @override
+  String get companyInvVoidTitle => '作废这张发票？';
+
+  @override
+  String get companyInvVoidHint => '原因，例如：数量开错了';
+
+  @override
+  String get companyInvVoided => '发票作废了';
+
+  @override
+  String get companyInvTerms => '付款条件';
 }

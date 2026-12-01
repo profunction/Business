@@ -175,9 +175,126 @@ select public.save_requisition_ai_summary(:'r2', public._insights_hash(r.insight
   'model', 'claude-opus-5-5', 'generated_at', now()))
 from public.requisitions r where r.id = :'r2';
 
+-- ---------- 第 3 期：赊账、收货、发票和对账、月结单、付款 ----------
+select (select wholesaler_id from public.products where id = :'cup16_a') as w_a \gset
+select (select wholesaler_id from public.products where id = :'napkin_c') as w_c \gset
+select (select id from public.purchase_orders where requisition_id = :'r1') as po1 \gset
+select (select id from public.purchase_orders where requisition_id = :'r6') as po6 \gset
+
+-- R1 的采购单（上个月）：Aisyah 收货 → 批发商用收货数量开发票 → finance 批准 → 上个月的月结单 → finance 记录付款（等批发商确认）
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222203", "role": "authenticated"}', false) is not null;
+select set_config('role', 'authenticated', false) is not null;
+select public.post_goods_receipt(:'po1', (
+  select jsonb_agg(jsonb_build_object('order_item_id', i.id, 'received_qty', i.qty))
+  from public.order_items i where i.order_id = :'o1'), 'DO-20611', '{}', null) is not null;
+-- 客服代批发商开发票（示范资料里批发商没有自己的账号）
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-c000-000000000003", "role": "authenticated"}', false) is not null;
+select public.create_invoice_from_po(:'po1') as inv1 \gset
+select public.save_supplier_invoice(:'inv1', null, '{"invoice_no": "KP-10611"}', (
+  select jsonb_agg(jsonb_build_object('order_item_id', il.order_item_id, 'qty', il.qty, 'unit_price_sen', il.unit_price_sen) order by il.line_no)
+  from public.supplier_invoice_lines il where il.invoice_id = :'inv1')) is not null;
+select public.submit_supplier_invoice(:'inv1') is not null;
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222202", "role": "authenticated"}', false) is not null;
+select public.approve_supplier_invoice(:'inv1') is not null;
+-- 这些都是 38 天前的事
+select set_config('role', 'none', false) is not null;
+select set_config('request.jwt.claims', '', false) is not null;
+update public.goods_receipts set received_at = received_at - interval '38 days',
+  grn_no = 'GR' || to_char(now() - interval '38 days', 'YYMM') || '-00001' where purchase_order_id = :'po1';
+update public.purchase_orders set received_at = received_at - interval '38 days', closed_at = closed_at - interval '37 days' where id = :'po1';
+update public.supplier_invoices set invoice_date = invoice_date - 37, due_date = due_date - 37,
+  created_at = created_at - interval '37 days', submitted_at = submitted_at - interval '37 days',
+  approved_at = approved_at - interval '36 days' where id = :'inv1';
+update public.commission_records set period_month = date_trunc('month', now() - interval '38 days')::date,
+  created_at = created_at - interval '38 days' where order_id = :'o1';
+update public.notifications set created_at = created_at - interval '37 days', read_at = now() - interval '36 days'
+where payload ->> 'purchase_order_id' = :'po1' or payload ->> 'invoice_id' = :'inv1';
+select public.generate_supplier_statements() = 1;
+select (select id from public.supplier_statements) as st1 \gset
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222202", "role": "authenticated"}', false) is not null;
+select set_config('role', 'authenticated', false) is not null;
+select public.record_supplier_payment(:'co', :'w_a', 20000, public.today_myt(), 'IBG 2612-0188', :'st1') is not null;
+
+-- 赊账：Kedai Plastik（A）同意 30 天、额度 RM20,000；之后公司再申请 45 天（等批发商回）；也向 C 申请 14 天
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222201", "role": "authenticated"}', false) is not null;
+select public.request_credit_terms(:'co', :'w_a', 30, 2000000) is not null;
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-c000-000000000003", "role": "authenticated"}', false) is not null;
+select public.respond_credit_terms(:'co', :'w_a', true) is not null;
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222202", "role": "authenticated"}', false) is not null;
+select public.request_credit_terms(:'co', :'w_a', 45, 3000000) is not null;
+select public.request_credit_terms(:'co', :'w_c', 14, null) is not null;
+
+-- R6（纸巾）：批发商确认、送到；Aisyah 全收；批发商开发票 → 对得上，等 finance 批
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-c000-000000000003", "role": "authenticated"}', false) is not null;
+select (select order_id from public.purchase_orders where id = :'po6') as o6 \gset
+select public.confirm_order(:'o6') is not null;
+select public.set_order_status(:'o6', 'delivering') is null;
+select public.set_order_status(:'o6', 'delivered') is null;
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222203", "role": "authenticated"}', false) is not null;
+select public.post_goods_receipt(:'po6', (
+  select jsonb_agg(jsonb_build_object('order_item_id', i.id, 'received_qty', i.qty))
+  from public.order_items i where i.order_id = :'o6'), 'DO-88213', '{}', null) is not null;
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-c000-000000000003", "role": "authenticated"}', false) is not null;
+select public.create_invoice_from_po(:'po6') as inv6 \gset
+select public.save_supplier_invoice(:'inv6', null, '{"invoice_no": "SP/2612/0457"}', (
+  select jsonb_agg(jsonb_build_object('order_item_id', il.order_item_id, 'qty', il.qty, 'unit_price_sen', il.unit_price_sen) order by il.line_no)
+  from public.supplier_invoice_lines il where il.invoice_id = :'inv6')) is not null;
+select public.submit_supplier_invoice(:'inv6') is not null;
+
+-- R8：宴会厅的杯和盖（记账 30 天）。批准 → 发采购单 → 批发商确认、送货 → 只到一部分、有一箱压坏了
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222203", "role": "authenticated"}', false) is not null;
+select public.create_requisition(:'bq', '宴会厅杯和盖补货', public.today_myt() + 2, null) as r8 \gset
+select public.save_requisition_lines(:'r8', jsonb_build_array(
+  jsonb_build_object('kind', 'catalog', 'product_id', :'cup16_a', 'qty', 4),
+  jsonb_build_object('kind', 'catalog', 'product_id', :'lid_a', 'qty', 3))) is not null;
+select public.submit_requisition(:'r8', (public.get_requisition(:'r8') -> 'quote' ->> 'total_sen')::int) is not null;
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222201", "role": "authenticated"}', false) is not null;
+select public.approve_requisition(:'r8', (select current_step from public.requisitions where id = :'r8'), null) is not null;
+-- 超预算的话还有 finance 那一层
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222202", "role": "authenticated"}', false) is not null;
+select public.approve_requisition(:'r8', r.current_step, null) is not null from public.requisitions r
+where r.id = :'r8' and r.status = 'pending_approval';
+select (select id from public.purchase_orders where requisition_id = :'r8') as po8 \gset
+select (select order_id from public.purchase_orders where id = :'po8') as o8 \gset
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-c000-000000000003", "role": "authenticated"}', false) is not null;
+select public.confirm_order(:'o8') is not null;
+select public.set_order_status(:'o8', 'delivering') is null;
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222203", "role": "authenticated"}', false) is not null;
+select public.post_goods_receipt(:'po8', jsonb_build_array(
+  jsonb_build_object('order_item_id', (select i.id from public.order_items i where i.order_id = :'o8' and i.product_id = :'cup16_a'),
+                     'received_qty', 4, 'rejected_qty', 1, 'reject_reason', 'damaged', 'note', '一箱压坏了'),
+  jsonb_build_object('order_item_id', (select i.id from public.order_items i where i.order_id = :'o8' and i.product_id = :'lid_a'),
+                     'received_qty', 1)), 'DO-20877', '{}', '盖只到 1 箱，其余明天补送') is not null;
+-- 批发商的发票：杯照订的 4 箱开、单价也比采购单贵 → 对不上，等 finance 看（盖还没开发票）
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-c000-000000000003", "role": "authenticated"}', false) is not null;
+select public.save_supplier_invoice(null, :'po8', '{"invoice_no": "KP-10702"}', jsonb_build_array(
+  jsonb_build_object('order_item_id', i.id, 'qty', 4, 'unit_price_sen', i.unit_price_sen + 300))) as inv8
+from public.order_items i where i.order_id = :'o8' and i.product_id = :'cup16_a' \gset
+select public.submit_supplier_invoice(:'inv8') is not null;
+
+-- R9：纸巾再补一次（小额自动批准）；批发商确认、在送货 → 等收货
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222203", "role": "authenticated"}', false) is not null;
+select public.create_requisition(:'bq', '纸巾补货', null, null) as r9 \gset
+select public.save_requisition_lines(:'r9', jsonb_build_array(
+  jsonb_build_object('kind', 'catalog', 'product_id', :'napkin_c', 'qty', 40))) is not null;
+select public.submit_requisition(:'r9', (public.get_requisition(:'r9') -> 'quote' ->> 'total_sen')::int) is not null;
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-c000-000000000003", "role": "authenticated"}', false) is not null;
+select public.confirm_order(po.order_id) is not null from public.purchase_orders po where po.requisition_id = :'r9';
+select public.set_order_status(po.order_id, 'delivering') is null from public.purchase_orders po where po.requisition_id = :'r9';
+-- R10：中央厨房的纸巾（admin 开的，小额自动批准）：采购单刚发出，批发商还没确认
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222201", "role": "authenticated"}', false) is not null;
+select public.create_requisition(:'ck', '中央厨房纸巾', null, null) as r10 \gset
+select public.save_requisition_lines(:'r10', jsonb_build_array(
+  jsonb_build_object('kind', 'catalog', 'product_id', :'napkin_c', 'qty', 30))) is not null;
+select public.submit_requisition(:'r10', (public.get_requisition(:'r10') -> 'quote' ->> 'total_sen')::int) is not null;
+select set_config('role', 'none', false) is not null;
+select set_config('request.jwt.claims', '', false) is not null;
+
 -- admin 已经打开看过这些申请单的通知（收件箱里还在，只是不算没看的）
 update public.notifications set read_at = now()
-where event_type like 'pr\_%' and user_id = '22222222-2222-4222-8222-222222222201';
+where (event_type like 'pr\_%' or event_type like 'po\_%' or event_type like 'invoice\_%'
+       or event_type in ('statement_issued', 'credit_terms_decided', 'supplier_payment_confirmed'))
+  and user_id = '22222222-2222-4222-8222-222222222201';
 
 -- ---------- 导出：公司 admin ----------
 select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222201", "role": "authenticated"}', false) is not null;
@@ -204,6 +321,16 @@ select jsonb_pretty(jsonb_agg(public.get_requisition(r.id) order by r.created_at
 select jsonb_pretty(public.list_purchase_orders(c.id)) from public.companies c;
 \o :outdir/procure_purchase_order_details.json
 select jsonb_pretty(jsonb_agg(public.get_purchase_order(po.id) order by po.issued_at desc, po.id)) from public.purchase_orders po;
+\o :outdir/procure_invoices.json
+select jsonb_pretty(public.list_supplier_invoices(c.id)) from public.companies c;
+\o :outdir/procure_invoice_details.json
+select jsonb_pretty(jsonb_agg(public.get_supplier_invoice(v.id) order by v.created_at desc, v.id)) from public.supplier_invoices v;
+\o :outdir/procure_statement_details.json
+select jsonb_pretty(jsonb_agg(public.get_supplier_statement(st.id) order by st.period_month desc, st.id)) from public.supplier_statements st;
+\o :outdir/procure_credit_terms.json
+select jsonb_pretty(public.list_credit_terms(c.id)) from public.companies c;
+\o :outdir/procure_payments.json
+select jsonb_pretty(public.list_supplier_payments(c.id)) from public.companies c;
 \o :outdir/procure_rules.json
 select jsonb_pretty(public.get_approval_rules(c.id)) from public.companies c;
 \o :outdir/procure_budgets.json
@@ -228,6 +355,9 @@ select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-c000-000000
 select jsonb_pretty(public.get_order(po.order_id)) from public.purchase_orders po order by po.issued_at desc limit 1;
 \o :outdir/procure_po_seller_orders.json
 select jsonb_pretty(public.list_seller_orders(po.wholesaler_id)) from public.purchase_orders po order by po.issued_at desc limit 1;
+\o :outdir/procure_seller_home.json
+select jsonb_pretty(public.get_seller_procurement_home(po.wholesaler_id)) from public.purchase_orders po
+where po.status = 'partially_received' limit 1;
 \o :outdir/admin_companies.json
 select jsonb_pretty(public.admin_list_companies());
 \o :outdir/admin_company_detail.json

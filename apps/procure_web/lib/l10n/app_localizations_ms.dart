@@ -1888,4 +1888,628 @@ class L10nMs extends L10n {
 
   @override
   String get errUsePo => 'Pesanan ini milik pesanan belian; batalkan di sana';
+
+  @override
+  String get navReceiving => 'Penerimaan';
+
+  @override
+  String get navInvoices => 'Invois';
+
+  @override
+  String get navSuppliers => 'Pembekal & kredit';
+
+  @override
+  String get navStatements => 'Penyata';
+
+  @override
+  String get recvHint =>
+      'Pesanan belian yang disahkan pembekal. Rekod barang yang sampai di sini: boleh terima beberapa kali dan tolak barang rosak atau salah.';
+
+  @override
+  String get recvFilterOpen => 'Belum diterima';
+
+  @override
+  String get recvFilterDone => 'Sudah diterima';
+
+  @override
+  String get recvEmpty => 'Tiada pesanan belian menunggu penerimaan';
+
+  @override
+  String get recvEmptyDone => 'Belum ada pesanan belian yang diterima';
+
+  @override
+  String get recvColReceived => 'Diterima';
+
+  @override
+  String recvProgress(String received, String total) {
+    return '$received / $total';
+  }
+
+  @override
+  String get recvReceive => 'Terima';
+
+  @override
+  String recvTitle(String no) {
+    return 'Terima $no';
+  }
+
+  @override
+  String get recvNotAllowed =>
+      'Pesanan belian ini tidak boleh diterima sekarang (belum disahkan, sudah lengkap, atau bukan tapak anda).';
+
+  @override
+  String get recvLinesTitle => 'Apa yang sampai kali ini';
+
+  @override
+  String get recvAllArrived => 'Semua sampai';
+
+  @override
+  String get recvDoNo => 'No. pesanan hantaran (pilihan)';
+
+  @override
+  String get recvNote => 'Catatan (pilihan)';
+
+  @override
+  String get recvConfirm => 'Sahkan penerimaan';
+
+  @override
+  String get recvFinal => 'Tidak boleh diubah selepas dihantar; minta admin batalkan jika salah.';
+
+  @override
+  String get recvNeedReason => 'Pilih sebab untuk barang yang ditolak';
+
+  @override
+  String get recvDone => 'Penerimaan direkod';
+
+  @override
+  String recvLineInfo(int qty, String unit, int received, int remaining) {
+    return 'Dipesan $qty $unit · sampai $received · baki $remaining';
+  }
+
+  @override
+  String get recvArrived => 'Sampai';
+
+  @override
+  String get recvRejected => 'Ditolak';
+
+  @override
+  String get recvReason => 'Sebab';
+
+  @override
+  String recvVoidTitle(String no) {
+    return 'Batalkan penerimaan $no?';
+  }
+
+  @override
+  String get recvVoidHelp =>
+      'Kuantiti dikembalikan supaya boleh diterima semula. Kuantiti pada invois yang diluluskan tidak boleh dibatalkan.';
+
+  @override
+  String get recvVoidDone => 'Penerimaan dibatalkan';
+
+  @override
+  String get recvReceipts => 'Rekod penerimaan';
+
+  @override
+  String get recvColGrn => 'No. penerimaan';
+
+  @override
+  String get recvColWhen => 'Masa';
+
+  @override
+  String get recvColBy => 'Diterima oleh';
+
+  @override
+  String get recvColItems => 'Item';
+
+  @override
+  String get recvVoided => 'Dibatalkan';
+
+  @override
+  String get recvAuto => 'Automatik';
+
+  @override
+  String recvLineRejected(String name, int accepted, int rejected, String reason) {
+    return '$name: $accepted diterima, $rejected ditolak ($reason)';
+  }
+
+  @override
+  String recvLineAccepted(String name, int n) {
+    return '$name: $n diterima';
+  }
+
+  @override
+  String get recvVoid => 'Batal';
+
+  @override
+  String get rejectDamaged => 'Rosak';
+
+  @override
+  String get rejectWrongItem => 'Barang salah';
+
+  @override
+  String get rejectExpired => 'Tamat tempoh';
+
+  @override
+  String get rejectQuality => 'Masalah kualiti';
+
+  @override
+  String get rejectOther => 'Lain-lain';
+
+  @override
+  String get invHint =>
+      'Invois pembekal. Setiap baris telah disemak dengan pesanan belian dan barang diterima: luluskan yang sepadan, semak yang tidak sepadan.';
+
+  @override
+  String get invEmpty => 'Tiada invois';
+
+  @override
+  String get invColNo => 'No. invois';
+
+  @override
+  String get invColMatch => 'Padanan';
+
+  @override
+  String get invColDue => 'Tarikh akhir';
+
+  @override
+  String invExceptionLines(int n) {
+    return '$n baris berbeza';
+  }
+
+  @override
+  String invApproveTitle(String no) {
+    return 'Luluskan invois $no?';
+  }
+
+  @override
+  String get invApproveExceptionHelp =>
+      'Invois ini berbeza daripada pesanan belian atau barang diterima. Tulis sebab kelulusan (contoh: pembekal sudah hantar baki).';
+
+  @override
+  String invApproveBody(String amount, String date) {
+    return 'Jumlah $amount, perlu dibayar $date. Selepas diluluskan ia masuk ke penyata bulanan.';
+  }
+
+  @override
+  String get invApprove => 'Luluskan';
+
+  @override
+  String get invApproved => 'Invois diluluskan';
+
+  @override
+  String invDisputeTitle(String no) {
+    return 'Pertikai invois $no?';
+  }
+
+  @override
+  String get invDisputeHelp => 'Nyatakan apa yang salah. Pembekal dimaklumkan dan perlu batal serta keluarkan semula.';
+
+  @override
+  String get invDisputed => 'Pembekal dimaklumkan';
+
+  @override
+  String get invDispute => 'Pertikai';
+
+  @override
+  String invTitle(String no) {
+    return 'Invois $no';
+  }
+
+  @override
+  String invSubtitle(String supplier, String po) {
+    return '$supplier · pesanan belian $po';
+  }
+
+  @override
+  String invBreakdown(String goods, String shipping, String tax) {
+    return 'Barang $goods + hantaran $shipping + cukai $tax';
+  }
+
+  @override
+  String get invDate => 'Tarikh invois';
+
+  @override
+  String get invApprovedBy => 'Diluluskan oleh';
+
+  @override
+  String get invExceptionNote => 'Catatan kelulusan';
+
+  @override
+  String get invDisputeReason => 'Pertikaian';
+
+  @override
+  String get invVoidReason => 'Sebab batal';
+
+  @override
+  String get invMatchTitle => 'Padanan 3 hala: pesanan / diterima / invois';
+
+  @override
+  String get invColOrdered => 'Dipesan';
+
+  @override
+  String get invColReceived => 'Diterima';
+
+  @override
+  String get invColInvoiced => 'Diinvois';
+
+  @override
+  String get invColPoPrice => 'Harga pesanan';
+
+  @override
+  String get invColPrice => 'Harga invois';
+
+  @override
+  String get invColResult => 'Keputusan';
+
+  @override
+  String invShippingOver(String invoiced, String allowed) {
+    return 'Caj hantaran $invoiced, tetapi hanya $allowed daripada caj hantaran pesanan yang boleh diinvois.';
+  }
+
+  @override
+  String get invMatchFooter =>
+      'Nombor dalam kurungan ialah kuantiti pada invois lain. Baris dikira berbeza hanya jika melebihi toleransi syarikat.';
+
+  @override
+  String get invStDraft => 'Draf';
+
+  @override
+  String get invStSubmitted => 'Dihantar';
+
+  @override
+  String get invStMatched => 'Sepadan';
+
+  @override
+  String get invStException => 'Tidak sepadan';
+
+  @override
+  String get invStApproved => 'Diluluskan';
+
+  @override
+  String get invStDisputed => 'Dipertikai';
+
+  @override
+  String get invStPaid => 'Dibayar';
+
+  @override
+  String get invStVoid => 'Dibatalkan';
+
+  @override
+  String get matchMatched => 'Sepadan';
+
+  @override
+  String get matchPrice => 'Harga lebih tinggi';
+
+  @override
+  String get matchQty => 'Lebih daripada diterima';
+
+  @override
+  String get matchNotReceived => 'Belum diterima';
+
+  @override
+  String get matchNotOrdered => 'Tiada dalam pesanan';
+
+  @override
+  String get creditHint =>
+      'Setiap pembekal yang pernah dipesan: bayar semasa terima atau tempoh kredit. Terma kredit berkuat kuasa selepas pembekal setuju; platform tidak mengendalikan wang.';
+
+  @override
+  String get creditEmpty => 'Belum pernah memesan daripada mana-mana pembekal';
+
+  @override
+  String get creditColTerms => 'Terma bayaran';
+
+  @override
+  String get creditColLimit => 'Had kredit';
+
+  @override
+  String get creditColUsed => 'Tertunggak';
+
+  @override
+  String get creditColPending => 'Permohonan';
+
+  @override
+  String creditPoCount(int n) {
+    return '$n pesanan belian';
+  }
+
+  @override
+  String get creditNoLimit => 'Tiada had';
+
+  @override
+  String creditPending(int days, String limit) {
+    return 'Menunggu: $days hari, had $limit';
+  }
+
+  @override
+  String get creditDeclined => 'Pembekal menolak';
+
+  @override
+  String get creditRevokedState => 'Kredit ditarik balik';
+
+  @override
+  String get creditChange => 'Ubah terma';
+
+  @override
+  String get creditRequest => 'Mohon kredit';
+
+  @override
+  String get creditRevoke => 'Tarik balik';
+
+  @override
+  String get creditFooter =>
+      'Tertunggak = invois diluluskan yang belum dibayar penuh + pesanan belian yang belum diinvois. Pesanan baharu ditahan jika melebihi had.';
+
+  @override
+  String get creditRequested => 'Permohonan dihantar kepada pembekal';
+
+  @override
+  String creditRevokeTitle(String name) {
+    return 'Tarik balik terma kredit dengan $name?';
+  }
+
+  @override
+  String get creditRevokeBody =>
+      'Pesanan belian baharu menjadi bayar semasa terima; yang sudah dihantar kekal dengan terma asal.';
+
+  @override
+  String get creditRevoked => 'Terma kredit ditarik balik';
+
+  @override
+  String creditRequestTitle(String name) {
+    return 'Mohon kredit daripada $name';
+  }
+
+  @override
+  String get creditRequestHelp => 'Terma semasa kekal sehingga pembekal setuju. Pembekal boleh mengubah hari dan had.';
+
+  @override
+  String creditDaysOption(int days) {
+    return '$days hari';
+  }
+
+  @override
+  String get creditLimitLabel => 'Had kredit (pilihan)';
+
+  @override
+  String get creditLimitHelp => 'Kosong = tiada had';
+
+  @override
+  String get creditSend => 'Hantar permohonan';
+
+  @override
+  String get stmtHint =>
+      'Satu bagi setiap pembekal setiap bulan: invois diluluskan yang belum dibayar penuh. Anda bayar terus kepada pembekal; ini hanya rekod, dan bayaran dikira selepas pembekal sahkan.';
+
+  @override
+  String get stmtEmpty => 'Belum ada penyata (dikeluarkan pada 1 hb untuk bulan sebelumnya)';
+
+  @override
+  String get stmtColNo => 'No. penyata';
+
+  @override
+  String get stmtColMonth => 'Bulan';
+
+  @override
+  String get stmtColTotal => 'Jumlah';
+
+  @override
+  String get stmtColDue => 'Baki';
+
+  @override
+  String get stmtSettled => 'Selesai';
+
+  @override
+  String get stmtOpen => 'Belum selesai';
+
+  @override
+  String stmtSubtitle(String supplier, String month) {
+    return '$supplier · $month';
+  }
+
+  @override
+  String stmtTotals(String total, String paid) {
+    return 'Jumlah $total, dibayar $paid';
+  }
+
+  @override
+  String get stmtInvoices => 'Invois dalam penyata ini';
+
+  @override
+  String get payTitle => 'Rekod bayaran';
+
+  @override
+  String get payEmpty => 'Belum ada rekod bayaran';
+
+  @override
+  String get payColDate => 'Tarikh bayar';
+
+  @override
+  String get payColReference => 'Rujukan';
+
+  @override
+  String payUnallocated(String amount) {
+    return 'Terlebih bayar $amount';
+  }
+
+  @override
+  String get payFooter =>
+      'Platform tidak mengendalikan wang. Selepas pembekal sahkan terimaan, jumlah ditolak daripada invois paling awal perlu dibayar.';
+
+  @override
+  String get payRecorded => 'Direkod; menunggu pengesahan pembekal';
+
+  @override
+  String get payRecord => 'Rekod bayaran';
+
+  @override
+  String payRecordTitle(String name) {
+    return 'Rekod bayaran kepada $name';
+  }
+
+  @override
+  String get payRecordHelp =>
+      'Bayar pembekal melalui bank dahulu, kemudian rekod di sini. Ia dikira selepas pembekal sahkan.';
+
+  @override
+  String get payReferenceHelp => 'Contohnya rujukan pindahan bank';
+
+  @override
+  String get payStRecorded => 'Menunggu pembekal';
+
+  @override
+  String get payStConfirmed => 'Disahkan pembekal';
+
+  @override
+  String get payStDisputed => 'Pembekal belum terima';
+
+  @override
+  String get poColReceived => 'Terima / tolak';
+
+  @override
+  String get poColInvoiced => 'Diinvois';
+
+  @override
+  String get poCloseShort => 'Batal baki';
+
+  @override
+  String poCloseShortTitle(String no) {
+    return '$no: batalkan yang belum sampai?';
+  }
+
+  @override
+  String get poCloseShortHelp =>
+      'Tidak menunggu lagi barang yang belum sampai dan pesanan dianggap lengkap. Pembekal dimaklumkan.';
+
+  @override
+  String get poCloseShortDone => 'Pesanan belian dilengkapkan';
+
+  @override
+  String get poClose => 'Tutup pesanan';
+
+  @override
+  String poCloseTitle(String no) {
+    return 'Tutup $no?';
+  }
+
+  @override
+  String get poCloseHelp =>
+      'Tidak menunggu invois lagi untuk pesanan lengkap (contoh: pembekal tidak keluarkan invois). Nyatakan sebab.';
+
+  @override
+  String get poCloseDone => 'Pesanan belian ditutup';
+
+  @override
+  String get poInvoices => 'Invois';
+
+  @override
+  String get poShortClosed => 'Baki dibatalkan';
+
+  @override
+  String poReceivedValue(String amount) {
+    return 'Diterima $amount';
+  }
+
+  @override
+  String get poLinesFooter =>
+      'Terima / tolak ialah kuantiti pada rekod penerimaan; Diinvois ialah kuantiti yang telah diinvois pembekal.';
+
+  @override
+  String get homeToReceive => 'Belum diterima';
+
+  @override
+  String get homeInvoicesToReview => 'Invois untuk disemak';
+
+  @override
+  String get homeStatementsDue => 'Penyata belum selesai';
+
+  @override
+  String inboxInvoiceSubmitted(String no) {
+    return 'Invois $no perlu diluluskan';
+  }
+
+  @override
+  String inboxInvoiceBody(String supplier, String amount, String po) {
+    return '$supplier, $amount, pesanan belian $po';
+  }
+
+  @override
+  String inboxInvoiceException(String no) {
+    return 'Invois $no tidak sepadan';
+  }
+
+  @override
+  String inboxInvoiceDue(String no) {
+    return 'Invois $no hampir tamat tempoh';
+  }
+
+  @override
+  String inboxInvoiceDueBody(String supplier, String amount, String date) {
+    return '$supplier: baki $amount, perlu dibayar $date';
+  }
+
+  @override
+  String inboxStatement(String no) {
+    return 'Penyata $no';
+  }
+
+  @override
+  String inboxStatementBody(String supplier, String amount) {
+    return '$supplier: baki $amount';
+  }
+
+  @override
+  String inboxCreditDecided(String supplier) {
+    return '$supplier membalas permohonan kredit';
+  }
+
+  @override
+  String inboxCreditApproved(int days) {
+    return 'Setuju: $days hari';
+  }
+
+  @override
+  String get inboxCreditDeclined => 'Ditolak; terma sebelum ini kekal';
+
+  @override
+  String get inboxCreditRevoked => 'Terma kredit ditarik balik';
+
+  @override
+  String inboxPaymentConfirmed(String supplier, String amount) {
+    return '$supplier mengesahkan $amount';
+  }
+
+  @override
+  String inboxPaymentDisputed(String supplier, String amount) {
+    return '$supplier belum terima $amount';
+  }
+
+  @override
+  String inboxAutoReceived(String po) {
+    return '$po ditanda diterima secara automatik';
+  }
+
+  @override
+  String inboxAutoReceivedBody(String site) {
+    return '$site tidak merekod penerimaan dalam tempoh';
+  }
+
+  @override
+  String get errOverReceipt => 'Melebihi kuantiti dipesan; sila semak semula';
+
+  @override
+  String get errNothingToInvoice => 'Tiada kuantiti untuk diinvois';
+
+  @override
+  String get errDuplicateInvoiceNo => 'Nombor invois itu sudah digunakan';
+
+  @override
+  String get errInvoiceState => 'Invois ini telah berubah; sila muat semula';
+
+  @override
+  String get errInvalidDays => 'Hari mesti 7, 14, 30, 45 atau 60';
+
+  @override
+  String get errInvalidAmount => 'Jumlah tidak sah';
 }

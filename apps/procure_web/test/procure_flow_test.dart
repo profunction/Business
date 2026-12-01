@@ -241,6 +241,9 @@ void main() {
     await goTo(tester, 'inbox');
     expect(find.text('方案账单 CI2612-0001'), findsOneWidget);
     expect(find.text('没看'), findsOneWidget);
+    // 第 3 期的样本多了发票、月结单的通知：这一条在下面，先滚到看得到
+    await tester.ensureVisible(find.text('方案账单 CI2612-0001'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('方案账单 CI2612-0001'));
     await tester.pumpAndSettle();
     expect(r.api.calls, contains('markInboxRead 1'));

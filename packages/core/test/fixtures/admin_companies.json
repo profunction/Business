@@ -1,19 +1,19 @@
 [
     {
-        "id": "bfb532d1-4c14-43c5-b817-5b178482e9bb",
+        "id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
         "name": "Grand Hotel Johor Bahru",
         "phone": "60120000005",
         "ssm_no": "2023010123451234567X",
         "status": "active",
-        "region_id": "4beaf60a-212b-48c1-997b-8d25101307e0",
-        "created_at": "2026-11-26T14:41:15.474943+00:00",
+        "region_id": "6621dfe1-ac53-4c93-bbb6-71df5e607f41",
+        "created_at": "2026-12-01T18:33:30.296603+00:00",
         "legal_name": "Grand Hotel JB Sdn Bhd",
         "site_count": 2,
         "status_note": null,
         "company_type": "hotel",
         "member_count": 3,
         "subscription": {
-            "id": "a346f9ad-0fa9-4687-a843-708480103a7e",
+            "id": "9930621f-afd5-4bc1-bf85-aec532540fd9",
             "status": "trialing",
             "features": [
                 "requisitions",
@@ -35,16 +35,16 @@
                 "zh": "试用"
             },
             "has_access": true,
-            "started_at": "2026-11-26T14:41:15.474943+00:00",
+            "started_at": "2026-12-01T18:33:30.296603+00:00",
             "grace_until": null,
             "custom_price": false,
             "billing_cycle": "monthly",
-            "trial_ends_at": "2026-12-01T14:41:15.514475+00:00",
+            "trial_ends_at": "2026-12-06T18:33:30.324719+00:00",
             "locked_price_sen": 0,
             "pending_plan_code": "co_pro",
             "pending_price_sen": 79000,
             "current_period_end": null,
-            "current_period_start": "2026-11-26T14:41:15.474943+00:00",
+            "current_period_start": "2026-12-01T18:33:30.296603+00:00",
             "pending_billing_cycle": "monthly"
         },
         "billing_email": "ap@grandhotel.example",

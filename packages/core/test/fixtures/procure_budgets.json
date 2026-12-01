@@ -1,41 +1,41 @@
 {
     "budgets": [
         {
-            "id": "274fc6ab-4815-429e-915e-9fb200354baf",
+            "id": "60205644-b8e0-40f6-bb00-e4bbb5809b25",
             "shop_id": null,
             "shop_name": null,
             "amount_sen": 1000000,
-            "category_id": "46e19bd2-3735-4ecf-8231-057ccf2b1740",
-            "received_sen": 0,
+            "category_id": "4e150a03-9d67-4413-8bdf-4a9352873ee3",
+            "received_sen": 25500,
             "category_name": {
                 "en": "Cups",
                 "ms": "Cawan",
                 "zh": "杯子"
             },
             "committed_sen": 0,
-            "remaining_sen": 1000000
+            "remaining_sen": 974500
         },
         {
-            "id": "a2844724-5be6-4195-9e0e-9049b08d2771",
-            "shop_id": "b613a2d9-6144-41b7-ae78-fa957d34a130",
+            "id": "0d973808-219e-466b-98c4-c4e839f3e86c",
+            "shop_id": "07515ba9-41ce-41e1-b286-4f317ac9144b",
             "shop_name": "Grand Hotel 中央厨房",
             "amount_sen": 800000,
             "category_id": null,
             "received_sen": 0,
             "category_name": null,
-            "committed_sen": 0,
-            "remaining_sen": 800000
+            "committed_sen": 6600,
+            "remaining_sen": 793400
         },
         {
-            "id": "46c7aeb0-0ca8-4ed5-b108-0be0dd95e6f4",
-            "shop_id": "63ede2a7-4c51-4f63-8609-f333b31fea71",
+            "id": "f6c74f47-b932-4d8f-aac1-943f2f52acdf",
+            "shop_id": "4c503f10-1422-44d9-a925-452d360ef3a4",
             "shop_name": "Grand Hotel 宴会厅",
             "amount_sen": 400000,
             "category_id": null,
-            "received_sen": 0,
+            "received_sen": 36600,
             "category_name": null,
-            "committed_sen": 6600,
-            "remaining_sen": 393400
+            "committed_sen": 17800,
+            "remaining_sen": 345600
         }
     ],
     "period_month": "2026-12-01"

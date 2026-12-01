@@ -2,3 +2,4 @@
 library;
 
 export 'src/demo/requisition_demo.dart';
+export 'src/demo/receiving_demo.dart';
