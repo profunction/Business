@@ -125,7 +125,14 @@ class BigTile extends StatelessWidget {
 
 /// 白色小卡片动作（买家首页「跟上次一样」等）：主色图标 + 标题 + 一行说明
 class ActionTile extends StatelessWidget {
-  const ActionTile({super.key, required this.icon, required this.title, this.subtitle, required this.onTap, this.busy = false});
+  const ActionTile({
+    super.key,
+    required this.icon,
+    required this.title,
+    this.subtitle,
+    required this.onTap,
+    this.busy = false,
+  });
 
   final IconData icon;
   final String title;
@@ -149,7 +156,9 @@ class ActionTile extends StatelessWidget {
               children: [
                 IconBadge(
                   icon: icon,
-                  child: busy ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : null,
+                  child: busy
+                      ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                      : null,
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -160,7 +169,8 @@ class ActionTile extends StatelessWidget {
                       Text(title, style: t.titleSmall?.copyWith(color: scheme.onSurface)),
                       if (subtitle != null) ...[
                         const SizedBox(height: 2),
-                        Text(subtitle!, style: t.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
+                        // 马来文 + 窄手机要三行，金额才不会被切掉
+                        Text(subtitle!, style: t.bodySmall, maxLines: 3, overflow: TextOverflow.ellipsis),
                       ],
                     ],
                   ),
@@ -191,10 +201,7 @@ class IconBadge extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: background ?? scheme.primaryContainer,
-        borderRadius: BorderRadius.circular(8),
-      ),
+      decoration: BoxDecoration(color: background ?? scheme.primaryContainer, borderRadius: BorderRadius.circular(8)),
       child: child ?? Icon(icon, size: size * 0.56, color: color ?? scheme.primary),
     );
   }
@@ -245,10 +252,7 @@ class GroupedCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final (i, c) in children.indexed) ...[
-            if (i > 0) Divider(height: 1, indent: dividerIndent),
-            c,
-          ],
+          for (final (i, c) in children.indexed) ...[if (i > 0) Divider(height: 1, indent: dividerIndent), c],
         ],
       ),
     );
@@ -537,8 +541,9 @@ class LockedPrice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = (large ? Theme.of(context).textTheme.titleLarge : Theme.of(context).textTheme.titleMedium)
-        ?.copyWith(color: AppTheme.textPrimary);
+    final style = (large ? Theme.of(context).textTheme.titleLarge : Theme.of(context).textTheme.titleMedium)?.copyWith(
+      color: AppTheme.textPrimary,
+    );
     return Semantics(
       label: context.l10n.priceLocked,
       child: Row(
@@ -571,7 +576,7 @@ class RatingLine extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.star_rounded, color: Color(0xFFE8A317), size: 18),
+        const Icon(Icons.star_rounded, color: AppTheme.star, size: 18),
         const SizedBox(width: 4),
         Flexible(child: Text(l.rating(avg.toStringAsFixed(1), count), style: style)),
       ],
@@ -605,6 +610,101 @@ class InfoLine extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: color ?? AppTheme.textSecondary),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 一排两样：左边的字占剩下的位置；右边的东西（价钱、状态标签、小按钮）照自己的大小，但最多占 [maxFraction] 的宽，
+/// 放不下就在里面换行。窄手机 + 马来文 + 系统大字的时候才不会撑爆
+class SplitRow extends StatelessWidget {
+  const SplitRow({
+    super.key,
+    required this.left,
+    required this.right,
+    this.maxFraction = 0.5,
+    this.gap = 10,
+    this.crossAxisAlignment = CrossAxisAlignment.start,
+  });
+
+  final Widget left;
+  final Widget right;
+  final double maxFraction;
+  final double gap;
+  final CrossAxisAlignment crossAxisAlignment;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) => Row(
+        crossAxisAlignment: crossAxisAlignment,
+        children: [
+          Expanded(child: left),
+          SizedBox(width: gap),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: constraints.maxWidth * maxFraction),
+            child: right,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 金额的字：数字等宽，上下几行的小数点才会对齐
+TextStyle? moneyStyle(TextStyle? base) => base?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+
+/// 订单里的一样货：左边名字，底下「×2 箱」；右边这一样的金额（缺货的划掉）
+class ItemAmountLine extends StatelessWidget {
+  const ItemAmountLine({
+    super.key,
+    required this.name,
+    required this.qtyText,
+    this.amount,
+    this.struck = false,
+    this.note,
+  });
+
+  final String name;
+  final String qtyText;
+  final String? amount;
+
+  /// 缺货：划掉（不算钱）
+  final bool struck;
+
+  /// 底下红色的小字（缺货、有问题）
+  final String? note;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final strike = struck ? TextDecoration.lineThrough : null;
+    final faded = struck ? AppTheme.textSecondary : null;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w500, decoration: strike, color: faded),
+                ),
+                Text(qtyText, style: t.bodySmall),
+                if (note != null) Text(note!, style: t.bodySmall?.copyWith(color: AppTheme.problem)),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          if (amount != null)
+            Text(
+              amount!,
+              style: moneyStyle(t.bodyMedium)?.copyWith(fontWeight: FontWeight.w500, decoration: strike, color: faded),
+            ),
         ],
       ),
     );

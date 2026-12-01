@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:wholesale_core/wholesale_core.dart';
 
+import 'demo_api.dart';
 import 'demo_data.dart';
 
 /// 示范模式的批发商端：示范批发 A 的订单、送货总结、商品、价目表导入。
@@ -19,11 +20,14 @@ String demoOrderCursor(bool pending, String createdAt, String id) {
 }
 
 class DemoSeller {
-  DemoSeller() {
+  DemoSeller({Clock? now}) : now = now ?? clockFrom(DemoApi.sellerExportedAt) {
     _buildProducts();
     _buildOrders();
     _resetImport(asJson(_j('price_list_import')));
   }
+
+  /// 示范的「现在」（从样本导出的那一刻开始走，见 [DemoApi.now]）
+  final Clock now;
 
   static Object? _j(String name) => jsonDecode(demoFixtures[name]!);
 
@@ -37,7 +41,7 @@ class DemoSeller {
   String get wholesalerName => asStringOrNull(_wholesaler['name']) ?? '';
 
   /// 样本的「今天」（马来西亚时间）
-  DateTime get today => asDateOrNull(_homeFixture['today']) ?? DateTime.now();
+  DateTime get today => asDateOrNull(_homeFixture['today']) ?? now();
 
   /// 批发商的审核状态：示范 / 测试可以改成 'pending'（等客服审核）或 'suspended'
   late String wholesalerStatus = asStringOrNull(_wholesaler['status']) ?? 'active';
@@ -141,7 +145,7 @@ class DemoSeller {
 
   SellerProduct saveProduct(SellerProduct product) {
     if (!product.isValid) throw const AppError('UNKNOWN');
-    final now = DateTime.now().toUtc().toIso8601String();
+    final now = this.now().toUtc().toIso8601String();
     final data = product.toWriteJson();
     if (product.isNew) {
       final row = {
@@ -164,7 +168,7 @@ class DemoSeller {
   SellerProduct updateProduct(String id, Json fields) {
     final p = _product(id);
     if (p == null) throw const AppError('PRODUCT_NOT_FOUND');
-    final now = DateTime.now().toUtc().toIso8601String();
+    final now = this.now().toUtc().toIso8601String();
     if (fields.containsKey('price_sen') && fields['price_sen'] != p['price_sen']) p['price_updated_at'] = now;
     p
       ..addAll(fields)
@@ -423,7 +427,7 @@ class DemoSeller {
     (o['events'] as List).add({
       'from_status': from,
       'to_status': to,
-      'created_at': DateTime.now().toUtc().toIso8601String(),
+      'created_at': now().toUtc().toIso8601String(),
       'note': null,
       'channel': 'app',
     });
@@ -621,7 +625,7 @@ class DemoSeller {
   }
 
   PriceListImport createImport(String filePath, ImportFileType type) {
-    final now = DateTime.now().toUtc().toIso8601String();
+    final now = this.now().toUtc().toIso8601String();
     _previousImport = {..._import};
     _previousRows = [
       for (final r in _rows) {...r},
@@ -654,14 +658,14 @@ class DemoSeller {
     _checkImport(importId);
     if (_import['status'] != 'processing') throw const AppError('IMPORT_NOT_PROCESSING');
     final claimed = PriceListImport.fromJson(_import).claimedAt;
-    if (claimed != null && DateTime.now().difference(claimed) < const Duration(minutes: 10)) {
+    if (claimed != null && now().difference(claimed) < const Duration(minutes: 10)) {
       throw const AppError('IMPORT_ALREADY_RUNNING');
     }
     _import['ai_raw'] = {
       'version': 1,
       'state': 'running',
       'run_id': newUuidV4(),
-      'claimed_at': DateTime.now().toUtc().toIso8601String(),
+      'claimed_at': now().toUtc().toIso8601String(),
     };
     _pollsUntilDone = pollsToFinish;
   }
@@ -679,7 +683,7 @@ class DemoSeller {
         ..['status'] = error == null ? 'review' : 'failed'
         ..['error_message'] = error
         ..['ai_raw'] = error == null ? asJson(_j('price_list_import'))['ai_raw'] : null
-        ..['updated_at'] = DateTime.now().toUtc().toIso8601String();
+        ..['updated_at'] = now().toUtc().toIso8601String();
     }
     return PriceListImport.fromJson(_import);
   }
@@ -722,7 +726,7 @@ class DemoSeller {
       if (r['id'] == rowId) {
         if (_import['status'] == 'applied') throw AppError('IMPORT_ALREADY_APPLIED', detail: '${r['row_no']}');
         r.addAll(fields);
-        r['checked_at'] = DateTime.now().toUtc().toIso8601String();
+        r['checked_at'] = now().toUtc().toIso8601String();
         return PriceListImportRow.fromJson(r);
       }
     }
@@ -786,7 +790,7 @@ class DemoSeller {
     }
     _import
       ..['status'] = 'applied'
-      ..['applied_at'] = DateTime.now().toUtc().toIso8601String();
+      ..['applied_at'] = now().toUtc().toIso8601String();
     return ApplyImportResult(created: created, updated: updated, skipped: skipped);
   }
 
@@ -813,7 +817,7 @@ class DemoSeller {
   void setWhatsappOptIn(bool optIn) {
     _checkOwner();
     if (optIn && _settings['whatsapp_opt_in_at'] != null) return;
-    _settings = {..._settings, 'whatsapp_opt_in_at': optIn ? DateTime.now().toUtc().toIso8601String() : null};
+    _settings = {..._settings, 'whatsapp_opt_in_at': optIn ? now().toUtc().toIso8601String() : null};
   }
 
   /// 只有老板能改批发商的资料（数据库：wholesalers 的 update policy 只给老板，员工改了 0 行 → NOT_ALLOWED）

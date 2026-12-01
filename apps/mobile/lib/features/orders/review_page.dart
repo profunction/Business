@@ -4,6 +4,7 @@ import 'package:wholesale_core/wholesale_core.dart';
 
 import '../../app/l10n_x.dart';
 import '../../app/providers.dart';
+import '../../app/theme.dart';
 import '../../widgets/common.dart';
 
 /// 给批发商评分：5 颗大星星 + 一键点选的标签 + 可以不填的留言
@@ -84,11 +85,15 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
         builder: (d) {
           _prefill(d);
           return ListView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
             children: [
-              Text(d.wholesalerName, style: t.titleLarge, textAlign: TextAlign.center),
+              Text(l.reviewQuestion, style: t.titleLarge, textAlign: TextAlign.center),
               const SizedBox(height: 4),
-              Text(l.reviewQuestion, style: t.titleMedium, textAlign: TextAlign.center),
+              Text(
+                d.wholesalerName,
+                style: t.bodyLarge?.copyWith(color: AppTheme.textSecondary),
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 16),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -96,28 +101,23 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
                   for (var i = 1; i <= 5; i++)
                     IconButton(
                       key: Key('star-$i'),
-                      iconSize: 54,
-                      padding: const EdgeInsets.all(2),
+                      iconSize: 44,
+                      padding: const EdgeInsets.all(4),
                       onPressed: () => setState(() => _rating = i),
-                      icon: Icon(
-                        i <= _rating ? Icons.star_rounded : Icons.star_outline_rounded,
-                        color: const Color(0xFFF5A623),
-                      ),
+                      icon: Icon(i <= _rating ? Icons.star_rounded : Icons.star_outline_rounded, color: AppTheme.star),
                     ),
                 ],
               ),
               const SizedBox(height: 16),
               Wrap(
-                spacing: 10,
-                runSpacing: 10,
+                spacing: 8,
+                runSpacing: 8,
                 alignment: WrapAlignment.center,
                 children: [
                   for (final tag in [..._goodTags, ..._badTags])
                     FilterChip(
-                      label: Padding(
-                        padding: const EdgeInsets.all(4),
-                        child: Text(l.reviewTag(tag), style: t.titleMedium),
-                      ),
+                      label: Text(l.reviewTag(tag)),
+                      showCheckmark: false,
                       selected: _tags.contains(tag),
                       onSelected: (on) => setState(() => on ? _tags.add(tag) : _tags.remove(tag)),
                     ),
@@ -129,7 +129,6 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
                 minLines: 2,
                 maxLines: 5,
                 maxLength: 1000,
-                style: t.bodyLarge,
                 decoration: InputDecoration(hintText: l.reviewCommentHint),
               ),
             ],

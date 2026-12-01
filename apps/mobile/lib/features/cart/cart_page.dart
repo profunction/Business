@@ -10,13 +10,14 @@ import '../../widgets/common.dart';
 import '../voice/mic_button.dart';
 import 'cart_widgets.dart';
 
-/// 购物车：改数量、拿掉。按批发商分组，每组显示运费和问题。
+/// 购物车（底部导航的分页）：改数量、拿掉。按批发商分组，每组显示运费和问题；合计和「下一步」固定在下面。
 class CartPage extends ConsumerWidget {
   const CartPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
+    final t = Theme.of(context).textTheme;
     final quote = ref.watch(cartQuoteProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l.cartTitle)),
@@ -26,23 +27,33 @@ class CartPage extends ConsumerWidget {
         builder: (q) {
           if (q.isEmpty) {
             return Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.shopping_cart_outlined, size: 80, color: Colors.black38),
-                  const SizedBox(height: 12),
-                  Text(l.cartEmpty, style: Theme.of(context).textTheme.titleLarge),
-                  const SizedBox(height: 24),
-                  const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: MicButton(compact: true)),
-                ],
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.shopping_cart_outlined, size: 56, color: AppTheme.textSecondary),
+                    const SizedBox(height: 12),
+                    Text(l.cartEmpty, style: t.titleMedium, textAlign: TextAlign.center),
+                    const SizedBox(height: 20),
+                    FilledButton.icon(
+                      key: const Key('cart-go-shop'),
+                      onPressed: () => context.go('/browse'),
+                      icon: const Icon(Icons.grid_view_outlined, size: 20),
+                      label: Text(l.homeShop),
+                    ),
+                    const SizedBox(height: 10),
+                    const MicButton(compact: true),
+                  ],
+                ),
               ),
             );
           }
           return ListView.separated(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
             // 最上面：语音下单（第六步；做成另一张草稿，不会动到这个购物车）
             itemCount: q.groups.length + 1,
-            separatorBuilder: (_, _) => const SizedBox(height: 14),
+            separatorBuilder: (_, _) => const SizedBox(height: 12),
             itemBuilder: (_, i) => i == 0 ? const MicButton(compact: true) : _GroupCard(group: q.groups[i - 1]),
           );
         },
@@ -54,7 +65,7 @@ class CartPage extends ConsumerWidget {
             child: Column(
               children: [
                 AmountRow(label: l.total, value: formatRm(q.totalSen), bold: true),
-                if (!q.canPlace) InfoLine(icon: Icons.error, text: l.fixProblemsFirst, color: AppTheme.problem),
+                if (!q.canPlace) InfoLine(icon: Icons.error_outline, text: l.fixProblemsFirst, color: AppTheme.problem),
               ],
             ),
           ),
@@ -78,18 +89,21 @@ class _GroupCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(group.wholesalerName, style: Theme.of(context).textTheme.titleLarge),
-            const Divider(height: 24),
-            for (final line in group.lines) _CartLineTile(line: line),
-            const Divider(height: 24),
-            GroupSummary(group: group),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          WholesalerHeading(name: group.wholesalerName),
+          const Divider(height: 1),
+          for (final (i, line) in group.lines.indexed) ...[
+            if (i > 0) const Divider(height: 1, indent: 14, endIndent: 14),
+            _CartLineTile(line: line),
           ],
-        ),
+          const Divider(height: 1),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+            child: GroupSummary(group: group),
+          ),
+        ],
       ),
     );
   }
@@ -126,52 +140,72 @@ class _CartLineTileState extends ConsumerState<_CartLineTile> {
     final unitName = l.unit(line.unit);
     final problem = l.cartProblem(line.problem, minQty: line.minOrderQty);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.fromLTRB(14, 6, 2, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: Text(line.productName, style: t.titleMedium)),
-              IconButton(
-                tooltip: l.removeFromCart,
-                iconSize: 30,
-                onPressed: _pending != null ? null : () => _set(0),
-                icon: const Icon(Icons.delete_outline),
-              ),
-            ],
-          ),
-          if (line.unitPriceSen != null)
-            Text(
-              '${l.pricePerSellUnit(formatRm(line.unitPriceSen!), unitName)} · ${l.packQty(unitName, line.packQty)}',
-              style: t.bodyMedium,
-            )
-          else
-            const LockedPrice(),
-          const SizedBox(height: 6),
-          Row(
-            children: [
-              QtyStepper(
-                value: _pending ?? line.qty,
-                min: 1,
-                unitLabel: unitName,
-                onChanged: _pending != null ? null : _set,
-              ),
-              const SizedBox(width: 8),
               Expanded(
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: line.lineTotalSen != null
-                        ? Text(formatRm(line.lineTotalSen!), style: t.titleLarge)
-                        : const SizedBox(),
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(line.productName, style: t.titleSmall),
+                      const SizedBox(height: 2),
+                      if (line.unitPriceSen != null)
+                        Text(
+                          '${l.pricePerSellUnit(formatRm(line.unitPriceSen!), unitName)} · ${l.packQty(unitName, line.packQty)}',
+                          style: t.bodySmall,
+                        )
+                      else
+                        const LockedPrice(),
+                    ],
                   ),
                 ),
               ),
+              IconButton(
+                tooltip: l.removeFromCart,
+                color: AppTheme.textSecondary,
+                onPressed: _pending != null ? null : () => _set(0),
+                icon: const Icon(Icons.delete_outline, size: 22),
+              ),
             ],
           ),
-          if (problem != null) InfoLine(icon: Icons.error, text: problem, color: AppTheme.problem),
+          const SizedBox(height: 6),
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: Row(
+              children: [
+                QtyStepper(
+                  value: _pending ?? line.qty,
+                  min: 1,
+                  unitLabel: unitName,
+                  onChanged: _pending != null ? null : _set,
+                ),
+                const SizedBox(width: 8),
+                // 这一样的小计靠右
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: line.lineTotalSen != null
+                          ? Text(formatRm(line.lineTotalSen!), style: moneyStyle(t.titleMedium))
+                          : const SizedBox(),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (problem != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6, right: 12),
+              child: InfoLine(icon: Icons.error_outline, text: problem, color: AppTheme.problem),
+            ),
         ],
       ),
     );

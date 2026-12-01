@@ -34,7 +34,9 @@ class CatalogItemsPage extends ConsumerWidget {
           }
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-            children: [GroupedCard(children: [for (final i in list) _ItemRow(item: i)])],
+            children: [
+              GroupedCard(children: [for (final i in list) _ItemRow(item: i)]),
+            ],
           );
         },
       ),

@@ -25,7 +25,8 @@ void main() {
     final api = await startSeller(tester);
     expect(find.text('示范批发 A：新山包装行'), findsOneWidget);
     expect(find.text('新订单（2）'), findsOneWidget);
-    expect(find.textContaining('最久的一张等了'), findsOneWidget);
+    // 示范资料的「现在」是样本导出的那一刻（DemoApi.now），所以等了多久不会跟着真正的日期变
+    expect(find.text('最久的一张等了 45 分钟'), findsOneWidget);
     expect(find.text('今天要送（2）'), findsOneWidget);
     expect(find.text('总额 RM579.00'), findsOneWidget, reason: '今天要送：RM390 + RM189');
     expect(find.text('商品和价钱'), findsOneWidget);
@@ -65,7 +66,8 @@ void main() {
     final older = tester.getTopLeft(find.byKey(const Key('seller-order-$kopitiamPending'))).dy;
     final newer = tester.getTopLeft(find.byKey(const Key('seller-order-$amingPending'))).dy;
     expect(older, lessThan(newer));
-    expect(find.textContaining('等了'), findsNWidgets(2));
+    expect(find.text('等了 45 分钟'), findsOneWidget);
+    expect(find.text('等了 10 分钟'), findsOneWidget);
 
     await tapAndSettle(tester, find.byKey(const Key('seller-order-$amingPending')));
     expect(find.text('阿明茶餐室'), findsNWidgets(2), reason: '标题 + 店的资料');

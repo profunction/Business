@@ -1,7 +1,29 @@
+import 'package:supabase/supabase.dart';
 import 'package:test/test.dart';
 import 'package:wholesale_core/wholesale_core.dart';
 
 void main() {
+  group('钟', () {
+    test('真正的 App：WholesaleApi.now() 就是这台机的时间', () {
+      final api = WholesaleApi(SupabaseClient('http://127.0.0.1:1', 'k'));
+      final before = DateTime.now();
+      final now = api.now();
+      expect(now.isBefore(before), isFalse);
+      expect(now.difference(before), lessThan(const Duration(seconds: 5)));
+    });
+
+    test('clockFrom：从给的时间开始，跟真的时间一样往前走（示范资料用）', () async {
+      final anchor = DateTime.utc(2026, 11, 26, 5, 46);
+      final clock = clockFrom(anchor);
+      final first = clock();
+      expect(first.isBefore(anchor), isFalse);
+      expect(first.difference(anchor), lessThan(const Duration(seconds: 5)));
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(clock().isAfter(first), isTrue);
+      expect(clock().isUtc, isTrue);
+    });
+  });
+
   group('formatRm', () {
     test('仙转成 RM', () {
       expect(formatRm(1250), 'RM12.50');

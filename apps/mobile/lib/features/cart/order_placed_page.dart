@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/l10n_x.dart';
+import '../../app/theme.dart';
 import '../../push/push_prompt.dart';
 import '../../widgets/common.dart';
 
@@ -43,13 +44,22 @@ class _OrderPlacedPageState extends ConsumerState<OrderPlacedPage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.check_circle, size: 110, color: Color(0xFF2E7D32)),
+                  Container(
+                    width: 88,
+                    height: 88,
+                    decoration: const BoxDecoration(color: AppTheme.successBg, shape: BoxShape.circle),
+                    child: const Icon(Icons.check_rounded, size: 52, color: AppTheme.confirm),
+                  ),
                   const SizedBox(height: 20),
-                  Text(l.orderPlacedTitle, style: t.headlineMedium, textAlign: TextAlign.center),
-                  const SizedBox(height: 12),
+                  Text(l.orderPlacedTitle, style: t.headlineSmall, textAlign: TextAlign.center),
+                  const SizedBox(height: 8),
                   if (orderCount > 1)
                     Text(l.ordersWillSplit(orderCount), style: t.bodyLarge, textAlign: TextAlign.center),
-                  Text(l.orderPlacedBody, style: t.titleMedium, textAlign: TextAlign.center),
+                  Text(
+                    l.orderPlacedBody,
+                    style: t.bodyLarge?.copyWith(color: AppTheme.textSecondary),
+                    textAlign: TextAlign.center,
+                  ),
                 ],
               ),
             ),
@@ -57,7 +67,7 @@ class _OrderPlacedPageState extends ConsumerState<OrderPlacedPage> {
         ),
         bottomNavigationBar: BottomAction(
           above: Padding(
-            padding: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.only(bottom: 8),
             child: OutlinedButton(
               key: const Key('placed-view-orders'),
               onPressed: () => context.go('/orders'),

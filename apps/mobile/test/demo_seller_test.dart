@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jb_wholesale/app/l10n_x.dart' show toMyt;
 import 'package:jb_wholesale/demo/demo_api.dart';
 import 'package:jb_wholesale/demo/demo_data.dart';
 import 'package:wholesale_core/wholesale_core.dart';
@@ -30,6 +31,32 @@ void main() {
     expect(ctx.profile.role, UserRole.seller);
     expect(ctx.shops, isEmpty);
     expect(ctx.wholesalers.single.id, asJson(asJson(fixture('seller_home'))['wholesaler'])['id']);
+  });
+
+  // 样本里的日期是固定的，所以示范的「现在」也固定在样本导出的那一刻（之后照真的时间往前走）。
+  // 不然画面和测试会跟着真正的日期变：试用过期、「等了 90 天」、佣金报表跑到没有资料的月份……
+  test('示范资料的「现在」= 样本导出的那一刻，不是这台机的时间', () async {
+    final sellerApi = DemoApi(seller: true);
+    expect(sellerApi.now().difference(DemoApi.sellerExportedAt), lessThan(const Duration(minutes: 1)));
+    expect(
+      sellerApi.sellerData.now().difference(sellerApi.now()).abs(),
+      lessThan(const Duration(seconds: 1)),
+      reason: '批发商的示范资料用同一个钟',
+    );
+    final home = SellerHome.fromJson(asJson(fixture('seller_home')));
+    expect(dateParam(toMyt(sellerApi.now())), dateParam(home.today), reason: '样本的「今天」');
+    expect(sellerApi.now().difference(home.oldestPendingAt!).inMinutes, 45);
+
+    final buyerApi = DemoApi();
+    expect(buyerApi.now().difference(DemoApi.buyerExportedAt), lessThan(const Duration(minutes: 1)));
+    final sub = BuyerHome.fromJson(asJson(fixture('buyer_home'))).subscription;
+    expect(sub.trialDaysLeft(buyerApi.now()), 14, reason: '首页一直是「免费试用还有 14 天」');
+    expect(SubscriptionInfo.fromJson(asJson(fixture('subscription_free'))).canChangeUnlocks(buyerApi.now()), isTrue);
+
+    // 之后跟真的时间一样往前走（用量满了要等几分钟、AI 读太久这些才会到）
+    final first = buyerApi.now();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(buyerApi.now().isAfter(first), isTrue);
   });
 
   test('一开始：首页、订单列表、送货总结跟样本一样', () async {

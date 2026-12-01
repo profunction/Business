@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jb_wholesale/app/providers.dart';
 import 'package:jb_wholesale/demo/demo_api.dart';
 import 'package:jb_wholesale/demo/demo_session.dart';
+import 'package:jb_wholesale/features/cart/cart_page.dart';
 import 'package:jb_wholesale/features/voice/mic_button.dart';
 import 'package:jb_wholesale/features/voice/voice_recorder.dart';
 import 'package:jb_wholesale/main.dart';
@@ -220,10 +221,11 @@ void main() {
 
   testWidgets('购物车也有麦克风（小的）', (tester) async {
     await start(tester);
-    await scrollTo(tester, find.byKey(const Key('go-shop')));
-    await tapAndSettle(tester, find.byKey(const Key('go-shop')));
-    await tapAndSettle(tester, find.byKey(const Key('cart-button')));
-    expect(find.byType(MicButton), findsOneWidget);
-    expect(tester.widget<MicButton>(find.byType(MicButton)).compact, isTrue);
+    await tapAndSettle(tester, find.byKey(const Key('nav-cart')));
+    // 首页那一个还在（分页会记住状态，只是看不到）：只算看得到的
+    final mic = find.descendant(of: find.byType(CartPage), matching: find.byType(MicButton));
+    expect(mic, findsOneWidget);
+    expect(tester.widget<MicButton>(mic).compact, isTrue);
+    expect(find.descendant(of: mic, matching: find.text('按住说话下单')), findsOneWidget);
   });
 }

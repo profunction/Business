@@ -4,6 +4,7 @@ import 'package:wholesale_core/wholesale_core.dart';
 
 import '../../app/l10n_x.dart';
 import '../../app/providers.dart';
+import '../../app/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/company_card.dart';
 
@@ -166,7 +167,7 @@ class _RegisterShopPageState extends ConsumerState<RegisterShopPage> {
           children: [
             Text(l.addressQuestion, style: t.headlineSmall),
             const SizedBox(height: 8),
-            Text(l.optional, style: t.bodyLarge?.copyWith(color: Colors.black54)),
+            Text(l.optional, style: t.bodyMedium?.copyWith(color: AppTheme.textSecondary)),
             const SizedBox(height: 20),
             TextField(
               key: const Key('shop-address'),
@@ -197,20 +198,20 @@ class _ChoiceButton extends StatelessWidget {
     return Material(
       color: selected ? scheme.primaryContainer : Colors.white,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: selected ? scheme.primary : const Color(0xFFD5D9D2), width: selected ? 3 : 1.5),
+        borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+        side: BorderSide(color: selected ? scheme.primary : AppTheme.borderStrong, width: selected ? 2 : 1),
       ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppTheme.cardRadius),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
           child: Row(
             children: [
-              Icon(icon, size: 32, color: scheme.primary),
-              const SizedBox(width: 16),
-              Expanded(child: Text(label, style: Theme.of(context).textTheme.titleLarge)),
-              if (selected) Icon(Icons.check_circle, size: 32, color: scheme.primary),
+              Icon(icon, size: 24, color: scheme.primary),
+              const SizedBox(width: 12),
+              Expanded(child: Text(label, style: Theme.of(context).textTheme.titleMedium)),
+              if (selected) Icon(Icons.check_circle, size: 22, color: scheme.primary),
             ],
           ),
         ),

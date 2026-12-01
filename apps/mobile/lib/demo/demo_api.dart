@@ -36,7 +36,18 @@ class DemoApi extends WholesaleApi {
   final bool seller;
 
   /// 批发商端的示范资料（订单、商品、价目表导入……），按了按钮会跟着变
-  late final DemoSeller sellerData = DemoSeller();
+  late final DemoSeller sellerData = DemoSeller(now: now);
+
+  /// 样本导出的那一刻（买家的样本和批发商的样本是不同时间导出的）。示范的「现在」从这里开始走，
+  /// 画面才会一直是：试用还有 14 天、新订单等了 10 分钟、今天要送 = 样本的今天。
+  /// 买家：buyer_home 的试用到 2026-12-09 00:41 UTC，样本是整整 14 天前导出的
+  static final buyerExportedAt = DateTime.utc(2026, 11, 25, 0, 41, 13);
+  static final sellerExportedAt = DateTime.utc(2026, 11, 25, 2, 1, 4);
+
+  late final Clock _clock = clockFrom(seller ? sellerExportedAt : buyerExportedAt);
+
+  @override
+  DateTime now() => _clock();
 
   bool loggedIn = true;
 
@@ -344,7 +355,7 @@ class DemoApi extends WholesaleApi {
             shippingFeeSen: goods >= 15000 ? 0 : 800,
             freeShippingMinSen: 15000,
             shortBySen: 0,
-            expectedDeliveryDate: DateTime.now().add(const Duration(days: 1)),
+            expectedDeliveryDate: now().add(const Duration(days: 1)),
             lines: lines,
           );
         }(),
@@ -649,18 +660,13 @@ class DemoApi extends WholesaleApi {
     return PaymentInfo.fromJson({...paid, 'purpose': paymentPurposeCode(p.$1), 'amount_sen': amount});
   });
 
-  Json _invoiceJson(Json j) =>
-      _invoicePaid ? {...j, 'status': 'paid', 'paid_at': DateTime.now().toUtc().toIso8601String()} : j;
+  Json _invoiceJson(Json j) => _invoicePaid ? {...j, 'status': 'paid', 'paid_at': now().toUtc().toIso8601String()} : j;
 
   @override
   Future<SellerBilling> getSellerBilling(String wholesalerId) => _later(() {
     final b = asJson(_j('seller_billing'));
     if (_listingFeePaid) {
-      b['listing_fee'] = {
-        ...asJson(b['listing_fee']),
-        'paid_at': DateTime.now().toUtc().toIso8601String(),
-        'can_pay': false,
-      };
+      b['listing_fee'] = {...asJson(b['listing_fee']), 'paid_at': now().toUtc().toIso8601String(), 'can_pay': false};
     }
     b['invoices'] = [for (final i in asJsonList(b['invoices'])) _invoiceJson(i)];
     if (_invoicePaid) b['outstanding_sen'] = 0;

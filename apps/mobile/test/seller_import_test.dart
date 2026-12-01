@@ -252,12 +252,19 @@ void main() {
       expect(api.sellerData.product(cup16).priceSen, 8500, reason: '第 1 行清掉了，不改旧的');
     });
 
-    testWidgets('原文（对照 AI 读得对不对）的字跟其他字一样大：最少 18', (tester) async {
+    // 以前全 App 的规定是「字最小 18」。改成专业采购风之后（docs/redesign-prompt.md），批发商端也用同一个主题：
+    // 内文 14–16、说明小字 13。这一条测试要守住的没有变：原文是拿来对照 AI 读得对不对的，不能用小一号的说明字，
+    // 所以现在比的是主题里「内文最大的那一级」（bodyLarge，16；跟同一行的「一箱几个」一样大）。
+    testWidgets('原文（对照 AI 读得对不对）的字不比其他内文小：内文最大的那一级（16）', (tester) async {
       await startSeller(tester);
       await tapAndSettle(tester, find.byKey(const Key('seller-import')));
       final raw = tester.widget<Text>(find.byKey(const Key('row-1-raw')));
-      final style = DefaultTextStyle.of(tester.element(find.byKey(const Key('row-1-raw')))).style.merge(raw.style);
-      expect(style.fontSize, greaterThanOrEqualTo(18));
+      final context = tester.element(find.byKey(const Key('row-1-raw')));
+      final style = DefaultTextStyle.of(context).style.merge(raw.style);
+      final theme = Theme.of(context).textTheme;
+      expect(style.fontSize, greaterThanOrEqualTo(16));
+      expect(style.fontSize, theme.bodyLarge!.fontSize, reason: '内文最大的那一级');
+      expect(style.fontSize, greaterThan(theme.bodySmall!.fontSize!), reason: '不是说明用的小字');
     });
   });
 

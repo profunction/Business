@@ -49,20 +49,20 @@ class _FreeWholesalersPageState extends ConsumerState<FreeWholesalersPage> {
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Text(l.fullAccessNoNeed, style: t.titleLarge, textAlign: TextAlign.center),
+                child: Text(l.fullAccessNoNeed, style: t.titleMedium, textAlign: TextAlign.center),
               ),
             );
           }
           final original = s.unlockedWholesalerIds.toSet();
           final selected = _selected ??= {...original};
-          final canRemove = s.canChangeUnlocks(DateTime.now());
+          final canRemove = s.canChangeUnlocks(ref.watch(clockProvider)());
           return AsyncView<List<WholesalerSummary>>(
             value: ws,
             onRetry: () => ref.invalidate(wholesalersProvider),
             builder: (list) => ListView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
               children: [
-                Text(l.freeWholesalersBody(s.freeUnlockedLimit), style: t.bodyLarge),
+                Text(l.freeWholesalersBody(s.freeUnlockedLimit), style: t.bodyMedium),
                 if (!canRemove && s.unlocksChangeAllowedAt != null) ...[
                   const SizedBox(height: 8),
                   InfoLine(
@@ -70,18 +70,15 @@ class _FreeWholesalersPageState extends ConsumerState<FreeWholesalersPage> {
                     text: l.freeWholesalersCooldown(l.date(toMyt(s.unlocksChangeAllowedAt!))),
                   ),
                 ],
-                const SizedBox(height: 12),
-                Text(l.selectedCount(selected.length, s.freeUnlockedLimit), style: t.titleLarge),
-                const SizedBox(height: 8),
-                for (final w in list)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: Card(
-                      child: CheckboxListTile(
+                SectionHeader(title: l.selectedCount(selected.length, s.freeUnlockedLimit)),
+                GroupedCard(
+                  children: [
+                    for (final w in list)
+                      CheckboxListTile(
                         key: Key('free-${w.id}'),
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                        contentPadding: const EdgeInsets.fromLTRB(6, 2, 14, 2),
                         controlAffinity: ListTileControlAffinity.leading,
-                        title: Text(w.name, style: t.titleMedium),
+                        title: Text(w.name),
                         subtitle: Text('${l.productCount(w.productCount)} · ${l.leadTime(w.leadTimeDays)}'),
                         value: selected.contains(w.id),
                         onChanged: (on) {
@@ -91,8 +88,8 @@ class _FreeWholesalersPageState extends ConsumerState<FreeWholesalersPage> {
                           setState(() => on == true ? selected.add(w.id) : selected.remove(w.id));
                         },
                       ),
-                    ),
-                  ),
+                  ],
+                ),
               ],
             ),
           );

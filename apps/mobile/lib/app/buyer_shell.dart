@@ -21,15 +21,13 @@ class BuyerShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final cartCount = ref.watch(cartQuoteProvider.select((q) => q.value?.lineCount ?? 0));
-    Widget badge(int n, IconData icon) => Badge(
-      isLabelVisible: n > 0,
-      label: Text('$n'),
-      child: Icon(icon),
-    );
+    Widget badge(int n, IconData icon) => Badge(isLabelVisible: n > 0, label: Text('$n'), child: Icon(icon));
     return Scaffold(
       body: shell,
       bottomNavigationBar: DecoratedBox(
-        decoration: const BoxDecoration(border: Border(top: BorderSide(color: AppTheme.border))),
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: AppTheme.border)),
+        ),
         child: NavigationBar(
           selectedIndex: shell.currentIndex,
           // 再按一次现在的分页：回到那一页的最上面一层

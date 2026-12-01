@@ -145,7 +145,11 @@ class _MicButtonState extends ConsumerState<MicButton> {
         // 购物车：一条细的按钮
         ? Row(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [icon, const SizedBox(width: 8), Flexible(child: labelText)],
+            children: [
+              icon,
+              const SizedBox(width: 8),
+              Flexible(child: labelText),
+            ],
           )
         // 首页：跟「跟上次一样」一样大的卡片
         : Row(
@@ -174,13 +178,13 @@ class _MicButtonState extends ConsumerState<MicButton> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),
           constraints: BoxConstraints(minHeight: widget.compact ? 48 : 72),
-          padding: widget.compact
-              ? const EdgeInsets.symmetric(horizontal: 14, vertical: 8)
-              : const EdgeInsets.all(12),
+          padding: widget.compact ? const EdgeInsets.symmetric(horizontal: 14, vertical: 8) : const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: recording ? const Color(0xFFFDF0EF) : Colors.white,
+            color: recording ? AppTheme.problemBg : Theme.of(context).colorScheme.surface,
             borderRadius: BorderRadius.circular(widget.compact ? AppTheme.radius : AppTheme.cardRadius),
-            border: Border.all(color: recording ? AppTheme.problem : (widget.compact ? AppTheme.borderStrong : AppTheme.border)),
+            border: Border.all(
+              color: recording ? AppTheme.problem : (widget.compact ? AppTheme.borderStrong : AppTheme.border),
+            ),
           ),
           child: content,
         ),

@@ -12,7 +12,6 @@ class LanguageCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = Theme.of(context).textTheme;
     final current = ref.watch(sessionProvider.select((s) => s.localeCode));
     return Card(
       child: RadioGroup<String>(
@@ -22,12 +21,10 @@ class LanguageCard extends ConsumerWidget {
         },
         child: Column(
           children: [
-            for (final (code, label) in LanguagePage.options)
-              RadioListTile<String>(
-                key: Key('settings-lang-$code'),
-                value: code,
-                title: Text(label, style: t.titleMedium),
-              ),
+            for (final (i, (code, label)) in LanguagePage.options.indexed) ...[
+              if (i > 0) const Divider(height: 1, indent: 14),
+              RadioListTile<String>(key: Key('settings-lang-$code'), value: code, title: Text(label)),
+            ],
           ],
         ),
       ),
@@ -44,7 +41,7 @@ class LogoutButton extends ConsumerWidget {
     final l = context.l10n;
     return OutlinedButton.icon(
       key: const Key('logout'),
-      icon: const Icon(Icons.logout),
+      icon: const Icon(Icons.logout, size: 20),
       onPressed: () async {
         if (await confirmDialog(context, title: l.logoutConfirm, confirmLabel: l.logout)) {
           await ref.read(sessionProvider).signOut();

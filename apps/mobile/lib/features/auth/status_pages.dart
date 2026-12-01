@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/l10n_x.dart';
 import '../../app/providers.dart';
+import '../../app/theme.dart';
 import '../../widgets/common.dart';
 
 /// 登录后读取「我是谁」的时候；读不到（例如没网络）就给「再试一次」
@@ -59,9 +60,9 @@ class _MessagePage extends ConsumerWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 80, color: Colors.black45),
-              const SizedBox(height: 20),
-              Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
+              Icon(icon, size: 56, color: AppTheme.textSecondary),
+              const SizedBox(height: 16),
+              Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
             ],
           ),
         ),

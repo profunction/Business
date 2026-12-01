@@ -123,6 +123,11 @@ class WholesaleApi {
 
   final SupabaseClient client;
 
+  /// 现在几点。真正的 App = 这台机的时间。示范资料（各个 Demo…Api）换成「样本导出的那一刻开始走」的钟，
+  /// 示范画面和测试才不会跟着真正的日期变（试用还剩几天、等了多久、这个月的报表……）。
+  /// App 里要用「现在」的地方都从这里拿（各 App 的 clockProvider），不要直接 DateTime.now()
+  DateTime now() => DateTime.now();
+
   Future<T> _call<T>(Future<T> Function() run) async {
     try {
       return await run();
@@ -633,7 +638,7 @@ class WholesaleApi {
       if (e.code == 'IMPORT_ALREADY_RUNNING') return import;
       if (importStartRefused.contains(e.code)) {
         final wait = e.retryAfter;
-        if (wait != null) _importCooldown[wholesalerId] = DateTime.now().add(wait);
+        if (wait != null) _importCooldown[wholesalerId] = now().add(wait);
         var gone = false;
         try {
           gone = await discardImport(import);
@@ -671,7 +676,7 @@ class WholesaleApi {
   void _checkImportCooldown(String wholesalerId) {
     final until = _importCooldown[wholesalerId];
     if (until == null) return;
-    final left = until.difference(DateTime.now());
+    final left = until.difference(now());
     if (left <= Duration.zero) {
       _importCooldown.remove(wholesalerId);
       return;
@@ -742,7 +747,7 @@ class WholesaleApi {
   Stream<PriceListImport> watchImport(String importId) {
     late final StreamController<PriceListImport> out;
     Timer? timer;
-    // 期限用 Timer 算（不用 DateTime.now()）：测试的假时间也会到
+    // 期限用 Timer 算（不用现在的时间）：测试的假时间也会到
     Timer? deadline;
     var timedOut = false;
     var polling = false;
@@ -785,7 +790,7 @@ class WholesaleApi {
           // 没网络、网关 502、暂时出错：下一次再查
         }
         if (cancelled || out.isClosed) return;
-        final now = DateTime.now();
+        final now = this.now();
         if (current != null) {
           out.add(current);
           if (current.isDone) {
@@ -944,7 +949,7 @@ class WholesaleApi {
     if (optIn) {
       await client
           .from('wholesalers')
-          .update({'whatsapp_opt_in_at': DateTime.now().toUtc().toIso8601String()})
+          .update({'whatsapp_opt_in_at': now().toUtc().toIso8601String()})
           .eq('id', wholesalerId)
           .isFilter('whatsapp_opt_in_at', null);
     } else {

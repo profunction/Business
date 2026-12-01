@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jb_procure/app/l10n_x.dart';
+import 'package:jb_procure/demo/demo_api.dart';
 import 'package:jb_procure/l10n/app_localizations.dart';
 import 'package:wholesale_core/wholesale_core.dart';
 
@@ -15,6 +16,12 @@ void main() {
             .toSet();
     expect(keys('en'), keys('zh'));
     expect(keys('ms'), keys('zh'));
+  });
+
+  test('示范资料的「现在」= 样本导出的那一刻，不是这台电脑的时间', () {
+    final api = DemoProcureApi(delay: Duration.zero);
+    expect(api.now().difference(DemoProcureApi.exportedAt), lessThan(const Duration(minutes: 1)));
+    expect(fmtDay(myt(api.now())), '2026-11-26');
   });
 
   test('马来西亚时间', () {

@@ -10,6 +10,9 @@ import 'session.dart';
 final apiProvider = Provider<AdminApi>((ref) => throw UnimplementedError('apiProvider'));
 final sessionProvider = ChangeNotifierProvider<AdminSession>((ref) => throw UnimplementedError('sessionProvider'));
 
+/// 现在几点：真正的后台 = 这台电脑的时间；示范资料 / 测试 = 样本导出的那一刻（见 [WholesaleApi.now]）
+final clockProvider = Provider<Clock>((ref) => ref.watch(apiProvider).now);
+
 /// 下载 CSV / PDF（测试换成假的）
 final fileSaverProvider = Provider<FileSaver>((ref) => platformFileSaver());
 

@@ -62,6 +62,14 @@ class DemoProcureApi extends ProcureApi {
 
   bool loggedIn = true;
 
+  /// 样本导出的那一刻。示范的「现在」从这里开始走（试用到期日、邀请到期日、账单日期不会跟着真正的日期变）
+  static final exportedAt = DateTime.utc(2026, 11, 26, 14, 41, 21);
+
+  late final Clock _clock = clockFrom(exportedAt);
+
+  @override
+  DateTime now() => _clock();
+
   /// 示范模式没有真的登录事件，登录成功时叫这个（DemoSession 会设定）
   void Function()? onLoggedIn;
 
@@ -93,7 +101,7 @@ class DemoProcureApi extends ProcureApi {
   String _id(String kind) =>
       '00000000-0000-4000-e000-${kind.padRight(4, '0').substring(0, 4)}${(++_seq).toString().padLeft(8, '0')}';
 
-  String get _now => DateTime.now().toUtc().toIso8601String();
+  String get _now => now().toUtc().toIso8601String();
 
   Json _ctx(String companyId) => _contexts[companyId] ?? (throw const AppError('COMPANY_NOT_FOUND'));
 
@@ -229,7 +237,7 @@ class DemoProcureApi extends ProcureApi {
         'billing_cycle': 'monthly',
         'locked_price_sen': trial ? 0 : 29000,
         'custom_price': false,
-        'trial_ends_at': trial ? DateTime.now().toUtc().add(const Duration(days: 30)).toIso8601String() : null,
+        'trial_ends_at': trial ? now().toUtc().add(const Duration(days: 30)).toIso8601String() : null,
         'has_access': trial,
         'features': trial
             ? CompanyFeature.all
@@ -435,7 +443,7 @@ class DemoProcureApi extends ProcureApi {
         'roles': companyRoleCodes(roles),
         'all_sites': allSites,
         'shop_ids': allSites ? <String>[] : shopIds,
-        'expires_at': DateTime.now().toUtc().add(const Duration(days: 14)).toIso8601String(),
+        'expires_at': now().toUtc().add(const Duration(days: 14)).toIso8601String(),
         'expired': false,
         'invited_by_name': me['full_name'],
         'created_at': _now,
@@ -517,7 +525,7 @@ class DemoProcureApi extends ProcureApi {
         'sst_sen': 0,
         'total_sen': amount,
         'status': 'issued',
-        'due_date': DateTime.now().toIso8601String().substring(0, 10),
+        'due_date': now().toIso8601String().substring(0, 10),
         'issued_at': _now,
         'created_at': _now,
       },

@@ -84,12 +84,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           children: [
             Text(h?.shopName ?? l.appTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
             if (h != null)
-              Text(
-                h.zoneName.of(l.lang),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: t.bodySmall,
-              ),
+              Text(h.zoneName.of(l.lang), maxLines: 1, overflow: TextOverflow.ellipsis, style: t.bodySmall),
           ],
         ),
         bottom: PreferredSize(
@@ -194,15 +189,15 @@ class _PendingDrafts extends ConsumerWidget {
   }
 }
 
-class _SubscriptionBanner extends StatelessWidget {
+class _SubscriptionBanner extends ConsumerWidget {
   const _SubscriptionBanner({required this.info});
 
   final SubscriptionInfo info;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final days = info.trialDaysLeft(DateTime.now());
+    final days = info.trialDaysLeft(ref.watch(clockProvider)());
     if (days != null) {
       // 点一下看订阅
       return Padding(

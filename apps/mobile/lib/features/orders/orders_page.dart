@@ -1,5 +1,3 @@
-import 'dart:ui' show FontFeature;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -68,15 +66,10 @@ class OrderSummaryTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Text(o.wholesalerName, style: t.titleSmall, maxLines: 2, overflow: TextOverflow.ellipsis),
-                ),
-                const SizedBox(width: 8),
-                StatusChip(status: o.status),
-              ],
+            SplitRow(
+              gap: 8,
+              left: Text(o.wholesalerName, style: t.titleSmall, maxLines: 2, overflow: TextOverflow.ellipsis),
+              right: StatusChip(status: o.status),
             ),
             const SizedBox(height: 4),
             Row(
@@ -114,7 +107,12 @@ class OrderSummaryTile extends StatelessWidget {
                     children: [
                       Icon(Icons.star_outline, size: 18, color: Theme.of(context).colorScheme.primary),
                       const SizedBox(width: 6),
-                      Text(l.writeReview, style: t.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary)),
+                      Flexible(
+                        child: Text(
+                          l.writeReview,
+                          style: t.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary),
+                        ),
+                      ),
                     ],
                   ),
                 ),

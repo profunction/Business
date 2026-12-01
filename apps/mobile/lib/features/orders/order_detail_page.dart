@@ -70,7 +70,7 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
         builder: (d) => RefreshIndicator(
           onRefresh: () => ref.refresh(orderDetailProvider(widget.orderId).future),
           child: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
             children: [
               _Header(d: d),
               const SizedBox(height: 12),
@@ -81,7 +81,7 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
               const SizedBox(height: 12),
               if (d.wholesalerPhone != null)
                 OutlinedButton.icon(
-                  icon: const Icon(Icons.phone),
+                  icon: const Icon(Icons.phone_outlined, size: 20),
                   onPressed: () =>
                       launchUrl(Uri(scheme: 'tel', path: '+${d.wholesalerPhone!.replaceAll(RegExp(r'\D'), '')}')),
                   label: Text(l.callWholesaler),
@@ -103,7 +103,7 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
         final d? when d.actions.canMarkReceived => BottomAction(
           child: BusyButton(
             key: const Key('mark-received'),
-            icon: Icons.inventory,
+            icon: Icons.inventory_2_outlined,
             label: l.markReceived,
             busy: _busy,
             onPressed: _markReceived,
@@ -112,7 +112,7 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
         final d? when d.actions.canReview => BottomAction(
           child: FilledButton.icon(
             key: const Key('write-review'),
-            icon: const Icon(Icons.star, size: 28),
+            icon: const Icon(Icons.star_outline, size: 20),
             onPressed: () => context.push('/orders/${d.id}/review'),
             label: Text(d.review == null ? l.writeReview : l.editReview),
           ),
@@ -134,22 +134,27 @@ class _Header extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(child: Text(l.orderTitle(d.orderNo), style: t.titleMedium)),
+                const SizedBox(width: 8),
                 StatusChip(status: d.status),
               ],
             ),
             const SizedBox(height: 6),
-            Text(l.orderedAt(l.dateTime(d.createdAt)), style: t.bodyLarge),
+            InfoLine(icon: Icons.schedule, text: l.orderedAt(l.dateTime(d.createdAt))),
             if (d.status.isActive && d.expectedDeliveryDate != null)
-              InfoLine(icon: Icons.local_shipping, text: l.expectedDelivery(l.date(d.expectedDeliveryDate!))),
+              InfoLine(icon: Icons.local_shipping_outlined, text: l.expectedDelivery(l.date(d.expectedDeliveryDate!))),
             if (d.paymentTerms.isNotEmpty)
-              InfoLine(icon: Icons.payments, text: l.paymentTerms(d.paymentTerms.map(l.paymentTerm).join(' / '))),
+              InfoLine(
+                icon: Icons.payments_outlined,
+                text: l.paymentTerms(d.paymentTerms.map(l.paymentTerm).join(' / ')),
+              ),
             if (d.note != null) InfoLine(icon: Icons.notes, text: d.note!),
             if (d.status == OrderStatus.cancelled && d.cancelReason != null)
               InfoLine(icon: Icons.info_outline, text: l.cancelledReason(d.cancelReason!)),
@@ -175,18 +180,22 @@ class _Progress extends StatelessWidget {
     if (d.status == OrderStatus.outOfStock || d.status == OrderStatus.cancelled) {
       final color = AppTheme.statusColor(d.status);
       return Container(
-        padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(color: color.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(18)),
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+          border: Border.all(color: color.withValues(alpha: 0.25)),
+        ),
         child: Row(
           children: [
             Icon(
-              d.status == OrderStatus.outOfStock ? Icons.remove_shopping_cart : Icons.cancel,
-              size: 40,
+              d.status == OrderStatus.outOfStock ? Icons.remove_shopping_cart_outlined : Icons.cancel_outlined,
+              size: 24,
               color: color,
             ),
-            const SizedBox(width: 14),
+            const SizedBox(width: 12),
             Expanded(
-              child: Text(l.status(d.status), style: t.headlineSmall?.copyWith(color: color)),
+              child: Text(l.status(d.status), style: t.titleMedium?.copyWith(color: color)),
             ),
           ],
         ),
@@ -195,7 +204,7 @@ class _Progress extends StatelessWidget {
     final currentIndex = steps.indexOf(d.status);
     return Card(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 2),
         child: Column(
           children: [
             for (var i = 0; i < steps.length; i++)
@@ -235,30 +244,44 @@ class _Step extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final t = Theme.of(context).textTheme;
-    final c = done ? color : Colors.black26;
+    final c = done ? color : AppTheme.borderStrong;
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Column(
             children: [
-              Icon(done ? Icons.check_circle : Icons.radio_button_unchecked, size: current ? 36 : 30, color: c),
+              Icon(
+                done ? (current ? Icons.radio_button_checked : Icons.check_circle) : Icons.radio_button_unchecked,
+                size: 22,
+                color: c,
+              ),
               if (!isLast)
-                Expanded(child: Container(width: 4, color: done ? color.withValues(alpha: 0.4) : Colors.black12)),
+                Expanded(
+                  child: Container(
+                    width: 2,
+                    margin: const EdgeInsets.symmetric(vertical: 2),
+                    color: done && !current ? color.withValues(alpha: 0.45) : AppTheme.border,
+                  ),
+                ),
             ],
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: 12),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(bottom: 16, top: 2),
-              child: Column(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    label,
-                    style: (current ? t.titleLarge : t.titleMedium)?.copyWith(color: done ? null : Colors.black45),
+                  Expanded(
+                    child: Text(
+                      label,
+                      style: (current ? t.titleSmall : t.bodyMedium)?.copyWith(
+                        color: done ? (current ? color : null) : AppTheme.textSecondary,
+                      ),
+                    ),
                   ),
-                  if (time != null) Text(l.dateTime(time!), style: t.bodyMedium?.copyWith(color: Colors.black54)),
+                  if (time != null) Text(l.dateTime(time!), style: t.bodySmall),
                 ],
               ),
             ),
@@ -280,41 +303,34 @@ class _Items extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final i in d.items)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            '${i.name}  ×${i.qty} ${l.unit(i.unit)}',
-                            style: t.bodyLarge?.copyWith(
-                              decoration: i.isOutOfStock ? TextDecoration.lineThrough : null,
-                            ),
-                          ),
-                        ),
-                        Text(
-                          formatRm(i.lineTotalSen),
-                          style: t.bodyLarge?.copyWith(decoration: i.isOutOfStock ? TextDecoration.lineThrough : null),
-                        ),
-                      ],
-                    ),
-                    if (i.isOutOfStock && d.status != OrderStatus.outOfStock)
-                      Text(l.itemOutOfStockLabel, style: t.bodyMedium?.copyWith(color: AppTheme.problem)),
-                  ],
-                ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(l.colItem, style: t.labelMedium?.copyWith(color: AppTheme.textSecondary)),
+                  ),
+                  Text(l.colAmount, style: t.labelMedium?.copyWith(color: AppTheme.textSecondary)),
+                ],
               ),
-            const Divider(height: 20),
+            ),
+            const Divider(height: 8),
+            for (final i in d.items)
+              ItemAmountLine(
+                name: i.name,
+                qtyText: '×${i.qty} ${l.unit(i.unit)}',
+                amount: formatRm(i.lineTotalSen),
+                struck: i.isOutOfStock,
+                note: i.isOutOfStock && d.status != OrderStatus.outOfStock ? l.itemOutOfStockLabel : null,
+              ),
+            const Divider(height: 16),
             AmountRow(label: l.goodsSubtotal, value: formatRm(d.goodsSubtotalSen)),
             AmountRow(label: l.shipping, value: d.shippingFeeSen == 0 ? l.freeShipping : formatRm(d.shippingFeeSen)),
-            const Divider(height: 20),
+            const Divider(height: 16),
             AmountRow(label: l.total, value: formatRm(d.totalSen), bold: true),
           ],
         ),
@@ -334,24 +350,27 @@ class _ReviewCard extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l.yourReview, style: t.titleMedium),
+            Text(l.yourReview, style: t.titleSmall),
             const SizedBox(height: 6),
             Row(
               children: [
                 for (var i = 1; i <= 5; i++)
                   Icon(
                     i <= review.rating ? Icons.star_rounded : Icons.star_outline_rounded,
-                    color: const Color(0xFFF5A623),
-                    size: 30,
+                    color: AppTheme.star,
+                    size: 22,
                   ),
               ],
             ),
-            if (review.tags.isNotEmpty) Text(review.tags.map(l.reviewTag).join(' · '), style: t.bodyLarge),
-            if (review.comment != null) Text(review.comment!, style: t.bodyLarge),
+            if (review.tags.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(review.tags.map(l.reviewTag).join(' · '), style: t.bodyMedium),
+            ],
+            if (review.comment != null) Text(review.comment!, style: t.bodyMedium),
           ],
         ),
       ),

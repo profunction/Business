@@ -38,6 +38,14 @@ class DemoAdminApi extends AdminApi {
 
   bool loggedIn = true;
 
+  /// 样本导出的那一刻。示范的「现在」从这里开始走：佣金报表一打开就是样本的那个月（2026-11），不会跟着真正的日期跑掉
+  static final exportedAt = DateTime.utc(2026, 11, 26, 14, 41, 16);
+
+  late final Clock _clock = clockFrom(exportedAt);
+
+  @override
+  DateTime now() => _clock();
+
   /// 示范模式没有真的登录事件，登录成功时叫这个（DemoSession 会设定）
   void Function()? onLoggedIn;
 
@@ -75,7 +83,7 @@ class DemoAdminApi extends AdminApi {
   String _id(String kind) =>
       '00000000-0000-4000-d000-${kind.padRight(4, '0').substring(0, 4)}${(++_seq).toString().padLeft(8, '0')}';
 
-  String get _now => DateTime.now().toUtc().toIso8601String();
+  String get _now => now().toUtc().toIso8601String();
 
   Json _find(List<Json> list, String id, [String key = 'id']) =>
       list.firstWhere((e) => e[key] == id, orElse: () => throw const AppError('NOT_FOUND'));
@@ -773,7 +781,7 @@ class DemoAdminApi extends AdminApi {
     if (days < 1 || days > 90) throw const AppError('INVALID_DAYS');
     final s = _find(_subs, subscriptionId);
     final before = {'status': s['status'], 'trial_ends_at': s['trial_ends_at']};
-    final now = DateTime.now().toUtc();
+    final now = this.now().toUtc();
     if (s['status'] == 'trialing') {
       final end = asDateTimeOrNull(s['trial_ends_at']) ?? now;
       s['trial_ends_at'] = (end.isAfter(now) ? end : now).add(Duration(days: days)).toIso8601String();
@@ -810,7 +818,7 @@ class DemoAdminApi extends AdminApi {
     }
     var s = _find(_subs, subscriptionId);
     final before = {'status': s['status'], 'current_period_end': s['current_period_end']};
-    final now = DateTime.now().toUtc();
+    final now = this.now().toUtc();
     DateTime start;
     if (s['status'] == 'lapsed') {
       // 停了之后回来：新的一条，按今天的价钱锁定（示范：RM50）
@@ -970,7 +978,7 @@ class DemoAdminApi extends AdminApi {
     final w = _invoice(invoiceId);
     final inv = w['invoice'] as Json;
     if (inv['status'] != 'draft') throw AppError('INVALID_INVOICE_STATE', detail: '${inv['status']}');
-    final due = DateTime.now().add(Duration(days: asInt(_report['invoice_due_days'], 14)));
+    final due = now().add(Duration(days: asInt(_report['invoice_due_days'], 14)));
     inv
       ..['status'] = 'issued'
       ..['issued_at'] = _now
@@ -1355,7 +1363,7 @@ class DemoAdminApi extends AdminApi {
       'sst_sen': 0,
       'total_sen': amount,
       'status': 'issued',
-      'due_date': (asDateTimeOrNull(sub['trial_ends_at'] ?? sub['current_period_end']) ?? DateTime.now())
+      'due_date': (asDateTimeOrNull(sub['trial_ends_at'] ?? sub['current_period_end']) ?? now())
           .toIso8601String()
           .substring(0, 10),
       'issued_at': _now,
@@ -1450,7 +1458,7 @@ class DemoAdminApi extends AdminApi {
     if (days < 1 || days > 90) throw const AppError('INVALID_DAYS');
     final sub = _companySub;
     if (sub['status'] != 'trialing') throw const AppError('INVALID_SUBSCRIPTION_STATE');
-    final end = (asDateTimeOrNull(sub['trial_ends_at']) ?? DateTime.now()).add(Duration(days: days));
+    final end = (asDateTimeOrNull(sub['trial_ends_at']) ?? now()).add(Duration(days: days));
     _company['subscription'] = {...sub, 'trial_ends_at': end.toUtc().toIso8601String()};
     _logCompany('admin_extend_company_trial', after: {'days': days});
     return AdminCompanyDetail.fromJson({..._company, ..._companyRow()});
@@ -1480,8 +1488,7 @@ class DemoAdminApi extends AdminApi {
     _saveCompanyInvoices([for (final i in _companyInvoices) i['id'] == invoiceId ? paid : i]);
     final sub = _companySub;
     final start =
-        asDateTimeOrNull(sub['status'] == 'trialing' ? sub['trial_ends_at'] : sub['current_period_end']) ??
-        DateTime.now();
+        asDateTimeOrNull(sub['status'] == 'trialing' ? sub['trial_ends_at'] : sub['current_period_end']) ?? now();
     final end = inv['billing_cycle'] == 'annual'
         ? DateTime.utc(start.year + 1, start.month, start.day, start.hour, start.minute)
         : DateTime.utc(start.year, start.month + 1, start.day, start.hour, start.minute);

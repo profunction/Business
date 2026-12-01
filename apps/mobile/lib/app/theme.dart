@@ -59,8 +59,10 @@ class AppTheme {
         )
         .apply(bodyColor: textPrimary, displayColor: textPrimary);
     final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius));
-    OutlineInputBorder inputBorder(Color c, [double w = 1]) =>
-        OutlineInputBorder(borderRadius: BorderRadius.circular(radius), borderSide: BorderSide(color: c, width: w));
+    OutlineInputBorder inputBorder(Color c, [double w = 1]) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(radius),
+      borderSide: BorderSide(color: c, width: w),
+    );
 
     return base.copyWith(
       textTheme: text,
@@ -219,9 +221,13 @@ class AppTheme {
 
   static const problem = Color(0xFFB42318);
 
+  /// 录音中、有问题的那一块的浅红底
+  static const problemBg = Color(0xFFFDF0EF);
+
   /// 批发商的「确认」按钮（绿色 = 可以送）
   static const confirm = Color(0xFF1E7A46);
   static const warningBg = Color(0xFFFFF6E5);
+  static const warningBorder = Color(0xFFF1E3C4);
   static const successBg = Color(0xFFE8F4EC);
 
   /// 提示条：信息（主色的浅底）
@@ -236,6 +242,9 @@ class AppTheme {
 
   /// 快卖完 / 创始会员这类提示的文字颜色
   static const caution = Color(0xFF9A5B00);
+
+  /// 评分的星星
+  static const star = Color(0xFFE8A317);
 
   /// AI 不太肯定的那几行（价目表导入）：黄色框
   static const unsure = Color(0xFFE0A800);

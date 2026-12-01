@@ -2,6 +2,7 @@
 library;
 
 export 'src/api.dart';
+export 'src/clock.dart';
 export 'src/commission_csv.dart';
 export 'src/file_type.dart';
 export 'src/ids.dart';

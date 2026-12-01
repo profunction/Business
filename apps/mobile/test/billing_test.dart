@@ -106,7 +106,7 @@ void main() {
 
   testWidgets('买家（已停）：显示现在的价钱、选批发商；网关没开通 → 说清楚', (tester) async {
     final (api, launcher) = await startBuyer(tester, free: true, locale: 'en');
-    await tapAndSettle(tester, find.byIcon(Icons.settings));
+    await tapAndSettle(tester, find.byKey(const Key('nav-me')));
     await tapAndSettle(tester, find.byKey(const Key('open-subscription')));
     expect(find.text('Free plan'), findsWidgets);
     expect(find.textContaining('Current monthly fee RM50.00'), findsOneWidget);

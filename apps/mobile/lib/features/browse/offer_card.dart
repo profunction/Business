@@ -55,50 +55,44 @@ class OfferCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(titleIsWholesaler ? o.wholesalerName : o.productName, style: t.titleSmall),
-                      const SizedBox(height: 2),
-                      Text(
-                        titleIsWholesaler ? '${o.productName} · ${l.packQty(unitName, o.packQty)}' : l.packQty(unitName, o.packQty),
-                        style: t.bodySmall,
-                      ),
-                      if (titleIsWholesaler) ...[
-                        const SizedBox(height: 2),
-                        RatingLine(avg: o.ratingAvg, count: o.ratingCount),
-                      ],
-                    ],
+            SplitRow(
+              left: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(titleIsWholesaler ? o.wholesalerName : o.productName, style: t.titleSmall),
+                  const SizedBox(height: 2),
+                  Text(
+                    titleIsWholesaler
+                        ? '${o.productName} · ${l.packQty(unitName, o.packQty)}'
+                        : l.packQty(unitName, o.packQty),
+                    style: t.bodySmall,
                   ),
-                ),
-                const SizedBox(width: 10),
-                // ---- 价钱（靠右）----
-                if (o.priceVisible)
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        l.pricePerSellUnit(formatRm(o.priceSen ?? 0), unitName),
-                        style: t.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-                      ),
-                      Text(
-                        l.perUnit(formatSen(o.pricePerBaseUnitSen ?? 0)),
-                        style: t.bodySmall?.copyWith(color: scheme.primary, fontWeight: FontWeight.w600),
-                      ),
-                    ],
-                  )
-                else
-                  const LockedPrice(),
-              ],
+                  if (titleIsWholesaler) ...[
+                    const SizedBox(height: 2),
+                    RatingLine(avg: o.ratingAvg, count: o.ratingCount),
+                  ],
+                ],
+              ),
+              // ---- 价钱（靠右）----
+              right: o.priceVisible
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          l.pricePerSellUnit(formatRm(o.priceSen ?? 0), unitName),
+                          textAlign: TextAlign.right,
+                          style: moneyStyle(t.titleMedium)?.copyWith(fontWeight: FontWeight.w700),
+                        ),
+                        Text(
+                          l.perUnit(formatSen(o.pricePerBaseUnitSen ?? 0)),
+                          textAlign: TextAlign.right,
+                          style: t.bodySmall?.copyWith(color: scheme.primary, fontWeight: FontWeight.w600),
+                        ),
+                      ],
+                    )
+                  : const FittedBox(fit: BoxFit.scaleDown, child: LockedPrice()),
             ),
-            if (tags.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Wrap(spacing: 6, runSpacing: 6, children: tags),
-            ],
+            if (tags.isNotEmpty) ...[const SizedBox(height: 8), Wrap(spacing: 6, runSpacing: 6, children: tags)],
             const SizedBox(height: 8),
             if (showTerms)
               InfoLine(
@@ -112,40 +106,39 @@ class OfferCard extends ConsumerWidget {
               ),
             // ---- 动作 ----
             if (!o.priceVisible)
-              Padding(padding: const EdgeInsets.only(top: 6), child: _UnlockAction(wholesalerId: o.wholesalerId))
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: _UnlockAction(wholesalerId: o.wholesalerId),
+              )
             else
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(l.minOrderQty(o.minOrderQty, unitName), style: t.bodySmall),
+              SplitRow(
+                maxFraction: 0.64,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                left: Text(l.minOrderQty(o.minOrderQty, unitName), style: t.bodySmall),
+                right: switch (o.stockStatus) {
+                  StockStatus.outOfStock => FilledButton(
+                    style: FilledButton.styleFrom(minimumSize: smallButton),
+                    onPressed: null,
+                    child: Text(l.outOfStock, textAlign: TextAlign.center),
                   ),
-                  const SizedBox(width: 8),
-                  if (o.stockStatus == StockStatus.outOfStock)
-                    FilledButton(
-                      style: FilledButton.styleFrom(minimumSize: smallButton),
-                      onPressed: null,
-                      child: Text(l.outOfStock),
-                    )
-                  else if (inCart > 0)
-                    OutlinedButton.icon(
-                      key: Key('offer-${o.productId}'),
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: smallButton,
-                        side: BorderSide(color: scheme.primary),
-                      ),
-                      icon: const Icon(Icons.shopping_cart_outlined, size: 18),
-                      onPressed: () => showAddToCart(context, o, inCart),
-                      label: Text(l.inCart(inCart)),
-                    )
-                  else
-                    FilledButton.icon(
-                      key: Key('offer-${o.productId}'),
-                      style: FilledButton.styleFrom(minimumSize: smallButton),
-                      icon: const Icon(Icons.add_shopping_cart, size: 18),
-                      onPressed: () => showAddToCart(context, o, 0),
-                      label: Text(l.addToCart),
+                  _ when inCart > 0 => OutlinedButton.icon(
+                    key: Key('offer-${o.productId}'),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: smallButton,
+                      side: BorderSide(color: scheme.primary),
                     ),
-                ],
+                    icon: const Icon(Icons.shopping_cart_outlined, size: 18),
+                    onPressed: () => showAddToCart(context, o, inCart),
+                    label: Text(l.inCart(inCart), textAlign: TextAlign.center),
+                  ),
+                  _ => FilledButton.icon(
+                    key: Key('offer-${o.productId}'),
+                    style: FilledButton.styleFrom(minimumSize: smallButton),
+                    icon: const Icon(Icons.add_shopping_cart, size: 18),
+                    onPressed: () => showAddToCart(context, o, 0),
+                    label: Text(l.addToCart, textAlign: TextAlign.center),
+                  ),
+                },
               ),
           ],
         ),
@@ -275,11 +268,7 @@ class _AddToCartSheetState extends ConsumerState<_AddToCartSheet> {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(
-                    formatRm((o.priceSen ?? 0) * _qty),
-                    textAlign: TextAlign.right,
-                    style: t.headlineSmall,
-                  ),
+                  child: Text(formatRm((o.priceSen ?? 0) * _qty), textAlign: TextAlign.right, style: t.headlineSmall),
                 ),
               ],
             ),

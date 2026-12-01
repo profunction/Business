@@ -25,69 +25,81 @@ class SettingsPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.settingsTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
         children: [
-          Text(l.language, style: t.titleMedium),
-          const SizedBox(height: 8),
-          const LanguageCard(),
-          const SizedBox(height: 20),
-          Text(l.myShop, style: t.titleMedium),
-          const SizedBox(height: 8),
+          SectionHeader(title: l.myShop),
           Card(
             child: shops.length <= 1
-                ? ListTile(leading: const Icon(Icons.storefront, size: 32), title: Text(session.shop?.name ?? ''))
+                ? ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+                    leading: const IconBadge(icon: Icons.storefront_outlined),
+                    title: Text(session.shop?.name ?? ''),
+                  )
                 : RadioGroup<String>(
                     groupValue: session.shopId,
                     onChanged: (id) {
                       if (id != null) ref.read(sessionProvider).selectShop(id);
                     },
                     child: Column(
-                      children: [for (final s in shops) RadioListTile<String>(value: s.id, title: Text(s.name))],
+                      children: [
+                        for (final (i, s) in shops.indexed) ...[
+                          if (i > 0) const Divider(height: 1, indent: 14),
+                          RadioListTile<String>(value: s.id, title: Text(s.name)),
+                        ],
+                      ],
                     ),
                   ),
           ),
-          const SizedBox(height: 20),
-          Text(l.subscription, style: t.titleMedium),
-          const SizedBox(height: 8),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: AsyncView<SubscriptionInfo>(
-                value: sub,
-                onRetry: () => ref.invalidate(subscriptionProvider),
-                builder: (s) => Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(_subscriptionLine(l, s), style: t.titleMedium),
-                    if (s.lockedPriceSen != null && s.state != SubscriptionState.lapsed) ...[
-                      const SizedBox(height: 6),
-                      Text(l.lockedPrice(formatRm(s.lockedPriceSen!)), style: t.bodyLarge),
-                    ],
-                    if (!s.hasFullAccess) ...[
-                      const SizedBox(height: 10),
-                      OutlinedButton(
-                        onPressed: () => context.push('/free-wholesalers'),
-                        child: Text(l.chooseWholesalers),
+          SectionHeader(title: l.subscription),
+          AsyncView<SubscriptionInfo>(
+            value: sub,
+            onRetry: () => ref.invalidate(subscriptionProvider),
+            builder: (s) => GroupedCard(
+              dividerIndent: 14,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const IconBadge(icon: Icons.workspace_premium_outlined),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(_subscriptionLine(l, s), style: t.titleSmall),
+                            if (s.lockedPriceSen != null && s.state != SubscriptionState.lapsed) ...[
+                              const SizedBox(height: 2),
+                              Text(l.lockedPrice(formatRm(s.lockedPriceSen!)), style: t.bodySmall),
+                            ],
+                          ],
+                        ),
                       ),
                     ],
-                    const SizedBox(height: 10),
-                    OutlinedButton(
-                      key: const Key('open-subscription'),
-                      onPressed: () => context.push('/subscription'),
-                      child: Text(l.subDetails),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
+                if (!s.hasFullAccess)
+                  _LinkRow(
+                    key: const Key('open-free-wholesalers'),
+                    label: l.chooseWholesalers,
+                    onTap: () => context.push('/free-wholesalers'),
+                  ),
+                _LinkRow(
+                  key: const Key('open-subscription'),
+                  label: l.subDetails,
+                  onTap: () => context.push('/subscription'),
+                ),
+              ],
             ),
           ),
           if (session.context?.companies.isNotEmpty ?? false) ...[
-            const SizedBox(height: 20),
-            Text(l.companySectionTitle, style: t.titleMedium),
-            const SizedBox(height: 8),
+            SectionHeader(title: l.companySectionTitle),
             CompanyMembershipCard(companies: session.context!.companies),
           ],
-          const SizedBox(height: 28),
+          SectionHeader(title: l.language),
+          const LanguageCard(),
+          const SizedBox(height: 24),
           const LogoutButton(),
         ],
       ),
@@ -100,4 +112,22 @@ class SettingsPage extends ConsumerWidget {
     SubscriptionState.pastDue when s.graceUntil != null => l.subPastDue(l.dateOnly(s.graceUntil!)),
     _ => l.subFree,
   };
+}
+
+/// 卡片里可以点的一行：字 + 右边的小箭头
+class _LinkRow extends StatelessWidget {
+  const _LinkRow({super.key, required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      contentPadding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
+      title: Text(label),
+      trailing: const Icon(Icons.chevron_right, size: 20),
+      onTap: onTap,
+    );
+  }
 }

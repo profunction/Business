@@ -155,7 +155,9 @@ GoRouter buildRouter(SessionController session) {
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => BuyerShell(shell: shell),
         branches: [
-          StatefulShellBranch(routes: [GoRoute(path: '/home', builder: (_, _) => const HomePage())]),
+          StatefulShellBranch(
+            routes: [GoRoute(path: '/home', builder: (_, _) => const HomePage())],
+          ),
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -164,9 +166,15 @@ GoRouter buildRouter(SessionController session) {
               ),
             ],
           ),
-          StatefulShellBranch(routes: [GoRoute(path: '/cart', builder: (_, _) => const CartPage())]),
-          StatefulShellBranch(routes: [GoRoute(path: '/orders', builder: (_, _) => const OrdersPage())]),
-          StatefulShellBranch(routes: [GoRoute(path: '/settings', builder: (_, _) => const SettingsPage())]),
+          StatefulShellBranch(
+            routes: [GoRoute(path: '/cart', builder: (_, _) => const CartPage())],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: '/orders', builder: (_, _) => const OrdersPage())],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: '/settings', builder: (_, _) => const SettingsPage())],
+          ),
         ],
       ),
       // 买家的详情页：盖在分页上面（没有底部导航），按返回回到原来的分页

@@ -43,7 +43,7 @@ class _SubscriptionPageState extends ConsumerState<SubscriptionPage> with Paymen
         builder: (b) => RefreshIndicator(
           onRefresh: () => ref.refresh(buyerBillingProvider.future),
           child: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
             children: [
               _StatusCard(b: b),
               if (!b.status.hasFullAccess) ...[
@@ -52,26 +52,24 @@ class _SubscriptionPageState extends ConsumerState<SubscriptionPage> with Paymen
               ],
               if (canPay) ...[const SizedBox(height: 16), _payCard(l, b)],
               if (b.payments.isNotEmpty) ...[
-                const SizedBox(height: 20),
-                Text(l.payHistory, style: Theme.of(context).textTheme.titleMedium),
-                const SizedBox(height: 8),
-                Card(
-                  child: Column(
-                    children: [
-                      for (final p in b.payments)
-                        ListTile(
-                          leading: const Icon(Icons.receipt_long, size: 30),
-                          title: Text(formatRm(p.amountSen)),
-                          subtitle: Text(
-                            [
-                              if (p.paidAt != null) l.dateOnly(p.paidAt!),
-                              l.paymentMethod(p.method),
-                              if (p.months != null) l.payMonths(p.months!),
-                            ].join(' · '),
-                          ),
+                SectionHeader(title: l.payHistory),
+                GroupedCard(
+                  dividerIndent: 62,
+                  children: [
+                    for (final p in b.payments)
+                      ListTile(
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+                        leading: const IconBadge(icon: Icons.receipt_long_outlined),
+                        title: Text(formatRm(p.amountSen), style: moneyStyle(Theme.of(context).textTheme.titleSmall)),
+                        subtitle: Text(
+                          [
+                            if (p.paidAt != null) l.dateOnly(p.paidAt!),
+                            l.paymentMethod(p.method),
+                            if (p.months != null) l.payMonths(p.months!),
+                          ].join(' · '),
                         ),
-                    ],
-                  ),
+                      ),
+                  ],
                 ),
               ],
             ],
@@ -86,11 +84,11 @@ class _SubscriptionPageState extends ConsumerState<SubscriptionPage> with Paymen
     final total = b.renewPriceSen * _months;
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l.payChooseMonths, style: t.titleMedium),
+            Text(l.payChooseMonths, style: t.titleSmall),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -99,7 +97,8 @@ class _SubscriptionPageState extends ConsumerState<SubscriptionPage> with Paymen
                 for (final m in b.monthOptions)
                   ChoiceChip(
                     key: Key('months-$m'),
-                    label: Text(l.payMonths(m), style: t.titleMedium),
+                    label: Text(l.payMonths(m)),
+                    showCheckmark: false,
                     selected: _months == m,
                     onSelected: (_) => setState(() => _months = m),
                   ),
@@ -108,12 +107,12 @@ class _SubscriptionPageState extends ConsumerState<SubscriptionPage> with Paymen
             const SizedBox(height: 12),
             AmountRow(label: l.payTotal, value: formatRm(total), bold: true),
             const SizedBox(height: 4),
-            Text(l.payMethodsNote, style: t.bodyMedium?.copyWith(color: Colors.black54)),
+            Text(l.payMethodsNote, style: t.bodySmall),
             const SizedBox(height: 12),
             BusyButton(
               key: const Key('pay-subscription'),
               label: l.payButton(formatRm(total)),
-              icon: Icons.payment,
+              icon: Icons.lock_outline,
               busy: paying,
               onPressed: () => startPayment(PaymentPurpose.subscription, ref.read(shopIdProvider), months: _months),
             ),
@@ -138,35 +137,56 @@ class _StatusCard extends StatelessWidget {
     final l = context.l10n;
     final t = Theme.of(context).textTheme;
     final s = b.status;
-    final (title, color) = switch (s.state) {
-      SubscriptionState.trialing when s.hasFullAccess => (l.billTrial(b.daysLeft ?? 0), AppTheme.successBg),
-      SubscriptionState.active => (l.billActive, AppTheme.successBg),
-      SubscriptionState.pastDue => (l.billPastDue, AppTheme.warningBg),
-      _ => (l.subFree, AppTheme.warningBg),
+    final (title, color, fg, icon) = switch (s.state) {
+      SubscriptionState.trialing when s.hasFullAccess => (
+        l.billTrial(b.daysLeft ?? 0),
+        AppTheme.infoBg,
+        AppTheme.seed,
+        Icons.workspace_premium_outlined,
+      ),
+      SubscriptionState.active => (l.billActive, AppTheme.successBg, AppTheme.confirm, Icons.verified_outlined),
+      SubscriptionState.pastDue => (l.billPastDue, AppTheme.warningBg, AppTheme.caution, Icons.schedule),
+      _ => (l.subFree, AppTheme.warningBg, AppTheme.caution, Icons.lock_open),
     };
     return Card(
-      color: color,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(title, key: const Key('sub-title'), style: t.headlineSmall),
-            const SizedBox(height: 8),
-            if (b.accessUntil != null)
-              InfoLine(
-                icon: Icons.event,
-                text: s.state == SubscriptionState.pastDue
-                    ? l.billGraceUntil(l.dateOnly(b.accessUntil!))
-                    : l.billUntil(l.dateOnly(b.accessUntil!), b.daysLeft ?? 0),
-              ),
-            if (b.priceLocked)
-              InfoLine(icon: Icons.lock, text: l.lockedPrice(formatRm(b.renewPriceSen)))
-            else
-              InfoLine(icon: Icons.sell, text: l.billCurrentPrice(formatRm(b.renewPriceSen))),
-            if (!s.hasFullAccess) InfoLine(icon: Icons.lock_open, text: l.freeBanner(s.freeUnlockedLimit)),
-          ],
-        ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // 状态：浅色底 + 图标 + 一句话（颜色一定跟文字一起出现）
+          Container(
+            color: color,
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+            child: Row(
+              children: [
+                Icon(icon, size: 24, color: fg),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(title, key: const Key('sub-title'), style: t.titleMedium),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (b.accessUntil != null)
+                  InfoLine(
+                    icon: Icons.event_outlined,
+                    text: s.state == SubscriptionState.pastDue
+                        ? l.billGraceUntil(l.dateOnly(b.accessUntil!))
+                        : l.billUntil(l.dateOnly(b.accessUntil!), b.daysLeft ?? 0),
+                  ),
+                if (b.priceLocked)
+                  InfoLine(icon: Icons.lock_outline, text: l.lockedPrice(formatRm(b.renewPriceSen)))
+                else
+                  InfoLine(icon: Icons.sell_outlined, text: l.billCurrentPrice(formatRm(b.renewPriceSen))),
+                if (!s.hasFullAccess) InfoLine(icon: Icons.lock_open, text: l.freeBanner(s.freeUnlockedLimit)),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

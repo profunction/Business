@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:wholesale_core/wholesale_core.dart';
 
 import '../../app/l10n_x.dart';
+import '../../app/providers.dart';
 import '../../app/seller_providers.dart';
 import '../../app/theme.dart';
 import '../../widgets/common.dart';
@@ -195,13 +196,13 @@ class _TodayHeader extends StatelessWidget {
 }
 
 /// 一张单：店名、区、几样、总额、什么时候下单、哪天送、状态
-class SellerOrderCard extends StatelessWidget {
+class SellerOrderCard extends ConsumerWidget {
   const SellerOrderCard({super.key, required this.order});
 
   final SellerOrderSummary order;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final t = Theme.of(context).textTheme;
     final o = order;
@@ -236,7 +237,7 @@ class SellerOrderCard extends StatelessWidget {
               if (o.status == OrderStatus.pending)
                 InfoLine(
                   icon: Icons.hourglass_top,
-                  text: l.sellerWaiting(l.waited(o.createdAt)),
+                  text: l.sellerWaiting(l.waited(o.createdAt, now: ref.watch(clockProvider)())),
                   color: AppTheme.statusColor(OrderStatus.pending),
                 ),
               if (o.status.isActive && o.expectedDeliveryDate != null)

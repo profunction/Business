@@ -30,7 +30,7 @@ class _OrdersPageState extends ConsumerState<OrdersPage> {
   void _set(AdminOrderFilter f) => setState(() => _filter = f);
 
   Future<void> _pickDate({required bool from}) async {
-    final now = DateTime.now();
+    final now = ref.read(clockProvider)();
     final current = from ? _filter.from : _filter.to;
     final picked = await showDatePicker(
       context: context,

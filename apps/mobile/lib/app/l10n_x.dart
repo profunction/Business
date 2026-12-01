@@ -171,8 +171,8 @@ extension L10nText on L10n {
   int _row(Object e) => (e is AppError ? e.rowNo : null) ?? 0;
 
   /// 等了多久（新订单）：12 分钟 / 3 小时 / 2 天。不到 1 分钟也说 1 分钟
-  String waited(DateTime since, {DateTime? now}) {
-    final d = (now ?? DateTime.now()).difference(since);
+  String waited(DateTime since, {required DateTime now}) {
+    final d = now.difference(since);
     if (d.inMinutes < 60) return sellerMinutes(d.inMinutes < 1 ? 1 : d.inMinutes);
     if (d.inHours < 24) return sellerHours(d.inHours);
     return sellerDays(d.inDays);

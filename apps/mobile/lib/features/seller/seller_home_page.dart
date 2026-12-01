@@ -100,7 +100,7 @@ class _SellerHomePageState extends ConsumerState<SellerHomePage> {
                 icon: Icons.notifications_active,
                 title: l.sellerHomeNewOrders(h.pendingCount),
                 subtitle: h.pendingCount > 0 && h.oldestPendingAt != null
-                    ? l.sellerOldestWaiting(l.waited(h.oldestPendingAt!))
+                    ? l.sellerOldestWaiting(l.waited(h.oldestPendingAt!, now: ref.watch(clockProvider)()))
                     : l.sellerNoNewOrders,
                 color: h.pendingCount > 0 ? const Color(0xFFE8892B) : const Color(0xFF607D8B),
                 onTap: () => context.push('/seller/orders?tab=pending'),

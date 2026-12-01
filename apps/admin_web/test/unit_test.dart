@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jb_admin/app/config.dart';
 import 'package:jb_admin/app/l10n_x.dart';
+import 'package:jb_admin/demo/demo_api.dart';
 import 'package:jb_admin/features/commission/commission_page.dart';
 import 'package:jb_admin/features/commission/invoice_pdf.dart';
 import 'package:jb_admin/features/wholesalers/wholesalers_page.dart';
@@ -34,6 +35,21 @@ void main() {
   test('马来西亚时间', () {
     expect(fmtDateTime(DateTime.utc(2026, 11, 30, 17, 5)), '2026-12-01 01:05');
     expect(currentMonth(DateTime.utc(2026, 11, 30, 17)), DateTime(2026, 12));
+  });
+
+  // 示范资料的日期是固定的（样本导出的那一刻），所以示范的「现在」也固定在那里：
+  // 不然每过一个月，佣金报表一打开就是没有资料的新月份（2026-12-01 那天测试就是这样坏的）
+  test('示范资料的「现在」= 样本导出的那一刻：佣金报表一打开就是样本的那个月', () async {
+    final api = DemoAdminApi(delay: Duration.zero);
+    expect(api.now().difference(DemoAdminApi.exportedAt), lessThan(const Duration(minutes: 1)));
+    final month = currentMonth(api.now());
+    final report = await api.getCommissionReport(month: month);
+    expect(month, DateTime(2026, 11));
+    expect(report.periodMonth, month);
+    expect(report.wholesalers, isNotEmpty, reason: '样本的报表就是这个月的');
+    final dashboard = await api.getDashboard();
+    final today = myt(api.now());
+    expect(dashboard.today, DateTime(today.year, today.month, today.day), reason: '首页的「今天」也是同一天');
   });
 
   testWidgets('账单 PDF：公司资料没设定也做得出来；档名', (tester) async {

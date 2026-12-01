@@ -9,6 +9,10 @@ import 'session.dart';
 final apiProvider = Provider<WholesaleApi>((ref) => throw UnimplementedError('apiProvider'));
 final sessionProvider = ChangeNotifierProvider<SessionController>((ref) => throw UnimplementedError('sessionProvider'));
 
+/// 现在几点：真正的 App = 这台手机的时间；示范资料 / 测试 = 样本导出的那一刻（见 [WholesaleApi.now]）。
+/// 画面上跟「现在」比的东西（试用还剩几天、等了多久……）都用这个，不要直接 DateTime.now()
+final clockProvider = Provider<Clock>((ref) => ref.watch(apiProvider).now);
+
 /// 推送通知（main.dart 换成 FirebasePushService；示范模式、测试是不做事的版本）
 final pushServiceProvider = Provider<PushService>((ref) => const NoopPushService());
 
@@ -152,7 +156,12 @@ final buyerActionsProvider = Provider<BuyerActions>(BuyerActions.new);
 
 /// 首页「常买的商品」的一行
 class FrequentItem {
-  const FrequentItem({required this.item, required this.wholesalerId, required this.wholesalerName, required this.times});
+  const FrequentItem({
+    required this.item,
+    required this.wholesalerId,
+    required this.wholesalerName,
+    required this.times,
+  });
 
   /// 最近一次买的那一行（名字、单位、价钱、数量）
   final OrderItem item;

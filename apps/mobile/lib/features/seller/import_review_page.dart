@@ -527,11 +527,11 @@ class _RowCard extends StatelessWidget {
           if (r.rawText != null && r.rawText!.trim().isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 4),
-              // 原文是用来对照 AI 读得对不对的：跟其他字一样大（最小 18）
+              // 原文是用来对照 AI 读得对不对的：不能比这一行其他的字小（内文最大的那一级，16）
               child: Text(
                 l.sellerReviewRaw(r.rawText!.trim()),
                 key: Key('row-${r.rowNo}-raw'),
-                style: t.bodyMedium?.copyWith(color: Colors.black54),
+                style: t.bodyLarge?.copyWith(color: AppTheme.textSecondary),
               ),
             ),
           if (readOnly)
@@ -840,7 +840,7 @@ class _RowEditorState extends State<_RowEditor> {
                       if (widget.row.rawText != null)
                         Text(
                           l.sellerReviewRaw(widget.row.rawText!.trim()),
-                          style: t.bodyMedium?.copyWith(color: Colors.black54),
+                          style: t.bodyLarge?.copyWith(color: AppTheme.textSecondary),
                         ),
                       label(l.sellerFieldName),
                       TextField(key: const Key('row-edit-name'), controller: _name),

@@ -52,7 +52,7 @@
 
 ### 1.5 「比 WhatsApp 还简单」的界面规则
 
-- 字最小 18sp；主要按钮全宽、高度至少 56dp
+- 一般 Material 3 大小（专业采购风，见 `docs/redesign-prompt.md`）：内文 14–16sp、标题 18–22sp；主要按钮全宽、高 48dp；可按的地方至少 44dp。颜色和大小集中在 `apps/mobile/lib/app/theme.dart`
 - 每页只有一个主要动作（一个大按钮）
 - 数量用 ＋ / － 按钮，不用打字
 - 图标旁边一定有文字

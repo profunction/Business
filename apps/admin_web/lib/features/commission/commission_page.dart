@@ -11,9 +11,9 @@ import '../../widgets/common.dart';
 import '../../widgets/payment_link.dart';
 import 'invoice_pdf.dart';
 
-/// 这个月（马来西亚时间）的 1 号
-DateTime currentMonth([DateTime? now]) {
-  final m = myt(now ?? DateTime.now());
+/// [now] 那个月（马来西亚时间）的 1 号
+DateTime currentMonth(DateTime now) {
+  final m = myt(now);
   return DateTime(m.year, m.month);
 }
 
@@ -27,7 +27,8 @@ class CommissionPage extends ConsumerStatefulWidget {
 }
 
 class _CommissionPageState extends ConsumerState<CommissionPage> {
-  DateTime _month = currentMonth();
+  /// 一打开看这个月（示范资料：样本的那个月）
+  late DateTime _month = currentMonth(ref.read(clockProvider)());
 
   void _shift(int months) => setState(() => _month = DateTime(_month.year, _month.month + months));
 

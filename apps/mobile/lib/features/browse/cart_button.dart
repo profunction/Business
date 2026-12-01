@@ -17,11 +17,7 @@ class CartButton extends ConsumerWidget {
       tooltip: context.l10n.cartTitle,
       // 购物车是底部导航的分页：用 go（不是 push）
       onPressed: () => context.go('/cart'),
-      icon: Badge(
-        isLabelVisible: count > 0,
-        label: Text('$count'),
-        child: const Icon(Icons.shopping_cart_outlined),
-      ),
+      icon: Badge(isLabelVisible: count > 0, label: Text('$count'), child: const Icon(Icons.shopping_cart_outlined)),
     );
   }
 }

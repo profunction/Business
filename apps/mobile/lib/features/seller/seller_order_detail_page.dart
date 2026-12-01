@@ -199,13 +199,13 @@ class _SellerOrderDetailPageState extends ConsumerState<SellerOrderDetailPage> {
   }
 }
 
-class _Header extends StatelessWidget {
+class _Header extends ConsumerWidget {
   const _Header({required this.d});
 
   final OrderDetail d;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final t = Theme.of(context).textTheme;
     return Card(
@@ -229,7 +229,7 @@ class _Header extends StatelessWidget {
             if (d.status == OrderStatus.pending)
               InfoLine(
                 icon: Icons.hourglass_top,
-                text: l.sellerWaiting(l.waited(d.createdAt)),
+                text: l.sellerWaiting(l.waited(d.createdAt, now: ref.watch(clockProvider)())),
                 color: AppTheme.statusColor(OrderStatus.pending),
               ),
             if (d.status.isActive && d.expectedDeliveryDate != null)

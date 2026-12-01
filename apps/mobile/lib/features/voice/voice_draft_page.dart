@@ -195,7 +195,7 @@ class _VoiceDraftPageState extends ConsumerState<VoiceDraftPage> {
               ? null
               : Padding(
                   padding: const EdgeInsets.only(bottom: 8),
-                  child: InfoLine(icon: Icons.error, text: l.fixProblemsFirst, color: AppTheme.problem),
+                  child: InfoLine(icon: Icons.error_outline, text: l.fixProblemsFirst, color: AppTheme.problem),
                 ),
           child: BusyButton(
             key: const Key('voice-place'),
@@ -218,85 +218,106 @@ class _VoiceDraftPageState extends ConsumerState<VoiceDraftPage> {
           if (line.problem != null) line.productId: l.cartProblem(line.problem, minQty: line.minOrderQty),
     };
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
         if (!d.isPending)
           NoticeBanner(
             color: AppTheme.successBg,
             icon: d.status == DraftStatus.confirmed ? Icons.check_circle : Icons.delete_outline,
             text: d.status == DraftStatus.confirmed ? l.voiceDone : l.voiceRejected,
-            textStyle: t.titleMedium,
           ),
         if ((d.transcript ?? '').isNotEmpty)
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(l.voiceHeard, style: t.titleMedium),
-                  const SizedBox(height: 6),
-                  Text(d.transcript!, key: const Key('voice-transcript'), style: t.bodyLarge),
-                ],
-              ),
+          // AI 听到的话：浅色底的引用块
+          Container(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.surfaceContainerHigh,
+              borderRadius: BorderRadius.circular(AppTheme.radius),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.only(top: 1),
+                  child: Icon(Icons.record_voice_over_outlined, size: 20, color: AppTheme.textSecondary),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l.voiceHeard, style: t.labelMedium?.copyWith(color: AppTheme.textSecondary)),
+                      const SizedBox(height: 2),
+                      Text(d.transcript!, key: const Key('voice-transcript'), style: t.bodyLarge),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
         for (final (i, item) in d.items.indexed) _itemCard(d, i, item, problems[item.productId]),
         if (d.items.isEmpty)
           Padding(
             padding: const EdgeInsets.all(12),
-            child: Text(l.voiceNoItems, style: t.bodyLarge),
+            child: Text(l.voiceNoItems, style: t.bodyMedium),
           ),
         if (d.unmatched.any((u) => !u.isNote)) ...[
-          const SizedBox(height: 8),
-          Text(l.voiceUnmatched, style: t.titleMedium),
+          SectionHeader(title: l.voiceUnmatched),
           for (final u in d.unmatched.where((u) => !u.isNote))
-            Card(
-              color: AppTheme.warningBg,
-              child: ListTile(
-                title: Text('「${u.said}」', style: t.bodyLarge),
-                trailing: d.isPending
-                    ? OutlinedButton(
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: NoticeBanner(
+                color: AppTheme.warningBg,
+                icon: Icons.help_outline,
+                text: '「${u.said}」',
+                action: d.isPending
+                    ? TextButton(
                         key: Key('voice-find-${u.said}'),
                         onPressed: _saving ? null : () => _add(resolving: u),
-                        child: Text(l.voiceFind),
+                        child: Text(l.voiceFind, textAlign: TextAlign.center),
                       )
                     : null,
               ),
             ),
         ],
         if (d.isPending) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
           OutlinedButton.icon(
             key: const Key('voice-add'),
             onPressed: _saving ? null : () => _add(),
-            icon: const Icon(Icons.add),
+            icon: const Icon(Icons.add, size: 20),
             label: Text(l.voiceAddItem),
           ),
           const SizedBox(height: 12),
           if (d.quote != null && d.items.isNotEmpty) ...[
             for (final g in d.quote!.groups)
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Card(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(g.wholesalerName, style: t.titleMedium),
-                      GroupSummary(group: g),
+                      WholesalerHeading(name: g.wholesalerName),
+                      const Divider(height: 1),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+                        child: GroupSummary(group: g),
+                      ),
                     ],
                   ),
                 ),
               ),
-            AmountRow(label: l.total, value: formatRm(d.quote!.totalSen), bold: true),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: AmountRow(label: l.total, value: formatRm(d.quote!.totalSen), bold: true),
+            ),
           ],
           const SizedBox(height: 12),
           TextField(
             key: const Key('voice-note'),
             controller: _note,
             maxLength: 200,
-            style: t.bodyLarge,
             decoration: InputDecoration(labelText: '${l.noteLabel}（${l.optional}）'),
           ),
         ],
@@ -308,53 +329,67 @@ class _VoiceDraftPageState extends ConsumerState<VoiceDraftPage> {
     final l = context.l10n;
     final t = Theme.of(context).textTheme;
     final editable = d.isPending && !_saving;
-    return Card(
-      key: Key('voice-item-$index'),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(item.productName, style: t.titleLarge),
-            Text(
-              [
-                item.wholesalerName,
-                if (item.unitPriceSen != null) '${formatRm(item.unitPriceSen!)} / ${l.unit(item.unit)}',
-              ].join(' · '),
-              style: t.bodyMedium,
-            ),
-            if ((item.said ?? '').isNotEmpty) Text(l.voiceYouSaid(item.said!), style: t.bodyMedium),
-            if (item.isUnsure) InfoLine(icon: Icons.help_outline, text: l.voiceUnsure, color: AppTheme.problem),
-            if (problem != null) InfoLine(icon: Icons.error, text: problem, color: AppTheme.problem),
-            const SizedBox(height: 8),
-            Wrap(
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                QtyStepper(
-                  key: Key('voice-qty-$index'),
-                  value: item.qty,
-                  unitLabel: l.unit(item.unit),
-                  onChanged: editable ? (q) => _setQty(index, q) : null,
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Card(
+        key: Key('voice-item-$index'),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SplitRow(
+                left: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(item.productName, style: t.titleSmall),
+                    const SizedBox(height: 2),
+                    Text(item.wholesalerName, style: t.bodySmall),
+                    if ((item.said ?? '').isNotEmpty) Text(l.voiceYouSaid(item.said!), style: t.bodySmall),
+                  ],
                 ),
-                if (d.isPending) ...[
-                  TextButton.icon(
-                    key: Key('voice-swap-$index'),
-                    onPressed: editable ? () => _swap(index) : null,
-                    icon: const Icon(Icons.swap_horiz),
-                    label: Text(l.voiceSwap),
+                // 价钱靠右
+                right: item.unitPriceSen == null
+                    ? const SizedBox.shrink()
+                    : Text(
+                        '${formatRm(item.unitPriceSen!)} / ${l.unit(item.unit)}',
+                        textAlign: TextAlign.right,
+                        style: moneyStyle(t.titleSmall),
+                      ),
+              ),
+              if (item.isUnsure) InfoLine(icon: Icons.help_outline, text: l.voiceUnsure, color: AppTheme.problem),
+              if (problem != null) InfoLine(icon: Icons.error_outline, text: problem, color: AppTheme.problem),
+              const SizedBox(height: 8),
+              Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 4,
+                runSpacing: 4,
+                children: [
+                  QtyStepper(
+                    key: Key('voice-qty-$index'),
+                    value: item.qty,
+                    unitLabel: l.unit(item.unit),
+                    onChanged: editable ? (q) => _setQty(index, q) : null,
                   ),
-                  TextButton.icon(
-                    key: Key('voice-remove-$index'),
-                    onPressed: editable ? () => _remove(index) : null,
-                    icon: const Icon(Icons.delete_outline),
-                    label: Text(l.voiceRemove),
-                  ),
+                  if (d.isPending) ...[
+                    TextButton.icon(
+                      key: Key('voice-swap-$index'),
+                      onPressed: editable ? () => _swap(index) : null,
+                      icon: const Icon(Icons.swap_horiz, size: 20),
+                      label: Text(l.voiceSwap),
+                    ),
+                    TextButton.icon(
+                      key: Key('voice-remove-$index'),
+                      style: TextButton.styleFrom(foregroundColor: AppTheme.textSecondary),
+                      onPressed: editable ? () => _remove(index) : null,
+                      icon: const Icon(Icons.delete_outline, size: 20),
+                      label: Text(l.voiceRemove),
+                    ),
+                  ],
                 ],
-              ],
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -411,7 +446,7 @@ class _OfferPickerState extends ConsumerState<_OfferPicker> {
       child: SizedBox(
         height: MediaQuery.sizeOf(context).height * 0.8,
         child: Padding(
-          padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
+          padding: EdgeInsets.fromLTRB(16, 0, 16, 12 + MediaQuery.viewInsetsOf(context).bottom),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -420,7 +455,6 @@ class _OfferPickerState extends ConsumerState<_OfferPicker> {
               TextField(
                 key: const Key('voice-pick-search'),
                 controller: _search,
-                style: t.bodyLarge,
                 textInputAction: TextInputAction.search,
                 onSubmitted: (_) => _run(),
                 decoration: InputDecoration(
@@ -436,7 +470,7 @@ class _OfferPickerState extends ConsumerState<_OfferPicker> {
                     if (snap.hasError) return Center(child: Text(l.error(snap.error!)));
                     final list = snap.data;
                     if (list == null) return const Center(child: CircularProgressIndicator());
-                    if (list.isEmpty) return Center(child: Text(l.voicePickEmpty, style: t.bodyLarge));
+                    if (list.isEmpty) return Center(child: Text(l.voicePickEmpty, style: t.bodyMedium));
                     return ListView.separated(
                       itemCount: list.length,
                       separatorBuilder: (_, _) => const Divider(height: 1),
@@ -444,11 +478,13 @@ class _OfferPickerState extends ConsumerState<_OfferPicker> {
                         final o = list[i];
                         return ListTile(
                           key: Key('voice-pick-${o.productId}'),
-                          minTileHeight: 64,
-                          title: Text(o.productName, style: t.titleMedium),
-                          subtitle: Text(
-                            '${o.wholesalerName} · ${formatRm(o.priceSen ?? 0)} / ${l.unit(o.unit)}',
-                            style: t.bodyMedium,
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(o.productName),
+                          subtitle: Text(o.wholesalerName),
+                          // 价钱靠右
+                          trailing: Text(
+                            '${formatRm(o.priceSen ?? 0)} / ${l.unit(o.unit)}',
+                            style: moneyStyle(t.titleSmall),
                           ),
                           onTap: () => Navigator.pop(context, o),
                         );

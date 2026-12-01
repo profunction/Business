@@ -17,7 +17,7 @@
 - 只给服务器（service_role）用的函数，第一行检查 `public.is_service_call()`。
 - 错误用英文代码 `raise exception 'CODE' using errcode = 'P0001'`（权限是 `42501`）。
 - 金额用仙（int），日期按马来西亚时间（`public.today_myt()`）。
-- 所有文字三语（zh / en / ms）；App 字最小 18、主要按钮 64 高、每页一个主要动作。
+- 所有文字三语（zh / en / ms）；跟买家端用同一个主题（内文 14–16、主要按钮 48 高），每页一个主要动作。
 
 ## 2. 数据库（新迁移 `supabase/migrations/20261127000100_seller.sql`）
 
