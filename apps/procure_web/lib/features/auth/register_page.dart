@@ -88,6 +88,9 @@ class _RegisterCompanyPageState extends ConsumerState<RegisterCompanyPage> {
     final regions = ref.watch(regionsProvider);
     final zones = ref.watch(zonesProvider);
     final hasCompany = session.companies.isNotEmpty;
+    // 两格一排（窄的画面一格一排）：刚好排满卡片的宽度
+    final inner = (MediaQuery.sizeOf(context).width - 32).clamp(0.0, 640.0) - 42;
+    final half = inner >= 480 ? ((inner - 12) / 2).floorToDouble() : inner;
     return Scaffold(
       appBar: AppBar(
         title: Text(l.regTitle),
@@ -140,7 +143,7 @@ class _RegisterCompanyPageState extends ConsumerState<RegisterCompanyPage> {
                         runSpacing: 12,
                         children: [
                           SizedBox(
-                            width: 280,
+                            width: half,
                             child: DropdownButtonFormField<CompanyType>(
                               key: const Key('reg-type'),
                               isExpanded: true,
@@ -154,7 +157,7 @@ class _RegisterCompanyPageState extends ConsumerState<RegisterCompanyPage> {
                             ),
                           ),
                           SizedBox(
-                            width: 280,
+                            width: half,
                             child: DropdownButtonFormField<String>(
                               key: const Key('reg-region'),
                               isExpanded: true,
@@ -215,14 +218,14 @@ class _RegisterCompanyPageState extends ConsumerState<RegisterCompanyPage> {
                         runSpacing: 12,
                         children: [
                           SizedBox(
-                            width: 280,
+                            width: half,
                             child: TextField(
                               controller: _contact,
                               decoration: InputDecoration(labelText: l.siteContact),
                             ),
                           ),
                           SizedBox(
-                            width: 280,
+                            width: half,
                             child: TextField(
                               controller: _phone,
                               keyboardType: TextInputType.phone,

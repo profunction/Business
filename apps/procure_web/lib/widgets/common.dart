@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wholesale_core/wholesale_core.dart';
 
 import '../app/l10n_x.dart';
+import '../app/theme.dart';
 
 /// 读取中 / 出错（可以再试）/ 有资料
 class AsyncBody<T> extends StatelessWidget {
@@ -63,18 +64,18 @@ class Tag extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withValues(alpha: 0.5)),
-      ),
+      decoration: BoxDecoration(color: color.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(6)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[Icon(icon, size: 14, color: color), const SizedBox(width: 4)],
-          Text(
-            text,
-            style: TextStyle(color: color, fontWeight: FontWeight.w600, fontSize: 13),
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: color, fontWeight: FontWeight.w600, fontSize: 12),
+            ),
           ),
         ],
       ),
@@ -94,7 +95,7 @@ class PageHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
+      padding: const EdgeInsets.fromLTRB(24, 22, 24, 14),
       child: Wrap(
         spacing: 16,
         runSpacing: 8,
@@ -335,4 +336,195 @@ class Section extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 表格的一栏。flex = 占多宽；end = 靠右（金额）
+class DataCol {
+  const DataCol(this.label, {this.flex = 2, this.end = false});
+
+  final String label;
+  final int flex;
+  final bool end;
+}
+
+/// 表格的一行。cells 跟栏位一一对应（第一格是这一行的名字）；actions = 最右边的按钮
+class DataLine {
+  const DataLine({this.key, required this.cells, this.actions = const [], this.dim = false});
+
+  final Key? key;
+  final List<Widget> cells;
+  final List<Widget> actions;
+
+  /// 淡一点（封存、停用）
+  final bool dim;
+}
+
+/// 卡片里的表格。电脑：表头 + 一行一行；窄的画面（手机）：每一行变成一小块「栏名 值」。
+class DataPanel extends StatelessWidget {
+  const DataPanel({
+    super.key,
+    this.title,
+    this.trailing,
+    required this.columns,
+    required this.rows,
+    this.empty,
+    this.footer,
+    this.actionsWidth = 190,
+  });
+
+  final String? title;
+  final Widget? trailing;
+  final List<DataCol> columns;
+  final List<DataLine> rows;
+
+  /// 没有资料时显示的字
+  final String? empty;
+  final String? footer;
+  final double actionsWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final hasActions = rows.any((r) => r.actions.isNotEmpty);
+    return Card(
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final wide = box.maxWidth >= 700;
+          final head = t.labelSmall?.copyWith(color: ProcureTheme.textSecondary, letterSpacing: 0.2);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (title != null || trailing != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                  child: Row(
+                    children: [
+                      Expanded(child: Text(title ?? '', style: t.titleMedium)),
+                      ?trailing,
+                    ],
+                  ),
+                ),
+              if (wide && rows.isNotEmpty)
+                Container(
+                  decoration: const BoxDecoration(
+                    color: ProcureTheme.tableHead,
+                    border: Border.symmetric(horizontal: BorderSide(color: ProcureTheme.border)),
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+                  child: Row(
+                    children: [
+                      for (final c in columns)
+                        Expanded(
+                          flex: c.flex,
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 12),
+                            child: Text(c.label, style: head, textAlign: c.end ? TextAlign.end : TextAlign.start),
+                          ),
+                        ),
+                      if (hasActions) SizedBox(width: actionsWidth),
+                    ],
+                  ),
+                ),
+              if (rows.isEmpty && empty != null) ...[
+                if (title != null) const Divider(),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(empty!, style: t.bodyMedium?.copyWith(color: ProcureTheme.textSecondary)),
+                ),
+              ],
+              for (final (i, r) in rows.indexed) ...[
+                if (i > 0 || (!wide && title != null)) const Divider(),
+                Opacity(
+                  key: r.key,
+                  opacity: r.dim ? 0.6 : 1,
+                  child: wide ? _wideRow(r, hasActions) : _narrowRow(context, r),
+                ),
+              ],
+              if (footer != null) ...[
+                const Divider(),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+                  child: Text(footer!, style: t.bodySmall),
+                ),
+              ],
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _wideRow(DataLine r, bool hasActions) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 36),
+        child: Row(
+          children: [
+            for (final (i, c) in columns.indexed)
+              Expanded(
+                flex: c.flex,
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: Align(
+                    alignment: c.end ? Alignment.centerRight : Alignment.centerLeft,
+                    child: i < r.cells.length ? r.cells[i] : const SizedBox.shrink(),
+                  ),
+                ),
+              ),
+            if (hasActions)
+              SizedBox(
+                width: actionsWidth,
+                child: Wrap(alignment: WrapAlignment.end, spacing: 4, runSpacing: 4, children: r.actions),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _narrowRow(BuildContext context, DataLine r) {
+    final t = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (r.cells.isNotEmpty) r.cells.first,
+          for (final (i, c) in columns.indexed.skip(1))
+            if (i < r.cells.length && r.cells[i] is! SizedBox)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(width: 96, child: Text(c.label, style: t.bodySmall)),
+                    Expanded(
+                      child: Align(alignment: Alignment.centerLeft, child: r.cells[i]),
+                    ),
+                  ],
+                ),
+              ),
+          if (r.actions.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Wrap(spacing: 8, runSpacing: 8, children: r.actions),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 表格里没有资料的那一格
+const Widget emptyCell = SizedBox.shrink();
+
+/// 表格里次要的字
+class Muted extends StatelessWidget {
+  const Muted(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Text(text, style: Theme.of(context).textTheme.bodySmall);
 }

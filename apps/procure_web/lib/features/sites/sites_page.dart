@@ -4,6 +4,7 @@ import 'package:wholesale_core/wholesale_core.dart';
 
 import '../../app/l10n_x.dart';
 import '../../app/providers.dart';
+import '../../app/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/company_scope.dart';
 
@@ -67,71 +68,66 @@ class SitesPage extends ConsumerWidget {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (c.sites.isEmpty)
-                    Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Center(child: Text(c.isAdmin ? l.sitesEmptyAdmin : l.sitesEmpty)),
-                    ),
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+              child: DataPanel(
+                empty: c.isAdmin ? l.sitesEmptyAdmin : l.sitesEmpty,
+                columns: [
+                  DataCol(l.navSites, flex: 4),
+                  DataCol(l.siteZone, flex: 3),
+                  DataCol(l.siteAddress, flex: 4),
+                  DataCol(l.siteContact, flex: 3),
+                  DataCol(l.siteCostCenter),
+                  DataCol(l.colStatus),
+                ],
+                rows: [
                   for (final s in c.sites)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: Card(
-                        key: Key('site-${s.name}'),
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Wrap(
-                                spacing: 8,
-                                runSpacing: 4,
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                children: [
-                                  Text(s.name, style: Theme.of(context).textTheme.titleMedium),
-                                  if (s.siteCode != null)
-                                    Tag(s.siteCode!, color: Theme.of(context).colorScheme.primary),
-                                  if (!s.isActive) Tag(l.sitesArchivedTag, color: Colors.grey),
-                                ],
-                              ),
-                              Wrap(
-                                spacing: 24,
-                                children: [
-                                  InfoLine(l.siteZone, s.zoneName.of(l.lang)),
-                                  if (s.address != null) InfoLine(l.siteAddress, s.address!),
-                                  if (s.contactName != null) InfoLine(l.siteContact, s.contactName!),
-                                  if (s.costCenter != null) InfoLine(l.siteCostCenter, s.costCenter!),
-                                  PhoneText(s.phone),
-                                ],
-                              ),
-                              if (c.isAdmin && s.isActive) ...[
-                                const SizedBox(height: 8),
-                                Wrap(
-                                  spacing: 8,
-                                  runSpacing: 8,
-                                  children: [
-                                    OutlinedButton.icon(
-                                      key: Key('site-edit-${s.name}'),
-                                      onPressed: () => _edit(context, ref, c, s),
-                                      icon: const Icon(Icons.edit_outlined),
-                                      label: Text(l.edit),
-                                    ),
-                                    TextButton.icon(
-                                      key: Key('site-archive-${s.name}'),
-                                      onPressed: () => _archive(context, ref, c, s),
-                                      icon: const Icon(Icons.inventory_2_outlined),
-                                      label: Text(l.sitesArchive),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ],
-                          ),
+                    DataLine(
+                      key: Key('site-${s.name}'),
+                      dim: !s.isActive,
+                      cells: [
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(s.name, style: const TextStyle(fontWeight: FontWeight.w600)),
+                            if (s.siteCode != null) Tag(s.siteCode!, color: ProcureTheme.seed),
+                          ],
                         ),
-                      ),
+                        Text(s.zoneName.of(l.lang)),
+                        s.address == null ? emptyCell : Text(s.address!),
+                        s.contactName == null && (s.phone ?? '').isEmpty
+                            ? emptyCell
+                            : Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (s.contactName != null) Text(s.contactName!),
+                                  if ((s.phone ?? '').isNotEmpty) Muted(formatMalaysianMobile(s.phone)),
+                                ],
+                              ),
+                        s.costCenter == null ? emptyCell : Text(s.costCenter!),
+                        s.isActive
+                            ? Tag(l.statusInUse, color: ProcureTheme.good)
+                            : Tag(l.sitesArchivedTag, color: ProcureTheme.neutral),
+                      ],
+                      actions: [
+                        if (c.isAdmin && s.isActive) ...[
+                          TextButton.icon(
+                            key: Key('site-edit-${s.name}'),
+                            onPressed: () => _edit(context, ref, c, s),
+                            icon: const Icon(Icons.edit_outlined, size: 18),
+                            label: Text(l.edit),
+                          ),
+                          TextButton.icon(
+                            key: Key('site-archive-${s.name}'),
+                            style: TextButton.styleFrom(foregroundColor: ProcureTheme.textSecondary),
+                            onPressed: () => _archive(context, ref, c, s),
+                            icon: const Icon(Icons.inventory_2_outlined, size: 18),
+                            label: Text(l.sitesArchive),
+                          ),
+                        ],
+                      ],
                     ),
                 ],
               ),

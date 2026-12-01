@@ -20,7 +20,7 @@ class CompanyPage extends ConsumerWidget {
         children: [
           PageHeader(title: l.navCompany, subtitle: c.isAdmin ? l.companyHint : l.companyReadOnly),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
             child: _CompanyForm(key: ValueKey(c.company.id), ctx: c),
           ),
         ],

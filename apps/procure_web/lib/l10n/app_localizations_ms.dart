@@ -848,4 +848,58 @@ class L10nMs extends L10n {
 
   @override
   String get unitKg => 'kg';
+
+  @override
+  String get colCode => 'Kod';
+
+  @override
+  String get colStatus => 'Status';
+
+  @override
+  String get colRoles => 'Peranan';
+
+  @override
+  String get colSites => 'Cawangan';
+
+  @override
+  String get colInvoice => 'No. invois';
+
+  @override
+  String get colAmount => 'Jumlah';
+
+  @override
+  String get colDue => 'Tamat / dibayar';
+
+  @override
+  String get colTime => 'Masa';
+
+  @override
+  String get colMethod => 'Kaedah';
+
+  @override
+  String get colExpires => 'Sah hingga';
+
+  @override
+  String get colSupplier => 'Pembekal · produk';
+
+  @override
+  String get colPack => 'Pek';
+
+  @override
+  String get colPrice => 'Harga';
+
+  @override
+  String get colPerPiece => 'Seunit';
+
+  @override
+  String get colMinQty => 'Min. pesanan';
+
+  @override
+  String get colShipping => 'Penghantaran';
+
+  @override
+  String get statusInUse => 'Aktif';
+
+  @override
+  String get homeOverview => 'Ringkasan';
 }

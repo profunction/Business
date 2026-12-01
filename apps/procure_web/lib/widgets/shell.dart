@@ -5,6 +5,7 @@ import 'package:wholesale_core/wholesale_core.dart';
 
 import '../app/l10n_x.dart';
 import '../app/providers.dart';
+import '../app/theme.dart';
 import '../l10n/app_localizations.dart';
 
 typedef _Dest = ({String path, IconData icon, String Function(L10n) label, Set<CompanyRole>? roles});
@@ -45,33 +46,46 @@ class ProcureShell extends ConsumerWidget {
     final wide = width >= 1100;
     final unread = ref.watch(inboxProvider).value?.unreadCount ?? 0;
 
-    final rail = LayoutBuilder(
-      builder: (context, c) => SingleChildScrollView(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: c.maxHeight),
-          child: IntrinsicHeight(
-            child: NavigationRail(
-              extended: wide,
-              labelType: wide ? NavigationRailLabelType.none : NavigationRailLabelType.all,
-              selectedIndex: selected < 0 ? null : selected,
-              onDestinationSelected: (i) => context.go(dests[i].path),
-              destinations: [
-                for (final d in dests)
-                  NavigationRailDestination(
-                    icon: Icon(d.icon, key: Key('nav-${d.path.substring(1)}')),
-                    label: Text(d.label(l)),
-                  ),
-              ],
+    final side = Container(
+      width: wide ? 228 : 84,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(right: BorderSide(color: ProcureTheme.border)),
+      ),
+      child: ListView(
+        padding: EdgeInsets.symmetric(horizontal: wide ? 12 : 6, vertical: 12),
+        children: [
+          for (final (i, d) in dests.indexed)
+            _NavItem(
+              icon: d.icon,
+              iconKey: Key('nav-${d.path.substring(1)}'),
+              label: d.label(l),
+              selected: i == selected,
+              wide: wide,
+              badge: d.path == '/inbox' ? unread : 0,
+              onTap: () => context.go(d.path),
             ),
-          ),
-        ),
+        ],
       ),
     );
 
     return Scaffold(
       appBar: AppBar(
         titleSpacing: narrow ? 0 : 16,
-        title: _CompanySwitcher(company: company, companies: session.companies),
+        title: Row(
+          children: [
+            if (!narrow) ...[
+              const _Brand(),
+              const SizedBox(width: 12),
+              Container(width: 1, height: 24, color: ProcureTheme.border),
+              const SizedBox(width: 4),
+            ],
+            Flexible(
+              child: _CompanySwitcher(company: company, companies: session.companies),
+            ),
+            if (demo && !narrow) ...[const SizedBox(width: 12), Flexible(child: _DemoChip(text: l.demoBanner))],
+          ],
+        ),
         actions: [
           IconButton(
             key: const Key('top-inbox'),
@@ -102,14 +116,20 @@ class ProcureShell extends ConsumerWidget {
           ),
           SizedBox(width: narrow ? 0 : 8),
         ],
-        bottom: demo
+        bottom: demo && narrow
             ? PreferredSize(
                 preferredSize: const Size.fromHeight(28),
                 child: Container(
                   width: double.infinity,
-                  color: Theme.of(context).colorScheme.tertiaryContainer,
-                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
-                  child: Text(l.demoBanner, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  color: ProcureTheme.warningBg,
+                  padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
+                  child: Text(
+                    l.demoBanner,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 12, color: ProcureTheme.caution),
+                  ),
                 ),
               )
             : null,
@@ -122,10 +142,7 @@ class ProcureShell extends ConsumerWidget {
                 context.go(dests[i].path);
               },
               children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(28, 16, 16, 10),
-                  child: Text(l.appTitle, style: Theme.of(context).textTheme.titleSmall),
-                ),
+                const Padding(padding: EdgeInsets.fromLTRB(28, 18, 16, 14), child: _Brand()),
                 for (final d in dests)
                   NavigationDrawerDestination(
                     icon: Icon(d.icon, key: Key('nav-${d.path.substring(1)}')),
@@ -138,11 +155,137 @@ class ProcureShell extends ConsumerWidget {
           ? child
           : Row(
               children: [
-                rail,
-                const VerticalDivider(width: 1),
+                side,
                 Expanded(child: child),
               ],
             ),
+    );
+  }
+}
+
+/// 网页的名字（左上角）
+class _Brand extends StatelessWidget {
+  const _Brand();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 28,
+          height: 28,
+          decoration: BoxDecoration(color: ProcureTheme.seed, borderRadius: BorderRadius.circular(7)),
+          child: const Icon(Icons.inventory_2_outlined, size: 17, color: Colors.white),
+        ),
+        const SizedBox(width: 8),
+        Flexible(
+          child: Text(
+            context.l10n.appTitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: ProcureTheme.textPrimary),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _DemoChip extends StatelessWidget {
+  const _DemoChip({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: ProcureTheme.warningBg,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: ProcureTheme.warningBorder),
+      ),
+      child: Text(
+        text,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: ProcureTheme.caution),
+      ),
+    );
+  }
+}
+
+/// 左边导航的一项：宽的图标 + 字一排，窄的图标在上、字在下
+class _NavItem extends StatelessWidget {
+  const _NavItem({
+    required this.icon,
+    required this.iconKey,
+    required this.label,
+    required this.selected,
+    required this.wide,
+    required this.badge,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final Key iconKey;
+  final String label;
+  final bool selected;
+  final bool wide;
+  final int badge;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final color = selected ? ProcureTheme.seed : ProcureTheme.textSecondary;
+    final style = TextStyle(
+      fontSize: wide ? 14 : 11,
+      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+      color: selected ? ProcureTheme.seed : ProcureTheme.textPrimary,
+    );
+    final ic = Icon(icon, key: iconKey, size: 20, color: color);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 2),
+      child: Material(
+        color: selected ? scheme.primaryContainer : Colors.transparent,
+        borderRadius: BorderRadius.circular(ProcureTheme.radius),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(ProcureTheme.radius),
+          onTap: onTap,
+          child: wide
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  child: Row(
+                    children: [
+                      ic,
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(label, style: style, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      ),
+                      if (badge > 0) Badge(label: Text('$badge')),
+                    ],
+                  ),
+                )
+              : Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 8),
+                  child: Column(
+                    children: [
+                      Badge(isLabelVisible: badge > 0, label: Text('$badge'), child: ic),
+                      const SizedBox(height: 4),
+                      Text(
+                        label,
+                        style: style,
+                        maxLines: 2,
+                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+        ),
+      ),
     );
   }
 }
@@ -188,14 +331,17 @@ class _CompanySwitcher extends ConsumerWidget {
           ),
         ),
       ],
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.apartment),
-          const SizedBox(width: 8),
-          Flexible(child: Text(company?.name ?? l.appTitle, overflow: TextOverflow.ellipsis)),
-          const Icon(Icons.arrow_drop_down),
-        ],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.apartment, size: 20, color: ProcureTheme.textSecondary),
+            const SizedBox(width: 8),
+            Flexible(child: Text(company?.name ?? l.appTitle, overflow: TextOverflow.ellipsis)),
+            const Icon(Icons.arrow_drop_down, color: ProcureTheme.textSecondary),
+          ],
+        ),
       ),
     );
   }

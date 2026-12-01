@@ -22,19 +22,17 @@ class HomePage extends ConsumerWidget {
           children: [
             PageHeader(title: c.company.name, subtitle: l.homeRoles(l.roles(c.myRoles))),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (c.company.status == CompanyStatus.suspended) ...[
-                    _Banner(icon: Icons.block, color: const Color(0xFFC62828), text: l.homeSuspended),
+                    _Banner(icon: Icons.block, color: ProcureTheme.problem, text: l.homeSuspended),
                     const SizedBox(height: 12),
                   ],
                   if (sub != null) _PlanBanner(sub: sub, canManage: c.canSeeBilling),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 12,
-                    runSpacing: 12,
+                  const SizedBox(height: 16),
+                  _TileGrid(
                     children: [
                       _Tile(
                         key: const Key('tile-approvals'),
@@ -75,7 +73,7 @@ class HomePage extends ConsumerWidget {
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        FilledButton.tonalIcon(
+                        FilledButton.icon(
                           key: const Key('quick-browse'),
                           onPressed: () => context.go('/browse'),
                           icon: const Icon(Icons.compare_arrows),
@@ -106,21 +104,33 @@ class HomePage extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Section(
+                  DataPanel(
                     title: l.homeMySites,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (c.activeSites.isEmpty) Text(c.isAdmin ? l.sitesEmptyAdmin : l.sitesEmpty),
-                        for (final s in c.activeSites)
-                          ListTile(
-                            contentPadding: EdgeInsets.zero,
-                            leading: const Icon(Icons.store_outlined),
-                            title: Text(s.name),
-                            subtitle: Text(s.zoneName.of(l.lang)),
-                          ),
-                      ],
-                    ),
+                    empty: c.isAdmin ? l.sitesEmptyAdmin : l.sitesEmpty,
+                    columns: [
+                      DataCol(l.navSites, flex: 4),
+                      DataCol(l.siteZone, flex: 3),
+                      DataCol(l.siteAddress, flex: 5),
+                    ],
+                    rows: [
+                      for (final s in c.activeSites)
+                        DataLine(
+                          cells: [
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(Icons.store_outlined, size: 18, color: ProcureTheme.textSecondary),
+                                const SizedBox(width: 8),
+                                Flexible(
+                                  child: Text(s.name, style: const TextStyle(fontWeight: FontWeight.w600)),
+                                ),
+                              ],
+                            ),
+                            Text(s.zoneName.of(l.lang)),
+                            s.address == null ? emptyCell : Text(s.address!),
+                          ],
+                        ),
+                    ],
                   ),
                   const SizedBox(height: 24),
                 ],
@@ -172,11 +182,11 @@ class _Banner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withValues(alpha: 0.4)),
+        color: color.withValues(alpha: 0.07),
+        borderRadius: BorderRadius.circular(ProcureTheme.cardRadius),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Wrap(
         spacing: 12,
@@ -195,6 +205,28 @@ class _Banner extends StatelessWidget {
   }
 }
 
+/// 数字卡片排成一排：电脑 4 个平分，窄的 2 个一排
+class _TileGrid extends StatelessWidget {
+  const _TileGrid({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, box) {
+        final per = box.maxWidth >= 760 ? children.length : 2;
+        final w = (box.maxWidth - 12 * (per - 1)) / per;
+        return Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          children: [for (final c in children) SizedBox(width: w.floorToDouble(), child: c)],
+        );
+      },
+    );
+  }
+}
+
 class _Tile extends StatelessWidget {
   const _Tile({super.key, required this.icon, required this.label, required this.value, this.hint, this.onTap});
 
@@ -207,29 +239,29 @@ class _Tile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    return SizedBox(
-      width: 220,
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(icon, size: 20),
-                    const SizedBox(width: 8),
-                    Expanded(child: Text(label, style: t.titleSmall)),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(value, style: t.headlineSmall),
-                if (hint != null) Text(hint!, style: t.bodySmall),
-              ],
-            ),
+    return Card(
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(icon, size: 18, color: ProcureTheme.textSecondary),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(label, style: t.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  ),
+                  if (onTap != null) const Icon(Icons.chevron_right, size: 18, color: ProcureTheme.textSecondary),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(value, style: t.headlineSmall),
+              const SizedBox(height: 2),
+              Text(hint ?? '', style: t.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ],
           ),
         ),
       ),

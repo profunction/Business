@@ -838,4 +838,58 @@ class L10nZh extends L10n {
 
   @override
   String get unitKg => '公斤';
+
+  @override
+  String get colCode => '代号';
+
+  @override
+  String get colStatus => '状态';
+
+  @override
+  String get colRoles => '角色';
+
+  @override
+  String get colSites => '能管的分店';
+
+  @override
+  String get colInvoice => '账单号码';
+
+  @override
+  String get colAmount => '金额';
+
+  @override
+  String get colDue => '到期 / 付款';
+
+  @override
+  String get colTime => '时间';
+
+  @override
+  String get colMethod => '付款方式';
+
+  @override
+  String get colExpires => '有效期';
+
+  @override
+  String get colSupplier => '批发商 · 商品';
+
+  @override
+  String get colPack => '包装';
+
+  @override
+  String get colPrice => '价钱';
+
+  @override
+  String get colPerPiece => '每个';
+
+  @override
+  String get colMinQty => '起订';
+
+  @override
+  String get colShipping => '运费 / 送到';
+
+  @override
+  String get statusInUse => '使用中';
+
+  @override
+  String get homeOverview => '概况';
 }

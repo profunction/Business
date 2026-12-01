@@ -65,6 +65,7 @@
 ```
 apps/mobile/            Flutter 手机 App（买家 + 批发商）
 apps/admin_web/         Flutter Web 客服后台
+apps/procure_web/       Flutter Web 公司采购网页（第八步：公司账号，见 08-procurement-spec.md）
 packages/core/          共用：数据模型、Supabase 调用、多语言文字、金额格式
 supabase/migrations/    数据库表、RLS、数据库函数（SQL）
 supabase/functions/     Edge Functions：推送、WhatsApp、AI、付款回调、账单

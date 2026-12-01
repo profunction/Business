@@ -13,6 +13,15 @@ import '../features/sites/sites_page.dart';
 import '../widgets/shell.dart';
 import 'session.dart';
 
+const _shellPaths = {'/register', '/home', '/browse', '/sites', '/members', '/billing', '/inbox', '/company'};
+
+/// 读好了要回去的页面：只接受网页里面的页面，其他一律回首页
+String safeReturnTarget(String? from) {
+  final uri = from == null ? null : Uri.tryParse(from);
+  if (uri == null || uri.hasScheme || uri.hasAuthority || !_shellPaths.contains(uri.path)) return '/home';
+  return uri.toString();
+}
+
 /// 没登录 → /login；读取中 → /loading；批发商账号 → /denied；还没有公司 → /register；有公司 → 网页的页面
 GoRouter buildRouter(ProcureSession session, {bool demo = false}) {
   return GoRouter(
@@ -22,11 +31,17 @@ GoRouter buildRouter(ProcureSession session, {bool demo = false}) {
       final path = state.uri.path;
       return switch (session.stage) {
         ProcureStage.loggedOut => path.startsWith('/login') ? null : '/login',
-        ProcureStage.loading || ProcureStage.error => path == '/loading' ? null : '/loading',
+        // 记住本来要去的页面（重新整理、付款回来、别人给的连结），读好了再过去
+        ProcureStage.loading || ProcureStage.error =>
+          path == '/loading' ? null : '/loading?from=${Uri.encodeQueryComponent(state.uri.toString())}',
         ProcureStage.denied => path == '/denied' ? null : '/denied',
         ProcureStage.noCompany => path == '/register' ? null : '/register',
         ProcureStage.ready =>
-          path == '/' || path.startsWith('/login') || path == '/loading' || path == '/denied' ? '/home' : null,
+          path == '/loading'
+              ? safeReturnTarget(state.uri.queryParameters['from'])
+              : path == '/' || path.startsWith('/login') || path == '/denied'
+              ? '/home'
+              : null,
       };
     },
     routes: [

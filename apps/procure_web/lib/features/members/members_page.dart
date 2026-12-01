@@ -5,6 +5,7 @@ import 'package:wholesale_core/wholesale_core.dart';
 
 import '../../app/l10n_x.dart';
 import '../../app/providers.dart';
+import '../../app/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/company_scope.dart';
 
@@ -108,70 +109,85 @@ class MembersPage extends ConsumerWidget {
               value: ref.watch(membersProvider(c.company.id)),
               onRetry: () => ref.invalidate(membersProvider(c.company.id)),
               builder: (ms) => Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Section(
+                    DataPanel(
                       title: '${l.membersTitle} (${ms.members.where((m) => m.isActive).length})',
-                      child: Column(
-                        children: [
-                          for (final m in ms.members)
-                            _MemberRow(
-                              member: m,
-                              sitesText:
-                                  m.allSites ||
-                                      m.roles.contains(CompanyRole.admin) ||
-                                      m.roles.contains(CompanyRole.finance)
-                                  ? l.membersAllSites
-                                  : m.shopIds.map((id) => siteNames[id] ?? '?').join(l.lang == 'zh' ? '、' : ', '),
-                              onEdit: c.isAdmin ? () => _editMember(context, ref, c, m) : null,
-                              onRemove: c.isAdmin ? () => _remove(context, ref, c, m) : null,
-                            ),
-                        ],
-                      ),
+                      columns: [
+                        DataCol(l.membersTitle, flex: 3),
+                        DataCol(l.colRoles, flex: 4),
+                        DataCol(l.colSites, flex: 3),
+                        DataCol(l.phoneLabel, flex: 3),
+                      ],
+                      rows: [
+                        for (final m in ms.members)
+                          _memberLine(
+                            context,
+                            m,
+                            m.allSites || m.roles.contains(CompanyRole.admin) || m.roles.contains(CompanyRole.finance)
+                                ? l.membersAllSites
+                                : m.shopIds.map((id) => siteNames[id] ?? '?').join(l.lang == 'zh' ? '、' : ', '),
+                            onEdit: c.isAdmin ? () => _editMember(context, ref, c, m) : null,
+                            onRemove: c.isAdmin ? () => _remove(context, ref, c, m) : null,
+                          ),
+                      ],
                     ),
-                    const SizedBox(height: 12),
-                    Section(
+                    const SizedBox(height: 16),
+                    DataPanel(
                       title: l.membersInvites,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          if (ms.invites.isEmpty) Text(l.membersNoInvites),
-                          for (final i in ms.invites)
-                            Padding(
-                              key: Key('invite-${i.phone}'),
-                              padding: const EdgeInsets.symmetric(vertical: 6),
-                              child: Wrap(
-                                spacing: 12,
-                                runSpacing: 4,
-                                crossAxisAlignment: WrapCrossAlignment.center,
+                      empty: l.membersNoInvites,
+                      footer: l.membersInviteHelp,
+                      columns: [
+                        DataCol(l.phoneLabel, flex: 3),
+                        DataCol(l.colRoles, flex: 4),
+                        DataCol(l.colSites, flex: 3),
+                        DataCol(l.colExpires, flex: 3),
+                      ],
+                      rows: [
+                        for (final i in ms.invites)
+                          DataLine(
+                            key: Key('invite-${i.phone}'),
+                            cells: [
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  const Icon(Icons.mail_outline, size: 20),
-                                  Text(
-                                    formatMalaysianMobile(i.phone),
-                                    style: const TextStyle(fontWeight: FontWeight.w600),
-                                  ),
-                                  Text(l.roles(i.roles)),
-                                  i.expired
-                                      ? Tag(l.membersInviteExpired, color: Colors.grey)
-                                      : Text(l.membersInviteUntil(fmtDateTime(i.expiresAt))),
-                                  if (c.isAdmin)
-                                    TextButton.icon(
-                                      key: Key('invite-cancel-${i.phone}'),
-                                      onPressed: () => _cancelInvite(context, ref, c, i),
-                                      icon: const Icon(Icons.close),
-                                      label: Text(l.membersCancelInvite),
+                                  const Icon(Icons.mail_outline, size: 18, color: ProcureTheme.textSecondary),
+                                  const SizedBox(width: 8),
+                                  Flexible(
+                                    child: Text(
+                                      formatMalaysianMobile(i.phone),
+                                      style: const TextStyle(fontWeight: FontWeight.w600),
                                     ),
+                                  ),
                                 ],
                               ),
-                            ),
-                          const SizedBox(height: 8),
-                          Text(l.membersInviteHelp, style: Theme.of(context).textTheme.bodySmall),
-                        ],
-                      ),
+                              _RoleTags(i.roles),
+                              Text(
+                                i.allSites ||
+                                        i.roles.contains(CompanyRole.admin) ||
+                                        i.roles.contains(CompanyRole.finance)
+                                    ? l.membersAllSites
+                                    : i.shopIds.map((id) => siteNames[id] ?? '?').join(l.lang == 'zh' ? '、' : ', '),
+                              ),
+                              i.expired
+                                  ? Tag(l.membersInviteExpired, color: ProcureTheme.neutral)
+                                  : Text(l.membersInviteUntil(fmtDateTime(i.expiresAt))),
+                            ],
+                            actions: [
+                              if (c.isAdmin)
+                                TextButton.icon(
+                                  key: Key('invite-cancel-${i.phone}'),
+                                  style: TextButton.styleFrom(foregroundColor: ProcureTheme.textSecondary),
+                                  onPressed: () => _cancelInvite(context, ref, c, i),
+                                  icon: const Icon(Icons.close, size: 18),
+                                  label: Text(l.membersCancelInvite),
+                                ),
+                            ],
+                          ),
+                      ],
                     ),
-                    const SizedBox(height: 24),
                   ],
                 ),
               ),
@@ -181,52 +197,72 @@ class MembersPage extends ConsumerWidget {
       },
     );
   }
+
+  DataLine _memberLine(
+    BuildContext context,
+    CompanyMember m,
+    String sitesText, {
+    VoidCallback? onEdit,
+    VoidCallback? onRemove,
+  }) {
+    final l = context.l10n;
+    final name = m.fullName ?? formatMalaysianMobile(m.phone);
+    return DataLine(
+      key: Key('member-$name'),
+      dim: !m.isActive,
+      cells: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              m.isActive ? Icons.person_outline : Icons.person_off_outlined,
+              size: 18,
+              color: ProcureTheme.textSecondary,
+            ),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(name, style: const TextStyle(fontWeight: FontWeight.w600)),
+            ),
+            if (!m.isActive) ...[const SizedBox(width: 8), Tag(l.membersInactive, color: ProcureTheme.neutral)],
+          ],
+        ),
+        _RoleTags(m.roles),
+        Text(sitesText),
+        m.fullName == null ? emptyCell : Text(formatMalaysianMobile(m.phone)),
+      ],
+      actions: [
+        if (onEdit != null)
+          TextButton.icon(
+            key: Key('member-edit-$name'),
+            onPressed: onEdit,
+            icon: const Icon(Icons.edit_outlined, size: 18),
+            label: Text(l.edit),
+          ),
+        if (onRemove != null)
+          TextButton.icon(
+            key: Key('member-remove-$name'),
+            style: TextButton.styleFrom(foregroundColor: ProcureTheme.textSecondary),
+            onPressed: onRemove,
+            icon: const Icon(Icons.person_remove_outlined, size: 18),
+            label: Text(l.membersRemove),
+          ),
+      ],
+    );
+  }
 }
 
-class _MemberRow extends StatelessWidget {
-  const _MemberRow({required this.member, required this.sitesText, this.onEdit, this.onRemove});
+class _RoleTags extends StatelessWidget {
+  const _RoleTags(this.roles);
 
-  final CompanyMember member;
-  final String sitesText;
-  final VoidCallback? onEdit;
-  final VoidCallback? onRemove;
+  final Iterable<CompanyRole> roles;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final m = member;
-    final name = m.fullName ?? formatMalaysianMobile(m.phone);
-    return Padding(
-      key: Key('member-$name'),
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Wrap(
-        spacing: 12,
-        runSpacing: 4,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          Icon(m.isActive ? Icons.person_outline : Icons.person_off_outlined, size: 20),
-          Text(name, style: const TextStyle(fontWeight: FontWeight.w600)),
-          for (final r in CompanyRole.values.where(m.roles.contains))
-            Tag(l.role(r), color: Theme.of(context).colorScheme.primary),
-          Text(sitesText),
-          if (!m.isActive) Tag(l.membersInactive, color: Colors.grey),
-          PhoneText(m.phone),
-          if (onEdit != null)
-            OutlinedButton.icon(
-              key: Key('member-edit-$name'),
-              onPressed: onEdit,
-              icon: const Icon(Icons.edit_outlined),
-              label: Text(l.edit),
-            ),
-          if (onRemove != null)
-            TextButton.icon(
-              key: Key('member-remove-$name'),
-              onPressed: onRemove,
-              icon: const Icon(Icons.person_remove_outlined),
-              label: Text(l.membersRemove),
-            ),
-        ],
-      ),
+    return Wrap(
+      spacing: 4,
+      runSpacing: 4,
+      children: [for (final r in CompanyRole.values.where(roles.contains)) Tag(l.role(r), color: ProcureTheme.seed)],
     );
   }
 }

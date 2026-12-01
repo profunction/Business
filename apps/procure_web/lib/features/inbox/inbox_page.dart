@@ -59,7 +59,7 @@ class InboxPage extends ConsumerWidget {
           value: value,
           onRetry: () => ref.invalidate(inboxProvider),
           builder: (page) => Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
             child: page.items.isEmpty
                 ? Padding(
                     padding: const EdgeInsets.all(24),
@@ -68,24 +68,24 @@ class InboxPage extends ConsumerWidget {
                 : Card(
                     child: Column(
                       children: [
-                        for (final i in page.items)
+                        for (final (n, i) in page.items.indexed) ...[
+                          if (n > 0) const Divider(),
                           Builder(
                             builder: (context) {
                               final t = l.inboxText(i);
                               final company = asStringOrNull(i.payload['company_name']);
                               return ListTile(
                                 key: Key('inbox-${i.id}'),
+                                tileColor: i.isRead
+                                    ? null
+                                    : Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.3),
                                 leading: Icon(i.isRead ? Icons.drafts_outlined : Icons.mark_email_unread_outlined),
                                 title: Text(
                                   t.title,
                                   style: TextStyle(fontWeight: i.isRead ? FontWeight.normal : FontWeight.w700),
                                 ),
                                 subtitle: Text(
-                                  [
-                                    t.body,
-                                    ?company,
-                                    fmtDateTime(i.createdAt),
-                                  ].where((s) => s.isNotEmpty).join(' · '),
+                                  [t.body, ?company, fmtDateTime(i.createdAt)].where((s) => s.isNotEmpty).join(' · '),
                                 ),
                                 trailing: i.isRead
                                     ? null
@@ -94,6 +94,7 @@ class InboxPage extends ConsumerWidget {
                               );
                             },
                           ),
+                        ],
                       ],
                     ),
                   ),

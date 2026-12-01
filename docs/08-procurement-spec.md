@@ -649,4 +649,6 @@ Realtime：publication 加 `rfq_live_status`。
 - 新错误代码：`ALREADY_MEMBER`、`MEMBER_NOT_FOUND`、`INVALID_PHONE`、`SSM_ALREADY_REGISTERED`。
 - `_schedule_procurement_jobs()` 第 1 期只排 `procurement-daily`（`run_company_billing_daily`），之后几期同名更新。
 - 手机 App：设定页和开店页显示「我的公司」（角色、「方案由贵公司管理」），没有新功能、没有付款。
-
+- `procure_web` 的样子跟手机 App 同一套（`apps/procure_web/lib/app/theme.dart`：白 / 浅灰底、深青主色）；列表在电脑是表格，
+  窄的画面（400）每行变成一小块。重新整理 / 直接开某一页的网址会回到那一页（读资料时先记住，只接受网页里面的页面）。
+- 手机 App 示范模式加 `?company=1`（公司员工；加 `?new=1` = 没有小店的公司员工，在开店页看到「我的公司」）。

@@ -846,4 +846,58 @@ class L10nEn extends L10n {
 
   @override
   String get unitKg => 'kg';
+
+  @override
+  String get colCode => 'Code';
+
+  @override
+  String get colStatus => 'Status';
+
+  @override
+  String get colRoles => 'Roles';
+
+  @override
+  String get colSites => 'Sites';
+
+  @override
+  String get colInvoice => 'Invoice no.';
+
+  @override
+  String get colAmount => 'Amount';
+
+  @override
+  String get colDue => 'Due / paid';
+
+  @override
+  String get colTime => 'Time';
+
+  @override
+  String get colMethod => 'Method';
+
+  @override
+  String get colExpires => 'Valid until';
+
+  @override
+  String get colSupplier => 'Supplier · product';
+
+  @override
+  String get colPack => 'Pack';
+
+  @override
+  String get colPrice => 'Price';
+
+  @override
+  String get colPerPiece => 'Per piece';
+
+  @override
+  String get colMinQty => 'Min. order';
+
+  @override
+  String get colShipping => 'Delivery';
+
+  @override
+  String get statusInUse => 'Active';
+
+  @override
+  String get homeOverview => 'Overview';
 }

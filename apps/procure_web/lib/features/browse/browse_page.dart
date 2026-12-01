@@ -4,6 +4,7 @@ import 'package:wholesale_core/wholesale_core.dart';
 
 import '../../app/l10n_x.dart';
 import '../../app/providers.dart';
+import '../../app/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/company_scope.dart';
 
@@ -31,7 +32,7 @@ class _BrowsePageState extends ConsumerState<BrowsePage> {
           children: [
             PageHeader(title: l.navBrowse, subtitle: l.browseHint),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Wrap(
                 spacing: 12,
                 runSpacing: 8,
@@ -66,7 +67,7 @@ class _BrowsePageState extends ConsumerState<BrowsePage> {
                 ],
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             if (siteId == null)
               Padding(
                 padding: const EdgeInsets.all(24),
@@ -112,7 +113,7 @@ class _Offers extends ConsumerWidget {
         }
         final hidden = offers.any((o) => !o.priceVisible);
         return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -144,45 +145,62 @@ class _Group extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final cheapest = offers.first.priceVisible && offers.length > 1 ? offers.first.productId : null;
-    return Section(
+    return DataPanel(
       title: offers.length > 1
           ? l.browseCompareCount(offers.first.productName, offers.length)
           : offers.first.productName,
-      child: Column(
-        children: [
-          for (final o in offers)
-            Padding(
-              key: Key('offer-${o.productId}'),
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Wrap(
-                spacing: 16,
-                runSpacing: 4,
-                crossAxisAlignment: WrapCrossAlignment.center,
+      columns: [
+        DataCol(l.colSupplier, flex: 6),
+        DataCol(l.colPack, flex: 3),
+        DataCol(l.colPrice, flex: 2, end: true),
+        DataCol(l.colPerPiece, flex: 3, end: true),
+        DataCol(l.colMinQty, flex: 2),
+        DataCol(l.colShipping, flex: 5),
+        const DataCol('', flex: 3),
+      ],
+      rows: [
+        for (final o in offers)
+          DataLine(
+            key: Key('offer-${o.productId}'),
+            cells: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 320),
-                    child: Text(
-                      '${o.wholesalerName} · ${o.productName}',
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                  Text(l.browsePack(l.unit(o.unit), o.packQty)),
-                  Text(
-                    o.priceVisible && o.priceSen != null ? formatRm(o.priceSen!) : l.browsePriceHidden,
-                    style: const TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                  if (o.priceVisible && o.pricePerBaseUnitSen != null)
-                    Text(l.browsePerPiece(formatSen(o.pricePerBaseUnitSen!))),
-                  if (o.minOrderQty > 1) Text(l.browseMinQty(o.minOrderQty)),
-                  Text(l.browseShipping(formatRm(o.shippingFeeSen), o.leadTimeDays)),
-                  if (o.stockStatus == StockStatus.outOfStock) Tag(l.browseOutOfStock, color: const Color(0xFFC62828)),
-                  if (o.productId == cheapest)
-                    Tag(l.browseCheapest, color: const Color(0xFF2E7D32), icon: Icons.thumb_up_alt_outlined),
+                  Text(o.wholesalerName, style: const TextStyle(fontWeight: FontWeight.w600)),
+                  Muted(o.productName),
                 ],
               ),
-            ),
-        ],
-      ),
+              Text(l.browsePack(l.unit(o.unit), o.packQty)),
+              Text(
+                o.priceVisible && o.priceSen != null ? formatRm(o.priceSen!) : l.browsePriceHidden,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              o.priceVisible && o.pricePerBaseUnitSen != null
+                  ? Text(
+                      l.browsePerPiece(formatSen(o.pricePerBaseUnitSen!)),
+                      style: o.productId == cheapest
+                          ? const TextStyle(fontWeight: FontWeight.w700, color: ProcureTheme.good)
+                          : null,
+                    )
+                  : emptyCell,
+              o.minOrderQty > 1 ? Text(l.browseMinQty(o.minOrderQty)) : emptyCell,
+              Text(l.browseShipping(formatRm(o.shippingFeeSen), o.leadTimeDays)),
+              o.stockStatus == StockStatus.outOfStock || o.productId == cheapest
+                  ? Wrap(
+                      spacing: 4,
+                      runSpacing: 4,
+                      children: [
+                        if (o.productId == cheapest)
+                          Tag(l.browseCheapest, color: ProcureTheme.good, icon: Icons.thumb_up_alt_outlined),
+                        if (o.stockStatus == StockStatus.outOfStock)
+                          Tag(l.browseOutOfStock, color: ProcureTheme.problem),
+                      ],
+                    )
+                  : emptyCell,
+            ],
+          ),
+      ],
     );
   }
 }

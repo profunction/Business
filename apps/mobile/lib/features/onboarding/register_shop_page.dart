@@ -101,6 +101,8 @@ class _RegisterShopPageState extends ConsumerState<RegisterShopPage> {
           children: [
             // 公司员工（不是小店老板）登录：先告诉他是哪家公司的成员（公司采购功能之后会放在 App）
             if (ref.watch(sessionProvider).context?.companies.isNotEmpty ?? false) ...[
+              Text(l.companySectionTitle, style: t.titleMedium),
+              const SizedBox(height: 8),
               CompanyMembershipCard(companies: ref.watch(sessionProvider).context!.companies),
               const SizedBox(height: 24),
             ],

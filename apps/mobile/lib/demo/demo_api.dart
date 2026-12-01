@@ -15,6 +15,7 @@ class DemoApi extends WholesaleApi {
     this.newUser = false,
     this.failNextPlaceOrderWithPriceChange = false,
     this.seller = false,
+    this.companyStaff = false,
   }) : super(
          SupabaseClient(
            'http://127.0.0.1:1',
@@ -34,6 +35,9 @@ class DemoApi extends WholesaleApi {
 
   /// 用示范批发商 A 的账号登录（批发商端）
   final bool seller;
+
+  /// 公司员工（get_my_context 多了 companies）：设定页、开店页显示「我的公司」
+  final bool companyStaff;
 
   /// 批发商端的示范资料（订单、商品、价目表导入……），按了按钮会跟着变
   late final DemoSeller sellerData = DemoSeller(now: now);
@@ -82,6 +86,8 @@ class DemoApi extends WholesaleApi {
     if (seller) return MyContext.fromJson(sellerData.myContext());
     final c = asJson(_j('my_context'));
     if (newUser) c['shops'] = <Object>[];
+    // 公司员工：多了「我的公司」（本机数据库导出的 get_my_context().companies）
+    if (companyStaff) c['companies'] = asJson(_j('procure_my_context'))['companies'];
     return MyContext.fromJson(c);
   });
 

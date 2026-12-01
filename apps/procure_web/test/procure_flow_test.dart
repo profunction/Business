@@ -293,4 +293,21 @@ void main() {
     await goTo(tester, 'members');
     expect(find.byKey(const Key('member-invite')), findsNothing);
   });
+
+  for (final size in [desktop, phone]) {
+    testWidgets('表格：电脑有表头、手机每行一小块，都不 overflow（${size.width.toInt()} 宽，英文）', (tester) async {
+      await pumpProcure(tester, size: size, locale: 'en');
+      for (final path in ['sites', 'members', 'billing', 'browse', 'inbox', 'company']) {
+        await goTo(tester, path);
+        expect(tester.takeException(), isNull, reason: path);
+      }
+      await goTo(tester, 'sites');
+      expect(find.text('Delivery zone'), findsWidgets);
+      expect(find.text('CC-100'), findsOneWidget);
+      expect(find.text('Chef Lim'), findsOneWidget);
+      await goTo(tester, 'members');
+      expect(find.text('Roles'), findsWidgets);
+      expect(find.text('Valid until'), findsOneWidget);
+    });
+  }
 }

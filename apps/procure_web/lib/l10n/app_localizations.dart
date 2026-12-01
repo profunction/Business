@@ -1604,6 +1604,114 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'公斤'**
   String get unitKg;
+
+  /// No description provided for @colCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'代号'**
+  String get colCode;
+
+  /// No description provided for @colStatus.
+  ///
+  /// In zh, this message translates to:
+  /// **'状态'**
+  String get colStatus;
+
+  /// No description provided for @colRoles.
+  ///
+  /// In zh, this message translates to:
+  /// **'角色'**
+  String get colRoles;
+
+  /// No description provided for @colSites.
+  ///
+  /// In zh, this message translates to:
+  /// **'能管的分店'**
+  String get colSites;
+
+  /// No description provided for @colInvoice.
+  ///
+  /// In zh, this message translates to:
+  /// **'账单号码'**
+  String get colInvoice;
+
+  /// No description provided for @colAmount.
+  ///
+  /// In zh, this message translates to:
+  /// **'金额'**
+  String get colAmount;
+
+  /// No description provided for @colDue.
+  ///
+  /// In zh, this message translates to:
+  /// **'到期 / 付款'**
+  String get colDue;
+
+  /// No description provided for @colTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'时间'**
+  String get colTime;
+
+  /// No description provided for @colMethod.
+  ///
+  /// In zh, this message translates to:
+  /// **'付款方式'**
+  String get colMethod;
+
+  /// No description provided for @colExpires.
+  ///
+  /// In zh, this message translates to:
+  /// **'有效期'**
+  String get colExpires;
+
+  /// No description provided for @colSupplier.
+  ///
+  /// In zh, this message translates to:
+  /// **'批发商 · 商品'**
+  String get colSupplier;
+
+  /// No description provided for @colPack.
+  ///
+  /// In zh, this message translates to:
+  /// **'包装'**
+  String get colPack;
+
+  /// No description provided for @colPrice.
+  ///
+  /// In zh, this message translates to:
+  /// **'价钱'**
+  String get colPrice;
+
+  /// No description provided for @colPerPiece.
+  ///
+  /// In zh, this message translates to:
+  /// **'每个'**
+  String get colPerPiece;
+
+  /// No description provided for @colMinQty.
+  ///
+  /// In zh, this message translates to:
+  /// **'起订'**
+  String get colMinQty;
+
+  /// No description provided for @colShipping.
+  ///
+  /// In zh, this message translates to:
+  /// **'运费 / 送到'**
+  String get colShipping;
+
+  /// No description provided for @statusInUse.
+  ///
+  /// In zh, this message translates to:
+  /// **'使用中'**
+  String get statusInUse;
+
+  /// No description provided for @homeOverview.
+  ///
+  /// In zh, this message translates to:
+  /// **'概况'**
+  String get homeOverview;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

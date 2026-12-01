@@ -3,12 +3,23 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jb_procure/app/router.dart';
 import 'package:jb_procure/app/l10n_x.dart';
 import 'package:jb_procure/demo/demo_api.dart';
 import 'package:jb_procure/l10n/app_localizations.dart';
 import 'package:wholesale_core/wholesale_core.dart';
 
 void main() {
+  test('读好资料后回到本来要去的页面：只接受网页里面的页面', () {
+    expect(safeReturnTarget('/billing'), '/billing');
+    expect(safeReturnTarget('/browse?x=1'), '/browse?x=1');
+    expect(safeReturnTarget(null), '/home');
+    expect(safeReturnTarget('/login'), '/home');
+    expect(safeReturnTarget('/loading?from=%2Floading'), '/home');
+    expect(safeReturnTarget('https://evil.example/billing'), '/home');
+    expect(safeReturnTarget('//evil.example/billing'), '/home');
+  });
+
   test('三个语言的 ARB 键一样', () {
     Set<String> keys(String lang) =>
         (jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync()) as Map<String, dynamic>).keys

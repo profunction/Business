@@ -99,12 +99,12 @@ class _BillingPageState extends ConsumerState<BillingPage> {
               children: [
                 PageHeader(title: l.navBilling, subtitle: l.billingHint),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       if (sub != null) _CurrentPlan(sub: sub),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 16),
                       Section(
                         title: l.billingPlans,
                         child: Column(
@@ -112,6 +112,7 @@ class _BillingPageState extends ConsumerState<BillingPage> {
                           children: [
                             SegmentedButton<BillingCycle>(
                               key: const Key('cycle-toggle'),
+                              showSelectedIcon: false,
                               segments: [
                                 for (final x in BillingCycle.values) ButtonSegment(value: x, label: Text(l.cycle(x))),
                               ],
@@ -137,65 +138,84 @@ class _BillingPageState extends ConsumerState<BillingPage> {
                           ],
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      Section(
+                      const SizedBox(height: 16),
+                      DataPanel(
                         title: l.billingInvoices,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            if (b.invoices.isEmpty) Text(l.billingNoInvoices),
-                            for (final i in b.invoices)
-                              Padding(
-                                key: Key('invoice-${i.invoiceNo}'),
-                                padding: const EdgeInsets.symmetric(vertical: 6),
-                                child: Wrap(
-                                  spacing: 12,
-                                  runSpacing: 6,
-                                  crossAxisAlignment: WrapCrossAlignment.center,
-                                  children: [
-                                    Text(i.invoiceNo, style: const TextStyle(fontWeight: FontWeight.w600)),
-                                    Tag(
-                                      l.invoiceStatus(i.status),
-                                      color: switch (i.status) {
-                                        'paid' => const Color(0xFF2E7D32),
-                                        'overdue' => const Color(0xFFC62828),
-                                        'issued' => const Color(0xFFB26A00),
-                                        _ => Colors.grey,
-                                      },
-                                    ),
-                                    Text('${l.planName(i.planCode)} · ${l.cycle(i.cycle)}'),
-                                    Text(formatRm(i.totalSen), style: const TextStyle(fontWeight: FontWeight.w600)),
-                                    if (i.dueDate != null && i.canPay) Text(l.billingDue(fmtDay(i.dueDate))),
-                                    if (i.paidAt != null) Text(l.billingPaidAt(fmtDateTime(i.paidAt))),
-                                    if (i.canPay)
-                                      FilledButton.icon(
-                                        key: Key('pay-${i.invoiceNo}'),
-                                        onPressed: () => _pay(c, i),
-                                        icon: const Icon(Icons.payments_outlined),
-                                        label: Text(l.billingPay),
-                                      ),
-                                  ],
+                        empty: l.billingNoInvoices,
+                        footer: l.billingBankNote,
+                        actionsWidth: 120,
+                        columns: [
+                          DataCol(l.colInvoice, flex: 3),
+                          DataCol(l.colStatus),
+                          DataCol(l.billingPlans, flex: 3),
+                          DataCol(l.colDue, flex: 4),
+                          DataCol(l.colAmount, end: true),
+                        ],
+                        rows: [
+                          for (final i in b.invoices)
+                            DataLine(
+                              key: Key('invoice-${i.invoiceNo}'),
+                              dim: i.status == 'void',
+                              cells: [
+                                Text(i.invoiceNo, style: const TextStyle(fontWeight: FontWeight.w600)),
+                                Tag(
+                                  l.invoiceStatus(i.status),
+                                  color: switch (i.status) {
+                                    'paid' => ProcureTheme.good,
+                                    'overdue' => ProcureTheme.problem,
+                                    'issued' => ProcureTheme.caution,
+                                    _ => ProcureTheme.neutral,
+                                  },
                                 ),
-                              ),
-                            const SizedBox(height: 8),
-                            Text(l.billingBankNote, style: Theme.of(context).textTheme.bodySmall),
-                          ],
-                        ),
+                                Text('${l.planName(i.planCode)} · ${l.cycle(i.cycle)}'),
+                                i.paidAt != null
+                                    ? Text(l.billingPaidAt(fmtDateTime(i.paidAt)))
+                                    : i.dueDate != null && i.canPay
+                                    ? Text(l.billingDue(fmtDay(i.dueDate)))
+                                    : emptyCell,
+                                Text(formatRm(i.totalSen), style: const TextStyle(fontWeight: FontWeight.w600)),
+                              ],
+                              actions: [
+                                if (i.canPay)
+                                  FilledButton.icon(
+                                    key: Key('pay-${i.invoiceNo}'),
+                                    onPressed: () => _pay(c, i),
+                                    icon: const Icon(Icons.payments_outlined, size: 18),
+                                    label: Text(l.billingPay),
+                                  ),
+                              ],
+                            ),
+                        ],
                       ),
-                      const SizedBox(height: 12),
-                      Section(
+                      const SizedBox(height: 16),
+                      DataPanel(
                         title: l.billingPayments,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            if (b.payments.isEmpty) Text(l.billingNoPayments),
-                            for (final p in b.payments)
-                              InfoLine(
-                                fmtDateTime(p.paidAt ?? p.createdAt),
-                                '${formatRm(p.amountSen)} · ${l.paymentStatus(p.status)}',
-                              ),
-                          ],
-                        ),
+                        empty: l.billingNoPayments,
+                        columns: [
+                          DataCol(l.colTime, flex: 3),
+                          DataCol(l.colStatus),
+                          DataCol(l.colAmount, end: true),
+                          const DataCol('', flex: 5),
+                        ],
+                        rows: [
+                          for (final p in b.payments)
+                            DataLine(
+                              cells: [
+                                Text(fmtDateTime(p.paidAt ?? p.createdAt)),
+                                Tag(
+                                  l.paymentStatus(p.status),
+                                  color: switch (p.status) {
+                                    PaymentStatus.paid => ProcureTheme.good,
+                                    PaymentStatus.pending => ProcureTheme.caution,
+                                    PaymentStatus.failed => ProcureTheme.problem,
+                                    _ => ProcureTheme.neutral,
+                                  },
+                                ),
+                                Text(formatRm(p.amountSen), style: const TextStyle(fontWeight: FontWeight.w600)),
+                                p.description == null ? emptyCell : Muted(p.description!),
+                              ],
+                            ),
+                        ],
                       ),
                       const SizedBox(height: 24),
                     ],
@@ -230,7 +250,7 @@ class _CurrentPlan extends StatelessWidget {
             children: [
               Text(l.planName(sub.planCode), style: Theme.of(context).textTheme.titleLarge),
               Tag(l.subscription(sub.state), color: ProcureTheme.subscriptionColor(sub.state)),
-              if (sub.customPrice) Tag(l.billingCustomPrice, color: Theme.of(context).colorScheme.tertiary),
+              if (sub.customPrice) Tag(l.billingCustomPrice, color: ProcureTheme.caution),
             ],
           ),
           const SizedBox(height: 4),
@@ -289,40 +309,63 @@ class _PlanCard extends StatelessWidget {
     final l = context.l10n;
     final price = plan.priceFor(cycle);
     final t = Theme.of(context).textTheme;
-    return SizedBox(
-      width: 260,
-      child: Card(
-        key: Key('plan-${plan.code}'),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    final mark = current || pending;
+    return Container(
+      key: Key('plan-${plan.code}'),
+      width: 264,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: mark ? Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.35) : Colors.white,
+        borderRadius: BorderRadius.circular(ProcureTheme.cardRadius),
+        border: Border.all(color: mark ? ProcureTheme.seed : ProcureTheme.border, width: mark ? 1.5 : 1),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Text(l.planName(plan.code), style: t.titleMedium),
-              const SizedBox(height: 4),
-              Text(price == null ? l.billingQuote : '${formatRm(price)} ${l.perCycle(cycle)}', style: t.headlineSmall),
-              Text(l.billingLimitsValue('${plan.maxSites ?? '∞'}', '${plan.maxUsers ?? '∞'}'), style: t.bodySmall),
-              const SizedBox(height: 8),
-              for (final f in CompanyFeature.all.where(plan.features.contains))
-                Row(
-                  children: [
-                    const Icon(Icons.check, size: 16),
-                    const SizedBox(width: 4),
-                    Expanded(child: Text(l.feature(f), style: t.bodySmall)),
-                  ],
-                ),
-              const SizedBox(height: 8),
+              Expanded(child: Text(l.planName(plan.code), style: t.titleMedium)),
               if (current)
-                Tag(l.billingCurrentTag, color: const Color(0xFF2E7D32))
+                Tag(l.billingCurrentTag, color: ProcureTheme.good)
               else if (pending)
-                Tag(l.billingNextTag, color: const Color(0xFF1565C0))
-              else if (!plan.selfServe)
-                Text(l.billingContactUs, style: t.bodySmall)
-              else if (onChoose != null)
-                FilledButton.tonal(key: Key('choose-${plan.code}'), onPressed: onChoose, child: Text(l.billingChoose)),
+                Tag(l.billingNextTag, color: ProcureTheme.info),
             ],
           ),
-        ),
+          const SizedBox(height: 8),
+          if (price == null)
+            Text(l.billingQuote, style: t.titleLarge)
+          else
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: formatRm(price), style: t.headlineSmall),
+                  TextSpan(text: ' ${l.perCycle(cycle)}', style: t.bodySmall),
+                ],
+              ),
+            ),
+          const SizedBox(height: 2),
+          Text(l.billingLimitsValue('${plan.maxSites ?? '∞'}', '${plan.maxUsers ?? '∞'}'), style: t.bodySmall),
+          const Padding(padding: EdgeInsets.symmetric(vertical: 12), child: Divider()),
+          for (final f in CompanyFeature.all.where(plan.features.contains))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Row(
+                children: [
+                  const Icon(Icons.check, size: 16, color: ProcureTheme.good),
+                  const SizedBox(width: 6),
+                  Expanded(child: Text(l.feature(f), style: t.bodyMedium)),
+                ],
+              ),
+            ),
+          const SizedBox(height: 8),
+          if (!plan.selfServe)
+            Text(l.billingContactUs, style: t.bodySmall)
+          else if (onChoose != null && !current && !pending)
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton(key: Key('choose-${plan.code}'), onPressed: onChoose, child: Text(l.billingChoose)),
+            ),
+        ],
       ),
     );
   }
