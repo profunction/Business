@@ -1,7 +1,7 @@
 {
     "rules": [
         {
-            "id": "e56e8a61-dea6-4f86-a017-fa31d062aea4",
+            "id": "89029a17-4f98-40ec-8e35-5e80272b0ca2",
             "name": "小额自动批准（RM200 以下）",
             "steps": [
             ],
@@ -17,7 +17,7 @@
             "over_budget_only": false
         },
         {
-            "id": "67684386-9938-41f0-9bb7-0f9a4cb7474e",
+            "id": "71d9fb82-321a-4faf-8be3-05f0bb2d55ac",
             "name": "超预算：财务也要批",
             "steps": [
                 {
@@ -45,7 +45,7 @@
             "over_budget_only": true
         },
         {
-            "id": "63e2633b-a0f5-4a91-9e15-9b2b4a6d7ebd",
+            "id": "eef733d3-25f0-4098-909e-3099a623f8ad",
             "name": "RM5,000 以下",
             "steps": [
                 {
@@ -67,7 +67,7 @@
             "over_budget_only": false
         },
         {
-            "id": "084151d8-cbe5-42f5-86e9-818111216486",
+            "id": "085ba2ca-fdf7-4815-b77b-af41397c30fd",
             "name": "大额（RM5,000 以上）",
             "steps": [
                 {
@@ -98,7 +98,7 @@
     "budgets": true,
     "categories": [
         {
-            "id": "4e150a03-9d67-4413-8bdf-4a9352873ee3",
+            "id": "8d928b7a-d396-4d14-bc36-29d172cd99e1",
             "name": {
                 "en": "Cups",
                 "ms": "Cawan",
@@ -107,7 +107,7 @@
             "parent_id": null
         },
         {
-            "id": "53f4a50e-4abb-4077-b1e8-c3cf81046f7f",
+            "id": "aadaefeb-7c8d-4273-9fdc-96dc25d3ddba",
             "name": {
                 "en": "Lids",
                 "ms": "Penutup",
@@ -116,7 +116,7 @@
             "parent_id": null
         },
         {
-            "id": "3b1604d4-3b3f-485e-9a9a-21aa8039c4c1",
+            "id": "84df069d-fadf-4f72-90b8-92fa015f3a12",
             "name": {
                 "en": "Food Containers",
                 "ms": "Bekas Makanan",
@@ -125,7 +125,7 @@
             "parent_id": null
         },
         {
-            "id": "8ad4093d-150a-4d58-a510-8c1957a568b0",
+            "id": "95e894dd-a923-4e92-a002-e92e08096be9",
             "name": {
                 "en": "Bowls",
                 "ms": "Mangkuk",
@@ -134,7 +134,7 @@
             "parent_id": null
         },
         {
-            "id": "aac51b53-3608-4a29-8354-67b4cdb56400",
+            "id": "86291207-324a-4a15-a957-2e92985db03c",
             "name": {
                 "en": "Plastic Bags",
                 "ms": "Beg Plastik",
@@ -143,7 +143,7 @@
             "parent_id": null
         },
         {
-            "id": "77a8401d-6840-4e92-90c5-b1460a19d74d",
+            "id": "dcba005d-af97-4d9e-915e-c2192318d9c0",
             "name": {
                 "en": "Straws",
                 "ms": "Straw",
@@ -152,7 +152,7 @@
             "parent_id": null
         },
         {
-            "id": "e3166216-4549-4c23-be1c-b436bd785c1a",
+            "id": "359b059e-1c4e-4463-b797-fff5e2ea3f1e",
             "name": {
                 "en": "Cutlery",
                 "ms": "Sudu & Garpu",
@@ -161,7 +161,7 @@
             "parent_id": null
         },
         {
-            "id": "b4a822df-d5c4-4d54-a4a7-94a5ea9b0c26",
+            "id": "b664ac33-7dcb-423c-ab19-aa05d2838222",
             "name": {
                 "en": "Sauce Cups",
                 "ms": "Bekas Sos",
@@ -170,7 +170,7 @@
             "parent_id": null
         },
         {
-            "id": "4603e7d8-59fe-46e5-b751-baf47aaf7799",
+            "id": "c67d3ce2-5365-4e75-995f-b5b39e1d4168",
             "name": {
                 "en": "Tissue & Napkins",
                 "ms": "Tisu",

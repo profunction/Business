@@ -19,6 +19,7 @@ final List<_Dest> _all = [
   (path: '/approvals', icon: Icons.fact_check_outlined, label: (l) => l.navApprovals, roles: _approverRoles),
   (path: '/requisitions', icon: Icons.assignment_outlined, label: (l) => l.navRequisitions, roles: null),
   (path: '/purchase-orders', icon: Icons.receipt_long_outlined, label: (l) => l.navPurchaseOrders, roles: null),
+  (path: '/rfqs', icon: Icons.gavel_outlined, label: (l) => l.navRfqs, roles: null),
   (path: '/receiving', icon: Icons.inventory_2_outlined, label: (l) => l.navReceiving, roles: null),
   (path: '/invoices', icon: Icons.request_quote_outlined, label: (l) => l.navInvoices, roles: _billingRoles),
   (path: '/statements', icon: Icons.account_balance_outlined, label: (l) => l.navStatements, roles: _billingRoles),

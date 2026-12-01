@@ -111,6 +111,38 @@ final supplierPaymentsProvider = FutureProvider.autoDispose.family<List<Supplier
   (ref, companyId) => ref.watch(apiProvider).listSupplierPayments(companyId: companyId),
 );
 
+// ---------------- 第 4 期：询价、报价、还价、竞价、中标 ----------------
+
+/// status = null：全部
+typedef RfqQuery = ({String companyId, RfqStatus? status});
+
+final rfqsProvider = FutureProvider.autoDispose.family<List<RfqSummary>, RfqQuery>(
+  (ref, q) => ref.watch(apiProvider).listRfqs(q.companyId, statuses: {?q.status}),
+);
+
+final rfqProvider = FutureProvider.autoDispose.family<Rfq, String>((ref, id) => ref.watch(apiProvider).getRfq(id));
+
+final rfqComparisonProvider = FutureProvider.autoDispose.family<RfqComparison, String>(
+  (ref, id) => ref.watch(apiProvider).getRfqComparison(id),
+);
+
+final rfqSuggestionsProvider = FutureProvider.autoDispose.family<List<RfqSupplierSuggestion>, String>(
+  (ref, id) => ref.watch(apiProvider).suggestRfqSuppliers(id),
+);
+
+/// 询价变了：列表、这一张、比较表、建议名单都重读
+void refreshRfqs(WidgetRef ref, {String? rfqId}) {
+  ref.invalidate(rfqsProvider);
+  ref.invalidate(rfqSuggestionsProvider);
+  if (rfqId != null) {
+    ref.invalidate(rfqProvider(rfqId));
+    ref.invalidate(rfqComparisonProvider(rfqId));
+  } else {
+    ref.invalidate(rfqProvider);
+    ref.invalidate(rfqComparisonProvider);
+  }
+}
+
 /// 收货单 / 发票 / 付款 / 赊账变了：相关的列表和首页的数字都重读
 void refreshReceiving(WidgetRef ref) {
   ref.invalidate(purchaseOrdersProvider);

@@ -10,7 +10,9 @@ lines = ['// 自动生成：python3 tool/gen_demo_data.py。不要手改。', '/
 PROCURE = {'procure_my_context', 'procure_requisition_details', 'procure_purchase_order_details', 'procure_rules',
            'procure_offers', 'procure_po_order', 'procure_po_seller_orders',
            # 第 3 期：收货、发票、月结单、赊账、付款（公司员工和批发商的示范共用）
-           'procure_invoice_details', 'procure_statement_details', 'procure_credit_terms', 'procure_payments'}
+           'procure_invoice_details', 'procure_statement_details', 'procure_credit_terms', 'procure_payments',
+           # 第 4 期：询价、报价、竞价（公司员工和批发商的示范共用同一份原始资料）
+           'procure_rfq_store'}
 def wanted(p):
     return not p.name.startswith('admin_') and (not p.name.startswith('procure_') or p.stem in PROCURE)
 for f in sorted(p for p in src.glob('*.json') if wanted(p)):

@@ -627,6 +627,9 @@ class SellerProcurementHome {
     required this.creditRequests,
     this.invoiceDrafts = 0,
     this.invoiceIssues = 0,
+    this.rfqs = 0,
+    this.rfqCounters = 0,
+    this.rfqInvites = 0,
   });
 
   factory SellerProcurementHome.fromJson(Json j) {
@@ -638,10 +641,26 @@ class SellerProcurementHome {
       creditRequests: asJsonList(j['credit_requests']).map(CreditTerms.fromJson).toList(),
       invoiceDrafts: asInt(c['invoice_drafts']),
       invoiceIssues: asInt(c['invoice_issues']),
+      rfqs: asInt(c['rfqs']),
+      rfqCounters: asInt(c['rfq_counters']),
+      rfqInvites: asInt(c['rfq_invites']),
     );
   }
 
   static const empty = SellerProcurementHome(toInvoice: [], statements: [], paymentsToConfirm: [], creditRequests: []);
+
+  /// 换掉询价的数字（示范资料用）
+  SellerProcurementHome withRfqs({required int rfqs, required int rfqCounters, int? rfqInvites}) => SellerProcurementHome(
+    toInvoice: toInvoice,
+    statements: statements,
+    paymentsToConfirm: paymentsToConfirm,
+    creditRequests: creditRequests,
+    invoiceDrafts: invoiceDrafts,
+    invoiceIssues: invoiceIssues,
+    rfqs: rfqs,
+    rfqCounters: rfqCounters,
+    rfqInvites: rfqInvites ?? this.rfqInvites,
+  );
 
   final List<PoToInvoice> toInvoice;
 
@@ -658,8 +677,17 @@ class SellerProcurementHome {
   /// 对不上 / 公司有疑问的发票
   final int invoiceIssues;
 
-  /// 有没有任何公司采购的事（没有公司客户的批发商不用看到这一块）
-  bool get isEmpty =>
+  /// 等我报价的询价（含进行中的竞价、等我回的还价）
+  final int rfqs;
+
+  /// 其中等我回的还价
+  final int rfqCounters;
+
+  /// 被邀请过的询价一共几张（有 = 首页显示「询价」，报过的、有结果的也看得到）
+  final int rfqInvites;
+
+  /// 没有采购单 / 发票 / 月结单这些事（只有询价的批发商不用看到「公司采购」那一块）
+  bool get hasNoOrders =>
       toInvoice.isEmpty &&
       statements.isEmpty &&
       paymentsToConfirm.isEmpty &&
@@ -667,15 +695,30 @@ class SellerProcurementHome {
       invoiceDrafts == 0 &&
       invoiceIssues == 0;
 
+  /// 有没有任何公司采购的事（没有公司客户的批发商不用看到这一块）
+  bool get isEmpty =>
+      toInvoice.isEmpty &&
+      statements.isEmpty &&
+      paymentsToConfirm.isEmpty &&
+      creditRequests.isEmpty &&
+      invoiceDrafts == 0 &&
+      invoiceIssues == 0 &&
+      rfqs == 0 &&
+      rfqInvites == 0;
+
   /// 要我做的事有几件
-  int get todoCount => toInvoice.length + paymentsToConfirm.length + creditRequests.length + invoiceIssues;
+  int get todoCount => toInvoice.length + paymentsToConfirm.length + creditRequests.length + invoiceIssues + rfqs;
 }
 
 // ---------------- 给 AI 读的文件 ----------------
 
-enum ProcDocKind { invoice, deliveryOrder }
+enum ProcDocKind { invoice, deliveryOrder, quote }
 
-String procDocKindCode(ProcDocKind k) => k == ProcDocKind.deliveryOrder ? 'delivery_order' : 'invoice';
+String procDocKindCode(ProcDocKind k) => switch (k) {
+  ProcDocKind.deliveryOrder => 'delivery_order',
+  ProcDocKind.quote => 'quote',
+  ProcDocKind.invoice => 'invoice',
+};
 
 enum ProcDocStatus { processing, review, applied, failed }
 
@@ -714,7 +757,11 @@ class ProcurementDocument {
     final d = asJson(j['draft']);
     return ProcurementDocument(
       id: asStringOrNull(j['id']) ?? '',
-      kind: j['kind'] == 'delivery_order' ? ProcDocKind.deliveryOrder : ProcDocKind.invoice,
+      kind: switch (j['kind']?.toString()) {
+        'delivery_order' => ProcDocKind.deliveryOrder,
+        'quote' => ProcDocKind.quote,
+        _ => ProcDocKind.invoice,
+      },
       status: switch (j['status']?.toString()) {
         'review' => ProcDocStatus.review,
         'applied' => ProcDocStatus.applied,
@@ -735,7 +782,7 @@ class ProcurementDocument {
   final ProcDocStatus status;
   final String? errorCode;
 
-  /// 发票：AI 建的发票草稿的 id
+  /// 发票：AI 建的发票草稿的 id；报价单：AI 建的报价草稿的 id
   final String? resultRef;
 
   /// 送货单：号码和每一行的预填

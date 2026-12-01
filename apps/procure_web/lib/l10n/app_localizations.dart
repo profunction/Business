@@ -4502,6 +4502,1314 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'金额不对'**
   String get errInvalidAmount;
+
+  /// No description provided for @navRfqs.
+  ///
+  /// In zh, this message translates to:
+  /// **'询价'**
+  String get navRfqs;
+
+  /// No description provided for @rfqsHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'没上架的货、大量的货：邀请批发商报价或竞价，并排比较，选好了变成采购单。'**
+  String get rfqsHint;
+
+  /// No description provided for @rfqNew.
+  ///
+  /// In zh, this message translates to:
+  /// **'开新询价'**
+  String get rfqNew;
+
+  /// No description provided for @rfqsEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有询价'**
+  String get rfqsEmpty;
+
+  /// No description provided for @colRfq.
+  ///
+  /// In zh, this message translates to:
+  /// **'询价'**
+  String get colRfq;
+
+  /// No description provided for @colQuotes.
+  ///
+  /// In zh, this message translates to:
+  /// **'报价'**
+  String get colQuotes;
+
+  /// No description provided for @colDeadline.
+  ///
+  /// In zh, this message translates to:
+  /// **'截止'**
+  String get colDeadline;
+
+  /// No description provided for @rfqQuoteCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} / {m} 家'**
+  String rfqQuoteCount(int n, int m);
+
+  /// No description provided for @rfqStartsAt.
+  ///
+  /// In zh, this message translates to:
+  /// **'{time} 开始'**
+  String rfqStartsAt(String time);
+
+  /// No description provided for @rfqAwardPending.
+  ///
+  /// In zh, this message translates to:
+  /// **'中标等审批'**
+  String get rfqAwardPending;
+
+  /// No description provided for @rfqStDraft.
+  ///
+  /// In zh, this message translates to:
+  /// **'草稿'**
+  String get rfqStDraft;
+
+  /// No description provided for @rfqStScheduled.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没开始'**
+  String get rfqStScheduled;
+
+  /// No description provided for @rfqStOpen.
+  ///
+  /// In zh, this message translates to:
+  /// **'进行中'**
+  String get rfqStOpen;
+
+  /// No description provided for @rfqStClosed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已截止'**
+  String get rfqStClosed;
+
+  /// No description provided for @rfqStAwarded.
+  ///
+  /// In zh, this message translates to:
+  /// **'已选中标'**
+  String get rfqStAwarded;
+
+  /// No description provided for @rfqStCancelled.
+  ///
+  /// In zh, this message translates to:
+  /// **'已取消'**
+  String get rfqStCancelled;
+
+  /// No description provided for @rfqKindQuotation.
+  ///
+  /// In zh, this message translates to:
+  /// **'公开报价'**
+  String get rfqKindQuotation;
+
+  /// No description provided for @rfqKindSealed.
+  ///
+  /// In zh, this message translates to:
+  /// **'密封报价'**
+  String get rfqKindSealed;
+
+  /// No description provided for @rfqKindAuction.
+  ///
+  /// In zh, this message translates to:
+  /// **'限时竞价'**
+  String get rfqKindAuction;
+
+  /// No description provided for @rfqKindQuotationHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'批发商一报价你就看得到，随时可以还价、选中标。'**
+  String get rfqKindQuotationHelp;
+
+  /// No description provided for @rfqKindSealedHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'截止之前谁都看不到价钱（只知道几家报了），截止时一起打开。比较公平。'**
+  String get rfqKindSealedHelp;
+
+  /// No description provided for @rfqKindAuctionHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'在限定的时间里，批发商互相压价：每次出价要比上一次低，看得到自己的名次。结束后选最低的。'**
+  String get rfqKindAuctionHelp;
+
+  /// No description provided for @rfqInvInvited.
+  ///
+  /// In zh, this message translates to:
+  /// **'已邀请'**
+  String get rfqInvInvited;
+
+  /// No description provided for @rfqInvViewed.
+  ///
+  /// In zh, this message translates to:
+  /// **'看过了'**
+  String get rfqInvViewed;
+
+  /// No description provided for @rfqInvDeclined.
+  ///
+  /// In zh, this message translates to:
+  /// **'不报价'**
+  String get rfqInvDeclined;
+
+  /// No description provided for @rfqInvQuoted.
+  ///
+  /// In zh, this message translates to:
+  /// **'已报价'**
+  String get rfqInvQuoted;
+
+  /// No description provided for @rfqLeftDays.
+  ///
+  /// In zh, this message translates to:
+  /// **'{d} 天 {h} 小时'**
+  String rfqLeftDays(int d, int h);
+
+  /// No description provided for @rfqLeftHours.
+  ///
+  /// In zh, this message translates to:
+  /// **'{h} 小时 {m} 分'**
+  String rfqLeftHours(int h, int m);
+
+  /// No description provided for @rfqLeftDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'已截止'**
+  String get rfqLeftDone;
+
+  /// No description provided for @rfqEditTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'改询价草稿'**
+  String get rfqEditTitle;
+
+  /// No description provided for @rfqEditHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'先存成草稿，再邀请批发商、发出。发出之后不能改内容。'**
+  String get rfqEditHint;
+
+  /// No description provided for @rfqSecBasics.
+  ///
+  /// In zh, this message translates to:
+  /// **'基本资料'**
+  String get rfqSecBasics;
+
+  /// No description provided for @rfqFieldTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'标题'**
+  String get rfqFieldTitle;
+
+  /// No description provided for @rfqFieldSite.
+  ///
+  /// In zh, this message translates to:
+  /// **'送到哪个分店'**
+  String get rfqFieldSite;
+
+  /// No description provided for @rfqFieldNeededBy.
+  ///
+  /// In zh, this message translates to:
+  /// **'哪天要用'**
+  String get rfqFieldNeededBy;
+
+  /// No description provided for @rfqFieldKind.
+  ///
+  /// In zh, this message translates to:
+  /// **'方式'**
+  String get rfqFieldKind;
+
+  /// No description provided for @rfqAuctionNeedsPlan.
+  ///
+  /// In zh, this message translates to:
+  /// **'限时竞价要 Pro 以上的方案。'**
+  String get rfqAuctionNeedsPlan;
+
+  /// No description provided for @rfqSecAuction.
+  ///
+  /// In zh, this message translates to:
+  /// **'竞价时间和规则'**
+  String get rfqSecAuction;
+
+  /// No description provided for @rfqSecDeadline.
+  ///
+  /// In zh, this message translates to:
+  /// **'截止时间'**
+  String get rfqSecDeadline;
+
+  /// No description provided for @rfqFieldDeadline.
+  ///
+  /// In zh, this message translates to:
+  /// **'报价截止'**
+  String get rfqFieldDeadline;
+
+  /// No description provided for @rfqFieldStarts.
+  ///
+  /// In zh, this message translates to:
+  /// **'竞价开始'**
+  String get rfqFieldStarts;
+
+  /// No description provided for @rfqFieldEnds.
+  ///
+  /// In zh, this message translates to:
+  /// **'竞价结束'**
+  String get rfqFieldEnds;
+
+  /// No description provided for @rfqFieldDecrement.
+  ///
+  /// In zh, this message translates to:
+  /// **'每次至少降（%）'**
+  String get rfqFieldDecrement;
+
+  /// No description provided for @rfqFieldExtend.
+  ///
+  /// In zh, this message translates to:
+  /// **'最后几分钟出价就延长'**
+  String get rfqFieldExtend;
+
+  /// No description provided for @rfqRuleOwn.
+  ///
+  /// In zh, this message translates to:
+  /// **'比自己上一次低就可以'**
+  String get rfqRuleOwn;
+
+  /// No description provided for @rfqRuleBest.
+  ///
+  /// In zh, this message translates to:
+  /// **'一定要比现在最低的低'**
+  String get rfqRuleBest;
+
+  /// No description provided for @rfqShowRank.
+  ///
+  /// In zh, this message translates to:
+  /// **'让批发商看到自己的名次'**
+  String get rfqShowRank;
+
+  /// No description provided for @rfqShowBest.
+  ///
+  /// In zh, this message translates to:
+  /// **'让批发商看到现在的最低总价'**
+  String get rfqShowBest;
+
+  /// No description provided for @rfqShowBestHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'只有金额，不会显示是哪一家。'**
+  String get rfqShowBestHelp;
+
+  /// No description provided for @rfqTimeHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'时间用马来西亚时间，格式 2026-12-05 17:00。'**
+  String get rfqTimeHelp;
+
+  /// No description provided for @rfqSecLines.
+  ///
+  /// In zh, this message translates to:
+  /// **'要的货'**
+  String get rfqSecLines;
+
+  /// No description provided for @rfqLinesHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'一行一样货。写清楚规格，批发商才报得准。'**
+  String get rfqLinesHelp;
+
+  /// No description provided for @rfqLineDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'货品'**
+  String get rfqLineDescription;
+
+  /// No description provided for @rfqLineSpec.
+  ///
+  /// In zh, this message translates to:
+  /// **'规格（可不填）'**
+  String get rfqLineSpec;
+
+  /// No description provided for @rfqLineQty.
+  ///
+  /// In zh, this message translates to:
+  /// **'数量'**
+  String get rfqLineQty;
+
+  /// No description provided for @rfqLineUnit.
+  ///
+  /// In zh, this message translates to:
+  /// **'单位'**
+  String get rfqLineUnit;
+
+  /// No description provided for @rfqLinePack.
+  ///
+  /// In zh, this message translates to:
+  /// **'每单位几个'**
+  String get rfqLinePack;
+
+  /// No description provided for @rfqLineTarget.
+  ///
+  /// In zh, this message translates to:
+  /// **'心里的价钱 (RM)'**
+  String get rfqLineTarget;
+
+  /// No description provided for @rfqLineRemove.
+  ///
+  /// In zh, this message translates to:
+  /// **'拿掉这一行'**
+  String get rfqLineRemove;
+
+  /// No description provided for @rfqLineAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'加一行'**
+  String get rfqLineAdd;
+
+  /// No description provided for @rfqTargetHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'心里的价钱只有自己公司看得到，批发商永远看不到。'**
+  String get rfqTargetHelp;
+
+  /// No description provided for @rfqSecTerms.
+  ///
+  /// In zh, this message translates to:
+  /// **'条件'**
+  String get rfqSecTerms;
+
+  /// No description provided for @rfqFieldCredit.
+  ///
+  /// In zh, this message translates to:
+  /// **'想要记账几天'**
+  String get rfqFieldCredit;
+
+  /// No description provided for @rfqFieldNotes.
+  ///
+  /// In zh, this message translates to:
+  /// **'给批发商的备注'**
+  String get rfqFieldNotes;
+
+  /// No description provided for @rfqSaveDraft.
+  ///
+  /// In zh, this message translates to:
+  /// **'存草稿'**
+  String get rfqSaveDraft;
+
+  /// No description provided for @rfqSaveHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'存好之后去邀请批发商，再发出。'**
+  String get rfqSaveHelp;
+
+  /// No description provided for @rfqSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'草稿存好了'**
+  String get rfqSaved;
+
+  /// No description provided for @rfqErrLine.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {n} 行：要有货品名字和数量'**
+  String rfqErrLine(int n);
+
+  /// No description provided for @rfqErrTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'请写标题'**
+  String get rfqErrTitle;
+
+  /// No description provided for @rfqErrSite.
+  ///
+  /// In zh, this message translates to:
+  /// **'请选分店'**
+  String get rfqErrSite;
+
+  /// No description provided for @rfqErrDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'日期格式不对（例如 2026-12-09）'**
+  String get rfqErrDate;
+
+  /// No description provided for @rfqErrDateTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'时间格式不对（例如 2026-12-05 17:00）'**
+  String get rfqErrDateTime;
+
+  /// No description provided for @rfqPublishTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'发出这张询价？'**
+  String get rfqPublishTitle;
+
+  /// No description provided for @rfqPublishBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'会通知 {n} 家批发商。发出之后不能改内容。'**
+  String rfqPublishBody(int n);
+
+  /// No description provided for @rfqPublish.
+  ///
+  /// In zh, this message translates to:
+  /// **'发出'**
+  String get rfqPublish;
+
+  /// No description provided for @rfqPublished.
+  ///
+  /// In zh, this message translates to:
+  /// **'发出了，已通知批发商'**
+  String get rfqPublished;
+
+  /// No description provided for @rfqCloseTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在就截止？'**
+  String get rfqCloseTitle;
+
+  /// No description provided for @rfqCloseBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'截止之后批发商不能再报价。'**
+  String get rfqCloseBody;
+
+  /// No description provided for @rfqCloseNow.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在截止'**
+  String get rfqCloseNow;
+
+  /// No description provided for @rfqClosedDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'截止了'**
+  String get rfqClosedDone;
+
+  /// No description provided for @rfqReopenTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'重开一轮'**
+  String get rfqReopenTitle;
+
+  /// No description provided for @rfqReopenHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'给新的截止时间（马来西亚时间）。最多 3 轮。'**
+  String get rfqReopenHelp;
+
+  /// No description provided for @rfqReopened.
+  ///
+  /// In zh, this message translates to:
+  /// **'重开了，已通知批发商'**
+  String get rfqReopened;
+
+  /// No description provided for @rfqReopen.
+  ///
+  /// In zh, this message translates to:
+  /// **'重开一轮'**
+  String get rfqReopen;
+
+  /// No description provided for @rfqCancelTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消 {no}？'**
+  String rfqCancelTitle(String no);
+
+  /// No description provided for @rfqCancelHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'报过价的批发商会收到通知。'**
+  String get rfqCancelHelp;
+
+  /// No description provided for @rfqCancelled.
+  ///
+  /// In zh, this message translates to:
+  /// **'询价取消了'**
+  String get rfqCancelled;
+
+  /// No description provided for @rfqCancel.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消询价'**
+  String get rfqCancel;
+
+  /// No description provided for @rfqInvitesSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'邀请名单存好了'**
+  String get rfqInvitesSaved;
+
+  /// No description provided for @rfqCounterSent.
+  ///
+  /// In zh, this message translates to:
+  /// **'还价送出了'**
+  String get rfqCounterSent;
+
+  /// No description provided for @rfqAwardTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'选中标？'**
+  String get rfqAwardTitle;
+
+  /// No description provided for @rfqAwardBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'{lines} 行给 {suppliers} 家，共 {total}。会开一张中标申请单走公司的审批，批准后直接发采购单。'**
+  String rfqAwardBody(int lines, int suppliers, String total);
+
+  /// No description provided for @rfqAward.
+  ///
+  /// In zh, this message translates to:
+  /// **'选中标'**
+  String get rfqAward;
+
+  /// No description provided for @rfqAwardAuto.
+  ///
+  /// In zh, this message translates to:
+  /// **'{pr} 已自动批准，采购单发出了'**
+  String rfqAwardAuto(String pr);
+
+  /// No description provided for @rfqAwardSent.
+  ///
+  /// In zh, this message translates to:
+  /// **'{pr} 送去审批了'**
+  String rfqAwardSent(String pr);
+
+  /// No description provided for @rfqEdit.
+  ///
+  /// In zh, this message translates to:
+  /// **'改草稿'**
+  String get rfqEdit;
+
+  /// No description provided for @rfqInvite.
+  ///
+  /// In zh, this message translates to:
+  /// **'邀请批发商'**
+  String get rfqInvite;
+
+  /// No description provided for @rfqDays.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 天'**
+  String rfqDays(int n);
+
+  /// No description provided for @rfqRound.
+  ///
+  /// In zh, this message translates to:
+  /// **'第几轮'**
+  String get rfqRound;
+
+  /// No description provided for @rfqFromPr.
+  ///
+  /// In zh, this message translates to:
+  /// **'来自申请单'**
+  String get rfqFromPr;
+
+  /// No description provided for @rfqCreatedBy.
+  ///
+  /// In zh, this message translates to:
+  /// **'建立的人'**
+  String get rfqCreatedBy;
+
+  /// No description provided for @rfqClosesIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'离截止还有'**
+  String get rfqClosesIn;
+
+  /// No description provided for @rfqDraftHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'这还是草稿：邀请批发商之后按「发出」。'**
+  String get rfqDraftHelp;
+
+  /// No description provided for @rfqCancelReason.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消原因：{reason}'**
+  String rfqCancelReason(String reason);
+
+  /// No description provided for @rfqSealedBanner.
+  ///
+  /// In zh, this message translates to:
+  /// **'密封报价：截止之前看不到价钱。已经有 {n} 家报价。'**
+  String rfqSealedBanner(int n);
+
+  /// No description provided for @rfqBasicBanner.
+  ///
+  /// In zh, this message translates to:
+  /// **'{m} 家里有 {n} 家报了价。价钱只有公司管理员和财务看得到。'**
+  String rfqBasicBanner(int n, int m);
+
+  /// No description provided for @rfqAwardedTo.
+  ///
+  /// In zh, this message translates to:
+  /// **'给了谁'**
+  String get rfqAwardedTo;
+
+  /// No description provided for @rfqQty.
+  ///
+  /// In zh, this message translates to:
+  /// **'{qty} {unit}'**
+  String rfqQty(int qty, String unit);
+
+  /// No description provided for @rfqQtyPack.
+  ///
+  /// In zh, this message translates to:
+  /// **'{qty} {unit}（每{unit} {pack} 个）'**
+  String rfqQtyPack(int qty, String unit, int pack);
+
+  /// No description provided for @rfqSecInvites.
+  ///
+  /// In zh, this message translates to:
+  /// **'邀请的批发商'**
+  String get rfqSecInvites;
+
+  /// No description provided for @rfqInvitesEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没邀请人'**
+  String get rfqInvitesEmpty;
+
+  /// No description provided for @rfqColQuote.
+  ///
+  /// In zh, this message translates to:
+  /// **'报价总额'**
+  String get rfqColQuote;
+
+  /// No description provided for @rfqColTerms.
+  ///
+  /// In zh, this message translates to:
+  /// **'交货 / 付款'**
+  String get rfqColTerms;
+
+  /// No description provided for @rfqQuotedHidden.
+  ///
+  /// In zh, this message translates to:
+  /// **'报了（截止才看得到）'**
+  String get rfqQuotedHidden;
+
+  /// No description provided for @rfqTermsLead.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 天送到'**
+  String rfqTermsLead(int n);
+
+  /// No description provided for @rfqTermsCredit.
+  ///
+  /// In zh, this message translates to:
+  /// **'记账 {n} 天'**
+  String rfqTermsCredit(int n);
+
+  /// No description provided for @rfqCod.
+  ///
+  /// In zh, this message translates to:
+  /// **'货到付款'**
+  String get rfqCod;
+
+  /// No description provided for @rfqSecTimeline.
+  ///
+  /// In zh, this message translates to:
+  /// **'记录'**
+  String get rfqSecTimeline;
+
+  /// No description provided for @rfqEvCreated.
+  ///
+  /// In zh, this message translates to:
+  /// **'开了询价'**
+  String get rfqEvCreated;
+
+  /// No description provided for @rfqEvPublished.
+  ///
+  /// In zh, this message translates to:
+  /// **'发出'**
+  String get rfqEvPublished;
+
+  /// No description provided for @rfqEvInvited.
+  ///
+  /// In zh, this message translates to:
+  /// **'加邀请'**
+  String get rfqEvInvited;
+
+  /// No description provided for @rfqEvBid.
+  ///
+  /// In zh, this message translates to:
+  /// **'报价'**
+  String get rfqEvBid;
+
+  /// No description provided for @rfqEvWithdrawn.
+  ///
+  /// In zh, this message translates to:
+  /// **'撤回报价'**
+  String get rfqEvWithdrawn;
+
+  /// No description provided for @rfqEvDeclined.
+  ///
+  /// In zh, this message translates to:
+  /// **'不报价'**
+  String get rfqEvDeclined;
+
+  /// No description provided for @rfqEvCounterSent.
+  ///
+  /// In zh, this message translates to:
+  /// **'还价'**
+  String get rfqEvCounterSent;
+
+  /// No description provided for @rfqEvCounterAccepted.
+  ///
+  /// In zh, this message translates to:
+  /// **'接受还价'**
+  String get rfqEvCounterAccepted;
+
+  /// No description provided for @rfqEvCounterRejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'不接受还价'**
+  String get rfqEvCounterRejected;
+
+  /// No description provided for @rfqEvCounterExpired.
+  ///
+  /// In zh, this message translates to:
+  /// **'还价过期'**
+  String get rfqEvCounterExpired;
+
+  /// No description provided for @rfqEvAuctionStarted.
+  ///
+  /// In zh, this message translates to:
+  /// **'竞价开始'**
+  String get rfqEvAuctionStarted;
+
+  /// No description provided for @rfqEvAuctionBid.
+  ///
+  /// In zh, this message translates to:
+  /// **'出价'**
+  String get rfqEvAuctionBid;
+
+  /// No description provided for @rfqEvExtended.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动延长'**
+  String get rfqEvExtended;
+
+  /// No description provided for @rfqEvClosed.
+  ///
+  /// In zh, this message translates to:
+  /// **'截止'**
+  String get rfqEvClosed;
+
+  /// No description provided for @rfqEvReopened.
+  ///
+  /// In zh, this message translates to:
+  /// **'重开一轮'**
+  String get rfqEvReopened;
+
+  /// No description provided for @rfqEvCancelled.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get rfqEvCancelled;
+
+  /// No description provided for @rfqEvAwardProposed.
+  ///
+  /// In zh, this message translates to:
+  /// **'选中标（等审批）'**
+  String get rfqEvAwardProposed;
+
+  /// No description provided for @rfqEvAwarded.
+  ///
+  /// In zh, this message translates to:
+  /// **'中标，采购单发出'**
+  String get rfqEvAwarded;
+
+  /// No description provided for @rfqEvAwardRejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'中标没有批准'**
+  String get rfqEvAwardRejected;
+
+  /// No description provided for @rfqAwardApproved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已选中标：{names}，共 {total}。'**
+  String rfqAwardApproved(String names, String total);
+
+  /// No description provided for @rfqAwardRejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'中标申请单 {pr} 没有批准，可以重新选。'**
+  String rfqAwardRejected(String pr);
+
+  /// No description provided for @rfqAwardWaiting.
+  ///
+  /// In zh, this message translates to:
+  /// **'中标申请单 {pr} 在等审批：{names}，共 {total}。'**
+  String rfqAwardWaiting(String pr, String names, String total);
+
+  /// No description provided for @rfqMonitorTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'竞价实时看板'**
+  String get rfqMonitorTitle;
+
+  /// No description provided for @rfqLive.
+  ///
+  /// In zh, this message translates to:
+  /// **'进行中'**
+  String get rfqLive;
+
+  /// No description provided for @rfqStartsIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'离开始还有'**
+  String get rfqStartsIn;
+
+  /// No description provided for @rfqEndsIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'离结束还有'**
+  String get rfqEndsIn;
+
+  /// No description provided for @rfqEnded.
+  ///
+  /// In zh, this message translates to:
+  /// **'结束了'**
+  String get rfqEnded;
+
+  /// No description provided for @rfqBestTotal.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在最低总价'**
+  String get rfqBestTotal;
+
+  /// No description provided for @rfqBidders.
+  ///
+  /// In zh, this message translates to:
+  /// **'出价的批发商'**
+  String get rfqBidders;
+
+  /// No description provided for @rfqBidCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'出价次数'**
+  String get rfqBidCount;
+
+  /// No description provided for @rfqExtensions.
+  ///
+  /// In zh, this message translates to:
+  /// **'延长次数'**
+  String get rfqExtensions;
+
+  /// No description provided for @rfqAuctionRules.
+  ///
+  /// In zh, this message translates to:
+  /// **'每次至少降 {pct}%；最后 {minutes} 分钟有人出价就延长 {minutes} 分钟；{rule}。'**
+  String rfqAuctionRules(String pct, int minutes, String rule);
+
+  /// No description provided for @rfqRanking.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在的名次'**
+  String get rfqRanking;
+
+  /// No description provided for @rfqNoBidsYet.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有人出价'**
+  String get rfqNoBidsYet;
+
+  /// No description provided for @rfqBidLog.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近的出价'**
+  String get rfqBidLog;
+
+  /// No description provided for @rfqCannotSupply.
+  ///
+  /// In zh, this message translates to:
+  /// **'不能供'**
+  String get rfqCannotSupply;
+
+  /// No description provided for @rfqLowest.
+  ///
+  /// In zh, this message translates to:
+  /// **'最低'**
+  String get rfqLowest;
+
+  /// No description provided for @rfqLineTotal.
+  ///
+  /// In zh, this message translates to:
+  /// **'这一行 {total}'**
+  String rfqLineTotal(String total);
+
+  /// No description provided for @rfqPerPiece.
+  ///
+  /// In zh, this message translates to:
+  /// **'每个 {sen} 仙'**
+  String rfqPerPiece(String sen);
+
+  /// No description provided for @rfqAlt.
+  ///
+  /// In zh, this message translates to:
+  /// **'替代品：{desc}'**
+  String rfqAlt(String desc);
+
+  /// No description provided for @rfqBidAwarded.
+  ///
+  /// In zh, this message translates to:
+  /// **'中标'**
+  String get rfqBidAwarded;
+
+  /// No description provided for @rfqBidNotAwarded.
+  ///
+  /// In zh, this message translates to:
+  /// **'没中'**
+  String get rfqBidNotAwarded;
+
+  /// No description provided for @rfqSourceBuyer.
+  ///
+  /// In zh, this message translates to:
+  /// **'买方录入'**
+  String get rfqSourceBuyer;
+
+  /// No description provided for @rfqSourceCounter.
+  ///
+  /// In zh, this message translates to:
+  /// **'还价后'**
+  String get rfqSourceCounter;
+
+  /// No description provided for @rfqCounterWaiting.
+  ///
+  /// In zh, this message translates to:
+  /// **'还价等回复'**
+  String get rfqCounterWaiting;
+
+  /// No description provided for @rfqGoods.
+  ///
+  /// In zh, this message translates to:
+  /// **'货价'**
+  String get rfqGoods;
+
+  /// No description provided for @rfqShipping.
+  ///
+  /// In zh, this message translates to:
+  /// **'运费'**
+  String get rfqShipping;
+
+  /// No description provided for @rfqTotal.
+  ///
+  /// In zh, this message translates to:
+  /// **'总额'**
+  String get rfqTotal;
+
+  /// No description provided for @rfqLeadTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'几天送到'**
+  String get rfqLeadTime;
+
+  /// No description provided for @rfqCreditTerms.
+  ///
+  /// In zh, this message translates to:
+  /// **'付款'**
+  String get rfqCreditTerms;
+
+  /// No description provided for @rfqSecCompare.
+  ///
+  /// In zh, this message translates to:
+  /// **'报价比较'**
+  String get rfqSecCompare;
+
+  /// No description provided for @rfqCompareHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'每一行按一下选要跟哪一家买（可以不同行给不同家），或用下面的按钮一键选。'**
+  String get rfqCompareHelp;
+
+  /// No description provided for @rfqCompareReadOnly.
+  ///
+  /// In zh, this message translates to:
+  /// **'每一行最低的价钱标了出来。'**
+  String get rfqCompareReadOnly;
+
+  /// No description provided for @rfqBestSingle.
+  ///
+  /// In zh, this message translates to:
+  /// **'一家全包最便宜 {total}'**
+  String rfqBestSingle(String total);
+
+  /// No description provided for @rfqBestSplit.
+  ///
+  /// In zh, this message translates to:
+  /// **'每行选最便宜 {total}'**
+  String rfqBestSplit(String total);
+
+  /// No description provided for @rfqPickHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没选'**
+  String get rfqPickHint;
+
+  /// No description provided for @rfqPicked.
+  ///
+  /// In zh, this message translates to:
+  /// **'选了 {n} / {m} 行，共 {total}（含运费）'**
+  String rfqPicked(int n, int m, String total);
+
+  /// No description provided for @rfqAwardHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'中标也要走公司的审批；从已批准的申请单来、又没超过批准金额的会自动批准。'**
+  String get rfqAwardHelp;
+
+  /// No description provided for @rfqTargetIs.
+  ///
+  /// In zh, this message translates to:
+  /// **'心里的价钱 {price}'**
+  String rfqTargetIs(String price);
+
+  /// No description provided for @rfqCounter.
+  ///
+  /// In zh, this message translates to:
+  /// **'还价'**
+  String get rfqCounter;
+
+  /// No description provided for @rfqCounterLeft.
+  ///
+  /// In zh, this message translates to:
+  /// **'还价（还可以 {n} 次）'**
+  String rfqCounterLeft(int n);
+
+  /// No description provided for @rfqCounterNone.
+  ///
+  /// In zh, this message translates to:
+  /// **'不能再还价'**
+  String get rfqCounterNone;
+
+  /// No description provided for @rfqInviteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'邀请批发商'**
+  String get rfqInviteTitle;
+
+  /// No description provided for @rfqInviteHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'送这一区、有卖这些货的排在前面。只能邀请已经审核通过的批发商。'**
+  String get rfqInviteHelp;
+
+  /// No description provided for @rfqInviteHelpLive.
+  ///
+  /// In zh, this message translates to:
+  /// **'已经发出了：只能再加人，不能拿掉。新加的会马上收到通知。'**
+  String get rfqInviteHelpLive;
+
+  /// No description provided for @rfqSuggestDelivers.
+  ///
+  /// In zh, this message translates to:
+  /// **'送这一区'**
+  String get rfqSuggestDelivers;
+
+  /// No description provided for @rfqSuggestNoDelivery.
+  ///
+  /// In zh, this message translates to:
+  /// **'平常不送这一区'**
+  String get rfqSuggestNoDelivery;
+
+  /// No description provided for @rfqSuggestMatched.
+  ///
+  /// In zh, this message translates to:
+  /// **'有卖 {n} 样'**
+  String rfqSuggestMatched(int n);
+
+  /// No description provided for @rfqSuggestBought.
+  ///
+  /// In zh, this message translates to:
+  /// **'买过'**
+  String get rfqSuggestBought;
+
+  /// No description provided for @rfqInviteSave.
+  ///
+  /// In zh, this message translates to:
+  /// **'邀请这 {n} 家'**
+  String rfqInviteSave(int n);
+
+  /// No description provided for @rfqCounterTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'向 {name} 还价'**
+  String rfqCounterTitle(String name);
+
+  /// No description provided for @rfqCounterHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'只填要改的行。对方可以接受（变成新的报价）或不接受，48 小时没回就过期。'**
+  String get rfqCounterHelp;
+
+  /// No description provided for @rfqCounterNow.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在报 {price}'**
+  String rfqCounterNow(String price);
+
+  /// No description provided for @rfqCounterPrice.
+  ///
+  /// In zh, this message translates to:
+  /// **'你的价钱'**
+  String get rfqCounterPrice;
+
+  /// No description provided for @rfqCounterMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'留言（可不填）'**
+  String get rfqCounterMessage;
+
+  /// No description provided for @rfqCounterNeedPrice.
+  ///
+  /// In zh, this message translates to:
+  /// **'至少填一行的价钱'**
+  String get rfqCounterNeedPrice;
+
+  /// No description provided for @rfqCounterSend.
+  ///
+  /// In zh, this message translates to:
+  /// **'送出还价'**
+  String get rfqCounterSend;
+
+  /// No description provided for @rfqFromRequisition.
+  ///
+  /// In zh, this message translates to:
+  /// **'开询价'**
+  String get rfqFromRequisition;
+
+  /// No description provided for @rfqFromRequisitionDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'询价草稿开好了'**
+  String get rfqFromRequisitionDone;
+
+  /// No description provided for @reqFromRfq.
+  ///
+  /// In zh, this message translates to:
+  /// **'询价中标'**
+  String get reqFromRfq;
+
+  /// No description provided for @errRfqNotOpen.
+  ///
+  /// In zh, this message translates to:
+  /// **'这张询价已经截止了'**
+  String get errRfqNotOpen;
+
+  /// No description provided for @errRfqState.
+  ///
+  /// In zh, this message translates to:
+  /// **'这张询价的状态变了，请重新整理'**
+  String get errRfqState;
+
+  /// No description provided for @errRfqSealed.
+  ///
+  /// In zh, this message translates to:
+  /// **'密封报价：截止之前看不到'**
+  String get errRfqSealed;
+
+  /// No description provided for @errAuctionNeedsTwo.
+  ///
+  /// In zh, this message translates to:
+  /// **'竞价至少要邀请两家批发商'**
+  String get errAuctionNeedsTwo;
+
+  /// No description provided for @errAuctionWindow.
+  ///
+  /// In zh, this message translates to:
+  /// **'竞价要在将来开始，长度 15 分钟到 7 天'**
+  String get errAuctionWindow;
+
+  /// No description provided for @errQuoteDeadline.
+  ///
+  /// In zh, this message translates to:
+  /// **'截止时间要在将来'**
+  String get errQuoteDeadline;
+
+  /// No description provided for @errRfqInvites.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没邀请批发商'**
+  String get errRfqInvites;
+
+  /// No description provided for @errRfqLines.
+  ///
+  /// In zh, this message translates to:
+  /// **'至少要有一行货'**
+  String get errRfqLines;
+
+  /// No description provided for @errCounterLimit.
+  ///
+  /// In zh, this message translates to:
+  /// **'这一家已经还过最多次数了'**
+  String get errCounterLimit;
+
+  /// No description provided for @errCounterNotAllowed.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在不能还价'**
+  String get errCounterNotAllowed;
+
+  /// No description provided for @errInvalidAward.
+  ///
+  /// In zh, this message translates to:
+  /// **'选的报价不能中标了（可能改过、撤回了），请重新整理'**
+  String get errInvalidAward;
+
+  /// No description provided for @errNoSourcingLines.
+  ///
+  /// In zh, this message translates to:
+  /// **'这张申请单没有要找货的行'**
+  String get errNoSourcingLines;
+
+  /// No description provided for @inboxRfqBid.
+  ///
+  /// In zh, this message translates to:
+  /// **'{no} 收到报价'**
+  String inboxRfqBid(String no);
+
+  /// No description provided for @inboxRfqBidBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'{name} 报价 {total}'**
+  String inboxRfqBidBody(String name, String total);
+
+  /// No description provided for @inboxRfqBidSealed.
+  ///
+  /// In zh, this message translates to:
+  /// **'{name} 报价了（截止后一起打开）'**
+  String inboxRfqBidSealed(String name);
+
+  /// No description provided for @inboxRfqCounterAccepted.
+  ///
+  /// In zh, this message translates to:
+  /// **'{name} 接受了还价，新总额 {total}'**
+  String inboxRfqCounterAccepted(String name, String total);
+
+  /// No description provided for @inboxRfqCounterRejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'{name} 不接受还价'**
+  String inboxRfqCounterRejected(String name);
+
+  /// No description provided for @inboxRfqClosed.
+  ///
+  /// In zh, this message translates to:
+  /// **'{no} 截止了'**
+  String inboxRfqClosed(String no);
+
+  /// No description provided for @inboxRfqClosedBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'收到 {n} 份报价，可以比较、选中标了'**
+  String inboxRfqClosedBody(int n);
+
+  /// No description provided for @inboxRfqAwardRejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'中标申请单 {pr} 没有批准，可以重新选'**
+  String inboxRfqAwardRejected(String pr);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

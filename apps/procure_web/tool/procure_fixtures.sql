@@ -290,6 +290,203 @@ select public.submit_requisition(:'r10', (public.get_requisition(:'r10') -> 'quo
 select set_config('role', 'none', false) is not null;
 select set_config('request.jwt.claims', '', false) is not null;
 
+-- ---------- 第 4 期：询价、报价、还价、竞价 ----------
+-- 批发商没有自己的账号：报价都由客服代做（跟上面的发票一样）。A = 新山包装行（手机 App 批发商示范看的那一家）、B、C
+select '00000000-0000-4000-a000-00000000000b'::uuid as w_b \gset
+select set_config('role', 'none', false) is not null;
+select set_config('request.jwt.claims', '', false) is not null;
+-- 小工具（security definer：报价表公司成员读不到）：某张询价第几行的 id；某家现在有效的那一版报价
+create function pg_temp.ln(p_rfq uuid, p_no int) returns uuid language sql security definer as $$
+  select id from public.rfq_lines where rfq_id = p_rfq and line_no = p_no $$;
+create function pg_temp.cur(p_rfq uuid, p_w uuid) returns uuid language sql security definer as $$
+  select id from public.rfq_bids where rfq_id = p_rfq and wholesaler_id = p_w and status = 'submitted' $$;
+-- 报价：'8200,4350,-'（'-' = 这一行不能供）
+create function pg_temp.bid(p_rfq uuid, p_prices text, p_extra jsonb) returns jsonb language sql security definer as $$
+  select p_extra || jsonb_build_object('lines', jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
+    'rfq_line_id', pg_temp.ln(p_rfq, x.ord::int), 'can_supply', x.v <> '-',
+    'unit_price_sen', case when x.v <> '-' then x.v::int end)) order by x.ord))
+  from unnest(string_to_array(p_prices, ',')) with ordinality as x(v, ord) $$;
+create function pg_temp.alines(p_rfq uuid, p_prices text) returns jsonb language sql security definer as $$
+  select jsonb_agg(jsonb_build_object('rfq_line_id', pg_temp.ln(p_rfq, x.ord::int), 'unit_price_sen', x.v::int) order by x.ord)
+  from unnest(string_to_array(p_prices, ',')) with ordinality as x(v, ord) $$;
+
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222201", "role": "authenticated"}', false) is not null;
+select set_config('role', 'authenticated', false) is not null;
+
+-- Q1：中央厨房的杯、盖、汤桶（quotation，开着）：三家都报了；B 接受过一次还价；A 有一份还价等他回
+select public.create_rfq(:'co', :'ck', 'quotation', '12 月杯、盖和保温汤桶',
+  jsonb_build_array(
+    jsonb_build_object('description', '16 安士 PP 杯 95 口径', 'spec', '透明，耐热 100°C', 'unit', 'carton', 'pack_qty', 1000, 'qty', 20,
+      'target_unit_price_sen', 8300, 'catalog_item_id', (select id from public.catalog_items where code = 'cup_pp_16oz_95')),
+    jsonb_build_object('description', '95 平盖', 'unit', 'carton', 'pack_qty', 1000, 'qty', 10, 'target_unit_price_sen', 4400,
+      'catalog_item_id', (select id from public.catalog_items where code = 'lid_flat_95')),
+    jsonb_build_object('description', '不锈钢保温汤桶 40L', 'spec', '双层，带龙头', 'unit', 'piece', 'qty', 2, 'target_unit_price_sen', 18000)),
+  jsonb_build_object('quote_deadline', now() + interval '2 days 3 hours', 'needed_by', public.today_myt() + 7,
+    'credit_days_wanted', 30, 'notes', '请报含运费的价钱；汤桶可以报相近的型号')) as q1 \gset
+select public.set_rfq_invites(:'q1', array[:'w_a', :'w_b', :'w_c']::uuid[]) is not null;
+select public.publish_rfq(:'q1') is not null;
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-c000-000000000003", "role": "authenticated"}', false) is not null;
+select public.submit_bid(public.save_bid_draft(:'q1', :'w_a',
+  pg_temp.bid(:'q1', '8200,4350,17500', '{"shipping_fee_sen": 0, "lead_time_days": 1, "credit_days": 30}'))) is not null;
+select public.submit_bid(public.save_bid_draft(:'q1', :'w_b',
+  pg_temp.bid(:'q1', '8350,4200,-', '{"shipping_fee_sen": 1000, "lead_time_days": 2, "note": "We do not carry soup kettles"}'))) is not null;
+select public.submit_bid(public.save_bid_draft(:'q1', :'w_c',
+  jsonb_set(pg_temp.bid(:'q1', '7950,4300,19000', '{"shipping_fee_sen": 800, "lead_time_days": 3, "credit_days": 14}'),
+            '{lines,2,alt_description}', '"Periuk sup bertebat 36L (dua lapis)"'))) is not null;
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222201", "role": "authenticated"}', false) is not null;
+select public.send_counter_offer(:'q1', :'w_b', pg_temp.cur(:'q1', :'w_b'),
+  jsonb_build_array(jsonb_build_object('rfq_line_id', pg_temp.ln(:'q1', 1), 'unit_price_sen', 8100)), '20 箱一起订，可以 RM81 吗？') is not null;
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-c000-000000000003", "role": "authenticated"}', false) is not null;
+select public.accept_counter(c.id) is not null from public.rfq_counters c where c.rfq_id = :'q1' and c.wholesaler_id = :'w_b';
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222201", "role": "authenticated"}', false) is not null;
+select public.send_counter_offer(:'q1', :'w_a', pg_temp.cur(:'q1', :'w_a'),
+  jsonb_build_array(jsonb_build_object('rfq_line_id', pg_temp.ln(:'q1', 3), 'unit_price_sen', 16800)), '汤桶别家报 RM168，可以一样吗？') is not null;
+
+-- Q2：清洁用品（sealed，开着）：A 报了，截止前公司看不到价钱
+select public.create_rfq(:'co', :'ck', 'sealed', '清洁用品季度合约（密封报价）',
+  jsonb_build_array(
+    jsonb_build_object('description', '洗碗液 5L', 'unit', 'piece', 'qty', 40, 'target_unit_price_sen', 1800),
+    jsonb_build_object('description', '特大垃圾袋 90×120cm', 'unit', 'pack', 'pack_qty', 50, 'qty', 30, 'target_unit_price_sen', 950)),
+  jsonb_build_object('quote_deadline', now() + interval '3 days', 'needed_by', public.today_myt() + 14)) as q2 \gset
+select public.set_rfq_invites(:'q2', array[:'w_a', :'w_c']::uuid[]) is not null;
+select public.publish_rfq(:'q2') is not null;
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-c000-000000000003", "role": "authenticated"}', false) is not null;
+select public.submit_bid(public.save_bid_draft(:'q2', :'w_a',
+  pg_temp.bid(:'q2', '1750,900', '{"shipping_fee_sen": 0, "lead_time_days": 2}'))) is not null;
+
+-- Q3：22 安士杯年度合约（限时竞价，进行中）：三家轮流出价，A 现在第 2 名
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222201", "role": "authenticated"}', false) is not null;
+select public.create_rfq(:'co', :'ck', 'reverse_auction', '22 安士杯和盖：明年上半年合约',
+  jsonb_build_array(
+    jsonb_build_object('description', '22 安士 PP 杯 95 口径', 'unit', 'carton', 'pack_qty', 1000, 'qty', 200, 'target_unit_price_sen', 9200,
+      'catalog_item_id', (select id from public.catalog_items where code = 'cup_pp_22oz_95')),
+    jsonb_build_object('description', '95 平盖', 'unit', 'carton', 'pack_qty', 1000, 'qty', 100, 'target_unit_price_sen', 4300,
+      'catalog_item_id', (select id from public.catalog_items where code = 'lid_flat_95'))),
+  jsonb_build_object('auction_starts_at', now() + interval '1 hour', 'auction_ends_at', now() + interval '2 hours',
+    'show_best_price', true, 'min_decrement_bp', 50, 'extend_minutes', 2, 'max_extensions', 10,
+    'notes', '分 6 个月送，每月一车')) as q3 \gset
+select public.set_rfq_invites(:'q3', array[:'w_a', :'w_b', :'w_c']::uuid[]) is not null;
+select public.publish_rfq(:'q3') is not null;
+select set_config('role', 'none', false) is not null;
+select set_config('request.jwt.claims', '', false) is not null;
+-- 20 分钟前开始，还有 25 分钟结束
+update public.rfqs set auction_starts_at = now() - interval '20 minutes', auction_ends_at = now() + interval '25 minutes',
+  published_at = now() - interval '1 day', created_at = created_at - interval '1 day', starting_notified_at = now() - interval '35 minutes'
+where id = :'q3';
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-c000-000000000003", "role": "authenticated"}', false) is not null;
+select set_config('role', 'authenticated', false) is not null;
+select public.place_auction_bid(:'q3', :'w_a', pg_temp.alines(:'q3', '9600,4500')) is not null;
+select public.place_auction_bid(:'q3', :'w_b', pg_temp.alines(:'q3', '9500,4450')) is not null;
+select public.place_auction_bid(:'q3', :'w_c', pg_temp.alines(:'q3', '9450,4400')) is not null;
+select public.place_auction_bid(:'q3', :'w_a', pg_temp.alines(:'q3', '9400,4400')) is not null;
+select public.place_auction_bid(:'q3', :'w_b', pg_temp.alines(:'q3', '9300,4350')) is not null;
+select set_config('role', 'none', false) is not null;
+select set_config('request.jwt.claims', '', false) is not null;
+-- 出价的时间摊开（看板上才像真的）：18、15、11、7、3 分钟前
+update public.rfq_bids b set submitted_at = now() - make_interval(mins => (array[18, 15, 11, 7, 3])[x.n]), created_at = now() - make_interval(mins => (array[18, 15, 11, 7, 3])[x.n])
+from (select id, row_number() over (order by submitted_at, id)::int as n from public.rfq_bids where rfq_id = :'q3') x
+where b.id = x.id;
+update public.rfq_events e set created_at = now() - make_interval(mins => (array[18, 15, 11, 7, 3])[x.n])
+from (select id, row_number() over (order by id)::int as n from public.rfq_events where rfq_id = :'q3' and action = 'auction_bid') x
+where e.id = x.id;
+select public._rfq_live_refresh(:'q3') is null;
+
+-- Q4：宴会厅圣诞餐具（quotation，刚发出，还没有人报）
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222201", "role": "authenticated"}', false) is not null;
+select set_config('role', 'authenticated', false) is not null;
+select public.create_rfq(:'co', :'bq', 'quotation', '宴会厅圣诞晚宴餐具',
+  jsonb_build_array(
+    jsonb_build_object('description', '餐巾纸 2 层 33cm（红色）', 'unit', 'pack', 'pack_qty', 100, 'qty', 50),
+    jsonb_build_object('description', '竹签 15cm', 'unit', 'pack', 'pack_qty', 100, 'qty', 20),
+    jsonb_build_object('description', '一次性桌布 1.8m（白色）', 'spec', '每卷 10 张', 'unit', 'roll', 'qty', 30)),
+  jsonb_build_object('quote_deadline', now() + interval '1 day 20 hours', 'needed_by', public.today_myt() + 10)) as q4 \gset
+select public.set_rfq_invites(:'q4', array[:'w_a', :'w_c']::uuid[]) is not null;
+select public.publish_rfq(:'q4') is not null;
+
+-- Q5：草稿
+select public.create_rfq(:'co', :'ck', 'quotation', '厨房不锈钢用具',
+  jsonb_build_array(
+    jsonb_build_object('description', '不锈钢份数盆 1/1 65mm', 'unit', 'piece', 'qty', 12, 'target_unit_price_sen', 3200),
+    jsonb_build_object('description', '不锈钢汤勺 12oz', 'unit', 'piece', 'qty', 6))) as q5 \gset
+
+-- Q6：外带纸袋（quotation，昨天截止，等选中标）
+select public.create_rfq(:'co', :'ck', 'quotation', '外带牛皮纸袋',
+  jsonb_build_array(
+    jsonb_build_object('description', '牛皮纸袋（中）28×15×28cm', 'unit', 'bundle', 'pack_qty', 100, 'qty', 40, 'target_unit_price_sen', 3200),
+    jsonb_build_object('description', '牛皮纸袋（大）32×18×32cm', 'unit', 'bundle', 'pack_qty', 100, 'qty', 20, 'target_unit_price_sen', 3900)),
+  jsonb_build_object('quote_deadline', now() + interval '1 hour', 'needed_by', public.today_myt() + 5)) as q6 \gset
+select public.set_rfq_invites(:'q6', array[:'w_a', :'w_b', :'w_c']::uuid[]) is not null;
+select public.publish_rfq(:'q6') is not null;
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-c000-000000000003", "role": "authenticated"}', false) is not null;
+select public.submit_bid(public.save_bid_draft(:'q6', :'w_a',
+  pg_temp.bid(:'q6', '3100,3850', '{"shipping_fee_sen": 0, "lead_time_days": 2, "credit_days": 30}'))) is not null;
+select public.submit_bid(public.save_bid_draft(:'q6', :'w_c',
+  pg_temp.bid(:'q6', '3250,3700', '{"shipping_fee_sen": 800, "lead_time_days": 4}'))) is not null;
+select public.decline_rfq(:'q6', :'w_b', 'No paper bags in stock this month') is not null;
+select set_config('role', 'none', false) is not null;
+select set_config('request.jwt.claims', '', false) is not null;
+update public.rfqs set quote_deadline = now() - interval '20 hours', published_at = now() - interval '4 days',
+  created_at = created_at - interval '4 days' where id = :'q6';
+update public.rfq_bids set submitted_at = submitted_at - interval '2 days', created_at = created_at - interval '2 days' where rfq_id = :'q6';
+update public.rfq_events set created_at = created_at - interval '2 days' where rfq_id = :'q6';
+select (public.run_procurement_minutely() ->> 'synced')::int = 1;
+update public.rfqs set closed_at = quote_deadline where id = :'q6';
+update public.rfq_events set created_at = now() - interval '20 hours' where rfq_id = :'q6' and action = 'closed';
+
+-- Q7：一次性手套（小额，上星期的事）：选了 A → 中标申请单照「小额自动批准」→ 采购单直接发给 A；C 没中
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222201", "role": "authenticated"}', false) is not null;
+select set_config('role', 'authenticated', false) is not null;
+select public.create_rfq(:'co', :'ck', 'quotation', '一次性 PE 手套',
+  jsonb_build_array(jsonb_build_object('description', '一次性 PE 手套（透明）', 'unit', 'box', 'pack_qty', 100, 'qty', 30, 'target_unit_price_sen', 600)),
+  jsonb_build_object('quote_deadline', now() + interval '1 hour')) as q7 \gset
+select public.set_rfq_invites(:'q7', array[:'w_a', :'w_c']::uuid[]) is not null;
+select public.publish_rfq(:'q7') is not null;
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-c000-000000000003", "role": "authenticated"}', false) is not null;
+select public.submit_bid(public.save_bid_draft(:'q7', :'w_a', pg_temp.bid(:'q7', '560', '{"shipping_fee_sen": 0, "lead_time_days": 1}'))) is not null;
+select public.submit_bid(public.save_bid_draft(:'q7', :'w_c', pg_temp.bid(:'q7', '590', '{"shipping_fee_sen": 800, "lead_time_days": 3}'))) is not null;
+select set_config('request.jwt.claims', '{"sub": "22222222-2222-4222-8222-222222222201", "role": "authenticated"}', false) is not null;
+select public.award_rfq(:'q7', jsonb_build_array(jsonb_build_object('rfq_line_id', pg_temp.ln(:'q7', 1), 'bid_id', pg_temp.cur(:'q7', :'w_a'))),
+  'A 最便宜、隔天送') ->> 'status' = 'ordered';
+select set_config('role', 'none', false) is not null;
+select set_config('request.jwt.claims', '', false) is not null;
+update public.rfqs set quote_deadline = now() - interval '5 days', published_at = now() - interval '8 days',
+  created_at = created_at - interval '8 days', closed_at = now() - interval '6 days', awarded_at = now() - interval '6 days' where id = :'q7';
+update public.rfq_bids set submitted_at = submitted_at - interval '7 days', created_at = created_at - interval '7 days' where rfq_id = :'q7';
+update public.rfq_events set created_at = created_at - interval '7 days' where rfq_id = :'q7';
+update public.rfq_events set created_at = now() - interval '6 days' where rfq_id = :'q7' and action in ('closed', 'award_proposed', 'awarded');
+-- WhatsApp 报价（客服后台「WhatsApp 报价」的样本）：B 用 WhatsApp 改 Q1 的价钱、C 报 Q4 的价钱。
+-- AI 读出来的结果是照 Edge Function 的格式手写的（示范没有接 AI）；草稿等客服确认后代送
+select (public.record_whatsapp_message('60129990002', 'text', 'Hi, revised quote: 16oz PP cup RM80.50/ctn, flat lid RM41.50/ctn. Delivery RM10.',
+  null, 'wamid.DEMO-Q1', '{}') ->> 'id')::uuid as wm1 \gset
+select 'dddddddd-4444-4000-8000-000000000001'::uuid as wrun1 \gset
+select public.reserve_whatsapp_quote(:'wm1', :'wrun1') ->> 'result' = 'queued';
+select public.apply_procurement_doc(:'wrun1', '{"supplier_name": "Tebrau Packaging", "shipping_fee_sen": 1000,
+  "lines": [{"rfq_line_ref": "L1", "description": "16oz PP cup", "unit": "carton", "unit_price_sen": 8050, "confidence": 0.95},
+            {"rfq_line_ref": "L2", "description": "flat lid", "unit": "carton", "unit_price_sen": 4150, "confidence": 0.9}],
+  "unreadable": []}', '{"model": "claude-opus-5-5"}') ->> 'result' = 'ok';
+select (public.record_whatsapp_message('60129990003', 'text', 'Tisu napkin merah RM6.80 sepek, lidi buluh RM3.20 sepek. Alas meja tiada stok. Hantar percuma.',
+  null, 'wamid.DEMO-Q4', '{}') ->> 'id')::uuid as wm2 \gset
+select 'dddddddd-4444-4000-8000-000000000002'::uuid as wrun2 \gset
+select public.reserve_whatsapp_quote(:'wm2', :'wrun2') ->> 'result' = 'queued';
+select public.apply_procurement_doc(:'wrun2', '{"supplier_name": "Skudai Plastik", "shipping_fee_sen": 0,
+  "lines": [{"rfq_line_ref": "L1", "description": "Tisu napkin merah 2 lapis", "unit": "pack", "unit_price_sen": 680, "confidence": 0.9},
+            {"rfq_line_ref": "L2", "description": "Lidi buluh 15cm", "unit": "pack", "unit_price_sen": 320, "confidence": 0.85},
+            {"rfq_line_ref": null, "description": "Sudu plastik (tidak diminta)", "unit": "pack", "unit_price_sen": 420, "confidence": 0.4}],
+  "unreadable": []}', '{"model": "claude-opus-5-5"}') ->> 'result' = 'ok';
+update public.whatsapp_messages set created_at = now() - interval '25 minutes' where id = :'wm1';
+update public.procurement_documents set created_at = now() - interval '25 minutes' where whatsapp_message_id = :'wm1';
+update public.whatsapp_messages set created_at = now() - interval '8 minutes' where id = :'wm2';
+update public.procurement_documents set created_at = now() - interval '8 minutes' where whatsapp_message_id = :'wm2';
+-- 报价是客服代做的（source = admin）：示范里当成批发商自己在 App 报的
+update public.rfq_bids set source = 'app' where source = 'admin';
+-- 邀请：看过的记下来（客服代看不算）
+update public.rfq_invites set status = 'viewed', viewed_at = now() - interval '2 hours'
+where status = 'invited' and (rfq_id, wholesaler_id) in ((:'q1', :'w_c'), (:'q2', :'w_c'), (:'q3', :'w_c'));
+-- admin 已经看过询价的通知（收件箱里还在，只是不算没看的）
+update public.notifications set read_at = now()
+where (event_type like 'rfq\_%' or payload ->> 'rfq_id' is not null or event_type in ('pr_approved', 'po_issued'))
+  and user_id = '22222222-2222-4222-8222-222222222201';
+
 -- admin 已经打开看过这些申请单的通知（收件箱里还在，只是不算没看的）
 update public.notifications set read_at = now()
 where (event_type like 'pr\_%' or event_type like 'po\_%' or event_type like 'invoice\_%'
@@ -331,6 +528,15 @@ select jsonb_pretty(jsonb_agg(public.get_supplier_statement(st.id) order by st.p
 select jsonb_pretty(public.list_credit_terms(c.id)) from public.companies c;
 \o :outdir/procure_payments.json
 select jsonb_pretty(public.list_supplier_payments(c.id)) from public.companies c;
+\o :outdir/procure_rfqs.json
+select jsonb_pretty(public.list_rfqs(c.id)) from public.companies c;
+\o :outdir/procure_rfq_details.json
+select jsonb_pretty(jsonb_agg(public.get_rfq(r.id) order by r.created_at desc, r.id)) from public.rfqs r;
+\o :outdir/procure_rfq_comparisons.json
+select jsonb_pretty(jsonb_agg(public.get_rfq_comparison(r.id) order by r.created_at desc, r.id))
+from public.rfqs r where r.status <> 'draft' and (r.kind <> 'sealed' or r.status in ('closed', 'awarded'));
+\o :outdir/procure_rfq_suggestions.json
+select jsonb_pretty(public.suggest_rfq_suppliers(r.id)) from public.rfqs r where r.status = 'draft' limit 1;
 \o :outdir/procure_rules.json
 select jsonb_pretty(public.get_approval_rules(c.id)) from public.companies c;
 \o :outdir/procure_budgets.json
@@ -352,14 +558,65 @@ select jsonb_pretty(public.get_company_context(c.id)) from public.companies c;
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-c000-000000000003", "role": "authenticated"}', false) is not null;
 -- 批发商那边看到的采购单订单（订单详情、订单列表多了采购单号）
 \o :outdir/procure_po_order.json
-select jsonb_pretty(public.get_order(po.order_id)) from public.purchase_orders po order by po.issued_at desc limit 1;
+select jsonb_pretty(public.get_order(po.order_id)) from public.purchase_orders po where po.rfq_id is null order by po.issued_at desc limit 1;
 \o :outdir/procure_po_seller_orders.json
-select jsonb_pretty(public.list_seller_orders(po.wholesaler_id)) from public.purchase_orders po order by po.issued_at desc limit 1;
+select jsonb_pretty(public.list_seller_orders(po.wholesaler_id)) from public.purchase_orders po where po.rfq_id is null order by po.issued_at desc limit 1;
 \o :outdir/procure_seller_home.json
 select jsonb_pretty(public.get_seller_procurement_home(po.wholesaler_id)) from public.purchase_orders po
 where po.status = 'partially_received' limit 1;
+-- 第 4 期：批发商 A 看到的询价（列表三栏、每一张的详情；没有 target、没有别家）
+\o :outdir/procure_seller_rfqs.json
+select jsonb_pretty(jsonb_build_object(
+  'open', public.list_seller_rfqs('00000000-0000-4000-a000-00000000000a', 'open'),
+  'submitted', public.list_seller_rfqs('00000000-0000-4000-a000-00000000000a', 'submitted'),
+  'closed', public.list_seller_rfqs('00000000-0000-4000-a000-00000000000a', 'closed')));
+\o :outdir/procure_seller_rfq_details.json
+select jsonb_pretty(jsonb_agg(public.get_seller_rfq(r.id, '00000000-0000-4000-a000-00000000000a') order by r.created_at desc, r.id))
+from public.rfqs r join public.rfq_invites i on i.rfq_id = r.id and i.wholesaler_id = '00000000-0000-4000-a000-00000000000a'
+where r.status <> 'draft';
+\o :outdir/admin_rfqs.json
+select jsonb_pretty(public.admin_list_rfqs());
+\o :outdir/admin_whatsapp_quotes.json
+select jsonb_pretty(public.admin_list_whatsapp_quotes());
 \o :outdir/admin_companies.json
 select jsonb_pretty(public.admin_list_companies());
 \o :outdir/admin_company_detail.json
 select jsonb_pretty(public.admin_get_company(c.id)) from public.companies c;
+\o
+
+-- ---------- 导出：示范模式的询价资料（原始的表：每张询价的表头、行、邀请、每一版报价、还价、中标、时间线）。
+--            示范要两边都能按（公司选中标、批发商出价），所以要整份资料，不能只有某一方看得到的那一半 ----------
+select set_config('role', 'none', false) is not null;
+select set_config('request.jwt.claims', '', false) is not null;
+\o :outdir/procure_rfq_store.json
+select jsonb_pretty(jsonb_agg(jsonb_build_object(
+  'rfq', to_jsonb(r) || jsonb_build_object(
+    'shop_name', s.name, 'site_area', z.name, 'company_name', c.name,
+    'pr_no', (select q.pr_no from public.requisitions q where q.id = r.requisition_id),
+    'created_by_name', public._person_name(r.created_by)),
+  'lines', (select jsonb_agg(to_jsonb(l) order by l.line_no) from public.rfq_lines l where l.rfq_id = r.id),
+  'invites', coalesce((select jsonb_agg(to_jsonb(i) || jsonb_build_object('wholesaler_name', w.name, 'rating_avg', w.rating_avg,
+                                 'rating_count', w.rating_count) order by w.name)
+              from public.rfq_invites i join public.wholesalers w on w.id = i.wholesaler_id where i.rfq_id = r.id), '[]'::jsonb),
+  'bids', coalesce((select jsonb_agg(to_jsonb(b) || jsonb_build_object('lines', public._rfq_bid_lines_json(b.id))
+                              order by b.submitted_at nulls last, b.id)
+            from public.rfq_bids b where b.rfq_id = r.id), '[]'::jsonb),
+  'counters', coalesce((select jsonb_agg(to_jsonb(k) order by k.created_at, k.counter_round) from public.rfq_counters k where k.rfq_id = r.id), '[]'::jsonb),
+  'awards', coalesce((select jsonb_agg(to_jsonb(a) || jsonb_build_object(
+                'wholesaler_name', w.name, 'pr_no', q.pr_no, 'requisition_status', q.status, 'total_sen', q.total_sen,
+                'po_no', (select po.po_no from public.purchase_orders po where po.id = a.purchase_order_id),
+                'order_id', (select po.order_id from public.purchase_orders po where po.id = a.purchase_order_id),
+                'rfq_line_ids', (select jsonb_agg(al.rfq_line_id) from public.rfq_award_lines al where al.award_id = a.id and al.is_active))
+                order by a.created_at, w.name)
+              from public.rfq_awards a join public.wholesalers w on w.id = a.wholesaler_id
+              join public.requisitions q on q.id = a.requisition_id where a.rfq_id = r.id), '[]'::jsonb),
+  'events', coalesce((select jsonb_agg(jsonb_build_object('action', e.action, 'actor_name', public._person_name(e.actor_id),
+                'wholesaler_id', e.wholesaler_id, 'wholesaler_name', (select w.name from public.wholesalers w where w.id = e.wholesaler_id),
+                'data', e.data, 'created_at', e.created_at) order by e.created_at, e.id)
+              from public.rfq_events e where e.rfq_id = r.id), '[]'::jsonb)
+) order by r.created_at desc, r.id))
+from public.rfqs r
+join public.companies c on c.id = r.company_id
+join public.shops s on s.id = r.shop_id
+join public.delivery_zones z on z.id = s.zone_id;
 \o

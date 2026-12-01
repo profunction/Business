@@ -529,7 +529,95 @@ class DemoRequisitionStore {
       ..['status'] = 'approved'
       ..['approved_total_sen'] = r['total_sen']
       ..['approved_at'] = _now;
+    if (r['source'] == 'rfq_award') {
+      // 中标申请单：批准后照报价直接下单（示范不另外建采购单，只把状态走完）
+      for (final l in _lines(r)) {
+        l['status'] = 'ordered';
+      }
+      r['status'] = 'ordered';
+      _event(r, 'status', 'approved', 'ordered', null, true);
+      onAwardDecided?.call(r);
+      return;
+    }
     if (autoIssuePo) _issue(r, system: true);
+  }
+
+  /// 询价的中标申请单有结果了（批准 / 不批 / 退回 / 取消）：示范的询价资料跟着变（[DemoRfqStore] 设这个）
+  void Function(Json requisition)? onAwardDecided;
+
+  /// 把一张申请单（get_requisition 的样子）放进这份资料：示范里换一个角色来看时，把刚才加的中标申请单带过去
+  void adoptForTest(Json requisition) {
+    _reqs.removeWhere((r) => r['id'] == requisition['id']);
+    _reqs.insert(0, _copy(requisition)..remove('actions'));
+  }
+
+  /// 询价选了中标：加一张中标申请单（source = rfq_award，行是报价的价钱），等审批。回传这张单（列表的一行）
+  Json addAwardRequisition({
+    required String rfqId,
+    required String title,
+    required String shopId,
+    required String shopName,
+    required List<Json> lines,
+    required int shippingSen,
+    String? note,
+  }) {
+    final goods = lines.fold<int>(0, (s, l) => s + asInt(l['unit_price_sen']) * asInt(l['qty']));
+    final id = _id('awrd');
+    final r = <String, dynamic>{
+      'id': id,
+      'pr_no': 'PR$_yymm-${(900 + _seq).toString().padLeft(5, '0')}',
+      'company_id': companyId,
+      'company_name': companyName,
+      'title': title,
+      'note': note,
+      'status': 'pending_approval',
+      'source': 'rfq_award',
+      'rfq_id': rfqId,
+      'shop_id': shopId,
+      'shop_name': shopName,
+      'requested_by': userId,
+      'requester_name': userName,
+      'needed_by': null,
+      'goods_total_sen': goods,
+      'shipping_total_sen': shippingSen,
+      'total_sen': goods + shippingSen,
+      'current_step': 1,
+      'lines': [
+        for (final (i, l) in lines.indexed)
+          {
+            'id': _id('awln'),
+            'line_no': i + 1,
+            'kind': 'quoted',
+            'status': 'open',
+            'pack_qty': 1,
+            ...l,
+            'line_total_sen': asInt(l['unit_price_sen']) * asInt(l['qty']),
+          },
+      ],
+      'approvals': [
+        {'step_no': 1, 'approver_role': 'approver', 'decision': 'pending', 'is_auto': false, 'is_current': true},
+      ],
+      'insights': {'version': 1, 'flags': <Json>[], 'best_deal': <Json>[], 'computed_at': _now},
+      'quote': {
+        'catalog': {'groups': <Json>[], 'shop_id': shopId, 'can_place': false, 'total_sen': 0},
+        'goods_total_sen': goods,
+        'quoted_total_sen': goods,
+        'estimate_total_sen': 0,
+        'shipping_total_sen': shippingSen,
+        'total_sen': goods + shippingSen,
+        'line_count': lines.length,
+        'free_text_count': 0,
+        'unpriced_count': 0,
+        'can_submit': true,
+      },
+      'events': <Json>[],
+      'purchase_orders': <Json>[],
+      'created_at': _now,
+      'submitted_at': _now,
+    };
+    _event(r, 'submit', 'draft', 'pending_approval');
+    _reqs.insert(0, r);
+    return _copy(r);
   }
 
   Json _decidable(String id, int stepNo) {
@@ -580,6 +668,12 @@ class DemoRequisitionStore {
       ..['status'] = 'returned'
       ..['current_step'] = null;
     _event(r, 'return', 'pending_approval', 'returned', reason);
+    if (r['source'] == 'rfq_award') {
+      // 中标申请单没东西可以改：退回 = 作废
+      r['status'] = 'cancelled';
+      _event(r, 'cancel', 'returned', 'cancelled', 'AWARD_RETURNED', true);
+      onAwardDecided?.call(r);
+    }
     return _view(r);
   }
 
@@ -592,6 +686,7 @@ class DemoRequisitionStore {
       ..['approvals'] = all
       ..['status'] = 'rejected';
     _event(r, 'reject', 'pending_approval', 'rejected', reason);
+    if (r['source'] == 'rfq_award') onAwardDecided?.call(r);
     return _view(r);
   }
 
@@ -606,6 +701,7 @@ class DemoRequisitionStore {
     }
     r['status'] = 'cancelled';
     _event(r, 'cancel', from, 'cancelled', reason);
+    if (r['source'] == 'rfq_award') onAwardDecided?.call(r);
     return _view(r);
   }
 
@@ -802,7 +898,8 @@ class DemoRequisitionStore {
       for (final l in _lines(r)) {
         if (l['purchase_order_id'] == id) {
           l
-            ..['status'] = 'open'
+            // 询价中标的行（价钱是报价）不能重新发：取消；一般的行回到 open 可以再发
+            ..['status'] = l['kind'] == 'quoted' ? 'cancelled' : 'open'
             ..['purchase_order_id'] = null
             ..['po_no'] = null;
         }

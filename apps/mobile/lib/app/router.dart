@@ -34,6 +34,9 @@ import '../features/seller/seller_device.dart';
 import '../features/seller/seller_home_page.dart';
 import '../features/seller/seller_order_detail_page.dart';
 import '../features/seller/seller_orders_page.dart';
+import '../features/rfq/company_rfqs_page.dart';
+import '../features/rfq/seller_rfq_page.dart';
+import '../features/rfq/seller_rfqs_page.dart';
 import '../features/seller/seller_procurement_page.dart';
 import '../features/seller/seller_settings_page.dart';
 import '../features/settings/free_wholesalers_page.dart';
@@ -117,6 +120,17 @@ GoRouter buildRouter(SessionController session) {
             builder: (_, s) => SellerOrderDetailPage(orderId: s.pathParameters['id']!),
           ),
           GoRoute(path: 'settings', builder: (_, _) => const SellerSettingsPage()),
+          // 询价（第八步第 4 期）：报价、还价、竞价
+          GoRoute(
+            path: 'rfqs',
+            builder: (_, _) => const SellerRfqsPage(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (_, s) => SellerRfqPage(key: ValueKey(s.pathParameters['id']), rfqId: s.pathParameters['id']!),
+              ),
+            ],
+          ),
           // 公司采购（第八步第 3 期）：要开发票、月结单、记账申请
           GoRoute(
             path: 'procurement',
@@ -242,6 +256,15 @@ GoRouter buildRouter(SessionController session) {
       ),
       // 公司采购（第八步第 2 期）：公司员工才进得来（首页 / 开店页的「公司采购」）
       GoRoute(path: '/company', builder: (_, _) => const CompanyHomePage()),
+      // 询价的进度和结果（第八步第 4 期；建立询价在公司采购网页）
+      GoRoute(
+        path: '/company/rfqs/:company',
+        builder: (_, s) => CompanyRfqsPage(companyId: s.pathParameters['company']!),
+      ),
+      GoRoute(
+        path: '/company/rfq/:id',
+        builder: (_, s) => CompanyRfqPage(rfqId: s.pathParameters['id']!),
+      ),
       GoRoute(
         path: '/company/receiving/:company',
         builder: (_, s) => CompanyReceivingPage(companyId: s.pathParameters['company']!),

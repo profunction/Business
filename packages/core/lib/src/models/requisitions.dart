@@ -265,6 +265,7 @@ class RequisitionSummary {
     this.submittedAt,
     required this.createdAt,
     this.cursor,
+    this.source = 'manual',
   });
 
   factory RequisitionSummary.fromJson(Json j) => RequisitionSummary(
@@ -289,6 +290,7 @@ class RequisitionSummary {
     submittedAt: asDateTimeOrNull(j['submitted_at']),
     createdAt: asDateTimeOrNull(j['created_at']) ?? DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
     cursor: asStringOrNull(j['cursor']),
+    source: asStringOrNull(j['source']) ?? 'manual',
   );
 
   final String id;
@@ -316,6 +318,11 @@ class RequisitionSummary {
 
   /// 下一页从这张之后开始（p_after）。服务器给的，不要自己拼
   final String? cursor;
+
+  /// manual = 自己开的；rfq_award = 询价的中标申请单（价钱照报价，批准后直接发采购单）
+  final String source;
+
+  bool get isRfqAward => source == 'rfq_award';
 }
 
 class RequisitionLine {

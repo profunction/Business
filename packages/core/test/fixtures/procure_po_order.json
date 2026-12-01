@@ -1,8 +1,8 @@
 {
-    "id": "1aaf8cdf-eb45-4f91-b2ed-eb05d7976d5a",
+    "id": "ea89038e-4ffc-4191-b513-e9fc02c26d4a",
     "note": null,
     "shop": {
-        "id": "07515ba9-41ce-41e1-b286-4f317ac9144b",
+        "id": "4514cbaf-ecfc-4ddc-886c-91e0ef9fb971",
         "name": "Grand Hotel 中央厨房",
         "phone": "60123334001",
         "address": "Jalan Molek 1, Taman Molek",
@@ -16,12 +16,12 @@
     },
     "items": [
         {
-            "id": "afa7e96d-bf2a-4001-acbd-1e08937f6a8f",
+            "id": "daa41293-28c3-4592-a066-3c1f261b7122",
             "qty": 30,
             "name": "Tisu Napkin 1 lapis",
             "unit": "pack",
             "pack_qty": 100,
-            "product_id": "60a7e385-6ca6-431b-b011-7abdda5714ad",
+            "product_id": "1cb847b9-39b1-4fd7-9ed5-97353bc7eb0b",
             "line_total_sen": 6600,
             "unit_price_sen": 220,
             "is_out_of_stock": false
@@ -32,7 +32,7 @@
             "note": null,
             "channel": "system",
             "to_status": "pending",
-            "created_at": "2026-12-01T18:33:30.832071+00:00",
+            "created_at": "2026-12-01T22:56:16.734597+00:00",
             "from_status": null
         }
     ],
@@ -49,7 +49,7 @@
     },
     "order_no": "JHB261202-00006",
     "total_sen": 7400,
-    "created_at": "2026-12-01T18:33:30.832071+00:00",
+    "created_at": "2026-12-01T22:56:16.734597+00:00",
     "wholesaler": {
         "id": "00000000-0000-4000-a000-00000000000c",
         "name": "Demo Pemborong C: Skudai Plastik",
@@ -59,14 +59,14 @@
         ],
         "whatsapp_phone": "60129990003"
     },
-    "checkout_id": "4bb927fa-1f0b-4ccd-818e-9d83d5456140",
+    "checkout_id": "76ce4e10-ff09-46e7-9079-7c928821f3ef",
     "cancelled_at": null,
     "confirmed_at": null,
     "delivered_at": null,
     "cancel_reason": null,
     "delivering_at": null,
     "purchase_order": {
-        "id": "fbeebce8-c0e2-4d37-b7ff-77121198d229",
+        "id": "c81e8a2b-df05-4ddb-bcf5-21a951ca2efb",
         "po_no": "PO2612-00005",
         "credit_days": 0,
         "company_name": "Grand Hotel Johor Bahru"

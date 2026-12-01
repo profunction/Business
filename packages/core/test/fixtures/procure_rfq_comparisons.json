@@ -1,0 +1,1017 @@
+[
+    {
+        "rfq": {
+            "id": "e62f6570-db57-42d0-83f2-34e930e8eeee",
+            "kind": "quotation",
+            "pr_no": null,
+            "round": 1,
+            "title": "宴会厅圣诞晚宴餐具",
+            "cursor": "2026-12-01T22:56:16.890988Z|e62f6570-db57-42d0-83f2-34e930e8eeee",
+            "rfq_no": "RFQ2612-0004",
+            "status": "open",
+            "ends_at": "2026-12-03T18:56:16.890988+00:00",
+            "shop_id": "f299c961-941a-4c39-9c79-75a268b5349e",
+            "bid_count": 0,
+            "closed_at": null,
+            "needed_by": "2026-12-12",
+            "shop_name": "Grand Hotel 宴会厅",
+            "awarded_at": null,
+            "company_id": "c9c6e12f-8d24-46a8-95c2-a455b2e34796",
+            "created_at": "2026-12-01T22:56:16.890988+00:00",
+            "line_count": 3,
+            "invite_count": 2,
+            "published_at": "2026-12-01T22:56:16.897121+00:00",
+            "pending_award": false,
+            "quote_deadline": "2026-12-03T18:56:16.890988+00:00",
+            "requisition_id": null,
+            "auction_ends_at": null,
+            "auction_starts_at": null,
+            "max_counter_rounds": 2
+        },
+        "lines": [
+            {
+                "qty": 50,
+                "spec": null,
+                "unit": "pack",
+                "cells": [
+                ],
+                "line_no": 1,
+                "pack_qty": 100,
+                "benchmark": null,
+                "description": "餐巾纸 2 层 33cm（红色）",
+                "rfq_line_id": "6caf0b50-c887-4c26-8e1b-bf02588eb354",
+                "target_unit_price_sen": null
+            },
+            {
+                "qty": 20,
+                "spec": null,
+                "unit": "pack",
+                "cells": [
+                ],
+                "line_no": 2,
+                "pack_qty": 100,
+                "benchmark": null,
+                "description": "竹签 15cm",
+                "rfq_line_id": "65183fa9-12d0-4d07-90cb-46c9eb93ca8c",
+                "target_unit_price_sen": null
+            },
+            {
+                "qty": 30,
+                "spec": "每卷 10 张",
+                "unit": "roll",
+                "cells": [
+                ],
+                "line_no": 3,
+                "pack_qty": null,
+                "benchmark": null,
+                "description": "一次性桌布 1.8m（白色）",
+                "rfq_line_id": "4c5f8cfb-06f8-4153-ad22-5c694abcd58d",
+                "target_unit_price_sen": null
+            }
+        ],
+        "suppliers": [
+        ],
+        "best_split": {
+            "lines": [
+            ],
+            "total_sen": 0,
+            "covers_all": false,
+            "goods_total_sen": 0,
+            "shipping_total_sen": 0
+        },
+        "best_single": null
+    },
+    {
+        "rfq": {
+            "id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+            "kind": "quotation",
+            "pr_no": null,
+            "round": 1,
+            "title": "12 月杯、盖和保温汤桶",
+            "cursor": "2026-12-01T22:56:16.759189Z|d0ad441e-2990-40c9-97e0-487647b9cc73",
+            "rfq_no": "RFQ2612-0001",
+            "status": "open",
+            "ends_at": "2026-12-04T01:56:16.759189+00:00",
+            "shop_id": "4514cbaf-ecfc-4ddc-886c-91e0ef9fb971",
+            "bid_count": 3,
+            "closed_at": null,
+            "needed_by": "2026-12-09",
+            "shop_name": "Grand Hotel 中央厨房",
+            "awarded_at": null,
+            "company_id": "c9c6e12f-8d24-46a8-95c2-a455b2e34796",
+            "created_at": "2026-12-01T22:56:16.759189+00:00",
+            "line_count": 3,
+            "invite_count": 3,
+            "published_at": "2026-12-01T22:56:16.774024+00:00",
+            "pending_award": false,
+            "quote_deadline": "2026-12-04T01:56:16.759189+00:00",
+            "requisition_id": null,
+            "auction_ends_at": null,
+            "auction_starts_at": null,
+            "max_counter_rounds": 2
+        },
+        "lines": [
+            {
+                "qty": 20,
+                "spec": "透明，耐热 100°C",
+                "unit": "carton",
+                "cells": [
+                    {
+                        "unit": "carton",
+                        "bid_id": "289ca710-e3bb-44a6-9446-539baec2f7f6",
+                        "pack_qty": 1000,
+                        "is_lowest": false,
+                        "can_supply": true,
+                        "bid_line_id": "a78467a0-723b-4c06-825c-025ee7858eb7",
+                        "offered_qty": 20,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+                        "line_total_sen": 162000,
+                        "unit_price_sen": 8100,
+                        "alt_description": null,
+                        "price_per_base_millisen": 8100
+                    },
+                    {
+                        "unit": "carton",
+                        "bid_id": "62d4bbdd-3e42-40c8-8eff-7e42016e494f",
+                        "pack_qty": 1000,
+                        "is_lowest": true,
+                        "can_supply": true,
+                        "bid_line_id": "486df640-7b68-4c13-8079-4a4e53023cb0",
+                        "offered_qty": 20,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                        "line_total_sen": 159000,
+                        "unit_price_sen": 7950,
+                        "alt_description": null,
+                        "price_per_base_millisen": 7950
+                    },
+                    {
+                        "unit": "carton",
+                        "bid_id": "47023f98-b6e4-4a3a-b7a2-c0088807feef",
+                        "pack_qty": 1000,
+                        "is_lowest": false,
+                        "can_supply": true,
+                        "bid_line_id": "1dd5ca0f-7142-4dba-b4d9-0bd59a052f40",
+                        "offered_qty": 20,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                        "line_total_sen": 164000,
+                        "unit_price_sen": 8200,
+                        "alt_description": null,
+                        "price_per_base_millisen": 8200
+                    }
+                ],
+                "line_no": 1,
+                "pack_qty": 1000,
+                "benchmark": {
+                    "source": "listings",
+                    "p25_millisen": 8425,
+                    "listing_count": 4,
+                    "median_millisen": 8650,
+                    "purchase_median_millisen": null
+                },
+                "description": "16 安士 PP 杯 95 口径",
+                "rfq_line_id": "53a3249d-3fdb-4100-b714-e2174de486c8",
+                "target_unit_price_sen": 8300
+            },
+            {
+                "qty": 10,
+                "spec": null,
+                "unit": "carton",
+                "cells": [
+                    {
+                        "unit": "carton",
+                        "bid_id": "289ca710-e3bb-44a6-9446-539baec2f7f6",
+                        "pack_qty": 1000,
+                        "is_lowest": true,
+                        "can_supply": true,
+                        "bid_line_id": "b2f9db63-e37d-4bee-a555-d256bb765c3f",
+                        "offered_qty": 10,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+                        "line_total_sen": 42000,
+                        "unit_price_sen": 4200,
+                        "alt_description": null,
+                        "price_per_base_millisen": 4200
+                    },
+                    {
+                        "unit": "carton",
+                        "bid_id": "62d4bbdd-3e42-40c8-8eff-7e42016e494f",
+                        "pack_qty": 1000,
+                        "is_lowest": false,
+                        "can_supply": true,
+                        "bid_line_id": "c7abbfa2-f016-40e4-b714-49e24b07ccd2",
+                        "offered_qty": 10,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                        "line_total_sen": 43000,
+                        "unit_price_sen": 4300,
+                        "alt_description": null,
+                        "price_per_base_millisen": 4300
+                    },
+                    {
+                        "unit": "carton",
+                        "bid_id": "47023f98-b6e4-4a3a-b7a2-c0088807feef",
+                        "pack_qty": 1000,
+                        "is_lowest": false,
+                        "can_supply": true,
+                        "bid_line_id": "e045a68c-5e82-48da-8704-8f449f88f3d6",
+                        "offered_qty": 10,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                        "line_total_sen": 43500,
+                        "unit_price_sen": 4350,
+                        "alt_description": null,
+                        "price_per_base_millisen": 4350
+                    }
+                ],
+                "line_no": 2,
+                "pack_qty": 1000,
+                "benchmark": {
+                    "source": "listings",
+                    "p25_millisen": null,
+                    "listing_count": 2,
+                    "median_millisen": null,
+                    "purchase_median_millisen": null
+                },
+                "description": "95 平盖",
+                "rfq_line_id": "dac5292f-3fa3-4d07-a4dc-3ea8a5fa9d63",
+                "target_unit_price_sen": 4400
+            },
+            {
+                "qty": 2,
+                "spec": "双层，带龙头",
+                "unit": "piece",
+                "cells": [
+                    {
+                        "unit": "piece",
+                        "bid_id": "289ca710-e3bb-44a6-9446-539baec2f7f6",
+                        "pack_qty": null,
+                        "is_lowest": false,
+                        "can_supply": false,
+                        "bid_line_id": "7e96b19e-f818-4817-aa9b-9a44e3b8ced5",
+                        "offered_qty": 2,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+                        "line_total_sen": null,
+                        "unit_price_sen": null,
+                        "alt_description": null,
+                        "price_per_base_millisen": null
+                    },
+                    {
+                        "unit": "piece",
+                        "bid_id": "62d4bbdd-3e42-40c8-8eff-7e42016e494f",
+                        "pack_qty": null,
+                        "is_lowest": false,
+                        "can_supply": true,
+                        "bid_line_id": "5d13fe30-ad45-4c65-8b4a-f8b02fadde1b",
+                        "offered_qty": 2,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                        "line_total_sen": 38000,
+                        "unit_price_sen": 19000,
+                        "alt_description": "Periuk sup bertebat 36L (dua lapis)",
+                        "price_per_base_millisen": 19000000
+                    },
+                    {
+                        "unit": "piece",
+                        "bid_id": "47023f98-b6e4-4a3a-b7a2-c0088807feef",
+                        "pack_qty": null,
+                        "is_lowest": true,
+                        "can_supply": true,
+                        "bid_line_id": "a9c0b7c3-f7e8-4c96-9a3c-dab945382962",
+                        "offered_qty": 2,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                        "line_total_sen": 35000,
+                        "unit_price_sen": 17500,
+                        "alt_description": null,
+                        "price_per_base_millisen": 17500000
+                    }
+                ],
+                "line_no": 3,
+                "pack_qty": null,
+                "benchmark": null,
+                "description": "不锈钢保温汤桶 40L",
+                "rfq_line_id": "b2634b58-ed07-4b96-80df-028026e97b4f",
+                "target_unit_price_sen": 18000
+            }
+        ],
+        "suppliers": [
+            {
+                "id": "289ca710-e3bb-44a6-9446-539baec2f7f6",
+                "note": "We do not carry soup kettles",
+                "rank": 1,
+                "round": 1,
+                "rfq_id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+                "source": "counter",
+                "status": "submitted",
+                "revision": 2,
+                "total_sen": 205000,
+                "covers_all": false,
+                "created_at": "2026-12-01T22:56:16.814498+00:00",
+                "rating_avg": 0.00,
+                "credit_days": null,
+                "document_id": null,
+                "valid_until": null,
+                "open_counter": null,
+                "rating_count": 0,
+                "submitted_at": "2026-12-01T22:56:16.81579+00:00",
+                "counters_used": 1,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+                "lead_time_days": 2,
+                "goods_total_sen": 204000,
+                "wholesaler_name": "Demo Wholesaler B: Tebrau Packaging",
+                "shipping_fee_sen": 1000
+            },
+            {
+                "id": "62d4bbdd-3e42-40c8-8eff-7e42016e494f",
+                "note": null,
+                "rank": 2,
+                "round": 1,
+                "rfq_id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+                "source": "app",
+                "status": "submitted",
+                "revision": 1,
+                "total_sen": 240800,
+                "covers_all": true,
+                "created_at": "2026-12-01T22:56:16.800067+00:00",
+                "rating_avg": 0.00,
+                "credit_days": 14,
+                "document_id": null,
+                "valid_until": null,
+                "open_counter": null,
+                "rating_count": 0,
+                "submitted_at": "2026-12-01T22:56:16.802784+00:00",
+                "counters_used": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                "lead_time_days": 3,
+                "goods_total_sen": 240000,
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik",
+                "shipping_fee_sen": 800
+            },
+            {
+                "id": "47023f98-b6e4-4a3a-b7a2-c0088807feef",
+                "note": null,
+                "rank": 3,
+                "round": 1,
+                "rfq_id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+                "source": "app",
+                "status": "submitted",
+                "revision": 1,
+                "total_sen": 242500,
+                "covers_all": true,
+                "created_at": "2026-12-01T22:56:16.783274+00:00",
+                "rating_avg": 0.00,
+                "credit_days": 30,
+                "document_id": null,
+                "valid_until": null,
+                "open_counter": {
+                    "id": "32b00959-a843-4c26-861b-5eebccc99df1",
+                    "lines": [
+                        {
+                            "line_no": 3,
+                            "description": "不锈钢保温汤桶 40L",
+                            "offered_qty": 2,
+                            "rfq_line_id": "b2634b58-ed07-4b96-80df-028026e97b4f",
+                            "unit_price_sen": 16800,
+                            "bid_unit_price_sen": 17500
+                        }
+                    ],
+                    "bid_id": "47023f98-b6e4-4a3a-b7a2-c0088807feef",
+                    "rfq_id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+                    "status": "open",
+                    "message": "汤桶别家报 RM168，可以一样吗？",
+                    "created_at": "2026-12-01T22:56:16.820365+00:00",
+                    "expires_at": "2026-12-03T22:56:16.820365+00:00",
+                    "responded_at": null,
+                    "counter_round": 1,
+                    "new_total_sen": 241100,
+                    "response_note": null,
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000a"
+                },
+                "rating_count": 0,
+                "submitted_at": "2026-12-01T22:56:16.789035+00:00",
+                "counters_used": 1,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "lead_time_days": 1,
+                "goods_total_sen": 242500,
+                "wholesaler_name": "示范批发 A：新山包装行",
+                "shipping_fee_sen": 0
+            }
+        ],
+        "best_split": {
+            "lines": [
+                {
+                    "bid_id": "62d4bbdd-3e42-40c8-8eff-7e42016e494f",
+                    "rfq_line_id": "53a3249d-3fdb-4100-b714-e2174de486c8",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000c"
+                },
+                {
+                    "bid_id": "289ca710-e3bb-44a6-9446-539baec2f7f6",
+                    "rfq_line_id": "dac5292f-3fa3-4d07-a4dc-3ea8a5fa9d63",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000b"
+                },
+                {
+                    "bid_id": "47023f98-b6e4-4a3a-b7a2-c0088807feef",
+                    "rfq_line_id": "b2634b58-ed07-4b96-80df-028026e97b4f",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000a"
+                }
+            ],
+            "total_sen": 237800,
+            "covers_all": true,
+            "goods_total_sen": 236000,
+            "shipping_total_sen": 1800
+        },
+        "best_single": {
+            "bid_id": "62d4bbdd-3e42-40c8-8eff-7e42016e494f",
+            "total_sen": 240800,
+            "wholesaler_id": "00000000-0000-4000-a000-00000000000c"
+        }
+    },
+    {
+        "rfq": {
+            "id": "5921ae03-6323-4354-89e5-9f53860cdb95",
+            "kind": "reverse_auction",
+            "pr_no": null,
+            "round": 1,
+            "title": "22 安士杯和盖：明年上半年合约",
+            "cursor": "2026-11-30T22:56:16.849795Z|5921ae03-6323-4354-89e5-9f53860cdb95",
+            "rfq_no": "RFQ2612-0003",
+            "status": "open",
+            "ends_at": "2026-12-01T23:21:16.864409+00:00",
+            "shop_id": "4514cbaf-ecfc-4ddc-886c-91e0ef9fb971",
+            "bid_count": 3,
+            "closed_at": null,
+            "needed_by": null,
+            "shop_name": "Grand Hotel 中央厨房",
+            "awarded_at": null,
+            "company_id": "c9c6e12f-8d24-46a8-95c2-a455b2e34796",
+            "created_at": "2026-11-30T22:56:16.849795+00:00",
+            "line_count": 2,
+            "invite_count": 3,
+            "published_at": "2026-11-30T22:56:16.864409+00:00",
+            "pending_award": false,
+            "quote_deadline": null,
+            "requisition_id": null,
+            "auction_ends_at": "2026-12-01T23:21:16.864409+00:00",
+            "auction_starts_at": "2026-12-01T22:36:16.864409+00:00",
+            "max_counter_rounds": 2
+        },
+        "lines": [
+            {
+                "qty": 200,
+                "spec": null,
+                "unit": "carton",
+                "cells": [
+                    {
+                        "unit": "carton",
+                        "bid_id": "bcf26421-acaf-43c7-83a3-213857d26738",
+                        "pack_qty": 1000,
+                        "is_lowest": true,
+                        "can_supply": true,
+                        "bid_line_id": "774e59ec-265f-4146-90a5-31e4d264b6c0",
+                        "offered_qty": 200,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+                        "line_total_sen": 1860000,
+                        "unit_price_sen": 9300,
+                        "alt_description": null,
+                        "price_per_base_millisen": 9300
+                    },
+                    {
+                        "unit": "carton",
+                        "bid_id": "a59c0c15-6e2e-4759-b7b1-cec22ae41ec1",
+                        "pack_qty": 1000,
+                        "is_lowest": false,
+                        "can_supply": true,
+                        "bid_line_id": "5e58a346-e964-4448-a339-fdc4df2c3742",
+                        "offered_qty": 200,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                        "line_total_sen": 1880000,
+                        "unit_price_sen": 9400,
+                        "alt_description": null,
+                        "price_per_base_millisen": 9400
+                    },
+                    {
+                        "unit": "carton",
+                        "bid_id": "ca9049e2-33c8-46df-b524-0bac856523aa",
+                        "pack_qty": 1000,
+                        "is_lowest": false,
+                        "can_supply": true,
+                        "bid_line_id": "5bb18f86-8872-4cbf-9567-d81e71308156",
+                        "offered_qty": 200,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                        "line_total_sen": 1890000,
+                        "unit_price_sen": 9450,
+                        "alt_description": null,
+                        "price_per_base_millisen": 9450
+                    }
+                ],
+                "line_no": 1,
+                "pack_qty": 1000,
+                "benchmark": {
+                    "source": "listings",
+                    "p25_millisen": null,
+                    "listing_count": 2,
+                    "median_millisen": null,
+                    "purchase_median_millisen": null
+                },
+                "description": "22 安士 PP 杯 95 口径",
+                "rfq_line_id": "d093ddf8-aabe-4dfa-8418-c87f4a1a811a",
+                "target_unit_price_sen": 9200
+            },
+            {
+                "qty": 100,
+                "spec": null,
+                "unit": "carton",
+                "cells": [
+                    {
+                        "unit": "carton",
+                        "bid_id": "bcf26421-acaf-43c7-83a3-213857d26738",
+                        "pack_qty": 1000,
+                        "is_lowest": true,
+                        "can_supply": true,
+                        "bid_line_id": "01f37f61-8ebb-4500-83a3-63879e50ea2e",
+                        "offered_qty": 100,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+                        "line_total_sen": 435000,
+                        "unit_price_sen": 4350,
+                        "alt_description": null,
+                        "price_per_base_millisen": 4350
+                    },
+                    {
+                        "unit": "carton",
+                        "bid_id": "a59c0c15-6e2e-4759-b7b1-cec22ae41ec1",
+                        "pack_qty": 1000,
+                        "is_lowest": false,
+                        "can_supply": true,
+                        "bid_line_id": "b0086aab-0014-40c5-8d77-c0a9a0d9a573",
+                        "offered_qty": 100,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                        "line_total_sen": 440000,
+                        "unit_price_sen": 4400,
+                        "alt_description": null,
+                        "price_per_base_millisen": 4400
+                    },
+                    {
+                        "unit": "carton",
+                        "bid_id": "ca9049e2-33c8-46df-b524-0bac856523aa",
+                        "pack_qty": 1000,
+                        "is_lowest": false,
+                        "can_supply": true,
+                        "bid_line_id": "9594cc3c-2571-4455-a893-0d02f54f5059",
+                        "offered_qty": 100,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                        "line_total_sen": 440000,
+                        "unit_price_sen": 4400,
+                        "alt_description": null,
+                        "price_per_base_millisen": 4400
+                    }
+                ],
+                "line_no": 2,
+                "pack_qty": 1000,
+                "benchmark": {
+                    "source": "listings",
+                    "p25_millisen": null,
+                    "listing_count": 2,
+                    "median_millisen": null,
+                    "purchase_median_millisen": null
+                },
+                "description": "95 平盖",
+                "rfq_line_id": "e380aa62-de1c-4d53-9627-6d4812fda072",
+                "target_unit_price_sen": 4300
+            }
+        ],
+        "suppliers": [
+            {
+                "id": "bcf26421-acaf-43c7-83a3-213857d26738",
+                "note": null,
+                "rank": 1,
+                "round": 1,
+                "rfq_id": "5921ae03-6323-4354-89e5-9f53860cdb95",
+                "source": "app",
+                "status": "submitted",
+                "revision": 2,
+                "total_sen": 2295000,
+                "covers_all": true,
+                "created_at": "2026-12-01T22:53:16.887913+00:00",
+                "rating_avg": 0.00,
+                "credit_days": null,
+                "document_id": null,
+                "valid_until": null,
+                "open_counter": null,
+                "rating_count": 0,
+                "submitted_at": "2026-12-01T22:53:16.887913+00:00",
+                "counters_used": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+                "lead_time_days": null,
+                "goods_total_sen": 2295000,
+                "wholesaler_name": "Demo Wholesaler B: Tebrau Packaging",
+                "shipping_fee_sen": 0
+            },
+            {
+                "id": "a59c0c15-6e2e-4759-b7b1-cec22ae41ec1",
+                "note": null,
+                "rank": 2,
+                "round": 1,
+                "rfq_id": "5921ae03-6323-4354-89e5-9f53860cdb95",
+                "source": "app",
+                "status": "submitted",
+                "revision": 2,
+                "total_sen": 2320000,
+                "covers_all": true,
+                "created_at": "2026-12-01T22:49:16.887913+00:00",
+                "rating_avg": 0.00,
+                "credit_days": null,
+                "document_id": null,
+                "valid_until": null,
+                "open_counter": null,
+                "rating_count": 0,
+                "submitted_at": "2026-12-01T22:49:16.887913+00:00",
+                "counters_used": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "lead_time_days": null,
+                "goods_total_sen": 2320000,
+                "wholesaler_name": "示范批发 A：新山包装行",
+                "shipping_fee_sen": 0
+            },
+            {
+                "id": "ca9049e2-33c8-46df-b524-0bac856523aa",
+                "note": null,
+                "rank": 3,
+                "round": 1,
+                "rfq_id": "5921ae03-6323-4354-89e5-9f53860cdb95",
+                "source": "app",
+                "status": "submitted",
+                "revision": 1,
+                "total_sen": 2330000,
+                "covers_all": true,
+                "created_at": "2026-12-01T22:45:16.887913+00:00",
+                "rating_avg": 0.00,
+                "credit_days": null,
+                "document_id": null,
+                "valid_until": null,
+                "open_counter": null,
+                "rating_count": 0,
+                "submitted_at": "2026-12-01T22:45:16.887913+00:00",
+                "counters_used": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                "lead_time_days": null,
+                "goods_total_sen": 2330000,
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik",
+                "shipping_fee_sen": 0
+            }
+        ],
+        "best_split": {
+            "lines": [
+                {
+                    "bid_id": "bcf26421-acaf-43c7-83a3-213857d26738",
+                    "rfq_line_id": "d093ddf8-aabe-4dfa-8418-c87f4a1a811a",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000b"
+                },
+                {
+                    "bid_id": "bcf26421-acaf-43c7-83a3-213857d26738",
+                    "rfq_line_id": "e380aa62-de1c-4d53-9627-6d4812fda072",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000b"
+                }
+            ],
+            "total_sen": 2295000,
+            "covers_all": true,
+            "goods_total_sen": 2295000,
+            "shipping_total_sen": 0
+        },
+        "best_single": {
+            "bid_id": "bcf26421-acaf-43c7-83a3-213857d26738",
+            "total_sen": 2295000,
+            "wholesaler_id": "00000000-0000-4000-a000-00000000000b"
+        }
+    },
+    {
+        "rfq": {
+            "id": "795e4390-1f12-4376-9f41-65374069cee6",
+            "kind": "quotation",
+            "pr_no": null,
+            "round": 1,
+            "title": "外带牛皮纸袋",
+            "cursor": "2026-11-27T22:56:16.905133Z|795e4390-1f12-4376-9f41-65374069cee6",
+            "rfq_no": "RFQ2612-0006",
+            "status": "closed",
+            "ends_at": "2026-12-01T02:56:16.930477+00:00",
+            "shop_id": "4514cbaf-ecfc-4ddc-886c-91e0ef9fb971",
+            "bid_count": 2,
+            "closed_at": "2026-12-01T02:56:16.930477+00:00",
+            "needed_by": "2026-12-07",
+            "shop_name": "Grand Hotel 中央厨房",
+            "awarded_at": null,
+            "company_id": "c9c6e12f-8d24-46a8-95c2-a455b2e34796",
+            "created_at": "2026-11-27T22:56:16.905133+00:00",
+            "line_count": 2,
+            "invite_count": 3,
+            "published_at": "2026-11-27T22:56:16.930477+00:00",
+            "pending_award": false,
+            "quote_deadline": "2026-12-01T02:56:16.930477+00:00",
+            "requisition_id": null,
+            "auction_ends_at": null,
+            "auction_starts_at": null,
+            "max_counter_rounds": 2
+        },
+        "lines": [
+            {
+                "qty": 40,
+                "spec": null,
+                "unit": "bundle",
+                "cells": [
+                    {
+                        "unit": "bundle",
+                        "bid_id": "20529394-f88d-437f-852c-d2a2a20ee2f3",
+                        "pack_qty": 100,
+                        "is_lowest": true,
+                        "can_supply": true,
+                        "bid_line_id": "4a09fa57-83ea-4f61-a690-653af604fb09",
+                        "offered_qty": 40,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                        "line_total_sen": 124000,
+                        "unit_price_sen": 3100,
+                        "alt_description": null,
+                        "price_per_base_millisen": 31000
+                    },
+                    {
+                        "unit": "bundle",
+                        "bid_id": "ca684448-3c9f-4537-b90f-f0d59c50eab9",
+                        "pack_qty": 100,
+                        "is_lowest": false,
+                        "can_supply": true,
+                        "bid_line_id": "cb4194ce-b84b-475b-be7c-25f9f6e20f81",
+                        "offered_qty": 40,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                        "line_total_sen": 130000,
+                        "unit_price_sen": 3250,
+                        "alt_description": null,
+                        "price_per_base_millisen": 32500
+                    }
+                ],
+                "line_no": 1,
+                "pack_qty": 100,
+                "benchmark": null,
+                "description": "牛皮纸袋（中）28×15×28cm",
+                "rfq_line_id": "8041779d-0482-4c21-9a9b-9d40715e86ff",
+                "target_unit_price_sen": 3200
+            },
+            {
+                "qty": 20,
+                "spec": null,
+                "unit": "bundle",
+                "cells": [
+                    {
+                        "unit": "bundle",
+                        "bid_id": "20529394-f88d-437f-852c-d2a2a20ee2f3",
+                        "pack_qty": 100,
+                        "is_lowest": false,
+                        "can_supply": true,
+                        "bid_line_id": "0694678c-f99f-4aa2-8c74-29442d04b0dd",
+                        "offered_qty": 20,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                        "line_total_sen": 77000,
+                        "unit_price_sen": 3850,
+                        "alt_description": null,
+                        "price_per_base_millisen": 38500
+                    },
+                    {
+                        "unit": "bundle",
+                        "bid_id": "ca684448-3c9f-4537-b90f-f0d59c50eab9",
+                        "pack_qty": 100,
+                        "is_lowest": true,
+                        "can_supply": true,
+                        "bid_line_id": "543d32ac-7bd9-4a87-9ce5-316fab9bb374",
+                        "offered_qty": 20,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                        "line_total_sen": 74000,
+                        "unit_price_sen": 3700,
+                        "alt_description": null,
+                        "price_per_base_millisen": 37000
+                    }
+                ],
+                "line_no": 2,
+                "pack_qty": 100,
+                "benchmark": null,
+                "description": "牛皮纸袋（大）32×18×32cm",
+                "rfq_line_id": "4acc4277-a0cc-4488-b885-1201ab26ba55",
+                "target_unit_price_sen": 3900
+            }
+        ],
+        "suppliers": [
+            {
+                "id": "20529394-f88d-437f-852c-d2a2a20ee2f3",
+                "note": null,
+                "rank": 1,
+                "round": 1,
+                "rfq_id": "795e4390-1f12-4376-9f41-65374069cee6",
+                "source": "app",
+                "status": "submitted",
+                "revision": 1,
+                "total_sen": 201000,
+                "covers_all": true,
+                "created_at": "2026-11-29T22:56:16.916345+00:00",
+                "rating_avg": 0.00,
+                "credit_days": 30,
+                "document_id": null,
+                "valid_until": null,
+                "open_counter": null,
+                "rating_count": 0,
+                "submitted_at": "2026-11-29T22:56:16.918777+00:00",
+                "counters_used": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "lead_time_days": 2,
+                "goods_total_sen": 201000,
+                "wholesaler_name": "示范批发 A：新山包装行",
+                "shipping_fee_sen": 0
+            },
+            {
+                "id": "ca684448-3c9f-4537-b90f-f0d59c50eab9",
+                "note": null,
+                "rank": 2,
+                "round": 1,
+                "rfq_id": "795e4390-1f12-4376-9f41-65374069cee6",
+                "source": "app",
+                "status": "submitted",
+                "revision": 1,
+                "total_sen": 204800,
+                "covers_all": true,
+                "created_at": "2026-11-29T22:56:16.922466+00:00",
+                "rating_avg": 0.00,
+                "credit_days": null,
+                "document_id": null,
+                "valid_until": null,
+                "open_counter": null,
+                "rating_count": 0,
+                "submitted_at": "2026-11-29T22:56:16.924822+00:00",
+                "counters_used": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                "lead_time_days": 4,
+                "goods_total_sen": 204000,
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik",
+                "shipping_fee_sen": 800
+            }
+        ],
+        "best_split": {
+            "lines": [
+                {
+                    "bid_id": "20529394-f88d-437f-852c-d2a2a20ee2f3",
+                    "rfq_line_id": "8041779d-0482-4c21-9a9b-9d40715e86ff",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000a"
+                },
+                {
+                    "bid_id": "ca684448-3c9f-4537-b90f-f0d59c50eab9",
+                    "rfq_line_id": "4acc4277-a0cc-4488-b885-1201ab26ba55",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000c"
+                }
+            ],
+            "total_sen": 198800,
+            "covers_all": true,
+            "goods_total_sen": 198000,
+            "shipping_total_sen": 800
+        },
+        "best_single": {
+            "bid_id": "20529394-f88d-437f-852c-d2a2a20ee2f3",
+            "total_sen": 201000,
+            "wholesaler_id": "00000000-0000-4000-a000-00000000000a"
+        }
+    },
+    {
+        "rfq": {
+            "id": "fc377f5d-fd9f-4e3e-a3ed-6944f2f2e0a5",
+            "kind": "quotation",
+            "pr_no": null,
+            "round": 1,
+            "title": "一次性 PE 手套",
+            "cursor": "2026-11-23T22:56:16.936569Z|fc377f5d-fd9f-4e3e-a3ed-6944f2f2e0a5",
+            "rfq_no": "RFQ2612-0007",
+            "status": "awarded",
+            "ends_at": "2026-11-26T22:56:16.982817+00:00",
+            "shop_id": "4514cbaf-ecfc-4ddc-886c-91e0ef9fb971",
+            "bid_count": 2,
+            "closed_at": "2026-11-25T22:56:16.982817+00:00",
+            "needed_by": null,
+            "shop_name": "Grand Hotel 中央厨房",
+            "awarded_at": "2026-11-25T22:56:16.982817+00:00",
+            "company_id": "c9c6e12f-8d24-46a8-95c2-a455b2e34796",
+            "created_at": "2026-11-23T22:56:16.936569+00:00",
+            "line_count": 1,
+            "invite_count": 2,
+            "published_at": "2026-11-23T22:56:16.982817+00:00",
+            "pending_award": false,
+            "quote_deadline": "2026-11-26T22:56:16.982817+00:00",
+            "requisition_id": null,
+            "auction_ends_at": null,
+            "auction_starts_at": null,
+            "max_counter_rounds": 2
+        },
+        "lines": [
+            {
+                "qty": 30,
+                "spec": null,
+                "unit": "box",
+                "cells": [
+                    {
+                        "unit": "box",
+                        "bid_id": "c74d0232-dc79-42db-81a1-3a5ecd21aa5a",
+                        "pack_qty": 100,
+                        "is_lowest": true,
+                        "can_supply": true,
+                        "bid_line_id": "36bf8775-9e92-435b-a7ee-bc16feee446f",
+                        "offered_qty": 30,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                        "line_total_sen": 16800,
+                        "unit_price_sen": 560,
+                        "alt_description": null,
+                        "price_per_base_millisen": 5600
+                    },
+                    {
+                        "unit": "box",
+                        "bid_id": "538475eb-847c-490a-838d-5b4e3935d566",
+                        "pack_qty": 100,
+                        "is_lowest": false,
+                        "can_supply": true,
+                        "bid_line_id": "fe055a8b-8d6c-458a-8b80-65a92f91cfb9",
+                        "offered_qty": 30,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                        "line_total_sen": 17700,
+                        "unit_price_sen": 590,
+                        "alt_description": null,
+                        "price_per_base_millisen": 5900
+                    }
+                ],
+                "line_no": 1,
+                "pack_qty": 100,
+                "benchmark": null,
+                "description": "一次性 PE 手套（透明）",
+                "rfq_line_id": "4bad1180-5485-4c8e-9989-3c66b58f0c9f",
+                "target_unit_price_sen": 600
+            }
+        ],
+        "suppliers": [
+            {
+                "id": "c74d0232-dc79-42db-81a1-3a5ecd21aa5a",
+                "note": null,
+                "rank": null,
+                "round": 1,
+                "rfq_id": "fc377f5d-fd9f-4e3e-a3ed-6944f2f2e0a5",
+                "source": "app",
+                "status": "awarded",
+                "revision": 1,
+                "total_sen": 16800,
+                "covers_all": true,
+                "created_at": "2026-11-24T22:56:16.947813+00:00",
+                "rating_avg": 0.00,
+                "credit_days": null,
+                "document_id": null,
+                "valid_until": null,
+                "open_counter": null,
+                "rating_count": 0,
+                "submitted_at": "2026-11-24T22:56:16.949563+00:00",
+                "counters_used": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "lead_time_days": 1,
+                "goods_total_sen": 16800,
+                "wholesaler_name": "示范批发 A：新山包装行",
+                "shipping_fee_sen": 0
+            },
+            {
+                "id": "538475eb-847c-490a-838d-5b4e3935d566",
+                "note": null,
+                "rank": null,
+                "round": 1,
+                "rfq_id": "fc377f5d-fd9f-4e3e-a3ed-6944f2f2e0a5",
+                "source": "app",
+                "status": "not_awarded",
+                "revision": 1,
+                "total_sen": 18500,
+                "covers_all": true,
+                "created_at": "2026-11-24T22:56:16.952389+00:00",
+                "rating_avg": 0.00,
+                "credit_days": null,
+                "document_id": null,
+                "valid_until": null,
+                "open_counter": null,
+                "rating_count": 0,
+                "submitted_at": "2026-11-24T22:56:16.954214+00:00",
+                "counters_used": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                "lead_time_days": 3,
+                "goods_total_sen": 17700,
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik",
+                "shipping_fee_sen": 800
+            }
+        ],
+        "best_split": {
+            "lines": [
+                {
+                    "bid_id": "c74d0232-dc79-42db-81a1-3a5ecd21aa5a",
+                    "rfq_line_id": "4bad1180-5485-4c8e-9989-3c66b58f0c9f",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000a"
+                }
+            ],
+            "total_sen": 16800,
+            "covers_all": true,
+            "goods_total_sen": 16800,
+            "shipping_total_sen": 0
+        },
+        "best_single": {
+            "bid_id": "c74d0232-dc79-42db-81a1-3a5ecd21aa5a",
+            "total_sen": 16800,
+            "wholesaler_id": "00000000-0000-4000-a000-00000000000a"
+        }
+    }
+]

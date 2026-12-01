@@ -116,7 +116,7 @@ Deno.test("发票 / 送货单的 schema：每一栏都 required、不能多栏�
   assertEquals(unions(INVOICE_SCHEMA), 13);
   assertEquals(unions(DO_SCHEMA), 4);
   assert(!/reasoning|thinking/i.test(JSON.stringify([INVOICE_SCHEMA, DO_SCHEMA])));
-  assertEquals(DOC_MAX_TOKENS, { invoice: 16000, delivery_order: 8000 });
+  assertEquals(DOC_MAX_TOKENS, { invoice: 16000, delivery_order: 8000, quote: 32000 });
 });
 
 Deno.test("整理送货单：对不到的行 → null、数量要正整数、confidence 夹在 0..1、没用的行丢掉", () => {
@@ -300,7 +300,8 @@ Deno.test("parse-procurement-doc：验身份、请求格式、看不到的文件
     assertEquals([res.status, (await res.json()).error], [404, "DOCUMENT_NOT_FOUND"]);
     assertEquals(none.rpcs, [], "RLS 看不到：不占用量");
   });
-  const quote = world({ doc: { id: DOC, kind: "quote", status: "processing" } });
+  // 不认识的文件种类（报价单 quote 第 4 期开始收了：tests/rfq_quote_test.ts）
+  const quote = world({ doc: { id: DOC, kind: "contract", status: "processing" } });
   await withWorld(quote, {}, async () => {
     const res = await call({ document_id: DOC });
     assertEquals([res.status, (await res.json()).error], [415, "UNSUPPORTED_FILE"]);

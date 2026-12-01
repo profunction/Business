@@ -1,0 +1,714 @@
+[
+    {
+        "kind": "quotation",
+        "draft": null,
+        "lines": [
+            {
+                "id": "6caf0b50-c887-4c26-8e1b-bf02588eb354",
+                "qty": 50,
+                "spec": null,
+                "unit": "pack",
+                "line_no": 1,
+                "pack_qty": 100,
+                "description": "餐巾纸 2 层 33cm（红色）"
+            },
+            {
+                "id": "65183fa9-12d0-4d07-90cb-46c9eb93ca8c",
+                "qty": 20,
+                "spec": null,
+                "unit": "pack",
+                "line_no": 2,
+                "pack_qty": 100,
+                "description": "竹签 15cm"
+            },
+            {
+                "id": "4c5f8cfb-06f8-4153-ad22-5c694abcd58d",
+                "qty": 30,
+                "spec": "每卷 10 张",
+                "unit": "roll",
+                "line_no": 3,
+                "pack_qty": null,
+                "description": "一次性桌布 1.8m（白色）"
+            }
+        ],
+        "notes": null,
+        "round": 1,
+        "title": "宴会厅圣诞晚宴餐具",
+        "invite": {
+            "status": "invited",
+            "viewed_at": null,
+            "declined_reason": null
+        },
+        "my_bid": null,
+        "result": null,
+        "rfq_id": "e62f6570-db57-42d0-83f2-34e930e8eeee",
+        "rfq_no": "RFQ2612-0004",
+        "status": "open",
+        "actions": {
+            "can_bid": false,
+            "can_quote": true,
+            "can_upload": true,
+            "can_decline": true,
+            "can_withdraw": false,
+            "can_respond_counter": false
+        },
+        "auction": null,
+        "ends_at": "2026-12-03T18:56:16.890988+00:00",
+        "history": [
+        ],
+        "counters": [
+        ],
+        "needed_by": "2026-12-12",
+        "site_area": {
+            "en": "Skudai",
+            "ms": "Skudai",
+            "zh": "士古来"
+        },
+        "server_now": "2026-12-01T22:56:17.162857+00:00",
+        "company_name": "Grand Hotel Johor Bahru",
+        "quote_deadline": "2026-12-03T18:56:16.890988+00:00",
+        "auction_ends_at": null,
+        "auction_starts_at": null,
+        "credit_days_wanted": null
+    },
+    {
+        "kind": "sealed",
+        "draft": null,
+        "lines": [
+            {
+                "id": "9601a957-fc0d-4f4d-8913-c48739fe957a",
+                "qty": 40,
+                "spec": null,
+                "unit": "piece",
+                "line_no": 1,
+                "pack_qty": null,
+                "description": "洗碗液 5L"
+            },
+            {
+                "id": "b8b8d68d-8d0d-4a6c-a8e6-d3c59a487b4c",
+                "qty": 30,
+                "spec": null,
+                "unit": "pack",
+                "line_no": 2,
+                "pack_qty": 50,
+                "description": "特大垃圾袋 90×120cm"
+            }
+        ],
+        "notes": null,
+        "round": 1,
+        "title": "清洁用品季度合约（密封报价）",
+        "invite": {
+            "status": "quoted",
+            "viewed_at": null,
+            "declined_reason": null
+        },
+        "my_bid": {
+            "id": "ab2c507d-ff4c-4509-bfa5-e39dd153b892",
+            "note": null,
+            "lines": [
+                {
+                    "id": "d8534cf4-5bba-46b3-a3c5-3971cd60da07",
+                    "unit": "piece",
+                    "line_no": 1,
+                    "pack_qty": null,
+                    "can_supply": true,
+                    "product_id": null,
+                    "offered_qty": 40,
+                    "rfq_line_id": "9601a957-fc0d-4f4d-8913-c48739fe957a",
+                    "line_total_sen": 70000,
+                    "unit_price_sen": 1750,
+                    "alt_description": null,
+                    "price_per_base_millisen": 1750000
+                },
+                {
+                    "id": "bd66ebb9-2f2a-4490-a421-445b2a27fc28",
+                    "unit": "pack",
+                    "line_no": 2,
+                    "pack_qty": 50,
+                    "can_supply": true,
+                    "product_id": null,
+                    "offered_qty": 30,
+                    "rfq_line_id": "b8b8d68d-8d0d-4a6c-a8e6-d3c59a487b4c",
+                    "line_total_sen": 27000,
+                    "unit_price_sen": 900,
+                    "alt_description": null,
+                    "price_per_base_millisen": 18000
+                }
+            ],
+            "round": 1,
+            "rfq_id": "c112d2ef-88e5-4f8b-b35d-baa8171943a7",
+            "source": "app",
+            "status": "submitted",
+            "revision": 1,
+            "total_sen": 97000,
+            "created_at": "2026-12-01T22:56:16.84372+00:00",
+            "credit_days": null,
+            "document_id": null,
+            "valid_until": null,
+            "submitted_at": "2026-12-01T22:56:16.846435+00:00",
+            "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+            "lead_time_days": 2,
+            "goods_total_sen": 97000,
+            "shipping_fee_sen": 0
+        },
+        "result": null,
+        "rfq_id": "c112d2ef-88e5-4f8b-b35d-baa8171943a7",
+        "rfq_no": "RFQ2612-0002",
+        "status": "open",
+        "actions": {
+            "can_bid": false,
+            "can_quote": true,
+            "can_upload": true,
+            "can_decline": false,
+            "can_withdraw": true,
+            "can_respond_counter": false
+        },
+        "auction": null,
+        "ends_at": "2026-12-04T22:56:16.827942+00:00",
+        "history": [
+            {
+                "source": "app",
+                "status": "submitted",
+                "revision": 1,
+                "total_sen": 97000,
+                "submitted_at": "2026-12-01T22:56:16.846435+00:00"
+            }
+        ],
+        "counters": [
+        ],
+        "needed_by": "2026-12-16",
+        "site_area": {
+            "en": "Tebrau / Johor Jaya / Mount Austin",
+            "ms": "Tebrau / Johor Jaya / Mount Austin",
+            "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+        },
+        "server_now": "2026-12-01T22:56:17.162857+00:00",
+        "company_name": "Grand Hotel Johor Bahru",
+        "quote_deadline": "2026-12-04T22:56:16.827942+00:00",
+        "auction_ends_at": null,
+        "auction_starts_at": null,
+        "credit_days_wanted": null
+    },
+    {
+        "kind": "quotation",
+        "draft": null,
+        "lines": [
+            {
+                "id": "53a3249d-3fdb-4100-b714-e2174de486c8",
+                "qty": 20,
+                "spec": "透明，耐热 100°C",
+                "unit": "carton",
+                "line_no": 1,
+                "pack_qty": 1000,
+                "description": "16 安士 PP 杯 95 口径"
+            },
+            {
+                "id": "dac5292f-3fa3-4d07-a4dc-3ea8a5fa9d63",
+                "qty": 10,
+                "spec": null,
+                "unit": "carton",
+                "line_no": 2,
+                "pack_qty": 1000,
+                "description": "95 平盖"
+            },
+            {
+                "id": "b2634b58-ed07-4b96-80df-028026e97b4f",
+                "qty": 2,
+                "spec": "双层，带龙头",
+                "unit": "piece",
+                "line_no": 3,
+                "pack_qty": null,
+                "description": "不锈钢保温汤桶 40L"
+            }
+        ],
+        "notes": "请报含运费的价钱；汤桶可以报相近的型号",
+        "round": 1,
+        "title": "12 月杯、盖和保温汤桶",
+        "invite": {
+            "status": "quoted",
+            "viewed_at": null,
+            "declined_reason": null
+        },
+        "my_bid": {
+            "id": "47023f98-b6e4-4a3a-b7a2-c0088807feef",
+            "note": null,
+            "lines": [
+                {
+                    "id": "1dd5ca0f-7142-4dba-b4d9-0bd59a052f40",
+                    "unit": "carton",
+                    "line_no": 1,
+                    "pack_qty": 1000,
+                    "can_supply": true,
+                    "product_id": null,
+                    "offered_qty": 20,
+                    "rfq_line_id": "53a3249d-3fdb-4100-b714-e2174de486c8",
+                    "line_total_sen": 164000,
+                    "unit_price_sen": 8200,
+                    "alt_description": null,
+                    "price_per_base_millisen": 8200
+                },
+                {
+                    "id": "e045a68c-5e82-48da-8704-8f449f88f3d6",
+                    "unit": "carton",
+                    "line_no": 2,
+                    "pack_qty": 1000,
+                    "can_supply": true,
+                    "product_id": null,
+                    "offered_qty": 10,
+                    "rfq_line_id": "dac5292f-3fa3-4d07-a4dc-3ea8a5fa9d63",
+                    "line_total_sen": 43500,
+                    "unit_price_sen": 4350,
+                    "alt_description": null,
+                    "price_per_base_millisen": 4350
+                },
+                {
+                    "id": "a9c0b7c3-f7e8-4c96-9a3c-dab945382962",
+                    "unit": "piece",
+                    "line_no": 3,
+                    "pack_qty": null,
+                    "can_supply": true,
+                    "product_id": null,
+                    "offered_qty": 2,
+                    "rfq_line_id": "b2634b58-ed07-4b96-80df-028026e97b4f",
+                    "line_total_sen": 35000,
+                    "unit_price_sen": 17500,
+                    "alt_description": null,
+                    "price_per_base_millisen": 17500000
+                }
+            ],
+            "round": 1,
+            "rfq_id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+            "source": "app",
+            "status": "submitted",
+            "revision": 1,
+            "total_sen": 242500,
+            "created_at": "2026-12-01T22:56:16.783274+00:00",
+            "credit_days": 30,
+            "document_id": null,
+            "valid_until": null,
+            "submitted_at": "2026-12-01T22:56:16.789035+00:00",
+            "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+            "lead_time_days": 1,
+            "goods_total_sen": 242500,
+            "shipping_fee_sen": 0
+        },
+        "result": null,
+        "rfq_id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+        "rfq_no": "RFQ2612-0001",
+        "status": "open",
+        "actions": {
+            "can_bid": false,
+            "can_quote": true,
+            "can_upload": true,
+            "can_decline": false,
+            "can_withdraw": true,
+            "can_respond_counter": true
+        },
+        "auction": null,
+        "ends_at": "2026-12-04T01:56:16.759189+00:00",
+        "history": [
+            {
+                "source": "app",
+                "status": "submitted",
+                "revision": 1,
+                "total_sen": 242500,
+                "submitted_at": "2026-12-01T22:56:16.789035+00:00"
+            }
+        ],
+        "counters": [
+            {
+                "id": "32b00959-a843-4c26-861b-5eebccc99df1",
+                "lines": [
+                    {
+                        "line_no": 3,
+                        "description": "不锈钢保温汤桶 40L",
+                        "offered_qty": 2,
+                        "rfq_line_id": "b2634b58-ed07-4b96-80df-028026e97b4f",
+                        "unit_price_sen": 16800,
+                        "bid_unit_price_sen": 17500
+                    }
+                ],
+                "bid_id": "47023f98-b6e4-4a3a-b7a2-c0088807feef",
+                "rfq_id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+                "status": "open",
+                "message": "汤桶别家报 RM168，可以一样吗？",
+                "created_at": "2026-12-01T22:56:16.820365+00:00",
+                "expires_at": "2026-12-03T22:56:16.820365+00:00",
+                "responded_at": null,
+                "counter_round": 1,
+                "new_total_sen": 241100,
+                "response_note": null,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a"
+            }
+        ],
+        "needed_by": "2026-12-09",
+        "site_area": {
+            "en": "Tebrau / Johor Jaya / Mount Austin",
+            "ms": "Tebrau / Johor Jaya / Mount Austin",
+            "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+        },
+        "server_now": "2026-12-01T22:56:17.162857+00:00",
+        "company_name": "Grand Hotel Johor Bahru",
+        "quote_deadline": "2026-12-04T01:56:16.759189+00:00",
+        "auction_ends_at": null,
+        "auction_starts_at": null,
+        "credit_days_wanted": 30
+    },
+    {
+        "kind": "reverse_auction",
+        "draft": null,
+        "lines": [
+            {
+                "id": "d093ddf8-aabe-4dfa-8418-c87f4a1a811a",
+                "qty": 200,
+                "spec": null,
+                "unit": "carton",
+                "line_no": 1,
+                "pack_qty": 1000,
+                "description": "22 安士 PP 杯 95 口径"
+            },
+            {
+                "id": "e380aa62-de1c-4d53-9627-6d4812fda072",
+                "qty": 100,
+                "spec": null,
+                "unit": "carton",
+                "line_no": 2,
+                "pack_qty": 1000,
+                "description": "95 平盖"
+            }
+        ],
+        "notes": "分 6 个月送，每月一车",
+        "round": 1,
+        "title": "22 安士杯和盖：明年上半年合约",
+        "invite": {
+            "status": "quoted",
+            "viewed_at": null,
+            "declined_reason": null
+        },
+        "my_bid": {
+            "id": "a59c0c15-6e2e-4759-b7b1-cec22ae41ec1",
+            "note": null,
+            "lines": [
+                {
+                    "id": "5e58a346-e964-4448-a339-fdc4df2c3742",
+                    "unit": "carton",
+                    "line_no": 1,
+                    "pack_qty": 1000,
+                    "can_supply": true,
+                    "product_id": null,
+                    "offered_qty": 200,
+                    "rfq_line_id": "d093ddf8-aabe-4dfa-8418-c87f4a1a811a",
+                    "line_total_sen": 1880000,
+                    "unit_price_sen": 9400,
+                    "alt_description": null,
+                    "price_per_base_millisen": 9400
+                },
+                {
+                    "id": "b0086aab-0014-40c5-8d77-c0a9a0d9a573",
+                    "unit": "carton",
+                    "line_no": 2,
+                    "pack_qty": 1000,
+                    "can_supply": true,
+                    "product_id": null,
+                    "offered_qty": 100,
+                    "rfq_line_id": "e380aa62-de1c-4d53-9627-6d4812fda072",
+                    "line_total_sen": 440000,
+                    "unit_price_sen": 4400,
+                    "alt_description": null,
+                    "price_per_base_millisen": 4400
+                }
+            ],
+            "round": 1,
+            "rfq_id": "5921ae03-6323-4354-89e5-9f53860cdb95",
+            "source": "app",
+            "status": "submitted",
+            "revision": 2,
+            "total_sen": 2320000,
+            "created_at": "2026-12-01T22:49:16.887913+00:00",
+            "credit_days": null,
+            "document_id": null,
+            "valid_until": null,
+            "submitted_at": "2026-12-01T22:49:16.887913+00:00",
+            "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+            "lead_time_days": null,
+            "goods_total_sen": 2320000,
+            "shipping_fee_sen": 0
+        },
+        "result": null,
+        "rfq_id": "5921ae03-6323-4354-89e5-9f53860cdb95",
+        "rfq_no": "RFQ2612-0003",
+        "status": "open",
+        "actions": {
+            "can_bid": true,
+            "can_quote": false,
+            "can_upload": false,
+            "can_decline": false,
+            "can_withdraw": false,
+            "can_respond_counter": false
+        },
+        "auction": {
+            "rule": "beat_own",
+            "my_rank": 2,
+            "show_rank": true,
+            "my_total_sen": 2320000,
+            "best_total_sen": 2295000,
+            "extend_minutes": 2,
+            "max_extensions": 10,
+            "extensions_used": 0,
+            "show_best_price": true,
+            "min_decrement_bp": 50,
+            "max_next_total_sen": 2308400
+        },
+        "ends_at": "2026-12-01T23:21:16.864409+00:00",
+        "history": [
+            {
+                "source": "app",
+                "status": "submitted",
+                "revision": 2,
+                "total_sen": 2320000,
+                "submitted_at": "2026-12-01T22:49:16.887913+00:00"
+            },
+            {
+                "source": "app",
+                "status": "superseded",
+                "revision": 1,
+                "total_sen": 2370000,
+                "submitted_at": "2026-12-01T22:38:16.887913+00:00"
+            }
+        ],
+        "counters": [
+        ],
+        "needed_by": null,
+        "site_area": {
+            "en": "Tebrau / Johor Jaya / Mount Austin",
+            "ms": "Tebrau / Johor Jaya / Mount Austin",
+            "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+        },
+        "server_now": "2026-12-01T22:56:17.162857+00:00",
+        "company_name": "Grand Hotel Johor Bahru",
+        "quote_deadline": null,
+        "auction_ends_at": "2026-12-01T23:21:16.864409+00:00",
+        "auction_starts_at": "2026-12-01T22:36:16.864409+00:00",
+        "credit_days_wanted": null
+    },
+    {
+        "kind": "quotation",
+        "draft": null,
+        "lines": [
+            {
+                "id": "8041779d-0482-4c21-9a9b-9d40715e86ff",
+                "qty": 40,
+                "spec": null,
+                "unit": "bundle",
+                "line_no": 1,
+                "pack_qty": 100,
+                "description": "牛皮纸袋（中）28×15×28cm"
+            },
+            {
+                "id": "4acc4277-a0cc-4488-b885-1201ab26ba55",
+                "qty": 20,
+                "spec": null,
+                "unit": "bundle",
+                "line_no": 2,
+                "pack_qty": 100,
+                "description": "牛皮纸袋（大）32×18×32cm"
+            }
+        ],
+        "notes": null,
+        "round": 1,
+        "title": "外带牛皮纸袋",
+        "invite": {
+            "status": "quoted",
+            "viewed_at": null,
+            "declined_reason": null
+        },
+        "my_bid": {
+            "id": "20529394-f88d-437f-852c-d2a2a20ee2f3",
+            "note": null,
+            "lines": [
+                {
+                    "id": "4a09fa57-83ea-4f61-a690-653af604fb09",
+                    "unit": "bundle",
+                    "line_no": 1,
+                    "pack_qty": 100,
+                    "can_supply": true,
+                    "product_id": null,
+                    "offered_qty": 40,
+                    "rfq_line_id": "8041779d-0482-4c21-9a9b-9d40715e86ff",
+                    "line_total_sen": 124000,
+                    "unit_price_sen": 3100,
+                    "alt_description": null,
+                    "price_per_base_millisen": 31000
+                },
+                {
+                    "id": "0694678c-f99f-4aa2-8c74-29442d04b0dd",
+                    "unit": "bundle",
+                    "line_no": 2,
+                    "pack_qty": 100,
+                    "can_supply": true,
+                    "product_id": null,
+                    "offered_qty": 20,
+                    "rfq_line_id": "4acc4277-a0cc-4488-b885-1201ab26ba55",
+                    "line_total_sen": 77000,
+                    "unit_price_sen": 3850,
+                    "alt_description": null,
+                    "price_per_base_millisen": 38500
+                }
+            ],
+            "round": 1,
+            "rfq_id": "795e4390-1f12-4376-9f41-65374069cee6",
+            "source": "app",
+            "status": "submitted",
+            "revision": 1,
+            "total_sen": 201000,
+            "created_at": "2026-11-29T22:56:16.916345+00:00",
+            "credit_days": 30,
+            "document_id": null,
+            "valid_until": null,
+            "submitted_at": "2026-11-29T22:56:16.918777+00:00",
+            "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+            "lead_time_days": 2,
+            "goods_total_sen": 201000,
+            "shipping_fee_sen": 0
+        },
+        "result": null,
+        "rfq_id": "795e4390-1f12-4376-9f41-65374069cee6",
+        "rfq_no": "RFQ2612-0006",
+        "status": "closed",
+        "actions": {
+            "can_bid": false,
+            "can_quote": false,
+            "can_upload": false,
+            "can_decline": false,
+            "can_withdraw": false,
+            "can_respond_counter": false
+        },
+        "auction": null,
+        "ends_at": "2026-12-01T02:56:16.930477+00:00",
+        "history": [
+            {
+                "source": "app",
+                "status": "submitted",
+                "revision": 1,
+                "total_sen": 201000,
+                "submitted_at": "2026-11-29T22:56:16.918777+00:00"
+            }
+        ],
+        "counters": [
+        ],
+        "needed_by": "2026-12-07",
+        "site_area": {
+            "en": "Tebrau / Johor Jaya / Mount Austin",
+            "ms": "Tebrau / Johor Jaya / Mount Austin",
+            "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+        },
+        "server_now": "2026-12-01T22:56:17.162857+00:00",
+        "company_name": "Grand Hotel Johor Bahru",
+        "quote_deadline": "2026-12-01T02:56:16.930477+00:00",
+        "auction_ends_at": null,
+        "auction_starts_at": null,
+        "credit_days_wanted": null
+    },
+    {
+        "kind": "quotation",
+        "draft": null,
+        "lines": [
+            {
+                "id": "4bad1180-5485-4c8e-9989-3c66b58f0c9f",
+                "qty": 30,
+                "spec": null,
+                "unit": "box",
+                "line_no": 1,
+                "pack_qty": 100,
+                "description": "一次性 PE 手套（透明）"
+            }
+        ],
+        "notes": null,
+        "round": 1,
+        "title": "一次性 PE 手套",
+        "invite": {
+            "status": "quoted",
+            "viewed_at": null,
+            "declined_reason": null
+        },
+        "my_bid": {
+            "id": "c74d0232-dc79-42db-81a1-3a5ecd21aa5a",
+            "note": null,
+            "lines": [
+                {
+                    "id": "36bf8775-9e92-435b-a7ee-bc16feee446f",
+                    "unit": "box",
+                    "line_no": 1,
+                    "pack_qty": 100,
+                    "can_supply": true,
+                    "product_id": null,
+                    "offered_qty": 30,
+                    "rfq_line_id": "4bad1180-5485-4c8e-9989-3c66b58f0c9f",
+                    "line_total_sen": 16800,
+                    "unit_price_sen": 560,
+                    "alt_description": null,
+                    "price_per_base_millisen": 5600
+                }
+            ],
+            "round": 1,
+            "rfq_id": "fc377f5d-fd9f-4e3e-a3ed-6944f2f2e0a5",
+            "source": "app",
+            "status": "awarded",
+            "revision": 1,
+            "total_sen": 16800,
+            "created_at": "2026-11-24T22:56:16.947813+00:00",
+            "credit_days": null,
+            "document_id": null,
+            "valid_until": null,
+            "submitted_at": "2026-11-24T22:56:16.949563+00:00",
+            "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+            "lead_time_days": 1,
+            "goods_total_sen": 16800,
+            "shipping_fee_sen": 0
+        },
+        "result": {
+            "po_no": "PO2612-00006",
+            "status": "won",
+            "line_nos": [
+                1
+            ],
+            "order_id": "d60a2ef2-6548-4e20-847a-4a1c5f13f52a"
+        },
+        "rfq_id": "fc377f5d-fd9f-4e3e-a3ed-6944f2f2e0a5",
+        "rfq_no": "RFQ2612-0007",
+        "status": "awarded",
+        "actions": {
+            "can_bid": false,
+            "can_quote": false,
+            "can_upload": false,
+            "can_decline": false,
+            "can_withdraw": false,
+            "can_respond_counter": false
+        },
+        "auction": null,
+        "ends_at": "2026-11-26T22:56:16.982817+00:00",
+        "history": [
+            {
+                "source": "app",
+                "status": "awarded",
+                "revision": 1,
+                "total_sen": 16800,
+                "submitted_at": "2026-11-24T22:56:16.949563+00:00"
+            }
+        ],
+        "counters": [
+        ],
+        "needed_by": null,
+        "site_area": {
+            "en": "Tebrau / Johor Jaya / Mount Austin",
+            "ms": "Tebrau / Johor Jaya / Mount Austin",
+            "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+        },
+        "server_now": "2026-12-01T22:56:17.162857+00:00",
+        "company_name": "Grand Hotel Johor Bahru",
+        "quote_deadline": "2026-11-26T22:56:16.982817+00:00",
+        "auction_ends_at": null,
+        "auction_starts_at": null,
+        "credit_days_wanted": null
+    }
+]

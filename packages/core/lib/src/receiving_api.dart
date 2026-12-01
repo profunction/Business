@@ -1,10 +1,15 @@
 part of 'api.dart';
 
+/// 读采购文件（发票、送货单、报价单）共用的那一段：[ReceivingApi] 做，[RfqApi] 也要用
+abstract interface class _ProcDocRunner {
+  Future<ProcurementDocument> _awaitProcurementDoc(String id);
+}
+
 /// 收货、发票和对账、赊账、月结单、付款的服务器调用（第八步第 3 期）。公司员工（手机 App、公司采购网页）和
 /// 批发商（手机 App 的批发商端）都用，所以放在 [WholesaleApi] 上。
 /// 函数在 supabase/migrations/20261204000100_receiving_matching.sql，里面再检查角色、分店权限、是不是那家批发商。
 /// 平台不经手货款：付款只是记录。AI（parse-procurement-doc）只出草稿，一定要人按送出。
-mixin ReceivingApi {
+mixin ReceivingApi implements _ProcDocRunner {
   SupabaseClient get client;
   Future<T> _call<T>(Future<T> Function() run);
   Future<Json> _rpcJson(String fn, [Map<String, dynamic>? params]);
@@ -245,6 +250,12 @@ mixin ReceivingApi {
         params: {'p_kind': procDocKindCode(kind), 'p_po_id': poId, 'p_file_path': path, 'p_file_type': type.name},
       )) as String;
     });
+    return _awaitProcurementDoc(id);
+  }
+
+  /// 叫 parse-procurement-doc 读一份登记好的文件，等到有结果（review）。失败 → 丢出错误代码
+  @override
+  Future<ProcurementDocument> _awaitProcurementDoc(String id) async {
     try {
       final res = await _call(() => client.functions.invoke('parse-procurement-doc', body: {'document_id': id}));
       final body = asJson(res.data);

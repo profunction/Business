@@ -116,6 +116,19 @@ class _RequisitionPageState extends ConsumerState<RequisitionPage> {
     await _run(() => ref.read(apiProvider).cancelRequisition(r.id), success: l.reqCancelledDone);
   }
 
+  /// 把在找货的行变成一张询价草稿，过去那一页邀请批发商
+  Future<void> _createRfq(Requisition r) async {
+    final l = context.l10n;
+    String? id;
+    final ok = await _run(
+      () async => id = await ref.read(apiProvider).createRfqFromRequisition(r.id),
+      success: l.rfqFromRequisitionDone,
+    );
+    if (!ok || !mounted || id == null) return;
+    refreshRfqs(ref);
+    context.go('/rfqs/$id');
+  }
+
   Future<void> _issue(Requisition r) async {
     final l = context.l10n;
     IssueResult? out;
@@ -166,6 +179,33 @@ class _RequisitionPageState extends ConsumerState<RequisitionPage> {
               onAddFreeText: () => _addFreeText(r),
               onBrowse: () => context.go('/browse?site=${r.summary.shopId}'),
             ),
+            // 第 4 期：没上架的货（在找货的行）→ 开一张询价请批发商报价
+            if (c.isAdmin &&
+                c.hasFeature(CompanyFeature.rfq) &&
+                (r.status == RequisitionStatus.approved || r.status == RequisitionStatus.partiallyOrdered) &&
+                r.lines.any((x) => x.status == 'sourcing')) ...[
+              const SizedBox(height: 12),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+                  child: Wrap(
+                    spacing: 12,
+                    runSpacing: 8,
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(l.reqPartiallyHint),
+                      FilledButton.tonalIcon(
+                        key: const Key('req-create-rfq'),
+                        onPressed: _busy ? null : () => _createRfq(r),
+                        icon: const Icon(Icons.gavel_outlined, size: 18),
+                        label: Text(l.rfqFromRequisition),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
             if (r.purchaseOrders.isNotEmpty) ...[const SizedBox(height: 12), _PurchaseOrders(orders: r.purchaseOrders)],
           ];
           final side = <Widget>[

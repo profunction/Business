@@ -1,0 +1,32 @@
+[
+    {
+        "name": "Demo Pemborong C: Skudai Plastik",
+        "invited": false,
+        "delivers": true,
+        "rating_avg": 0.00,
+        "rating_count": 0,
+        "bought_before": true,
+        "matched_lines": 0,
+        "wholesaler_id": "00000000-0000-4000-a000-00000000000c"
+    },
+    {
+        "name": "Demo Wholesaler B: Tebrau Packaging",
+        "invited": false,
+        "delivers": true,
+        "rating_avg": 0.00,
+        "rating_count": 0,
+        "bought_before": false,
+        "matched_lines": 0,
+        "wholesaler_id": "00000000-0000-4000-a000-00000000000b"
+    },
+    {
+        "name": "示范批发 A：新山包装行",
+        "invited": false,
+        "delivers": true,
+        "rating_avg": 0.00,
+        "rating_count": 0,
+        "bought_before": true,
+        "matched_lines": 0,
+        "wholesaler_id": "00000000-0000-4000-a000-00000000000a"
+    }
+]

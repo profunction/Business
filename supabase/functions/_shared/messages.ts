@@ -91,6 +91,18 @@ export function formatDate(value: unknown, locale: Locale): string | null {
   return `${p.y}年${p.m}月${p.d}日（星期${ZH_DOW[p.dow]}）`;
 }
 
+/** 时间戳 → 马来西亚的日期和时间：zh「2026年12月5日（星期六）17:00」、en「Sat, 5 Dec 2026, 5:00 PM」、ms「Sabtu, 5 Dis 2026, 5:00 PTG」 */
+export function formatDateTime(value: unknown, locale: Locale): string | null {
+  const date = formatDate(value, locale);
+  if (!date || typeof value !== "string" || /^\d{4}-\d{2}-\d{2}$/.test(value.trim())) return date;
+  const dt = new Date(Date.parse(value.trim()) + MYT_OFFSET_MS);
+  const h = dt.getUTCHours(), mm = dt.getUTCMinutes().toString().padStart(2, "0");
+  if (locale === "zh") return `${date}${h.toString().padStart(2, "0")}:${mm}`;
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  const suffix = locale === "en" ? (h < 12 ? "AM" : "PM") : (h < 12 ? "PG" : "PTG");
+  return `${date}, ${h12}:${mm} ${suffix}`;
+}
+
 // ---------------------------------------------------------------------------
 // 字串整理
 // ---------------------------------------------------------------------------
@@ -659,6 +671,144 @@ const PUSH = {
       ms: "Terma kredit ditarik balik. Pesanan belian baharu bayar semasa terima.",
     },
   },
+  // 第八步第 4 期：询价、报价、还价、竞价
+  rfq_invite: {
+    title: {
+      zh: "{company_name} 邀请您报价",
+      en: "{company_name} invites you to quote",
+      ms: "{company_name} menjemput anda menyebut harga",
+    },
+    body: {
+      zh: "{rfq_no}：{items}。截止 {deadline}。",
+      en: "{rfq_no}: {items}. Closes {deadline}.",
+      ms: "{rfq_no}: {items}. Tutup {deadline}.",
+    },
+    auction: {
+      zh: "{rfq_no} 限时竞价：{items}。{deadline} 开始。",
+      en: "{rfq_no} timed auction: {items}. Starts {deadline}.",
+      ms: "{rfq_no} lelongan bermasa: {items}. Mula {deadline}.",
+    },
+  },
+  rfq_bid_received: {
+    title: {
+      zh: "{rfq_no} 收到报价",
+      en: "{rfq_no}: quote received",
+      ms: "{rfq_no}: sebut harga diterima",
+    },
+    body: {
+      zh: "{wholesaler_name} 报价 {total}。",
+      en: "{wholesaler_name} quoted {total}.",
+      ms: "{wholesaler_name} menyebut harga {total}.",
+    },
+    // sealed：截止前不说价钱
+    sealed: {
+      zh: "{wholesaler_name} 报价了。截止后一起打开。",
+      en: "{wholesaler_name} has quoted. Quotes open together at the deadline.",
+      ms: "{wholesaler_name} telah menyebut harga. Semua dibuka serentak selepas tarikh tutup.",
+    },
+    counter_accepted: {
+      zh: "{wholesaler_name} 接受了还价，新总额 {total}。",
+      en: "{wholesaler_name} accepted your counter-offer. New total {total}.",
+      ms: "{wholesaler_name} menerima tawaran balas anda. Jumlah baharu {total}.",
+    },
+    counter_rejected: {
+      zh: "{wholesaler_name} 不接受还价，原来的报价照旧。",
+      en: "{wholesaler_name} declined your counter-offer. The original quote stands.",
+      ms: "{wholesaler_name} menolak tawaran balas anda. Sebut harga asal kekal.",
+    },
+  },
+  rfq_counter: {
+    title: {
+      zh: "{company_name} 还价了",
+      en: "{company_name} sent a counter-offer",
+      ms: "{company_name} menghantar tawaran balas",
+    },
+    body: {
+      zh: "{rfq_no}：请在 48 小时内按「接受」或「不接受」。",
+      en: "{rfq_no}: please accept or decline within 48 hours.",
+      ms: "{rfq_no}: sila terima atau tolak dalam masa 48 jam.",
+    },
+  },
+  auction_starting: {
+    title: {
+      zh: "竞价快开始了 {rfq_no}",
+      en: "Auction starting soon {rfq_no}",
+      ms: "Lelongan hampir bermula {rfq_no}",
+    },
+    body: {
+      zh: "{company_name}：{deadline} 开始。",
+      en: "{company_name}: starts {deadline}.",
+      ms: "{company_name}: mula {deadline}.",
+    },
+  },
+  auction_extended: {
+    title: {
+      zh: "竞价延长了 {rfq_no}",
+      en: "Auction extended {rfq_no}",
+      ms: "Lelongan dilanjutkan {rfq_no}",
+    },
+    body: {
+      zh: "有人在最后几分钟出价，新的结束时间 {deadline}。",
+      en: "A bid came in during the last minutes. New end time {deadline}.",
+      ms: "Ada bidaan pada minit akhir. Masa tamat baharu {deadline}.",
+    },
+  },
+  auction_outbid: {
+    title: {
+      zh: "有人出了更低的价 {rfq_no}",
+      en: "Someone bid lower {rfq_no}",
+      ms: "Ada bidaan lebih rendah {rfq_no}",
+    },
+    body: {
+      zh: "您现在第 {rank} 名。要不要出更低的价？",
+      en: "You are now ranked {rank}. Would you like to bid lower?",
+      ms: "Kedudukan anda kini {rank}. Mahu bida lebih rendah?",
+    },
+    no_rank: {
+      zh: "您的名次掉了。要不要出更低的价？",
+      en: "Your rank has dropped. Would you like to bid lower?",
+      ms: "Kedudukan anda telah jatuh. Mahu bida lebih rendah?",
+    },
+  },
+  rfq_closed: {
+    title: {
+      zh: "{rfq_no} 截止了",
+      en: "{rfq_no} has closed",
+      ms: "{rfq_no} telah ditutup",
+    },
+    body: {
+      zh: "收到 {n} 份报价，可以比较、选中标了。",
+      en: "{n} quote(s) received. You can compare and award now.",
+      ms: "{n} sebut harga diterima. Anda boleh banding dan pilih sekarang.",
+    },
+    award_rejected: {
+      zh: "中标申请单 {pr_no} 没有批准，可以重新选。",
+      en: "Award requisition {pr_no} was not approved. You can choose again.",
+      ms: "Permohonan anugerah {pr_no} tidak diluluskan. Anda boleh pilih semula.",
+    },
+  },
+  rfq_result: {
+    title: {
+      zh: "{rfq_no} 有结果了",
+      en: "{rfq_no}: result",
+      ms: "{rfq_no}: keputusan",
+    },
+    won: {
+      zh: "{company_name} 选了您的报价，采购单已经发给您。",
+      en: "{company_name} chose your quote. The purchase order has been sent to you.",
+      ms: "{company_name} memilih sebut harga anda. Pesanan belian telah dihantar kepada anda.",
+    },
+    lost: {
+      zh: "{company_name} 这次没有选您的报价。谢谢您的报价。",
+      en: "{company_name} did not choose your quote this time. Thank you for quoting.",
+      ms: "{company_name} tidak memilih sebut harga anda kali ini. Terima kasih.",
+    },
+    cancelled: {
+      zh: "{company_name} 取消了这张询价。",
+      en: "{company_name} cancelled this request.",
+      ms: "{company_name} membatalkan permintaan ini.",
+    },
+  },
   generic: {
     title: { zh: "新通知", en: "New notification", ms: "Pemberitahuan baharu" },
     body: {
@@ -956,6 +1106,65 @@ export function pushContent(item: NotificationItem): PushContent {
       tag = ref ? `procure-${ref}` : null;
       break;
     }
+    case "rfq_invite":
+    case "rfq_bid_received":
+    case "rfq_counter":
+    case "auction_starting":
+    case "auction_extended":
+    case "auction_outbid":
+    case "rfq_closed":
+    case "rfq_result": {
+      const p = item.payload ?? {};
+      const vars = {
+        company_name: str(p.company_name) ?? FALLBACK.unknown[loc],
+        wholesaler_name: str(p.wholesaler_name) ?? FALLBACK.unknown[loc],
+        rfq_no: str(p.rfq_no) ?? "",
+        pr_no: str(p.pr_no) ?? "",
+        items: str(p.items) ?? str(p.title) ?? FALLBACK.unknown[loc],
+        deadline: formatDateTime(p.deadline ?? p.starts_at ?? p.ends_at, loc) ?? FALLBACK.date[loc],
+        total: formatMoney(p.total_sen),
+        n: int(p.bid_count) ?? 0,
+        rank: int(p.rank) ?? 0,
+      };
+      const t = PUSH[item.event_type];
+      title = tpl(t.title[loc], vars);
+      switch (item.event_type) {
+        case "rfq_invite":
+          body = tpl(PUSH.rfq_invite[p.kind === "reverse_auction" ? "auction" : "body"][loc], vars);
+          break;
+        case "rfq_bid_received": {
+          // 没有 total_sen = sealed（数据库不给价钱）：不写金额
+          const key = p.counter === "accepted"
+            ? "counter_accepted"
+            : p.counter === "rejected"
+            ? "counter_rejected"
+            : p.total_sen == null
+            ? "sealed"
+            : "body";
+          body = tpl(PUSH.rfq_bid_received[key][loc], vars);
+          break;
+        }
+        case "auction_outbid":
+          body = tpl(PUSH.auction_outbid[vars.rank > 0 ? "body" : "no_rank"][loc], vars);
+          break;
+        case "rfq_closed":
+          body = tpl(PUSH.rfq_closed[p.award_rejected === true ? "award_rejected" : "body"][loc], vars);
+          break;
+        case "rfq_result": {
+          const key = p.result === "won" ? "won" : p.result === "cancelled" ? "cancelled" : "lost";
+          body = tpl(PUSH.rfq_result[key][loc], vars);
+          break;
+        }
+        default:
+          body = tpl(PUSH[item.event_type].body[loc], vars);
+      }
+      const rfqId = str(p.rfq_id);
+      if (rfqId) data.rfq_id = rfqId;
+      // 竞价的通知很快就过时
+      if (item.event_type.startsWith("auction_")) ttl = 900;
+      tag = rfqId ? `rfq-${rfqId}${item.event_type === "rfq_result" ? "-result" : ""}` : null;
+      break;
+    }
     default: {
       title = PUSH.generic.title[loc];
       body = str(item.payload?.message) ?? PUSH.generic.body[loc];
@@ -1064,6 +1273,61 @@ export const WHATSAPP_TEMPLATES = {
     buttons: [],
     maxLen: { order_no: 40, shop_name: 80, reason: 200 },
   },
+  // 第八步第 4 期：邀请报价（发给没装 App 的批发商；两个按钮「我会报价」「不报价」）
+  rfq_invite_v1: {
+    name: "rfq_invite_v1",
+    params: ["company_name", "rfq_no", "items", "deadline", "site_area"],
+    examples: {
+      company_name: { zh: "新山大酒店", en: "Grand Hotel JB", ms: "Grand Hotel JB" },
+      rfq_no: { zh: "RFQ2612-0012", en: "RFQ2612-0012", ms: "RFQ2612-0012" },
+      items: {
+        zh: "不锈钢汤桶 40L x3, 定制围裙 x10",
+        en: "Stainless steel stock pot 40L x3, Custom apron x10",
+        ms: "Periuk sup keluli tahan karat 40L x3, Apron tempahan x10",
+      },
+      deadline: {
+        zh: "2026年12月5日（星期六）17:00",
+        en: "Sat, 5 Dec 2026, 5:00 PM",
+        ms: "Sabtu, 5 Dis 2026, 5:00 PTG",
+      },
+      site_area: { zh: "新山市区", en: "JB City Centre", ms: "Pusat Bandar JB" },
+    },
+    body: {
+      zh:
+        "您收到一张询价单。\n公司：{{company_name}}\n询价单号：{{rfq_no}}\n货品：{{items}}\n报价截止：{{deadline}}\n送货地区：{{site_area}}\n请按下面的按钮告诉我们您要不要报价。",
+      en:
+        "You have received a request for quotation.\nCompany: {{company_name}}\nRequest no.: {{rfq_no}}\nItems: {{items}}\nQuote by: {{deadline}}\nDelivery area: {{site_area}}\nPlease tap a button below to tell us whether you will quote.",
+      ms:
+        "Anda menerima permintaan sebut harga.\nSyarikat: {{company_name}}\nNo. permintaan: {{rfq_no}}\nBarangan: {{items}}\nTarikh tutup: {{deadline}}\nKawasan penghantaran: {{site_area}}\nSila tekan butang di bawah untuk memaklumkan sama ada anda akan menyebut harga.",
+    },
+    buttons: [
+      { zh: "我会报价", en: "I will quote", ms: "Saya akan sebut harga" },
+      { zh: "不报价", en: "Not quoting", ms: "Tidak sebut harga" },
+    ],
+    maxLen: { company_name: 80, rfq_no: 20, items: 400, deadline: 60, site_area: 60 },
+  },
+  // 询价结果（中 / 没中 / 取消）
+  rfq_result_v1: {
+    name: "rfq_result_v1",
+    params: ["rfq_no", "result_text"],
+    examples: {
+      rfq_no: { zh: "RFQ2612-0012", en: "RFQ2612-0012", ms: "RFQ2612-0012" },
+      result_text: {
+        zh: "新山大酒店 选了您的报价，采购单会另外发给您",
+        en: "Grand Hotel JB chose your quote; the purchase order will be sent to you separately",
+        ms: "Grand Hotel JB memilih sebut harga anda; pesanan belian akan dihantar berasingan",
+      },
+    },
+    body: {
+      zh: "询价单 {{rfq_no}} 有结果了。\n结果：{{result_text}}\n谢谢您的报价。如有问题，请直接回复这条消息。",
+      en:
+        "There is a result for request {{rfq_no}}.\nResult: {{result_text}}\nThank you for quoting. If you have any questions, just reply to this message.",
+      ms:
+        "Permintaan {{rfq_no}} sudah ada keputusan.\nKeputusan: {{result_text}}\nTerima kasih atas sebut harga anda. Jika ada sebarang pertanyaan, balas sahaja mesej ini.",
+    },
+    buttons: [],
+    maxLen: { rfq_no: 20, result_text: 200 },
+  },
 } as const satisfies Record<string, TemplateDefinition>;
 
 export type TemplateName = keyof typeof WHATSAPP_TEMPLATES;
@@ -1106,6 +1370,34 @@ function statusText(status: string, oosCount: number, loc: Locale): string {
   }
   return statusLabel(status, loc);
 }
+
+/** 数据库给的三语名字（{zh, en, ms}，例如送货区）→ 这个语言的字；本来就是字串就照用 */
+function triText(v: unknown, loc: Locale): unknown {
+  if (v && typeof v === "object" && !Array.isArray(v)) {
+    const o = v as Record<string, unknown>;
+    return o[loc] ?? o.en ?? o.zh ?? o.ms ?? null;
+  }
+  return v;
+}
+
+/** rfq_result_v1 的 result_text（变量里不能有换行，句尾不加句号：模板内文已经有） */
+const RFQ_RESULT_TEXT = {
+  won: {
+    zh: "{company_name} 选了您的报价，采购单会另外发给您",
+    en: "{company_name} chose your quote; the purchase order will be sent to you separately",
+    ms: "{company_name} memilih sebut harga anda; pesanan belian akan dihantar berasingan",
+  },
+  lost: {
+    zh: "{company_name} 这次没有选您的报价",
+    en: "{company_name} did not choose your quote this time",
+    ms: "{company_name} tidak memilih sebut harga anda kali ini",
+  },
+  cancelled: {
+    zh: "{company_name} 取消了这张询价",
+    en: "{company_name} cancelled this request",
+    ms: "{company_name} membatalkan permintaan ini",
+  },
+} satisfies Record<string, Tri>;
 
 /** 每种事件用哪个 WhatsApp 模板；没有模板的事件回传 null（dispatcher 标 skipped）。 */
 export function whatsappTemplate(item: NotificationItem): TemplateMessage | null {
@@ -1152,6 +1444,34 @@ export function whatsappTemplate(item: NotificationItem): TemplateMessage | null
         order_no: param(orderNo, max.order_no, dash),
         shop_name: param(pick(item, "shop_name"), max.shop_name, dash),
         reason: param(item.payload?.reason, max.reason, FALLBACK.reason[loc]),
+      };
+      break;
+    }
+    case "rfq_invite": {
+      name = "rfq_invite_v1";
+      const max = WHATSAPP_TEMPLATES[name].maxLen;
+      const p = item.payload ?? {};
+      const rfqId = str(p.rfq_id);
+      if (!rfqId) return null; // 没有询价 id 就没办法放按钮
+      raw = {
+        company_name: param(p.company_name, max.company_name, dash),
+        rfq_no: param(p.rfq_no, max.rfq_no, dash),
+        items: truncateList(param(p.items ?? p.title, 100000, dash), max.items),
+        deadline: formatDateTime(p.deadline, loc) ?? FALLBACK.date[loc],
+        site_area: param(triText(p.site_area, loc), max.site_area, dash),
+      };
+      buttons = [{ index: 0, payload: `RFQQ:${rfqId}` }, { index: 1, payload: `RFQD:${rfqId}` }];
+      break;
+    }
+    case "rfq_result": {
+      name = "rfq_result_v1";
+      const max = WHATSAPP_TEMPLATES[name].maxLen;
+      const p = item.payload ?? {};
+      const company = param(p.company_name, 80, dash);
+      const key = p.result === "won" ? "won" : p.result === "cancelled" ? "cancelled" : "lost";
+      raw = {
+        rfq_no: param(p.rfq_no, max.rfq_no, dash),
+        result_text: param(tpl(RFQ_RESULT_TEXT[key][loc], { company_name: company }), max.result_text, dash),
       };
       break;
     }
@@ -1207,6 +1527,41 @@ const REPLY = {
     ms:
       "Nombor ini tidak dibenarkan mengemas kini pesanan ini. Sila hubungi khidmat pelanggan jika ini satu kesilapan.",
   },
+  // 询价的两个按钮（order_no 那一格放询价单号）
+  rfq_quote_requested: {
+    zh: "好的。请直接回复 {order_no} 的报价：文字、照片、PDF 都可以（每样货的单价、运费、几天送到）。",
+    en:
+      "Great. Please reply here with your quote for {order_no}: text, a photo or a PDF all work (unit price per item, delivery fee, lead time).",
+    ms:
+      "Baik. Sila balas di sini dengan sebut harga anda untuk {order_no}: teks, gambar atau PDF (harga seunit setiap barang, caj penghantaran, tempoh hantar).",
+  },
+  rfq_auction_requested: {
+    zh: "好的。{order_no} 是限时竞价，请在 App 里出价；需要帮忙请联系客服。",
+    en: "Noted. {order_no} is a timed auction, so please bid in the app. Contact our support team if you need help.",
+    ms:
+      "Baik. {order_no} ialah lelongan bermasa, sila bida dalam aplikasi. Hubungi khidmat pelanggan jika perlukan bantuan.",
+  },
+  rfq_declined: {
+    zh: "已记录：{order_no} 这次不报价。谢谢！",
+    en: "Noted: you are not quoting for {order_no} this time. Thank you!",
+    ms: "Baik, anda tidak menyebut harga untuk {order_no} kali ini. Terima kasih!",
+  },
+  rfq_already_quoted: {
+    zh: "{order_no} 您已经报价了。要撤回请打开 App，或联系客服。",
+    en: "You have already quoted for {order_no}. To withdraw it, open the app or contact our support team.",
+    ms:
+      "Anda sudah menyebut harga untuk {order_no}. Untuk menarik balik, buka aplikasi atau hubungi khidmat pelanggan.",
+  },
+  rfq_not_open: {
+    zh: "{order_no} 已经截止了，这次没有改动。",
+    en: "{order_no} has already closed. Nothing was changed.",
+    ms: "{order_no} sudah ditutup. Tiada perubahan dibuat.",
+  },
+  rfq_not_found: {
+    zh: "找不到这张询价单。请打开 App 查看，或联系客服。",
+    en: "We could not find this request. Please check in the app or contact our support team.",
+    ms: "Permintaan ini tidak dijumpai. Sila semak dalam aplikasi atau hubungi khidmat pelanggan.",
+  },
   not_found: {
     zh: "找不到这张订单。请打开 App 查看，或联系客服。",
     en: "We could not find this order. Please check in the app or contact our support team.",
@@ -1229,7 +1584,8 @@ export function buttonReplyText(result: string, orderNo: string | null, locale: 
   else if (result.startsWith("already_")) {
     t = REPLY.already_other;
     vars.status = statusLabel(result.slice("already_".length), locale);
-  } else if (result === "not_authorized") t = REPLY.not_authorized;
+  } else if (result in REPLY && result.startsWith("rfq_")) t = REPLY[result as keyof typeof REPLY];
+  else if (result === "not_authorized") t = REPLY.not_authorized;
   else if (result === "order_not_found" || result === "invalid_payload") t = REPLY.not_found;
   if (!t) return null;
   return tpl(t[locale], vars).replace(/\s{2,}/g, " ");
@@ -1256,6 +1612,26 @@ const ORDER_REPLY = {
     ms: "Sila beritahu kami apa yang anda perlukan melalui teks atau mesej suara (contoh: 2 karton cawan 16oz).",
   },
 } satisfies Record<string, Tri>;
+
+/** 批发商用 WhatsApp 发报价来（第八步第 4 期）：马上回的一句话 */
+const QUOTE_REPLY = {
+  received: {
+    zh: "收到您对 {rfq_no} 的报价，我们整理好会请您确认。",
+    en: "We got your quote for {rfq_no}. We will tidy it up and ask you to confirm it.",
+    ms: "Sebut harga anda untuk {rfq_no} diterima. Kami akan menyusunnya dan minta anda sahkan.",
+  },
+  unsupported: {
+    zh: "要报 {rfq_no} 的价，请发文字、照片或 PDF（语音暂时不行）。",
+    en: "To quote for {rfq_no}, please send text, a photo or a PDF (voice messages are not supported yet).",
+    ms: "Untuk sebut harga {rfq_no}, sila hantar teks, gambar atau PDF (mesej suara belum disokong).",
+  },
+} satisfies Record<string, Tri>;
+
+export type QuoteReplyKind = keyof typeof QUOTE_REPLY;
+
+export function quoteReplyText(kind: QuoteReplyKind, locale: Locale, rfqNo: string | null): string {
+  return QUOTE_REPLY[kind][locale].replace("{rfq_no}", rfqNo ?? "");
+}
 
 /** 不认识的号码：不知道他用什么语言，三种一起写 */
 export const REGISTER_REPLY = [

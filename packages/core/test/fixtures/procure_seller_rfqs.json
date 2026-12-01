@@ -1,0 +1,152 @@
+{
+    "open": [
+        {
+            "kind": "reverse_auction",
+            "title": "22 安士杯和盖：明年上半年合约",
+            "rfq_id": "5921ae03-6323-4354-89e5-9f53860cdb95",
+            "rfq_no": "RFQ2612-0003",
+            "status": "open",
+            "ends_at": "2026-12-01T23:21:16.864409+00:00",
+            "my_rank": 2,
+            "has_draft": false,
+            "site_area": {
+                "en": "Tebrau / Johor Jaya / Mount Austin",
+                "ms": "Tebrau / Johor Jaya / Mount Austin",
+                "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+            },
+            "line_count": 2,
+            "company_name": "Grand Hotel Johor Bahru",
+            "my_total_sen": 2320000,
+            "open_counter": false,
+            "invite_status": "quoted",
+            "my_bid_status": "submitted",
+            "quote_deadline": null,
+            "auction_ends_at": "2026-12-01T23:21:16.864409+00:00",
+            "auction_starts_at": "2026-12-01T22:36:16.864409+00:00"
+        },
+        {
+            "kind": "quotation",
+            "title": "宴会厅圣诞晚宴餐具",
+            "rfq_id": "e62f6570-db57-42d0-83f2-34e930e8eeee",
+            "rfq_no": "RFQ2612-0004",
+            "status": "open",
+            "ends_at": "2026-12-03T18:56:16.890988+00:00",
+            "my_rank": null,
+            "has_draft": false,
+            "site_area": {
+                "en": "Skudai",
+                "ms": "Skudai",
+                "zh": "士古来"
+            },
+            "line_count": 3,
+            "company_name": "Grand Hotel Johor Bahru",
+            "my_total_sen": null,
+            "open_counter": false,
+            "invite_status": "invited",
+            "my_bid_status": null,
+            "quote_deadline": "2026-12-03T18:56:16.890988+00:00",
+            "auction_ends_at": null,
+            "auction_starts_at": null
+        },
+        {
+            "kind": "quotation",
+            "title": "12 月杯、盖和保温汤桶",
+            "rfq_id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+            "rfq_no": "RFQ2612-0001",
+            "status": "open",
+            "ends_at": "2026-12-04T01:56:16.759189+00:00",
+            "my_rank": null,
+            "has_draft": false,
+            "site_area": {
+                "en": "Tebrau / Johor Jaya / Mount Austin",
+                "ms": "Tebrau / Johor Jaya / Mount Austin",
+                "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+            },
+            "line_count": 3,
+            "company_name": "Grand Hotel Johor Bahru",
+            "my_total_sen": 242500,
+            "open_counter": true,
+            "invite_status": "quoted",
+            "my_bid_status": "submitted",
+            "quote_deadline": "2026-12-04T01:56:16.759189+00:00",
+            "auction_ends_at": null,
+            "auction_starts_at": null
+        }
+    ],
+    "closed": [
+        {
+            "kind": "quotation",
+            "title": "一次性 PE 手套",
+            "rfq_id": "fc377f5d-fd9f-4e3e-a3ed-6944f2f2e0a5",
+            "rfq_no": "RFQ2612-0007",
+            "status": "awarded",
+            "ends_at": "2026-11-26T22:56:16.982817+00:00",
+            "my_rank": null,
+            "has_draft": false,
+            "site_area": {
+                "en": "Tebrau / Johor Jaya / Mount Austin",
+                "ms": "Tebrau / Johor Jaya / Mount Austin",
+                "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+            },
+            "line_count": 1,
+            "company_name": "Grand Hotel Johor Bahru",
+            "my_total_sen": 16800,
+            "open_counter": false,
+            "invite_status": "quoted",
+            "my_bid_status": "awarded",
+            "quote_deadline": "2026-11-26T22:56:16.982817+00:00",
+            "auction_ends_at": null,
+            "auction_starts_at": null
+        }
+    ],
+    "submitted": [
+        {
+            "kind": "quotation",
+            "title": "外带牛皮纸袋",
+            "rfq_id": "795e4390-1f12-4376-9f41-65374069cee6",
+            "rfq_no": "RFQ2612-0006",
+            "status": "closed",
+            "ends_at": "2026-12-01T02:56:16.930477+00:00",
+            "my_rank": null,
+            "has_draft": false,
+            "site_area": {
+                "en": "Tebrau / Johor Jaya / Mount Austin",
+                "ms": "Tebrau / Johor Jaya / Mount Austin",
+                "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+            },
+            "line_count": 2,
+            "company_name": "Grand Hotel Johor Bahru",
+            "my_total_sen": 201000,
+            "open_counter": false,
+            "invite_status": "quoted",
+            "my_bid_status": "submitted",
+            "quote_deadline": "2026-12-01T02:56:16.930477+00:00",
+            "auction_ends_at": null,
+            "auction_starts_at": null
+        },
+        {
+            "kind": "sealed",
+            "title": "清洁用品季度合约（密封报价）",
+            "rfq_id": "c112d2ef-88e5-4f8b-b35d-baa8171943a7",
+            "rfq_no": "RFQ2612-0002",
+            "status": "open",
+            "ends_at": "2026-12-04T22:56:16.827942+00:00",
+            "my_rank": null,
+            "has_draft": false,
+            "site_area": {
+                "en": "Tebrau / Johor Jaya / Mount Austin",
+                "ms": "Tebrau / Johor Jaya / Mount Austin",
+                "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+            },
+            "line_count": 2,
+            "company_name": "Grand Hotel Johor Bahru",
+            "my_total_sen": 97000,
+            "open_counter": false,
+            "invite_status": "quoted",
+            "my_bid_status": "submitted",
+            "quote_deadline": "2026-12-04T22:56:16.827942+00:00",
+            "auction_ends_at": null,
+            "auction_starts_at": null
+        }
+    ]
+}

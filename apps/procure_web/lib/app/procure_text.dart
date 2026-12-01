@@ -7,6 +7,76 @@ import 'theme.dart';
 
 /// 申请单、审批、采购单的代码（状态、警告、问题……）→ 三语文字和颜色
 extension ProcureText on L10n {
+  // ---------------- 第 4 期：询价 ----------------
+
+  String rfqStatus(RfqStatus s) => switch (s) {
+    RfqStatus.draft => rfqStDraft,
+    RfqStatus.scheduled => rfqStScheduled,
+    RfqStatus.open => rfqStOpen,
+    RfqStatus.closed => rfqStClosed,
+    RfqStatus.awarded => rfqStAwarded,
+    RfqStatus.cancelled => rfqStCancelled,
+  };
+
+  String rfqKind(RfqKind k) => switch (k) {
+    RfqKind.quotation => rfqKindQuotation,
+    RfqKind.sealed => rfqKindSealed,
+    RfqKind.reverseAuction => rfqKindAuction,
+  };
+
+  String rfqKindHelp(RfqKind k) => switch (k) {
+    RfqKind.quotation => rfqKindQuotationHelp,
+    RfqKind.sealed => rfqKindSealedHelp,
+    RfqKind.reverseAuction => rfqKindAuctionHelp,
+  };
+
+  String rfqInviteStatus(RfqInviteStatus s) => switch (s) {
+    RfqInviteStatus.invited => rfqInvInvited,
+    RfqInviteStatus.viewed => rfqInvViewed,
+    RfqInviteStatus.declined => rfqInvDeclined,
+    RfqInviteStatus.quoted => rfqInvQuoted,
+  };
+
+  /// 还剩多久：一天以上「2 天 3 小时」，一小时以上「3 小时 5 分」，不到一小时「12:34」；到了 = 已截止
+  String timeLeft(Duration d) {
+    if (d <= Duration.zero) return rfqLeftDone;
+    if (d.inDays >= 1) return rfqLeftDays(d.inDays, d.inHours % 24);
+    if (d.inHours >= 1) return rfqLeftHours(d.inHours, d.inMinutes % 60);
+    return '${(d.inMinutes % 60).toString().padLeft(2, '0')}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
+  }
+
+  /// 「10 箱（每箱 1000 个）」
+  String rfqQtyUnit(int qty, String unit, int? pack) =>
+      pack == null || pack <= 1 ? rfqQty(qty, unit) : rfqQtyPack(qty, unit, pack);
+
+  /// 「2 天送到 · 记账 30 天」
+  String rfqTerms(int leadDays, int creditDays) =>
+      [if (leadDays > 0) rfqTermsLead(leadDays), creditDays > 0 ? rfqTermsCredit(creditDays) : rfqCod].join(' · ');
+
+  /// 时间线上的动作
+  String rfqEvent(String action) => switch (action) {
+    'created' => rfqEvCreated,
+    'published' => rfqEvPublished,
+    'invited' => rfqEvInvited,
+    'bid_submitted' => rfqEvBid,
+    'bid_withdrawn' => rfqEvWithdrawn,
+    'declined' => rfqEvDeclined,
+    'counter_sent' => rfqEvCounterSent,
+    'counter_accepted' => rfqEvCounterAccepted,
+    'counter_rejected' => rfqEvCounterRejected,
+    'counter_expired' => rfqEvCounterExpired,
+    'auction_started' => rfqEvAuctionStarted,
+    'auction_bid' => rfqEvAuctionBid,
+    'auction_extended' => rfqEvExtended,
+    'closed' => rfqEvClosed,
+    'reopened' => rfqEvReopened,
+    'cancelled' => rfqEvCancelled,
+    'award_proposed' => rfqEvAwardProposed,
+    'awarded' => rfqEvAwarded,
+    'award_rejected' => rfqEvAwardRejected,
+    _ => action,
+  };
+
   String reqStatus(RequisitionStatus s) => switch (s) {
     RequisitionStatus.draft => reqDraft,
     RequisitionStatus.pendingApproval => reqPending,
@@ -193,6 +263,30 @@ extension ProcureText on L10n {
 }
 
 extension ProcureColors on ProcureTheme {
+  static Color rfq(RfqStatus s) => switch (s) {
+    RfqStatus.draft => ProcureTheme.neutral,
+    RfqStatus.scheduled => ProcureTheme.info,
+    RfqStatus.open => ProcureTheme.good,
+    RfqStatus.closed => ProcureTheme.caution,
+    RfqStatus.awarded => ProcureTheme.info,
+    RfqStatus.cancelled => ProcureTheme.neutral,
+  };
+
+  static Color rfqKind(RfqKind k) => k == RfqKind.reverseAuction ? ProcureTheme.problem : ProcureTheme.neutral;
+
+  static IconData rfqKindIcon(RfqKind k) => switch (k) {
+    RfqKind.quotation => Icons.request_quote_outlined,
+    RfqKind.sealed => Icons.lock_outline,
+    RfqKind.reverseAuction => Icons.gavel_outlined,
+  };
+
+  static Color invite(RfqInviteStatus s) => switch (s) {
+    RfqInviteStatus.invited => ProcureTheme.neutral,
+    RfqInviteStatus.viewed => ProcureTheme.info,
+    RfqInviteStatus.declined => ProcureTheme.neutral,
+    RfqInviteStatus.quoted => ProcureTheme.good,
+  };
+
   static Color requisition(RequisitionStatus s) => switch (s) {
     RequisitionStatus.draft => ProcureTheme.neutral,
     RequisitionStatus.pendingApproval => ProcureTheme.caution,

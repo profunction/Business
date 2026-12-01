@@ -12,7 +12,7 @@ import 'package:wholesale_core/wholesale_core.dart';
 
 Object? fixture(String name) => jsonDecode(File('test/fixtures/$name.json').readAsStringSync());
 
-final anchor = DateTime.utc(2026, 12, 1, 18, 33, 31);
+final anchor = DateTime.utc(2026, 12, 1, 22, 56, 18);
 
 List<PurchaseOrder> pos() => asJsonList(fixture('procure_purchase_order_details')).map(PurchaseOrder.fromJson).toList();
 
@@ -128,9 +128,11 @@ void main() {
       (home.toInvoice.length, home.statements.length, home.paymentsToConfirm.length, home.creditRequests.length),
       (1, 1, 1, 1),
     );
+    expect((home.rfqs, home.rfqCounters), (3, 1));
     expect(
       (home.toInvoice.single.uninvoicedSen, home.invoiceIssues, home.isEmpty, home.todoCount),
-      (4500, 1, false, 4),
+      // 第 4 期：要做的事多了 3 张等报价 / 出价 / 回还价的询价
+      (4500, 1, false, 7),
     );
     expect(home.toInvoice.single.companyName, 'Grand Hotel Johor Bahru');
     expect(SellerProcurementHome.empty.isEmpty, isTrue);

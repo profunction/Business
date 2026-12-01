@@ -1,11 +1,11 @@
 {
     "budgets": [
         {
-            "id": "60205644-b8e0-40f6-bb00-e4bbb5809b25",
+            "id": "36055cec-675c-47e7-84a6-e1a389897c87",
             "shop_id": null,
             "shop_name": null,
             "amount_sen": 1000000,
-            "category_id": "4e150a03-9d67-4413-8bdf-4a9352873ee3",
+            "category_id": "8d928b7a-d396-4d14-bc36-29d172cd99e1",
             "received_sen": 25500,
             "category_name": {
                 "en": "Cups",
@@ -16,19 +16,19 @@
             "remaining_sen": 974500
         },
         {
-            "id": "0d973808-219e-466b-98c4-c4e839f3e86c",
-            "shop_id": "07515ba9-41ce-41e1-b286-4f317ac9144b",
+            "id": "ffd2da44-6fda-4086-ad15-2ace05bc24bd",
+            "shop_id": "4514cbaf-ecfc-4ddc-886c-91e0ef9fb971",
             "shop_name": "Grand Hotel 中央厨房",
             "amount_sen": 800000,
             "category_id": null,
             "received_sen": 0,
             "category_name": null,
-            "committed_sen": 6600,
-            "remaining_sen": 793400
+            "committed_sen": 23400,
+            "remaining_sen": 776600
         },
         {
-            "id": "f6c74f47-b932-4d8f-aac1-943f2f52acdf",
-            "shop_id": "4c503f10-1422-44d9-a925-452d360ef3a4",
+            "id": "dc6c22ae-f297-4214-bead-558d51d0590d",
+            "shop_id": "f299c961-941a-4c39-9c79-75a268b5349e",
             "shop_name": "Grand Hotel 宴会厅",
             "amount_sen": 400000,
             "category_id": null,

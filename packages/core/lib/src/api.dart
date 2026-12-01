@@ -17,12 +17,14 @@ import 'models/drafts.dart';
 import 'models/orders.dart';
 import 'models/receiving.dart';
 import 'models/requisitions.dart';
+import 'models/rfq.dart';
 import 'models/seller.dart';
 
 part 'admin_api.dart';
 part 'procure_api.dart';
 part 'receiving_api.dart';
 part 'requisition_api.dart';
+part 'rfq_api.dart';
 
 /// 服务器返回的错误。code 是数据库函数 raise 的英文代码（见 docs/02-database.md 第 4 节），
 /// 另外还有 App 自己的：NETWORK（没网络）、AUTH（验证码错 / 登录过期）、UNKNOWN。
@@ -134,7 +136,7 @@ class AppError implements Exception {
 }
 
 /// 所有跟服务器打交道的地方。手机 App 和客服后台都用这个。
-class WholesaleApi with RequisitionApi, ReceivingApi {
+class WholesaleApi with RequisitionApi, ReceivingApi, RfqApi {
   WholesaleApi(this.client);
 
   @override

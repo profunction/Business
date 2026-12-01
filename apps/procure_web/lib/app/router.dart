@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/auth/login_page.dart';
@@ -16,6 +17,9 @@ import '../features/receiving/receiving_page.dart';
 import '../features/requisitions/approvals_page.dart';
 import '../features/requisitions/requisition_page.dart';
 import '../features/requisitions/requisitions_page.dart';
+import '../features/rfq/rfq_edit_page.dart';
+import '../features/rfq/rfq_page.dart';
+import '../features/rfq/rfqs_page.dart';
 import '../features/rules/rules_page.dart';
 import '../features/sites/sites_page.dart';
 import '../features/statements/statements_page.dart';
@@ -41,10 +45,14 @@ const _shellPaths = {
   '/invoices',
   '/suppliers',
   '/statements',
+  '/rfqs',
+  '/rfqs/new',
 };
 
 /// 有详情页的（`/requisitions/<id>`、`/purchase-orders/<id>`、`/receiving/<采购单 id>`、`/invoices/<id>`、`/statements/<id>`）
-final _detailPath = RegExp(r'^/(requisitions|purchase-orders|receiving|invoices|statements)/[0-9A-Za-z-]{1,64}$');
+final _detailPath = RegExp(
+  r'^/(requisitions|purchase-orders|receiving|invoices|statements|rfqs)/[0-9A-Za-z-]{1,64}$|^/rfqs/[0-9A-Za-z-]{1,64}/edit$',
+);
 
 /// 读好了要回去的页面：只接受网页里面的页面，其他一律回首页
 String safeReturnTarget(String? from) {
@@ -147,6 +155,24 @@ GoRouter buildRouter(ProcureSession session, {bool demo = false}) {
               GoRoute(
                 path: ':id',
                 builder: (_, state) => StatementPage(statementId: state.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/rfqs',
+            builder: (_, _) => const RfqsPage(),
+            routes: [
+              GoRoute(path: 'new', builder: (_, _) => const RfqEditPage()),
+              GoRoute(
+                path: ':id',
+                builder: (_, state) =>
+                    RfqPage(key: ValueKey(state.pathParameters['id']), rfqId: state.pathParameters['id']!),
+                routes: [
+                  GoRoute(
+                    path: 'edit',
+                    builder: (_, state) => RfqEditPage(rfqId: state.pathParameters['id']),
+                  ),
+                ],
               ),
             ],
           ),

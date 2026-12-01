@@ -16,6 +16,16 @@ final _details = (jsonDecode(
 /// 样本里某一张申请单的编号（编号带导出的年月，所以照标题找）
 String pr(String title) => _details.firstWhere((d) => d['title'] == title)['pr_no'] as String;
 
+/// 平常的申请单（不是询价中标）发出、批发商还没确认的那张采购单的编号
+String _manualIssuedPo() {
+  for (final d in _details.where((d) => d['source'] == 'manual')) {
+    for (final p in (d['purchase_orders'] as List).cast<Map<String, dynamic>>()) {
+      if (p['status'] == 'issued') return p['po_no'] as String;
+    }
+  }
+  throw StateError('no issued PO in the sample');
+}
+
 void main() {
   test('详情页的网址也可以直接开（重新整理、别人给的连结）', () {
     expect(safeReturnTarget('/requisitions/6e1c6a29-5909-4e53-9b2d-aae260c7c3b1'), startsWith('/requisitions/'));
@@ -179,8 +189,8 @@ void main() {
     final r = await pumpProcure(tester);
     await goTo(tester, 'purchase-orders');
     await tapKey(tester, 'po-filter-issued');
-    await tester.tap(find.text('打开').first);
-    await tester.pumpAndSettle();
+    // 第 4 期的样本多了一张询价中标的采购单（排在最前面；取消后不能照原价重发）：这里要开平常申请单的那一张
+    await tapKey(tester, 'open-${_manualIssuedPo()}');
     await tapKey(tester, 'po-cancel');
     await tester.enterText(find.byKey(const Key('dialog-field')), '改跟别家买');
     await tester.tap(find.byKey(const Key('dialog-ok')));
@@ -238,6 +248,9 @@ void main() {
       scrollable: find.byType(Scrollable).last,
     );
     expect(find.textContaining('menunggu kelulusan anda'), findsWidgets);
+    // 第 4 期的样本多了询价的通知，这一条在更下面：先滚到整条都看得到再按
+    await tester.ensureVisible(find.textContaining('menunggu kelulusan anda').first);
+    await tester.pumpAndSettle();
     await tester.tap(find.textContaining('menunggu kelulusan anda').first);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('insights-panel')), findsOneWidget);

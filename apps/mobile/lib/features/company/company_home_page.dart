@@ -6,6 +6,7 @@ import 'package:wholesale_core/wholesale_core.dart';
 import '../../app/l10n_x.dart';
 import '../../app/theme.dart';
 import '../../widgets/common.dart';
+import '../rfq/company_rfqs_page.dart';
 import 'company_providers.dart';
 import 'company_receiving_page.dart';
 import 'company_text.dart';
@@ -76,6 +77,8 @@ class CompanyHomePage extends ConsumerWidget {
               // 收货：admin / approver / requester（finance 不收货）
               if (c.has(CompanyRole.requester) || c.has(CompanyRole.admin) || c.has(CompanyRole.approver))
                 CompanyReceivingEntry(company: c),
+              // 询价的进度和结果（有询价才出现）
+              CompanyRfqEntry(company: c),
               if (c.has(CompanyRole.requester) || c.has(CompanyRole.admin))
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),

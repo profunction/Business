@@ -64,13 +64,13 @@
     ],
     "invoices": [
         {
-            "id": "e894c1fd-436a-41f4-8fde-358c3ba4cc93",
+            "id": "c759859e-25c7-4265-93ee-43af3d21a519",
             "status": "issued",
             "paid_at": null,
             "sst_sen": 0,
             "due_date": "2026-12-07",
             "pdf_path": null,
-            "issued_at": "2026-12-01T18:33:30.325055+00:00",
+            "issued_at": "2026-12-01T22:56:16.212519+00:00",
             "plan_code": "co_pro",
             "plan_name": {
                 "en": "Pro",
@@ -79,21 +79,21 @@
             },
             "total_sen": 79000,
             "amount_sen": 79000,
-            "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
-            "created_at": "2026-12-01T18:33:30.325055+00:00",
+            "company_id": "c9c6e12f-8d24-46a8-95c2-a455b2e34796",
+            "created_at": "2026-12-01T22:56:16.212519+00:00",
             "invoice_no": "CI2612-0001",
-            "period_end": "2027-01-06T18:33:30.324719+00:00",
+            "period_end": "2027-01-06T22:56:16.211998+00:00",
             "void_reason": null,
-            "period_start": "2026-12-06T18:33:30.324719+00:00",
+            "period_start": "2026-12-06T22:56:16.211998+00:00",
             "billing_cycle": "monthly",
-            "subscription_id": "9930621f-afd5-4bc1-bf85-aec532540fd9"
+            "subscription_id": "febff9ca-dda0-46e9-a103-e48592b02f35"
         }
     ],
     "payments": [
     ],
-    "company_id": "551aa636-1bd8-4bcb-9881-0f54c47e2290",
+    "company_id": "c9c6e12f-8d24-46a8-95c2-a455b2e34796",
     "subscription": {
-        "id": "9930621f-afd5-4bc1-bf85-aec532540fd9",
+        "id": "febff9ca-dda0-46e9-a103-e48592b02f35",
         "status": "trialing",
         "features": [
             "requisitions",
@@ -115,16 +115,16 @@
             "zh": "试用"
         },
         "has_access": true,
-        "started_at": "2026-12-01T18:33:30.296603+00:00",
+        "started_at": "2026-12-01T22:56:16.18062+00:00",
         "grace_until": null,
         "custom_price": false,
         "billing_cycle": "monthly",
-        "trial_ends_at": "2026-12-06T18:33:30.324719+00:00",
+        "trial_ends_at": "2026-12-06T22:56:16.211998+00:00",
         "locked_price_sen": 0,
         "pending_plan_code": "co_pro",
         "pending_price_sen": 79000,
         "current_period_end": null,
-        "current_period_start": "2026-12-01T18:33:30.296603+00:00",
+        "current_period_start": "2026-12-01T22:56:16.18062+00:00",
         "pending_billing_cycle": "monthly"
     }
 }

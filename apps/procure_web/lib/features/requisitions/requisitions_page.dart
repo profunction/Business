@@ -162,6 +162,12 @@ class RequisitionTable extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(r.title ?? r.prNo, style: const TextStyle(fontWeight: FontWeight.w600)),
+                  // 第 4 期：询价的中标申请单
+                  if (r.isRfqAward)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Tag(context.l10n.reqFromRfq, color: ProcureTheme.info, icon: Icons.gavel_outlined),
+                    ),
                   Muted('${r.prNo} · ${l.reqLineCount(r.lineCount)}'),
                 ],
               ),

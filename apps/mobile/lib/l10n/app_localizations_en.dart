@@ -2795,4 +2795,506 @@ class L10nEn extends L10n {
 
   @override
   String get companyInvTerms => 'Payment terms';
+
+  @override
+  String get rfqKindQuotation => 'Open quotes';
+
+  @override
+  String get rfqKindSealed => 'Sealed quotes';
+
+  @override
+  String get rfqKindAuction => 'Timed auction';
+
+  @override
+  String get rfqStDraft => 'Draft';
+
+  @override
+  String get rfqStScheduled => 'Not started';
+
+  @override
+  String get rfqStOpen => 'Open';
+
+  @override
+  String get rfqStClosed => 'Closed';
+
+  @override
+  String get rfqStAwarded => 'Awarded';
+
+  @override
+  String get rfqStCancelled => 'Cancelled';
+
+  @override
+  String get rfqInvInvited => 'Invited';
+
+  @override
+  String get rfqInvViewed => 'Viewed';
+
+  @override
+  String get rfqInvDeclined => 'Declined';
+
+  @override
+  String get rfqInvQuoted => 'Quoted';
+
+  @override
+  String rfqLeftDays(int d, int h) {
+    return '${d}d ${h}h';
+  }
+
+  @override
+  String rfqLeftHours(int h, int m) {
+    return '${h}h ${m}m';
+  }
+
+  @override
+  String get rfqLeftDone => 'Closed';
+
+  @override
+  String rfqQty(int qty, String unit) {
+    return '$qty $unit';
+  }
+
+  @override
+  String rfqQtyPack(int qty, String unit, int pack) {
+    return '$qty $unit ($pack per $unit)';
+  }
+
+  @override
+  String rfqSellerTile(int n) {
+    return 'Quote requests ($n)';
+  }
+
+  @override
+  String rfqSellerTileCounters(int n) {
+    return '$n counter-offer(s) waiting for you';
+  }
+
+  @override
+  String get rfqSellerTileHint => 'Companies are asking you to quote. Tap to enter prices';
+
+  @override
+  String get rfqSellerTileNone => 'Nothing to do now. Tap to see past quotes';
+
+  @override
+  String get rfqSellerTitle => 'Quote requests';
+
+  @override
+  String get rfqTabOpen => 'To do';
+
+  @override
+  String get rfqTabSubmitted => 'Quoted';
+
+  @override
+  String get rfqTabClosed => 'Ended';
+
+  @override
+  String get rfqSellerEmptyOpen => 'No requests waiting for your quote';
+
+  @override
+  String get rfqSellerEmptySubmitted => 'No quotes awaiting a result';
+
+  @override
+  String get rfqSellerEmptyClosed => 'No finished requests yet';
+
+  @override
+  String rfqStartsAt(String time) {
+    return 'Starts $time';
+  }
+
+  @override
+  String rfqClosesAt(String time) {
+    return 'Closes $time';
+  }
+
+  @override
+  String rfqClosedAt(String time) {
+    return 'Closed $time';
+  }
+
+  @override
+  String rfqLineCount(int n) {
+    return '$n item(s)';
+  }
+
+  @override
+  String get rfqCounterWaiting => 'Counter-offer waiting';
+
+  @override
+  String rfqMyRankShort(int n) {
+    return 'Rank $n';
+  }
+
+  @override
+  String get rfqHasDraft => 'Draft not sent';
+
+  @override
+  String get rfqWon => 'Won';
+
+  @override
+  String get rfqLost => 'Not chosen';
+
+  @override
+  String rfqDeliverTo(String area) {
+    return 'Deliver to $area';
+  }
+
+  @override
+  String get rfqYouDeclined => 'You declined to quote for this request.';
+
+  @override
+  String get rfqClosesIn => 'Closes in';
+
+  @override
+  String get rfqSealedSellerHint =>
+      'Sealed quotes: the company cannot see any price before the deadline. You can change yours until then.';
+
+  @override
+  String rfqNeededBy(String date) {
+    return 'Needed by $date';
+  }
+
+  @override
+  String rfqCreditWanted(int n) {
+    return 'The company would like $n-day credit';
+  }
+
+  @override
+  String get rfqYourPrices => 'Enter your prices';
+
+  @override
+  String get rfqItems => 'Items wanted';
+
+  @override
+  String get rfqAiCheck => 'AI filled this in for you. Please check every line before sending.';
+
+  @override
+  String get rfqShippingFee => 'Delivery fee';
+
+  @override
+  String get rfqLeadDays => 'Days to deliver';
+
+  @override
+  String get rfqGoods => 'Goods';
+
+  @override
+  String get rfqYourTotal => 'Your total';
+
+  @override
+  String get rfqHistory => 'Your quotes so far';
+
+  @override
+  String rfqRevision(int n) {
+    return 'Quote $n';
+  }
+
+  @override
+  String get rfqViaCounter => 'counter accepted';
+
+  @override
+  String rfqWanted(String qty) {
+    return 'Wanted: $qty';
+  }
+
+  @override
+  String rfqPricePer(String unit) {
+    return 'Price per $unit';
+  }
+
+  @override
+  String rfqLineTotal(String total) {
+    return 'Line total $total';
+  }
+
+  @override
+  String get rfqNoSupply => 'Cannot supply';
+
+  @override
+  String rfqPriceEach(String price, String unit) {
+    return '$price / $unit';
+  }
+
+  @override
+  String get rfqUpload => 'Upload quotation';
+
+  @override
+  String get rfqSubmit => 'Send quote';
+
+  @override
+  String get rfqSubmitAgain => 'Send new quote';
+
+  @override
+  String get rfqBidSent => 'Quote sent';
+
+  @override
+  String get rfqUploadTitle => 'Upload your quotation';
+
+  @override
+  String get rfqUploadHint =>
+      'A photo, PDF or Excel file all work. AI fills in the prices first; nothing is sent until you check and send.';
+
+  @override
+  String get rfqUploadCamera => 'Take a photo';
+
+  @override
+  String get rfqUploadGallery => 'Choose from gallery';
+
+  @override
+  String get rfqUploadFile => 'Choose a file (PDF / Excel)';
+
+  @override
+  String get rfqAiDone => 'AI has filled it in. Please check';
+
+  @override
+  String get rfqAiNotConfigured => 'AI reading is not set up yet. Please enter the prices yourself';
+
+  @override
+  String get rfqAiFailed => 'Could not read it this time. Enter the prices yourself or try again';
+
+  @override
+  String get rfqAiBadFile => 'This file cannot be read (photos, PDF or Excel only, up to 10 MB)';
+
+  @override
+  String get rfqWithdrawTitle => 'Withdraw your quote?';
+
+  @override
+  String get rfqWithdrawBody => 'The company will no longer see your quote. You can quote again before the deadline.';
+
+  @override
+  String get rfqWithdraw => 'Withdraw quote';
+
+  @override
+  String get rfqWithdrawn => 'Quote withdrawn';
+
+  @override
+  String get rfqDeclineTitle => 'Not quoting for this one?';
+
+  @override
+  String get rfqDeclineBody => 'The company will be told you are not quoting this time.';
+
+  @override
+  String get rfqDecline => 'Not quoting';
+
+  @override
+  String get rfqDeclined => 'Noted: not quoting';
+
+  @override
+  String get rfqCounterTitle => 'The company sent a counter-offer';
+
+  @override
+  String get rfqCounterNewTotal => 'Total if you accept';
+
+  @override
+  String get rfqCounterExpires => 'Time left to reply';
+
+  @override
+  String get rfqCounterAccept => 'Accept';
+
+  @override
+  String get rfqCounterReject => 'Decline';
+
+  @override
+  String get rfqCounterAcceptTitle => 'Accept the counter-offer?';
+
+  @override
+  String rfqCounterAcceptBody(String total) {
+    return 'Your quote will change to a total of $total.';
+  }
+
+  @override
+  String get rfqCounterAccepted => 'Accepted — your quote is updated';
+
+  @override
+  String get rfqCounterRejectTitle => 'Decline the counter-offer';
+
+  @override
+  String get rfqCounterRejectHint => 'Reason, e.g. this is already our best price';
+
+  @override
+  String get rfqCounterRejected => 'Declined — your original quote stands';
+
+  @override
+  String get rfqCounterSentTag => 'Counter pending';
+
+  @override
+  String get rfqAuctionStartsIn => 'Auction starts in';
+
+  @override
+  String get rfqAuctionEndsIn => 'Auction ends in';
+
+  @override
+  String get rfqAuctionEnded => 'Auction ended. Waiting for the company to choose';
+
+  @override
+  String get rfqMyRank => 'My rank';
+
+  @override
+  String get rfqNoBidYet => 'No bid yet';
+
+  @override
+  String get rfqBestNow => 'Lowest total now';
+
+  @override
+  String get rfqMyBid => 'My bid';
+
+  @override
+  String rfqNextMax(String amount) {
+    return 'Your next bid can be at most $amount';
+  }
+
+  @override
+  String rfqRuleDrop(String pct) {
+    return 'Each bid must drop at least $pct%.';
+  }
+
+  @override
+  String get rfqRuleBeatBest => 'It must also beat the lowest bid.';
+
+  @override
+  String rfqRuleExtend(int n) {
+    return 'A bid in the last $n min extends the auction by $n min.';
+  }
+
+  @override
+  String get rfqBidFirst => 'Place bid';
+
+  @override
+  String get rfqBidLower => 'Bid lower';
+
+  @override
+  String rfqBidConfirmTitle(String total) {
+    return 'Bid $total?';
+  }
+
+  @override
+  String get rfqBidConfirmBody => 'A bid cannot be withdrawn — you can only bid lower.';
+
+  @override
+  String get rfqBidPlaced => 'Bid placed';
+
+  @override
+  String rfqBidPlacedRank(int n) {
+    return 'Bid placed — you are now rank $n';
+  }
+
+  @override
+  String get rfqBidExtended => 'The end time was extended.';
+
+  @override
+  String rfqErrTooHigh(String amount) {
+    return 'Your price must be lower: at most $amount';
+  }
+
+  @override
+  String get rfqErrNotLowest => 'Your total must be lower than the current lowest';
+
+  @override
+  String get rfqErrIncomplete => 'Some lines have no price (mark items you cannot supply)';
+
+  @override
+  String get rfqErrAuctionLines => 'Every line needs a price in an auction';
+
+  @override
+  String get rfqErrNotLive => 'The auction is not running';
+
+  @override
+  String get rfqErrClosed => 'This request has closed';
+
+  @override
+  String get rfqErrCounter => 'This counter-offer can no longer be answered';
+
+  @override
+  String rfqResultWon(String po) {
+    return 'You won! Purchase order $po is in your orders.';
+  }
+
+  @override
+  String rfqResultWonLines(String lines, String po) {
+    return 'You won line(s) $lines. Purchase order $po is in your orders.';
+  }
+
+  @override
+  String get rfqResultLost => 'The company chose another supplier this time. Thank you for quoting.';
+
+  @override
+  String get rfqResultCancelled => 'The company cancelled this request.';
+
+  @override
+  String get rfqOpenOrder => 'Open order';
+
+  @override
+  String rfqCompanyTile(int n) {
+    return 'RFQs ($n)';
+  }
+
+  @override
+  String rfqCompanyTileToAward(int n) {
+    return '$n closed, waiting to be awarded';
+  }
+
+  @override
+  String get rfqCompanyTileHint => 'See quote progress and results';
+
+  @override
+  String get rfqCompanyTitle => 'RFQs';
+
+  @override
+  String get rfqCompanyWebHint =>
+      'This shows progress and results. Create RFQs, compare quotes and award on the procurement website.';
+
+  @override
+  String get rfqCompanyEmpty => 'No RFQs yet';
+
+  @override
+  String rfqQuotesOf(int n, int m) {
+    return '$n of $m quoted';
+  }
+
+  @override
+  String get rfqAwardPending => 'Award awaiting approval';
+
+  @override
+  String rfqAwardApproved(String names, String total) {
+    return 'Awarded to $names, $total in total.';
+  }
+
+  @override
+  String rfqAwardRejected(String pr) {
+    return 'Award requisition $pr was not approved; a new choice is needed.';
+  }
+
+  @override
+  String rfqAwardWaiting(String pr, String total) {
+    return 'Award requisition $pr ($total) is awaiting approval.';
+  }
+
+  @override
+  String get rfqOpenRequisition => 'Open';
+
+  @override
+  String get rfqInvited => 'Wholesalers invited';
+
+  @override
+  String get rfqQuoted => 'Quoted';
+
+  @override
+  String get rfqDeclinedCount => 'Declined';
+
+  @override
+  String get rfqClosedOn => 'Closed at';
+
+  @override
+  String get rfqNeededByLabel => 'Needed by';
+
+  @override
+  String get rfqSealedCompanyHint => 'Sealed quotes: prices are hidden until the deadline.';
+
+  @override
+  String get rfqPricesAdminOnly => 'Prices are visible to company admins and finance only.';
+
+  @override
+  String rfqAwardedTo(String name) {
+    return 'Awarded to $name';
+  }
+
+  @override
+  String get rfqSuppliers => 'Wholesalers';
 }

@@ -31,6 +31,10 @@ extension L10nText on L10n {
       'INVALID_PHONE' => phoneInvalid,
       'SSM_ALREADY_REGISTERED' => errSsmRegistered,
       'INVALID_ZONE' => errInvalidZone,
+      'INVALID_VALUE' when e is AppError && e.detail == 'auction_window' => errAuctionWindow,
+      'INVALID_VALUE' when e is AppError && e.detail == 'quote_deadline' => errQuoteDeadline,
+      'INVALID_VALUE' when e is AppError && e.detail == 'invites' => errRfqInvites,
+      'INVALID_VALUE' when e is AppError && e.detail == 'lines' => errRfqLines,
       'INVALID_FIELD' || 'INVALID_VALUE' => errInvalidValue,
       'SHOP_NOT_FOUND' => errNotFound,
       'NOTHING_DUE' => errNothingDue,
@@ -39,6 +43,7 @@ extension L10nText on L10n {
       'TOO_MANY_PAYMENTS' => errTooManyPayments,
       'USE_REQUISITION' => errUseRequisition,
       'REQUISITION_NOT_FOUND' || 'PO_NOT_FOUND' || 'PRODUCT_NOT_FOUND' => errNotFound,
+      'INVALID_REQUISITION_STATE' when e is AppError && e.detail == 'no_sourcing_lines' => errNoSourcingLines,
       'INVALID_REQUISITION_STATE' || 'INVALID_PO_STATE' => errStateChanged,
       'REQUISITION_EMPTY' => errReqEmpty,
       'REQUISITION_HAS_PROBLEMS' => errReqProblems,
@@ -56,6 +61,14 @@ extension L10nText on L10n {
       'INVALID_AMOUNT' => errInvalidAmount,
       'GRN_NOT_FOUND' || 'INVOICE_NOT_FOUND' || 'STATEMENT_NOT_FOUND' || 'TERMS_NOT_FOUND' => errNotFound,
       'INVALID_RULES' => errInvalidRules,
+      'RFQ_NOT_FOUND' || 'BID_NOT_FOUND' || 'COUNTER_NOT_FOUND' => errNotFound,
+      'RFQ_NOT_OPEN' => errRfqNotOpen,
+      'INVALID_RFQ_STATE' => e is AppError && e.detail == 'sealed' ? errRfqSealed : errRfqState,
+      'INVALID_BID_STATE' => errRfqState,
+      'AUCTION_NEEDS_TWO' => errAuctionNeedsTwo,
+      'COUNTER_LIMIT_REACHED' => errCounterLimit,
+      'COUNTER_NOT_ALLOWED' => errCounterNotAllowed,
+      'INVALID_AWARD' => errInvalidAward,
       'WHOLESALER_LOCKED' => errLocked,
       'USE_PURCHASE_ORDER' || 'USE_GOODS_RECEIPT' => errUsePo,
       'AI_NOT_CONFIGURED' => aiNotConfigured,
@@ -233,6 +246,23 @@ extension L10nText on L10n {
         body: s('reason'),
       ),
       'po_auto_received' => (title: inboxAutoReceived(s('po_no')), body: inboxAutoReceivedBody(s('shop_name'))),
+      // 第 4 期：询价。sealed 的通知没有 total_sen（数据库不给）
+      'rfq_bid_received' => (
+        title: inboxRfqBid(s('rfq_no')),
+        body: p['counter'] == 'accepted'
+            ? inboxRfqCounterAccepted(s('wholesaler_name'), money('total_sen'))
+            : p['counter'] == 'rejected'
+            ? inboxRfqCounterRejected(s('wholesaler_name'))
+            : p['total_sen'] == null
+            ? inboxRfqBidSealed(s('wholesaler_name'))
+            : inboxRfqBidBody(s('wholesaler_name'), money('total_sen')),
+      ),
+      'rfq_closed' => (
+        title: inboxRfqClosed(s('rfq_no')),
+        body: p['award_rejected'] == true
+            ? inboxRfqAwardRejected(s('pr_no'))
+            : inboxRfqClosedBody(asInt(p['bid_count'])),
+      ),
       _ => (title: inboxGeneric, body: s('message')),
     };
   }

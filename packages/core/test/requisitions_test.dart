@@ -51,7 +51,9 @@ DemoRequisitionStore store({Set<String> roles = const {'admin', 'approver', 'fin
 void main() {
   test('申请单列表、待我审批', () {
     final list = asJsonList(fixture('procure_requisitions')).map(RequisitionSummary.fromJson).toList();
-    expect(list, hasLength(10));
+    // 第 4 期的样本多了一张询价的中标申请单（source = rfq_award）
+    expect(list, hasLength(11));
+    expect(list.where((r) => r.source == 'rfq_award'), hasLength(1));
     // 第 3 期的样本多了两张已经发采购单的；草稿不再是最新的那一张
     final draft = list.firstWhere((r) => r.status == RequisitionStatus.draft);
     expect(draft.totalSen, greaterThan(0), reason: '草稿的总额是现在的报价');
@@ -162,13 +164,18 @@ void main() {
   test('采购单：列表、详情、批发商那边订单上的采购单号', () {
     final list = asJsonList(fixture('procure_purchase_orders')).map(PurchaseOrderSummary.fromJson).toList();
     expect(list.map((p) => (p.status, p.orderStatus)), [
+      // 第 4 期：询价中标（一次性手套）发出来的采购单排在最前面
+      (PoStatus.issued, OrderStatus.pending),
       (PoStatus.issued, OrderStatus.pending),
       (PoStatus.acknowledged, OrderStatus.delivering),
       (PoStatus.partiallyReceived, OrderStatus.delivering),
       (PoStatus.received, OrderStatus.delivered),
       (PoStatus.closed, OrderStatus.delivered),
     ]);
-    final po = asJsonList(fixture('procure_purchase_order_details')).map(PurchaseOrder.fromJson).first;
+    // 最新的一张是询价中标的那张（价钱照报价）；下一张才是平常申请单的
+    final all = asJsonList(fixture('procure_purchase_order_details')).map(PurchaseOrder.fromJson).toList();
+    expect((all.first.lines.single.qty, all.first.lines.single.unitPriceSen, all.first.summary.totalSen), (30, 560, 16800));
+    final po = all[1];
     expect(po.summary.poNo, startsWith('PO'));
     expect(po.companyName, 'Grand Hotel Johor Bahru');
     expect(po.issuedByName, isNull, reason: '自动批准后系统发的');
@@ -215,7 +222,7 @@ void main() {
     expect(b.budgets.first.categoryName?.zh, '杯子');
     expect(BudgetLine(shopId: 's1', amountSen: 500).toJson(), {'shop_id': 's1', 'amount_sen': 500});
     final ctx = CompanyContext.fromJson(asJson(fixture('procure_context')));
-    expect((ctx.pendingApprovals, ctx.myOpenRequisitions, ctx.openPurchaseOrders), (2, 1, 2));
+    expect((ctx.pendingApprovals, ctx.myOpenRequisitions, ctx.openPurchaseOrders), (2, 1, 3), reason: '第 4 期多一张询价中标的采购单');
     expect(ctx.canRequest && ctx.canApprove && ctx.hasFeature(CompanyFeature.budgets), isTrue);
   });
 

@@ -1,0 +1,209 @@
+[
+    {
+        "id": "1cb4a566-2b0d-44be-b651-1a6b8b02c20c",
+        "bid": {
+            "id": "bd105960-b953-4261-9b49-f28372ab05c8",
+            "note": null,
+            "lines": [
+                {
+                    "id": "efc2b8d7-5759-4bc7-806d-d3c16d747ecd",
+                    "unit": "pack",
+                    "line_no": 1,
+                    "pack_qty": 100,
+                    "can_supply": true,
+                    "product_id": null,
+                    "offered_qty": 50,
+                    "rfq_line_id": "6caf0b50-c887-4c26-8e1b-bf02588eb354",
+                    "line_total_sen": 34000,
+                    "unit_price_sen": 680,
+                    "alt_description": "Tisu napkin merah 2 lapis",
+                    "price_per_base_millisen": 6800
+                },
+                {
+                    "id": "88f72146-5f7d-4747-8833-0e34d8e2dc8f",
+                    "unit": "pack",
+                    "line_no": 2,
+                    "pack_qty": 100,
+                    "can_supply": true,
+                    "product_id": null,
+                    "offered_qty": 20,
+                    "rfq_line_id": "65183fa9-12d0-4d07-90cb-46c9eb93ca8c",
+                    "line_total_sen": 6400,
+                    "unit_price_sen": 320,
+                    "alt_description": "Lidi buluh 15cm",
+                    "price_per_base_millisen": 3200
+                }
+            ],
+            "round": 1,
+            "rfq_id": "e62f6570-db57-42d0-83f2-34e930e8eeee",
+            "source": "whatsapp_ai",
+            "status": "draft",
+            "revision": 1,
+            "total_sen": 40400,
+            "created_at": "2026-12-01T22:56:17.002721+00:00",
+            "credit_days": null,
+            "document_id": "1cb4a566-2b0d-44be-b651-1a6b8b02c20c",
+            "valid_until": null,
+            "submitted_at": null,
+            "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+            "lead_time_days": null,
+            "goods_total_sen": 40400,
+            "shipping_fee_sen": 0
+        },
+        "rfq_id": "e62f6570-db57-42d0-83f2-34e930e8eeee",
+        "rfq_no": "RFQ2612-0004",
+        "status": "review",
+        "rfq_lines": [
+            {
+                "id": "6caf0b50-c887-4c26-8e1b-bf02588eb354",
+                "qty": 50,
+                "unit": "pack",
+                "line_no": 1,
+                "pack_qty": 100,
+                "description": "餐巾纸 2 层 33cm（红色）"
+            },
+            {
+                "id": "65183fa9-12d0-4d07-90cb-46c9eb93ca8c",
+                "qty": 20,
+                "unit": "pack",
+                "line_no": 2,
+                "pack_qty": 100,
+                "description": "竹签 15cm"
+            },
+            {
+                "id": "4c5f8cfb-06f8-4153-ad22-5c694abcd58d",
+                "qty": 30,
+                "unit": "roll",
+                "line_no": 3,
+                "pack_qty": null,
+                "description": "一次性桌布 1.8m（白色）"
+            }
+        ],
+        "rfq_title": "宴会厅圣诞晚宴餐具",
+        "unmatched": [
+            {
+                "qty": null,
+                "description": "Sudu plastik (tidak diminta)",
+                "unit_price_sen": 420
+            }
+        ],
+        "created_at": "2026-12-01T22:48:17.007632+00:00",
+        "other_rfqs": [
+            {
+                "title": "12 月杯、盖和保温汤桶",
+                "rfq_id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+                "rfq_no": "RFQ2612-0001"
+            },
+            {
+                "title": "清洁用品季度合约（密封报价）",
+                "rfq_id": "c112d2ef-88e5-4f8b-b35d-baa8171943a7",
+                "rfq_no": "RFQ2612-0002"
+            }
+        ],
+        "rfq_status": "open",
+        "rfq_ends_at": "2026-12-03T18:56:16.890988+00:00",
+        "company_name": "Grand Hotel Johor Bahru",
+        "message_body": "Tisu napkin merah RM6.80 sepek, lidi buluh RM3.20 sepek. Alas meja tiada stok. Hantar percuma.",
+        "message_type": "text",
+        "error_message": null,
+        "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+        "wholesaler_name": "Demo Pemborong C: Skudai Plastik",
+        "wholesaler_phone": "60129990003"
+    },
+    {
+        "id": "3a0ef4f9-4fdd-42ba-a8cc-cf5a478ed936",
+        "bid": {
+            "id": "e0016b33-56d7-4281-91d9-03b26158165c",
+            "note": null,
+            "lines": [
+                {
+                    "id": "3a94a6ae-cc31-402b-a15d-2b3e9261dc0c",
+                    "unit": "carton",
+                    "line_no": 1,
+                    "pack_qty": 1000,
+                    "can_supply": true,
+                    "product_id": null,
+                    "offered_qty": 20,
+                    "rfq_line_id": "53a3249d-3fdb-4100-b714-e2174de486c8",
+                    "line_total_sen": 161000,
+                    "unit_price_sen": 8050,
+                    "alt_description": "16oz PP cup",
+                    "price_per_base_millisen": 8050
+                },
+                {
+                    "id": "4773a2c2-c11b-4eb9-8061-0da2989b5378",
+                    "unit": "carton",
+                    "line_no": 2,
+                    "pack_qty": 1000,
+                    "can_supply": true,
+                    "product_id": null,
+                    "offered_qty": 10,
+                    "rfq_line_id": "dac5292f-3fa3-4d07-a4dc-3ea8a5fa9d63",
+                    "line_total_sen": 41500,
+                    "unit_price_sen": 4150,
+                    "alt_description": "flat lid",
+                    "price_per_base_millisen": 4150
+                }
+            ],
+            "round": 1,
+            "rfq_id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+            "source": "whatsapp_ai",
+            "status": "draft",
+            "revision": 3,
+            "total_sen": 203500,
+            "created_at": "2026-12-01T22:56:16.995488+00:00",
+            "credit_days": null,
+            "document_id": "3a0ef4f9-4fdd-42ba-a8cc-cf5a478ed936",
+            "valid_until": null,
+            "submitted_at": null,
+            "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+            "lead_time_days": null,
+            "goods_total_sen": 202500,
+            "shipping_fee_sen": 1000
+        },
+        "rfq_id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+        "rfq_no": "RFQ2612-0001",
+        "status": "review",
+        "rfq_lines": [
+            {
+                "id": "53a3249d-3fdb-4100-b714-e2174de486c8",
+                "qty": 20,
+                "unit": "carton",
+                "line_no": 1,
+                "pack_qty": 1000,
+                "description": "16 安士 PP 杯 95 口径"
+            },
+            {
+                "id": "dac5292f-3fa3-4d07-a4dc-3ea8a5fa9d63",
+                "qty": 10,
+                "unit": "carton",
+                "line_no": 2,
+                "pack_qty": 1000,
+                "description": "95 平盖"
+            },
+            {
+                "id": "b2634b58-ed07-4b96-80df-028026e97b4f",
+                "qty": 2,
+                "unit": "piece",
+                "line_no": 3,
+                "pack_qty": null,
+                "description": "不锈钢保温汤桶 40L"
+            }
+        ],
+        "rfq_title": "12 月杯、盖和保温汤桶",
+        "unmatched": [
+        ],
+        "created_at": "2026-12-01T22:31:17.006392+00:00",
+        "other_rfqs": [
+        ],
+        "rfq_status": "open",
+        "rfq_ends_at": "2026-12-04T01:56:16.759189+00:00",
+        "company_name": "Grand Hotel Johor Bahru",
+        "message_body": "Hi, revised quote: 16oz PP cup RM80.50/ctn, flat lid RM41.50/ctn. Delivery RM10.",
+        "message_type": "text",
+        "error_message": null,
+        "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+        "wholesaler_name": "Demo Wholesaler B: Tebrau Packaging",
+        "wholesaler_phone": "60129990002"
+    }
+]

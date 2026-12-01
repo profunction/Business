@@ -4,18 +4,23 @@
 > 模板要先交给 Meta（WhatsApp 的公司）审核，批准了才能用。这份文件就是要送审的内容，照抄就可以。
 > 技术用的 JSON 在最后的「附录」（点开才看得到）。
 
-## 1. 一共三个模板
+## 1. 一共五个模板
 
 | 模板名字 | 发给谁 | 什么时候发 | 按钮 |
 |---|---|---|---|
 | `order_new_v1` | 批发商 | 有新订单 | 两个：「确认订单」「缺货」 |
 | `order_status_v1` | 店铺（买家） | 订单确认了、缺货、送货中、送到了 | 没有 |
 | `order_cancelled_v1` | 批发商 | 买家取消订单 | 没有 |
+| `rfq_invite_v1` | 批发商 | 公司邀请报价（询价单） | 两个：「我会报价」「不报价」 |
+| `rfq_result_v1` | 批发商 | 询价有结果了（选中 / 没选中 / 取消） | 没有 |
 
 每个模板都要送 **三种语言**：华文（`zh_CN`，Chinese (CHN)）、英文（`en`，English）、马来文（`ms`，Malay）。
 三种语言用**同一个模板名字**，每种语言各自审核。系统会照对方设定的语言发；哪一种语言还没批准，那种语言的人就收不到。
 
-**分类一律选 UTILITY（实用 / Utility）**，不要选 MARKETING（营销）。内容只写订单资料，不要放任何促销字眼。
+**分类一律选 UTILITY（实用 / Utility）**，不要选 MARKETING（营销）。内容只写订单 / 询价资料，不要放任何促销字眼。
+
+后面两个（`rfq_invite_v1`、`rfq_result_v1`）是第八步「公司采购」加的：公司开询价单邀请批发商报价。
+有装 App 的批发商收推送；没装的才用这两个模板。还价、竞价的通知**不走 WhatsApp**（省钱，而且竞价要在 App 里出价）。
 
 ## 2. 送审的内容
 
@@ -152,6 +157,95 @@ Pesanan ini tidak perlu dihantar lagi. Terima kasih.
 | `shop_name` | 店名 | 阿成茶室 |
 | `reason` | 取消原因（买家没写就是「没有说明」） | 下错单了 |
 
+### 2.4 `rfq_invite_v1`（邀请报价，发给批发商）
+
+**华文 zh_CN**
+
+```text
+您收到一张询价单。
+公司：{{company_name}}
+询价单号：{{rfq_no}}
+货品：{{items}}
+报价截止：{{deadline}}
+送货地区：{{site_area}}
+请按下面的按钮告诉我们您要不要报价。
+```
+
+按钮（Quick reply / 快速回复，顺序不能换）：① `我会报价` ② `不报价`
+
+**English en**
+
+```text
+You have received a request for quotation.
+Company: {{company_name}}
+Request no.: {{rfq_no}}
+Items: {{items}}
+Quote by: {{deadline}}
+Delivery area: {{site_area}}
+Please tap a button below to tell us whether you will quote.
+```
+
+Buttons (Quick reply, in this order): ① `I will quote` ② `Not quoting`
+
+**Bahasa Melayu ms**
+
+```text
+Anda menerima permintaan sebut harga.
+Syarikat: {{company_name}}
+No. permintaan: {{rfq_no}}
+Barangan: {{items}}
+Tarikh tutup: {{deadline}}
+Kawasan penghantaran: {{site_area}}
+Sila tekan butang di bawah untuk memaklumkan sama ada anda akan menyebut harga.
+```
+
+Butang (Quick reply, ikut susunan ini): ① `Saya akan sebut harga` ② `Tidak sebut harga`
+
+| 变量 | 意思 | 例子 |
+|---|---|---|
+| `company_name` | 开询价单的公司 | 新山大酒店 |
+| `rfq_no` | 询价单号 | RFQ2612-0012 |
+| `items` | 要的货（一行，最多列 3 样） | 不锈钢汤桶 40L x3, 定制围裙 x10 |
+| `deadline` | 报价截止时间（竞价是开始时间） | 2026年12月5日（星期六）17:00 |
+| `site_area` | 送货地区（不写详细地址） | 新山市区 |
+
+批发商按「我会报价」之后，系统回一句普通文字，请他**直接回复报价**（文字、照片、PDF 都可以）；AI 会整理成报价草稿，
+客服看过、需要时打电话确认，再代他送出。按「不报价」就记下来，不再提醒。这些回复**不用送审**。
+这个模板**不显示公司想要的价钱**，也不显示还邀请了哪几家。
+
+### 2.5 `rfq_result_v1`（询价结果，发给报了价的批发商）
+
+**华文 zh_CN**
+
+```text
+询价单 {{rfq_no}} 有结果了。
+结果：{{result_text}}
+谢谢您的报价。如有问题，请直接回复这条消息。
+```
+
+**English en**
+
+```text
+There is a result for request {{rfq_no}}.
+Result: {{result_text}}
+Thank you for quoting. If you have any questions, just reply to this message.
+```
+
+**Bahasa Melayu ms**
+
+```text
+Permintaan {{rfq_no}} sudah ada keputusan.
+Keputusan: {{result_text}}
+Terima kasih atas sebut harga anda. Jika ada sebarang pertanyaan, balas sahaja mesej ini.
+```
+
+| 变量 | 意思 | 例子 |
+|---|---|---|
+| `rfq_no` | 询价单号 | RFQ2612-0012 |
+| `result_text` | 结果（选中 / 没选中 / 公司取消了） | 新山大酒店 选了您的报价，采购单会另外发给您 |
+
+选中的批发商另外会收到平常的新订单模板（`order_new_v1`），照旧按「确认订单」。
+
 ## 3. 怎么送审（在 WhatsApp Manager 里做）
 
 1. 打开 Meta Business Suite →「WhatsApp Manager」→「Message templates（消息模板）」→「Create template（建立模板）」。
@@ -159,7 +253,7 @@ Pesanan ini tidak perlu dihantar lagi. Terima kasih.
 3. 「变量类型」选 **Name（具名）**，不要选 Number（数字）。打 `{{order_no}}` 这种名字。
 4. 内文照第 2 节**一字不差**贴上（换行也一样）。每个变量填一个例子。
 5. **页脚（Footer）可以不填**。要填的话只写公司或 App 名字（最多 60 个字），不要写「优惠」「促销」这些字。
-6. 只有 `order_new_v1` 要加按钮：选「Quick reply（快速回复）」，加两个，**第一个是确认、第二个是缺货**（顺序很重要，系统是按顺序认按钮的）。
+6. `order_new_v1` 和 `rfq_invite_v1` 要加按钮：选「Quick reply（快速回复）」，各加两个，顺序照第 2 节（`order_new_v1`：**第一个是确认、第二个是缺货**；`rfq_invite_v1`：**第一个是我会报价、第二个是不报价**）。顺序很重要，系统是按顺序认按钮的。
 7. 送出。再建同一个名字的另外两种语言（选「Add language / 加语言」）。
 8. 审核一般几分钟到 24 小时。批准后状态是「Active / Approved」。
 
@@ -220,7 +314,7 @@ Pesanan ini tidak perlu dihantar lagi. Terima kasih.
 发送时（`dispatch-notifications` 已经做好）：`to` 用 `+60...`，`template.language.code` 用 `zh_CN` / `en` / `ms`，
 body 参数用 `parameter_name`（具名）；`order_new_v1` 另外送两个 `button` component：
 `{"type":"button","sub_type":"quick_reply","index":"0","parameters":[{"type":"payload","payload":"CONFIRM:<order_id>"}]}`
-和 `index` `"1"` 的 `OOS:<order_id>`。这个按钮格式在 Meta 现在的文件里只见于轮播模板的例子，**上线前要用测试号码实际试一次**。
+和 `index` `"1"` 的 `OOS:<order_id>`（`rfq_invite_v1` 一样的做法，payload 是 `RFQQ:<rfq_id>` 和 `RFQD:<rfq_id>`）。这个按钮格式在 Meta 现在的文件里只见于轮播模板的例子，**上线前要用测试号码实际试一次**。
 模板名字、变量名、内文都在 `supabase/functions/_shared/messages.ts`（`WHATSAPP_TEMPLATES`），测试会检查这份文件跟代码一字不差。
 
 #### order_new_v1 · zh_CN
@@ -599,6 +693,255 @@ body 参数用 `parameter_name`（具名）；`order_new_v1` 另外送两个 `bu
           {
             "param_name": "reason",
             "example": "Tersalah pesan"
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+#### rfq_invite_v1 · zh_CN
+
+```json
+{
+  "name": "rfq_invite_v1",
+  "language": "zh_CN",
+  "category": "UTILITY",
+  "parameter_format": "named",
+  "components": [
+    {
+      "type": "body",
+      "text": "您收到一张询价单。\n公司：{{company_name}}\n询价单号：{{rfq_no}}\n货品：{{items}}\n报价截止：{{deadline}}\n送货地区：{{site_area}}\n请按下面的按钮告诉我们您要不要报价。",
+      "example": {
+        "body_text_named_params": [
+          {
+            "param_name": "company_name",
+            "example": "新山大酒店"
+          },
+          {
+            "param_name": "rfq_no",
+            "example": "RFQ2612-0012"
+          },
+          {
+            "param_name": "items",
+            "example": "不锈钢汤桶 40L x3, 定制围裙 x10"
+          },
+          {
+            "param_name": "deadline",
+            "example": "2026年12月5日（星期六）17:00"
+          },
+          {
+            "param_name": "site_area",
+            "example": "新山市区"
+          }
+        ]
+      }
+    },
+    {
+      "type": "buttons",
+      "buttons": [
+        {
+          "type": "quick_reply",
+          "text": "我会报价"
+        },
+        {
+          "type": "quick_reply",
+          "text": "不报价"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### rfq_invite_v1 · en
+
+```json
+{
+  "name": "rfq_invite_v1",
+  "language": "en",
+  "category": "UTILITY",
+  "parameter_format": "named",
+  "components": [
+    {
+      "type": "body",
+      "text": "You have received a request for quotation.\nCompany: {{company_name}}\nRequest no.: {{rfq_no}}\nItems: {{items}}\nQuote by: {{deadline}}\nDelivery area: {{site_area}}\nPlease tap a button below to tell us whether you will quote.",
+      "example": {
+        "body_text_named_params": [
+          {
+            "param_name": "company_name",
+            "example": "Grand Hotel JB"
+          },
+          {
+            "param_name": "rfq_no",
+            "example": "RFQ2612-0012"
+          },
+          {
+            "param_name": "items",
+            "example": "Stainless steel stock pot 40L x3, Custom apron x10"
+          },
+          {
+            "param_name": "deadline",
+            "example": "Sat, 5 Dec 2026, 5:00 PM"
+          },
+          {
+            "param_name": "site_area",
+            "example": "JB City Centre"
+          }
+        ]
+      }
+    },
+    {
+      "type": "buttons",
+      "buttons": [
+        {
+          "type": "quick_reply",
+          "text": "I will quote"
+        },
+        {
+          "type": "quick_reply",
+          "text": "Not quoting"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### rfq_invite_v1 · ms
+
+```json
+{
+  "name": "rfq_invite_v1",
+  "language": "ms",
+  "category": "UTILITY",
+  "parameter_format": "named",
+  "components": [
+    {
+      "type": "body",
+      "text": "Anda menerima permintaan sebut harga.\nSyarikat: {{company_name}}\nNo. permintaan: {{rfq_no}}\nBarangan: {{items}}\nTarikh tutup: {{deadline}}\nKawasan penghantaran: {{site_area}}\nSila tekan butang di bawah untuk memaklumkan sama ada anda akan menyebut harga.",
+      "example": {
+        "body_text_named_params": [
+          {
+            "param_name": "company_name",
+            "example": "Grand Hotel JB"
+          },
+          {
+            "param_name": "rfq_no",
+            "example": "RFQ2612-0012"
+          },
+          {
+            "param_name": "items",
+            "example": "Periuk sup keluli tahan karat 40L x3, Apron tempahan x10"
+          },
+          {
+            "param_name": "deadline",
+            "example": "Sabtu, 5 Dis 2026, 5:00 PTG"
+          },
+          {
+            "param_name": "site_area",
+            "example": "Pusat Bandar JB"
+          }
+        ]
+      }
+    },
+    {
+      "type": "buttons",
+      "buttons": [
+        {
+          "type": "quick_reply",
+          "text": "Saya akan sebut harga"
+        },
+        {
+          "type": "quick_reply",
+          "text": "Tidak sebut harga"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### rfq_result_v1 · zh_CN
+
+```json
+{
+  "name": "rfq_result_v1",
+  "language": "zh_CN",
+  "category": "UTILITY",
+  "parameter_format": "named",
+  "components": [
+    {
+      "type": "body",
+      "text": "询价单 {{rfq_no}} 有结果了。\n结果：{{result_text}}\n谢谢您的报价。如有问题，请直接回复这条消息。",
+      "example": {
+        "body_text_named_params": [
+          {
+            "param_name": "rfq_no",
+            "example": "RFQ2612-0012"
+          },
+          {
+            "param_name": "result_text",
+            "example": "新山大酒店 选了您的报价，采购单会另外发给您"
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+#### rfq_result_v1 · en
+
+```json
+{
+  "name": "rfq_result_v1",
+  "language": "en",
+  "category": "UTILITY",
+  "parameter_format": "named",
+  "components": [
+    {
+      "type": "body",
+      "text": "There is a result for request {{rfq_no}}.\nResult: {{result_text}}\nThank you for quoting. If you have any questions, just reply to this message.",
+      "example": {
+        "body_text_named_params": [
+          {
+            "param_name": "rfq_no",
+            "example": "RFQ2612-0012"
+          },
+          {
+            "param_name": "result_text",
+            "example": "Grand Hotel JB chose your quote; the purchase order will be sent to you separately"
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+#### rfq_result_v1 · ms
+
+```json
+{
+  "name": "rfq_result_v1",
+  "language": "ms",
+  "category": "UTILITY",
+  "parameter_format": "named",
+  "components": [
+    {
+      "type": "body",
+      "text": "Permintaan {{rfq_no}} sudah ada keputusan.\nKeputusan: {{result_text}}\nTerima kasih atas sebut harga anda. Jika ada sebarang pertanyaan, balas sahaja mesej ini.",
+      "example": {
+        "body_text_named_params": [
+          {
+            "param_name": "rfq_no",
+            "example": "RFQ2612-0012"
+          },
+          {
+            "param_name": "result_text",
+            "example": "Grand Hotel JB memilih sebut harga anda; pesanan belian akan dihantar berasingan"
           }
         ]
       }

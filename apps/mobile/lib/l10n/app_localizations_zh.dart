@@ -2709,4 +2709,503 @@ class L10nZh extends L10n {
 
   @override
   String get companyInvTerms => '付款条件';
+
+  @override
+  String get rfqKindQuotation => '公开报价';
+
+  @override
+  String get rfqKindSealed => '密封报价';
+
+  @override
+  String get rfqKindAuction => '限时竞价';
+
+  @override
+  String get rfqStDraft => '草稿';
+
+  @override
+  String get rfqStScheduled => '还没开始';
+
+  @override
+  String get rfqStOpen => '进行中';
+
+  @override
+  String get rfqStClosed => '已截止';
+
+  @override
+  String get rfqStAwarded => '有结果了';
+
+  @override
+  String get rfqStCancelled => '已取消';
+
+  @override
+  String get rfqInvInvited => '已邀请';
+
+  @override
+  String get rfqInvViewed => '看过了';
+
+  @override
+  String get rfqInvDeclined => '不报价';
+
+  @override
+  String get rfqInvQuoted => '已报价';
+
+  @override
+  String rfqLeftDays(int d, int h) {
+    return '$d 天 $h 小时';
+  }
+
+  @override
+  String rfqLeftHours(int h, int m) {
+    return '$h 小时 $m 分';
+  }
+
+  @override
+  String get rfqLeftDone => '已截止';
+
+  @override
+  String rfqQty(int qty, String unit) {
+    return '$qty $unit';
+  }
+
+  @override
+  String rfqQtyPack(int qty, String unit, int pack) {
+    return '$qty $unit（每$unit $pack 个）';
+  }
+
+  @override
+  String rfqSellerTile(int n) {
+    return '询价（$n）';
+  }
+
+  @override
+  String rfqSellerTileCounters(int n) {
+    return '有 $n 份还价等您回';
+  }
+
+  @override
+  String get rfqSellerTileHint => '公司请您报价，按进去填价钱';
+
+  @override
+  String get rfqSellerTileNone => '没有要处理的，按进去看报过的';
+
+  @override
+  String get rfqSellerTitle => '询价';
+
+  @override
+  String get rfqTabOpen => '要处理';
+
+  @override
+  String get rfqTabSubmitted => '已报价';
+
+  @override
+  String get rfqTabClosed => '结束';
+
+  @override
+  String get rfqSellerEmptyOpen => '没有要报价的询价';
+
+  @override
+  String get rfqSellerEmptySubmitted => '没有等结果的报价';
+
+  @override
+  String get rfqSellerEmptyClosed => '还没有结束的询价';
+
+  @override
+  String rfqStartsAt(String time) {
+    return '$time 开始';
+  }
+
+  @override
+  String rfqClosesAt(String time) {
+    return '$time 截止';
+  }
+
+  @override
+  String rfqClosedAt(String time) {
+    return '$time 截止了';
+  }
+
+  @override
+  String rfqLineCount(int n) {
+    return '$n 样货';
+  }
+
+  @override
+  String get rfqCounterWaiting => '还价等您回';
+
+  @override
+  String rfqMyRankShort(int n) {
+    return '第 $n 名';
+  }
+
+  @override
+  String get rfqHasDraft => '草稿没送出';
+
+  @override
+  String get rfqWon => '中标';
+
+  @override
+  String get rfqLost => '没中';
+
+  @override
+  String rfqDeliverTo(String area) {
+    return '送到 $area';
+  }
+
+  @override
+  String get rfqYouDeclined => '您说了这张不报价。';
+
+  @override
+  String get rfqClosesIn => '离截止还有';
+
+  @override
+  String get rfqSealedSellerHint => '密封报价：截止之前公司看不到任何一家的价钱，截止前可以改。';
+
+  @override
+  String rfqNeededBy(String date) {
+    return '$date 要用';
+  }
+
+  @override
+  String rfqCreditWanted(int n) {
+    return '公司想记账 $n 天';
+  }
+
+  @override
+  String get rfqYourPrices => '填您的价钱';
+
+  @override
+  String get rfqItems => '要的货';
+
+  @override
+  String get rfqAiCheck => 'AI 先帮您填好了，请每一行核对一下再送出。';
+
+  @override
+  String get rfqShippingFee => '运费';
+
+  @override
+  String get rfqLeadDays => '几天送到';
+
+  @override
+  String get rfqGoods => '货价';
+
+  @override
+  String get rfqYourTotal => '您的总价';
+
+  @override
+  String get rfqHistory => '报过的价';
+
+  @override
+  String rfqRevision(int n) {
+    return '第 $n 次';
+  }
+
+  @override
+  String get rfqViaCounter => '接受还价';
+
+  @override
+  String rfqWanted(String qty) {
+    return '要 $qty';
+  }
+
+  @override
+  String rfqPricePer(String unit) {
+    return '每$unit的价钱';
+  }
+
+  @override
+  String rfqLineTotal(String total) {
+    return '这一行 $total';
+  }
+
+  @override
+  String get rfqNoSupply => '没有这样货';
+
+  @override
+  String rfqPriceEach(String price, String unit) {
+    return '$price / $unit';
+  }
+
+  @override
+  String get rfqUpload => '上传报价单';
+
+  @override
+  String get rfqSubmit => '送出报价';
+
+  @override
+  String get rfqSubmitAgain => '送出新的报价';
+
+  @override
+  String get rfqBidSent => '报价送出了';
+
+  @override
+  String get rfqUploadTitle => '上传报价单';
+
+  @override
+  String get rfqUploadHint => '照片、PDF、Excel 都可以。AI 会先把价钱填进表格，您看过才送出。';
+
+  @override
+  String get rfqUploadCamera => '拍照';
+
+  @override
+  String get rfqUploadGallery => '从相册选';
+
+  @override
+  String get rfqUploadFile => '选文件（PDF / Excel）';
+
+  @override
+  String get rfqAiDone => 'AI 填好了，请核对';
+
+  @override
+  String get rfqAiNotConfigured => 'AI 读报价单还没开通，请自己填价钱';
+
+  @override
+  String get rfqAiFailed => '这次读不出来，请自己填价钱或再试一次';
+
+  @override
+  String get rfqAiBadFile => '这个档案读不了（只收照片、PDF、Excel，10 MB 以内）';
+
+  @override
+  String get rfqWithdrawTitle => '撤回报价？';
+
+  @override
+  String get rfqWithdrawBody => '撤回之后公司就看不到您的报价了。截止之前可以再报。';
+
+  @override
+  String get rfqWithdraw => '撤回报价';
+
+  @override
+  String get rfqWithdrawn => '报价撤回了';
+
+  @override
+  String get rfqDeclineTitle => '这张不报价？';
+
+  @override
+  String get rfqDeclineBody => '公司会知道您这次不报。';
+
+  @override
+  String get rfqDecline => '不报价';
+
+  @override
+  String get rfqDeclined => '记下了：这张不报价';
+
+  @override
+  String get rfqCounterTitle => '公司还价了';
+
+  @override
+  String get rfqCounterNewTotal => '接受的话总价是';
+
+  @override
+  String get rfqCounterExpires => '还可以回的时间';
+
+  @override
+  String get rfqCounterAccept => '接受';
+
+  @override
+  String get rfqCounterReject => '不接受';
+
+  @override
+  String get rfqCounterAcceptTitle => '接受还价？';
+
+  @override
+  String rfqCounterAcceptBody(String total) {
+    return '您的报价会改成总价 $total。';
+  }
+
+  @override
+  String get rfqCounterAccepted => '接受了，报价已经更新';
+
+  @override
+  String get rfqCounterRejectTitle => '不接受还价';
+
+  @override
+  String get rfqCounterRejectHint => '原因，例如：已经是底价了';
+
+  @override
+  String get rfqCounterRejected => '已回复不接受，原来的报价照旧';
+
+  @override
+  String get rfqCounterSentTag => '还价等回复';
+
+  @override
+  String get rfqAuctionStartsIn => '离竞价开始还有';
+
+  @override
+  String get rfqAuctionEndsIn => '离竞价结束还有';
+
+  @override
+  String get rfqAuctionEnded => '竞价结束了，等公司选';
+
+  @override
+  String get rfqMyRank => '我的名次';
+
+  @override
+  String get rfqNoBidYet => '还没出价';
+
+  @override
+  String get rfqBestNow => '现在最低总价';
+
+  @override
+  String get rfqMyBid => '我的出价';
+
+  @override
+  String rfqNextMax(String amount) {
+    return '下一次最多可以出 $amount';
+  }
+
+  @override
+  String rfqRuleDrop(String pct) {
+    return '每次至少降 $pct%。';
+  }
+
+  @override
+  String get rfqRuleBeatBest => '还要比现在最低的低。';
+
+  @override
+  String rfqRuleExtend(int n) {
+    return '最后 $n 分钟有人出价会延长 $n 分钟。';
+  }
+
+  @override
+  String get rfqBidFirst => '出价';
+
+  @override
+  String get rfqBidLower => '出更低的价';
+
+  @override
+  String rfqBidConfirmTitle(String total) {
+    return '出价 $total？';
+  }
+
+  @override
+  String get rfqBidConfirmBody => '出了价就不能撤回，只能再出更低的。';
+
+  @override
+  String get rfqBidPlaced => '出价了';
+
+  @override
+  String rfqBidPlacedRank(int n) {
+    return '出价了，现在第 $n 名';
+  }
+
+  @override
+  String get rfqBidExtended => '结束时间延长了。';
+
+  @override
+  String rfqErrTooHigh(String amount) {
+    return '价钱要再低一点：最多 $amount';
+  }
+
+  @override
+  String get rfqErrNotLowest => '要比现在最低的总价还低才可以';
+
+  @override
+  String get rfqErrIncomplete => '还有行没填价钱（没有的货请按「没有这样货」）';
+
+  @override
+  String get rfqErrAuctionLines => '竞价每一行都要填价钱';
+
+  @override
+  String get rfqErrNotLive => '竞价不在进行中';
+
+  @override
+  String get rfqErrClosed => '这张询价已经截止了';
+
+  @override
+  String get rfqErrCounter => '这份还价已经不能回了';
+
+  @override
+  String rfqResultWon(String po) {
+    return '您中标了！采购单 $po 已经在您的订单里。';
+  }
+
+  @override
+  String rfqResultWonLines(String lines, String po) {
+    return '您中了第 $lines 行。采购单 $po 已经在您的订单里。';
+  }
+
+  @override
+  String get rfqResultLost => '这次公司选了别家。谢谢您的报价。';
+
+  @override
+  String get rfqResultCancelled => '公司取消了这张询价。';
+
+  @override
+  String get rfqOpenOrder => '看订单';
+
+  @override
+  String rfqCompanyTile(int n) {
+    return '询价（$n）';
+  }
+
+  @override
+  String rfqCompanyTileToAward(int n) {
+    return '$n 张截止了，等选中标';
+  }
+
+  @override
+  String get rfqCompanyTileHint => '看报价的进度和结果';
+
+  @override
+  String get rfqCompanyTitle => '询价';
+
+  @override
+  String get rfqCompanyWebHint => '这里看进度和结果。开询价、比较报价、选中标请用电脑的公司采购网页。';
+
+  @override
+  String get rfqCompanyEmpty => '还没有询价';
+
+  @override
+  String rfqQuotesOf(int n, int m) {
+    return '$n / $m 家报了价';
+  }
+
+  @override
+  String get rfqAwardPending => '中标等审批';
+
+  @override
+  String rfqAwardApproved(String names, String total) {
+    return '已选中标：$names，共 $total。';
+  }
+
+  @override
+  String rfqAwardRejected(String pr) {
+    return '中标申请单 $pr 没有批准，要重新选。';
+  }
+
+  @override
+  String rfqAwardWaiting(String pr, String total) {
+    return '中标申请单 $pr（$total）在等审批。';
+  }
+
+  @override
+  String get rfqOpenRequisition => '去审批';
+
+  @override
+  String get rfqInvited => '邀请了几家';
+
+  @override
+  String get rfqQuoted => '报了价';
+
+  @override
+  String get rfqDeclinedCount => '说不报';
+
+  @override
+  String get rfqClosedOn => '截止时间';
+
+  @override
+  String get rfqNeededByLabel => '哪天要用';
+
+  @override
+  String get rfqSealedCompanyHint => '密封报价：截止之前看不到价钱。';
+
+  @override
+  String get rfqPricesAdminOnly => '价钱只有公司管理员和财务看得到。';
+
+  @override
+  String rfqAwardedTo(String name) {
+    return '给 $name';
+  }
+
+  @override
+  String get rfqSuppliers => '批发商';
 }

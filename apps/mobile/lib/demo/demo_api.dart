@@ -10,7 +10,7 @@ import 'demo_seller.dart';
 
 /// 示范模式 / 自动测试用：不连服务器，数据来自本机数据库导出的真实样本（demo_data.dart）。
 /// 只有 main_demo.dart 和测试会用到，正式 App（main.dart）不会打包进去。
-class DemoApi extends WholesaleApi with DemoReceivingApi {
+class DemoApi extends WholesaleApi with DemoReceivingApi, DemoRfqApi {
   DemoApi({
     this.freeUser = false,
     this.newUser = false,
@@ -51,7 +51,7 @@ class DemoApi extends WholesaleApi with DemoReceivingApi {
 
   /// 公司采购的样本（procure_*）是另外导出的：收货单、发票、月结单的日期都在这一刻附近，
   /// 所以收货 / 发票的示范用自己的钟（新开的收货单、发票的日期才不会比样本里的还早）
-  static final procureExportedAt = DateTime.utc(2026, 12, 1, 18, 33, 31);
+  static final procureExportedAt = DateTime.utc(2026, 12, 1, 22, 56, 18);
 
   late final Clock _clock = clockFrom(seller ? sellerExportedAt : buyerExportedAt);
 
@@ -738,6 +738,26 @@ class DemoApi extends WholesaleApi with DemoReceivingApi {
 
   @override
   DemoReceivingStore? get receivingStore => seller || companyStaff ? _receiving : null;
+
+  // ---------------- 公司采购第 4 期：询价、报价、还价、竞价（公司员工和批发商两边） ----------------
+
+  /// 跟公司采购网页的示范共用同一份规则和样本。批发商 = 样本里的批发商 A（看不到 target 价钱和别家）。
+  /// 钟从样本导出的那一刻开始走：竞价的倒数、截止时间都照这个钟（跟今天几号没有关系）
+  late final DemoRfqStore _rfq = () {
+    final profile = asJson(asJson(_j('procure_my_context'))['profile']);
+    final co = asJsonList(asJson(_j('procure_my_context'))['companies']).first;
+    return DemoRfqStore(
+      data: asJsonList(_j('procure_rfq_store')),
+      now: clockFrom(procureExportedAt),
+      userName: '${profile['full_name'] ?? ''}',
+      roles: () => seller ? const <String>{} : asStringList(co['roles']).toSet(),
+      sellerWholesalerId: seller ? sellerData.wholesalerId : null,
+      requisitions: seller ? null : _company,
+    );
+  }();
+
+  @override
+  DemoRfqStore? get rfqStore => seller || companyStaff ? _rfq : null;
 
   @override
   Future<T> demoRun<T>(String name, T Function() run) => _later(() {

@@ -9,7 +9,7 @@ import 'demo_data.dart';
 /// 示范模式 / 自动测试用的公司采购网页：不连服务器，资料来自本机数据库导出的真实样本（demo_data.dart，
 /// tool/export_fixtures.sh 产生）。按了按钮会跟着变（注册公司、加分店、邀请成员、换方案……），规则照数据库函数简单做一份，
 /// 只放在记忆体里，重新整理网页就回到原样。只有 main_demo.dart 和测试会用到。
-class DemoProcureApi extends ProcureApi with DemoReceivingApi {
+class DemoProcureApi extends ProcureApi with DemoReceivingApi, DemoRfqApi {
   DemoProcureApi({
     this.role,
     this.noCompany = false,
@@ -89,6 +89,33 @@ class DemoProcureApi extends ProcureApi with DemoReceivingApi {
       priceToleranceBp: asInt(asJson(ctx['company'])['match_price_tolerance_bp']),
       qtyToleranceBp: asInt(asJson(ctx['company'])['match_qty_tolerance_bp']),
     );
+    // 第 4 期：询价、报价、竞价（中标申请单加进上面的申请单资料）
+    _rfq = DemoRfqStore(
+      data: asJsonList(_j('procure_rfq_store')),
+      suggestions: asJsonList(_j('procure_rfq_suggestions')),
+      now: now,
+      userName: '${profile['full_name'] ?? ''}',
+      roles: () => _myRoles(id),
+      requisitions: _store,
+    );
+  }
+
+  late final DemoRfqStore _rfq;
+
+  /// 询价的样本只有那一家公司的
+  @override
+  DemoRfqStore? get rfqStore => _contexts.containsKey(_fixtureCompanyId) ? _rfq : null;
+
+  @override
+  ({String companyName, String shopName, Object? siteArea}) demoRfqSite(String companyId, String shopId) {
+    for (final c in _contexts.values) {
+      for (final s in asJsonList(c['sites'])) {
+        if (s['id'] == shopId) {
+          return (companyName: '${asJson(c['company'])['name']}', shopName: '${s['name']}', siteArea: s['zone_name']);
+        }
+      }
+    }
+    return (companyName: '', shopName: '', siteArea: null);
   }
 
   late final DemoReceivingStore _receiving;
@@ -130,7 +157,7 @@ class DemoProcureApi extends ProcureApi with DemoReceivingApi {
   bool loggedIn = true;
 
   /// 样本导出的那一刻。示范的「现在」从这里开始走（试用到期日、邀请到期日、账单日期不会跟着真正的日期变）
-  static final exportedAt = DateTime.utc(2026, 12, 1, 18, 33, 31);
+  static final exportedAt = DateTime.utc(2026, 12, 1, 22, 56, 18);
 
   late final Clock _clock = clockFrom(exportedAt);
 

@@ -1,0 +1,1540 @@
+[
+    {
+        "id": "b4028f86-14cf-4b90-a529-5ee125d5812e",
+        "kind": "quotation",
+        "live": null,
+        "award": null,
+        "lines": [
+            {
+                "id": "07b99a15-c0b9-48a7-b187-eb10d0912c23",
+                "qty": 12,
+                "spec": null,
+                "unit": "piece",
+                "line_no": 1,
+                "pack_qty": null,
+                "description": "不锈钢份数盆 1/1 65mm",
+                "catalog_item_id": null,
+                "requisition_line_id": null,
+                "target_unit_price_sen": 3200,
+                "awarded_wholesaler_name": null
+            },
+            {
+                "id": "f6dc8551-8bdf-4343-8a8c-1b2a962fadd3",
+                "qty": 6,
+                "spec": null,
+                "unit": "piece",
+                "line_no": 2,
+                "pack_qty": null,
+                "description": "不锈钢汤勺 12oz",
+                "catalog_item_id": null,
+                "requisition_line_id": null,
+                "target_unit_price_sen": null,
+                "awarded_wholesaler_name": null
+            }
+        ],
+        "notes": null,
+        "pr_no": null,
+        "round": 1,
+        "title": "厨房不锈钢用具",
+        "access": "full",
+        "cursor": "2026-12-01T22:56:16.902446Z|b4028f86-14cf-4b90-a529-5ee125d5812e",
+        "events": [
+            {
+                "data": {
+                },
+                "action": "created",
+                "actor_name": "林美玲",
+                "created_at": "2026-12-01T22:56:16.902446+00:00",
+                "wholesaler_name": null
+            }
+        ],
+        "rfq_no": "RFQ2612-0005",
+        "status": "draft",
+        "actions": {
+            "can_edit": true,
+            "can_award": false,
+            "can_close": false,
+            "can_cancel": true,
+            "can_invite": true,
+            "can_reopen": false,
+            "can_compare": true,
+            "can_counter": false,
+            "can_publish": true
+        },
+        "ends_at": null,
+        "invites": [
+        ],
+        "shop_id": "4514cbaf-ecfc-4ddc-886c-91e0ef9fb971",
+        "bid_count": 0,
+        "closed_at": null,
+        "needed_by": null,
+        "shop_name": "Grand Hotel 中央厨房",
+        "show_rank": true,
+        "site_area": {
+            "en": "Tebrau / Johor Jaya / Mount Austin",
+            "ms": "Tebrau / Johor Jaya / Mount Austin",
+            "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+        },
+        "awarded_at": null,
+        "company_id": "c9c6e12f-8d24-46a8-95c2-a455b2e34796",
+        "created_at": "2026-12-01T22:56:16.902446+00:00",
+        "line_count": 2,
+        "server_now": "2026-12-01T22:56:17.099504+00:00",
+        "bid_history": [
+        ],
+        "auction_rule": "beat_own",
+        "invite_count": 0,
+        "published_at": null,
+        "cancel_reason": null,
+        "pending_award": false,
+        "extend_minutes": 2,
+        "max_extensions": 10,
+        "prices_visible": true,
+        "quote_deadline": null,
+        "requisition_id": null,
+        "auction_ends_at": null,
+        "created_by_name": "林美玲",
+        "extensions_used": 0,
+        "show_best_price": false,
+        "min_decrement_bp": 50,
+        "auction_starts_at": null,
+        "credit_days_wanted": null,
+        "max_counter_rounds": 2
+    },
+    {
+        "id": "e62f6570-db57-42d0-83f2-34e930e8eeee",
+        "kind": "quotation",
+        "live": {
+            "status": "open",
+            "ends_at": "2026-12-03T18:56:16.890988+00:00",
+            "bid_count": 0,
+            "best_total_sen": null
+        },
+        "award": null,
+        "lines": [
+            {
+                "id": "6caf0b50-c887-4c26-8e1b-bf02588eb354",
+                "qty": 50,
+                "spec": null,
+                "unit": "pack",
+                "line_no": 1,
+                "pack_qty": 100,
+                "description": "餐巾纸 2 层 33cm（红色）",
+                "catalog_item_id": null,
+                "requisition_line_id": null,
+                "target_unit_price_sen": null,
+                "awarded_wholesaler_name": null
+            },
+            {
+                "id": "65183fa9-12d0-4d07-90cb-46c9eb93ca8c",
+                "qty": 20,
+                "spec": null,
+                "unit": "pack",
+                "line_no": 2,
+                "pack_qty": 100,
+                "description": "竹签 15cm",
+                "catalog_item_id": null,
+                "requisition_line_id": null,
+                "target_unit_price_sen": null,
+                "awarded_wholesaler_name": null
+            },
+            {
+                "id": "4c5f8cfb-06f8-4153-ad22-5c694abcd58d",
+                "qty": 30,
+                "spec": "每卷 10 张",
+                "unit": "roll",
+                "line_no": 3,
+                "pack_qty": null,
+                "description": "一次性桌布 1.8m（白色）",
+                "catalog_item_id": null,
+                "requisition_line_id": null,
+                "target_unit_price_sen": null,
+                "awarded_wholesaler_name": null
+            }
+        ],
+        "notes": null,
+        "pr_no": null,
+        "round": 1,
+        "title": "宴会厅圣诞晚宴餐具",
+        "access": "full",
+        "cursor": "2026-12-01T22:56:16.890988Z|e62f6570-db57-42d0-83f2-34e930e8eeee",
+        "events": [
+            {
+                "data": {
+                },
+                "action": "created",
+                "actor_name": "林美玲",
+                "created_at": "2026-12-01T22:56:16.890988+00:00",
+                "wholesaler_name": null
+            },
+            {
+                "data": {
+                    "invites": 2
+                },
+                "action": "published",
+                "actor_name": "林美玲",
+                "created_at": "2026-12-01T22:56:16.897121+00:00",
+                "wholesaler_name": null
+            }
+        ],
+        "rfq_no": "RFQ2612-0004",
+        "status": "open",
+        "actions": {
+            "can_edit": false,
+            "can_award": false,
+            "can_close": true,
+            "can_cancel": true,
+            "can_invite": true,
+            "can_reopen": false,
+            "can_compare": true,
+            "can_counter": true,
+            "can_publish": false
+        },
+        "ends_at": "2026-12-03T18:56:16.890988+00:00",
+        "invites": [
+            {
+                "bid": null,
+                "status": "invited",
+                "has_bid": false,
+                "counters": [
+                ],
+                "viewed_at": null,
+                "invited_at": "2026-12-01T22:56:16.893938+00:00",
+                "rating_avg": 0.00,
+                "rating_count": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                "declined_reason": null,
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik"
+            },
+            {
+                "bid": null,
+                "status": "invited",
+                "has_bid": false,
+                "counters": [
+                ],
+                "viewed_at": null,
+                "invited_at": "2026-12-01T22:56:16.893938+00:00",
+                "rating_avg": 0.00,
+                "rating_count": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "declined_reason": null,
+                "wholesaler_name": "示范批发 A：新山包装行"
+            }
+        ],
+        "shop_id": "f299c961-941a-4c39-9c79-75a268b5349e",
+        "bid_count": 0,
+        "closed_at": null,
+        "needed_by": "2026-12-12",
+        "shop_name": "Grand Hotel 宴会厅",
+        "show_rank": true,
+        "site_area": {
+            "en": "Skudai",
+            "ms": "Skudai",
+            "zh": "士古来"
+        },
+        "awarded_at": null,
+        "company_id": "c9c6e12f-8d24-46a8-95c2-a455b2e34796",
+        "created_at": "2026-12-01T22:56:16.890988+00:00",
+        "line_count": 3,
+        "server_now": "2026-12-01T22:56:17.099504+00:00",
+        "bid_history": [
+        ],
+        "auction_rule": "beat_own",
+        "invite_count": 2,
+        "published_at": "2026-12-01T22:56:16.897121+00:00",
+        "cancel_reason": null,
+        "pending_award": false,
+        "extend_minutes": 2,
+        "max_extensions": 10,
+        "prices_visible": true,
+        "quote_deadline": "2026-12-03T18:56:16.890988+00:00",
+        "requisition_id": null,
+        "auction_ends_at": null,
+        "created_by_name": "林美玲",
+        "extensions_used": 0,
+        "show_best_price": false,
+        "min_decrement_bp": 50,
+        "auction_starts_at": null,
+        "credit_days_wanted": null,
+        "max_counter_rounds": 2
+    },
+    {
+        "id": "c112d2ef-88e5-4f8b-b35d-baa8171943a7",
+        "kind": "sealed",
+        "live": {
+            "status": "open",
+            "ends_at": "2026-12-04T22:56:16.827942+00:00",
+            "bid_count": 1,
+            "best_total_sen": null
+        },
+        "award": null,
+        "lines": [
+            {
+                "id": "9601a957-fc0d-4f4d-8913-c48739fe957a",
+                "qty": 40,
+                "spec": null,
+                "unit": "piece",
+                "line_no": 1,
+                "pack_qty": null,
+                "description": "洗碗液 5L",
+                "catalog_item_id": null,
+                "requisition_line_id": null,
+                "target_unit_price_sen": 1800,
+                "awarded_wholesaler_name": null
+            },
+            {
+                "id": "b8b8d68d-8d0d-4a6c-a8e6-d3c59a487b4c",
+                "qty": 30,
+                "spec": null,
+                "unit": "pack",
+                "line_no": 2,
+                "pack_qty": 50,
+                "description": "特大垃圾袋 90×120cm",
+                "catalog_item_id": null,
+                "requisition_line_id": null,
+                "target_unit_price_sen": 950,
+                "awarded_wholesaler_name": null
+            }
+        ],
+        "notes": null,
+        "pr_no": null,
+        "round": 1,
+        "title": "清洁用品季度合约（密封报价）",
+        "access": "full",
+        "cursor": "2026-12-01T22:56:16.827942Z|c112d2ef-88e5-4f8b-b35d-baa8171943a7",
+        "events": [
+            {
+                "data": {
+                },
+                "action": "created",
+                "actor_name": "林美玲",
+                "created_at": "2026-12-01T22:56:16.827942+00:00",
+                "wholesaler_name": null
+            },
+            {
+                "data": {
+                    "invites": 2
+                },
+                "action": "published",
+                "actor_name": "林美玲",
+                "created_at": "2026-12-01T22:56:16.835813+00:00",
+                "wholesaler_name": null
+            },
+            {
+                "data": {
+                    "source": "admin",
+                    "revision": 1
+                },
+                "action": "bid_submitted",
+                "actor_name": "客服 Mei",
+                "created_at": "2026-12-01T22:56:16.84372+00:00",
+                "wholesaler_name": "示范批发 A：新山包装行"
+            }
+        ],
+        "rfq_no": "RFQ2612-0002",
+        "status": "open",
+        "actions": {
+            "can_edit": false,
+            "can_award": false,
+            "can_close": true,
+            "can_cancel": true,
+            "can_invite": true,
+            "can_reopen": false,
+            "can_compare": false,
+            "can_counter": false,
+            "can_publish": false
+        },
+        "ends_at": "2026-12-04T22:56:16.827942+00:00",
+        "invites": [
+            {
+                "bid": null,
+                "status": "viewed",
+                "has_bid": false,
+                "counters": [
+                ],
+                "viewed_at": "2026-12-01T20:56:17.009133+00:00",
+                "invited_at": "2026-12-01T22:56:16.831259+00:00",
+                "rating_avg": 0.00,
+                "rating_count": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                "declined_reason": null,
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik"
+            },
+            {
+                "bid": null,
+                "status": "quoted",
+                "has_bid": true,
+                "counters": [
+                ],
+                "viewed_at": null,
+                "invited_at": "2026-12-01T22:56:16.831259+00:00",
+                "rating_avg": 0.00,
+                "rating_count": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "declined_reason": null,
+                "wholesaler_name": "示范批发 A：新山包装行"
+            }
+        ],
+        "shop_id": "4514cbaf-ecfc-4ddc-886c-91e0ef9fb971",
+        "bid_count": 1,
+        "closed_at": null,
+        "needed_by": "2026-12-16",
+        "shop_name": "Grand Hotel 中央厨房",
+        "show_rank": true,
+        "site_area": {
+            "en": "Tebrau / Johor Jaya / Mount Austin",
+            "ms": "Tebrau / Johor Jaya / Mount Austin",
+            "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+        },
+        "awarded_at": null,
+        "company_id": "c9c6e12f-8d24-46a8-95c2-a455b2e34796",
+        "created_at": "2026-12-01T22:56:16.827942+00:00",
+        "line_count": 2,
+        "server_now": "2026-12-01T22:56:17.099504+00:00",
+        "bid_history": [
+        ],
+        "auction_rule": "beat_own",
+        "invite_count": 2,
+        "published_at": "2026-12-01T22:56:16.835813+00:00",
+        "cancel_reason": null,
+        "pending_award": false,
+        "extend_minutes": 2,
+        "max_extensions": 10,
+        "prices_visible": false,
+        "quote_deadline": "2026-12-04T22:56:16.827942+00:00",
+        "requisition_id": null,
+        "auction_ends_at": null,
+        "created_by_name": "林美玲",
+        "extensions_used": 0,
+        "show_best_price": false,
+        "min_decrement_bp": 50,
+        "auction_starts_at": null,
+        "credit_days_wanted": null,
+        "max_counter_rounds": 2
+    },
+    {
+        "id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+        "kind": "quotation",
+        "live": {
+            "status": "open",
+            "ends_at": "2026-12-04T01:56:16.759189+00:00",
+            "bid_count": 3,
+            "best_total_sen": 205000
+        },
+        "award": null,
+        "lines": [
+            {
+                "id": "53a3249d-3fdb-4100-b714-e2174de486c8",
+                "qty": 20,
+                "spec": "透明，耐热 100°C",
+                "unit": "carton",
+                "line_no": 1,
+                "pack_qty": 1000,
+                "description": "16 安士 PP 杯 95 口径",
+                "catalog_item_id": "ad167d1a-a1d4-482c-8e6f-32c2f06d2869",
+                "requisition_line_id": null,
+                "target_unit_price_sen": 8300,
+                "awarded_wholesaler_name": null
+            },
+            {
+                "id": "dac5292f-3fa3-4d07-a4dc-3ea8a5fa9d63",
+                "qty": 10,
+                "spec": null,
+                "unit": "carton",
+                "line_no": 2,
+                "pack_qty": 1000,
+                "description": "95 平盖",
+                "catalog_item_id": "d94b7405-3a1e-47c3-92ab-36584362b935",
+                "requisition_line_id": null,
+                "target_unit_price_sen": 4400,
+                "awarded_wholesaler_name": null
+            },
+            {
+                "id": "b2634b58-ed07-4b96-80df-028026e97b4f",
+                "qty": 2,
+                "spec": "双层，带龙头",
+                "unit": "piece",
+                "line_no": 3,
+                "pack_qty": null,
+                "description": "不锈钢保温汤桶 40L",
+                "catalog_item_id": null,
+                "requisition_line_id": null,
+                "target_unit_price_sen": 18000,
+                "awarded_wholesaler_name": null
+            }
+        ],
+        "notes": "请报含运费的价钱；汤桶可以报相近的型号",
+        "pr_no": null,
+        "round": 1,
+        "title": "12 月杯、盖和保温汤桶",
+        "access": "full",
+        "cursor": "2026-12-01T22:56:16.759189Z|d0ad441e-2990-40c9-97e0-487647b9cc73",
+        "events": [
+            {
+                "data": {
+                },
+                "action": "created",
+                "actor_name": "林美玲",
+                "created_at": "2026-12-01T22:56:16.759189+00:00",
+                "wholesaler_name": null
+            },
+            {
+                "data": {
+                    "invites": 3
+                },
+                "action": "published",
+                "actor_name": "林美玲",
+                "created_at": "2026-12-01T22:56:16.774024+00:00",
+                "wholesaler_name": null
+            },
+            {
+                "data": {
+                    "source": "admin",
+                    "revision": 1,
+                    "total_sen": 242500
+                },
+                "action": "bid_submitted",
+                "actor_name": "客服 Mei",
+                "created_at": "2026-12-01T22:56:16.783274+00:00",
+                "wholesaler_name": "示范批发 A：新山包装行"
+            },
+            {
+                "data": {
+                    "source": "admin",
+                    "revision": 1,
+                    "total_sen": 210000
+                },
+                "action": "bid_submitted",
+                "actor_name": "客服 Mei",
+                "created_at": "2026-12-01T22:56:16.79379+00:00",
+                "wholesaler_name": "Demo Wholesaler B: Tebrau Packaging"
+            },
+            {
+                "data": {
+                    "source": "admin",
+                    "revision": 1,
+                    "total_sen": 240800
+                },
+                "action": "bid_submitted",
+                "actor_name": "客服 Mei",
+                "created_at": "2026-12-01T22:56:16.800067+00:00",
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik"
+            },
+            {
+                "data": {
+                    "counter_round": 1
+                },
+                "action": "counter_sent",
+                "actor_name": "林美玲",
+                "created_at": "2026-12-01T22:56:16.805966+00:00",
+                "wholesaler_name": "Demo Wholesaler B: Tebrau Packaging"
+            },
+            {
+                "data": {
+                    "counter_round": 1,
+                    "new_total_sen": 205000
+                },
+                "action": "counter_accepted",
+                "actor_name": "客服 Mei",
+                "created_at": "2026-12-01T22:56:16.814498+00:00",
+                "wholesaler_name": "Demo Wholesaler B: Tebrau Packaging"
+            },
+            {
+                "data": {
+                    "counter_round": 1
+                },
+                "action": "counter_sent",
+                "actor_name": "林美玲",
+                "created_at": "2026-12-01T22:56:16.820365+00:00",
+                "wholesaler_name": "示范批发 A：新山包装行"
+            }
+        ],
+        "rfq_no": "RFQ2612-0001",
+        "status": "open",
+        "actions": {
+            "can_edit": false,
+            "can_award": true,
+            "can_close": true,
+            "can_cancel": true,
+            "can_invite": true,
+            "can_reopen": false,
+            "can_compare": true,
+            "can_counter": true,
+            "can_publish": false
+        },
+        "ends_at": "2026-12-04T01:56:16.759189+00:00",
+        "invites": [
+            {
+                "bid": {
+                    "id": "62d4bbdd-3e42-40c8-8eff-7e42016e494f",
+                    "note": null,
+                    "rank": 2,
+                    "round": 1,
+                    "rfq_id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+                    "source": "app",
+                    "status": "submitted",
+                    "revision": 1,
+                    "total_sen": 240800,
+                    "created_at": "2026-12-01T22:56:16.800067+00:00",
+                    "credit_days": 14,
+                    "document_id": null,
+                    "valid_until": null,
+                    "submitted_at": "2026-12-01T22:56:16.802784+00:00",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                    "lead_time_days": 3,
+                    "goods_total_sen": 240000,
+                    "shipping_fee_sen": 800
+                },
+                "status": "quoted",
+                "has_bid": true,
+                "counters": [
+                ],
+                "viewed_at": null,
+                "invited_at": "2026-12-01T22:56:16.765572+00:00",
+                "rating_avg": 0.00,
+                "rating_count": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                "declined_reason": null,
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik"
+            },
+            {
+                "bid": {
+                    "id": "289ca710-e3bb-44a6-9446-539baec2f7f6",
+                    "note": "We do not carry soup kettles",
+                    "rank": 1,
+                    "round": 1,
+                    "rfq_id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+                    "source": "counter",
+                    "status": "submitted",
+                    "revision": 2,
+                    "total_sen": 205000,
+                    "created_at": "2026-12-01T22:56:16.814498+00:00",
+                    "credit_days": null,
+                    "document_id": null,
+                    "valid_until": null,
+                    "submitted_at": "2026-12-01T22:56:16.81579+00:00",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+                    "lead_time_days": 2,
+                    "goods_total_sen": 204000,
+                    "shipping_fee_sen": 1000
+                },
+                "status": "quoted",
+                "has_bid": true,
+                "counters": [
+                    {
+                        "id": "b052ea50-3ac1-4c1a-919e-b7d03aa60e25",
+                        "lines": [
+                            {
+                                "line_no": 1,
+                                "description": "16 安士 PP 杯 95 口径",
+                                "offered_qty": 20,
+                                "rfq_line_id": "53a3249d-3fdb-4100-b714-e2174de486c8",
+                                "unit_price_sen": 8100,
+                                "bid_unit_price_sen": 8350
+                            }
+                        ],
+                        "bid_id": "bfd21731-69ec-42ba-be37-8bbd8f1e6f1b",
+                        "rfq_id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+                        "status": "accepted",
+                        "message": "20 箱一起订，可以 RM81 吗？",
+                        "created_at": "2026-12-01T22:56:16.805966+00:00",
+                        "expires_at": "2026-12-03T22:56:16.805966+00:00",
+                        "responded_at": "2026-12-01T22:56:16.814498+00:00",
+                        "counter_round": 1,
+                        "new_total_sen": 205000,
+                        "response_note": null,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000b"
+                    }
+                ],
+                "viewed_at": null,
+                "invited_at": "2026-12-01T22:56:16.765572+00:00",
+                "rating_avg": 0.00,
+                "rating_count": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+                "declined_reason": null,
+                "wholesaler_name": "Demo Wholesaler B: Tebrau Packaging"
+            },
+            {
+                "bid": {
+                    "id": "47023f98-b6e4-4a3a-b7a2-c0088807feef",
+                    "note": null,
+                    "rank": 3,
+                    "round": 1,
+                    "rfq_id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+                    "source": "app",
+                    "status": "submitted",
+                    "revision": 1,
+                    "total_sen": 242500,
+                    "created_at": "2026-12-01T22:56:16.783274+00:00",
+                    "credit_days": 30,
+                    "document_id": null,
+                    "valid_until": null,
+                    "submitted_at": "2026-12-01T22:56:16.789035+00:00",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                    "lead_time_days": 1,
+                    "goods_total_sen": 242500,
+                    "shipping_fee_sen": 0
+                },
+                "status": "quoted",
+                "has_bid": true,
+                "counters": [
+                    {
+                        "id": "32b00959-a843-4c26-861b-5eebccc99df1",
+                        "lines": [
+                            {
+                                "line_no": 3,
+                                "description": "不锈钢保温汤桶 40L",
+                                "offered_qty": 2,
+                                "rfq_line_id": "b2634b58-ed07-4b96-80df-028026e97b4f",
+                                "unit_price_sen": 16800,
+                                "bid_unit_price_sen": 17500
+                            }
+                        ],
+                        "bid_id": "47023f98-b6e4-4a3a-b7a2-c0088807feef",
+                        "rfq_id": "d0ad441e-2990-40c9-97e0-487647b9cc73",
+                        "status": "open",
+                        "message": "汤桶别家报 RM168，可以一样吗？",
+                        "created_at": "2026-12-01T22:56:16.820365+00:00",
+                        "expires_at": "2026-12-03T22:56:16.820365+00:00",
+                        "responded_at": null,
+                        "counter_round": 1,
+                        "new_total_sen": 241100,
+                        "response_note": null,
+                        "wholesaler_id": "00000000-0000-4000-a000-00000000000a"
+                    }
+                ],
+                "viewed_at": null,
+                "invited_at": "2026-12-01T22:56:16.765572+00:00",
+                "rating_avg": 0.00,
+                "rating_count": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "declined_reason": null,
+                "wholesaler_name": "示范批发 A：新山包装行"
+            }
+        ],
+        "shop_id": "4514cbaf-ecfc-4ddc-886c-91e0ef9fb971",
+        "bid_count": 3,
+        "closed_at": null,
+        "needed_by": "2026-12-09",
+        "shop_name": "Grand Hotel 中央厨房",
+        "show_rank": true,
+        "site_area": {
+            "en": "Tebrau / Johor Jaya / Mount Austin",
+            "ms": "Tebrau / Johor Jaya / Mount Austin",
+            "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+        },
+        "awarded_at": null,
+        "company_id": "c9c6e12f-8d24-46a8-95c2-a455b2e34796",
+        "created_at": "2026-12-01T22:56:16.759189+00:00",
+        "line_count": 3,
+        "server_now": "2026-12-01T22:56:17.099504+00:00",
+        "bid_history": [
+        ],
+        "auction_rule": "beat_own",
+        "invite_count": 3,
+        "published_at": "2026-12-01T22:56:16.774024+00:00",
+        "cancel_reason": null,
+        "pending_award": false,
+        "extend_minutes": 2,
+        "max_extensions": 10,
+        "prices_visible": true,
+        "quote_deadline": "2026-12-04T01:56:16.759189+00:00",
+        "requisition_id": null,
+        "auction_ends_at": null,
+        "created_by_name": "林美玲",
+        "extensions_used": 0,
+        "show_best_price": false,
+        "min_decrement_bp": 50,
+        "auction_starts_at": null,
+        "credit_days_wanted": 30,
+        "max_counter_rounds": 2
+    },
+    {
+        "id": "5921ae03-6323-4354-89e5-9f53860cdb95",
+        "kind": "reverse_auction",
+        "live": {
+            "status": "open",
+            "ends_at": "2026-12-01T23:21:16.864409+00:00",
+            "bid_count": 3,
+            "best_total_sen": 2295000
+        },
+        "award": null,
+        "lines": [
+            {
+                "id": "d093ddf8-aabe-4dfa-8418-c87f4a1a811a",
+                "qty": 200,
+                "spec": null,
+                "unit": "carton",
+                "line_no": 1,
+                "pack_qty": 1000,
+                "description": "22 安士 PP 杯 95 口径",
+                "catalog_item_id": "f70ba113-eab6-4ae1-be22-b8eadadfaac8",
+                "requisition_line_id": null,
+                "target_unit_price_sen": 9200,
+                "awarded_wholesaler_name": null
+            },
+            {
+                "id": "e380aa62-de1c-4d53-9627-6d4812fda072",
+                "qty": 100,
+                "spec": null,
+                "unit": "carton",
+                "line_no": 2,
+                "pack_qty": 1000,
+                "description": "95 平盖",
+                "catalog_item_id": "d94b7405-3a1e-47c3-92ab-36584362b935",
+                "requisition_line_id": null,
+                "target_unit_price_sen": 4300,
+                "awarded_wholesaler_name": null
+            }
+        ],
+        "notes": "分 6 个月送，每月一车",
+        "pr_no": null,
+        "round": 1,
+        "title": "22 安士杯和盖：明年上半年合约",
+        "access": "full",
+        "cursor": "2026-11-30T22:56:16.849795Z|5921ae03-6323-4354-89e5-9f53860cdb95",
+        "events": [
+            {
+                "data": {
+                    "total_sen": 2370000
+                },
+                "action": "auction_bid",
+                "actor_name": "客服 Mei",
+                "created_at": "2026-12-01T22:38:16.888796+00:00",
+                "wholesaler_name": "示范批发 A：新山包装行"
+            },
+            {
+                "data": {
+                    "total_sen": 2345000
+                },
+                "action": "auction_bid",
+                "actor_name": "客服 Mei",
+                "created_at": "2026-12-01T22:41:16.888796+00:00",
+                "wholesaler_name": "Demo Wholesaler B: Tebrau Packaging"
+            },
+            {
+                "data": {
+                    "total_sen": 2330000
+                },
+                "action": "auction_bid",
+                "actor_name": "客服 Mei",
+                "created_at": "2026-12-01T22:45:16.888796+00:00",
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik"
+            },
+            {
+                "data": {
+                    "total_sen": 2320000
+                },
+                "action": "auction_bid",
+                "actor_name": "客服 Mei",
+                "created_at": "2026-12-01T22:49:16.888796+00:00",
+                "wholesaler_name": "示范批发 A：新山包装行"
+            },
+            {
+                "data": {
+                    "total_sen": 2295000
+                },
+                "action": "auction_bid",
+                "actor_name": "客服 Mei",
+                "created_at": "2026-12-01T22:53:16.888796+00:00",
+                "wholesaler_name": "Demo Wholesaler B: Tebrau Packaging"
+            },
+            {
+                "data": {
+                },
+                "action": "created",
+                "actor_name": "林美玲",
+                "created_at": "2026-12-01T22:56:16.849795+00:00",
+                "wholesaler_name": null
+            },
+            {
+                "data": {
+                    "invites": 3
+                },
+                "action": "published",
+                "actor_name": "林美玲",
+                "created_at": "2026-12-01T22:56:16.857748+00:00",
+                "wholesaler_name": null
+            },
+            {
+                "data": {
+                },
+                "action": "auction_started",
+                "actor_name": "客服 Mei",
+                "created_at": "2026-12-01T22:56:16.865317+00:00",
+                "wholesaler_name": null
+            }
+        ],
+        "rfq_no": "RFQ2612-0003",
+        "status": "open",
+        "actions": {
+            "can_edit": false,
+            "can_award": false,
+            "can_close": true,
+            "can_cancel": true,
+            "can_invite": true,
+            "can_reopen": false,
+            "can_compare": true,
+            "can_counter": false,
+            "can_publish": false
+        },
+        "ends_at": "2026-12-01T23:21:16.864409+00:00",
+        "invites": [
+            {
+                "bid": {
+                    "id": "ca9049e2-33c8-46df-b524-0bac856523aa",
+                    "note": null,
+                    "rank": 3,
+                    "round": 1,
+                    "rfq_id": "5921ae03-6323-4354-89e5-9f53860cdb95",
+                    "source": "app",
+                    "status": "submitted",
+                    "revision": 1,
+                    "total_sen": 2330000,
+                    "created_at": "2026-12-01T22:45:16.887913+00:00",
+                    "credit_days": null,
+                    "document_id": null,
+                    "valid_until": null,
+                    "submitted_at": "2026-12-01T22:45:16.887913+00:00",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                    "lead_time_days": null,
+                    "goods_total_sen": 2330000,
+                    "shipping_fee_sen": 0
+                },
+                "status": "quoted",
+                "has_bid": true,
+                "counters": [
+                ],
+                "viewed_at": null,
+                "invited_at": "2026-12-01T22:56:16.854014+00:00",
+                "rating_avg": 0.00,
+                "rating_count": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                "declined_reason": null,
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik"
+            },
+            {
+                "bid": {
+                    "id": "bcf26421-acaf-43c7-83a3-213857d26738",
+                    "note": null,
+                    "rank": 1,
+                    "round": 1,
+                    "rfq_id": "5921ae03-6323-4354-89e5-9f53860cdb95",
+                    "source": "app",
+                    "status": "submitted",
+                    "revision": 2,
+                    "total_sen": 2295000,
+                    "created_at": "2026-12-01T22:53:16.887913+00:00",
+                    "credit_days": null,
+                    "document_id": null,
+                    "valid_until": null,
+                    "submitted_at": "2026-12-01T22:53:16.887913+00:00",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+                    "lead_time_days": null,
+                    "goods_total_sen": 2295000,
+                    "shipping_fee_sen": 0
+                },
+                "status": "quoted",
+                "has_bid": true,
+                "counters": [
+                ],
+                "viewed_at": null,
+                "invited_at": "2026-12-01T22:56:16.854014+00:00",
+                "rating_avg": 0.00,
+                "rating_count": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+                "declined_reason": null,
+                "wholesaler_name": "Demo Wholesaler B: Tebrau Packaging"
+            },
+            {
+                "bid": {
+                    "id": "a59c0c15-6e2e-4759-b7b1-cec22ae41ec1",
+                    "note": null,
+                    "rank": 2,
+                    "round": 1,
+                    "rfq_id": "5921ae03-6323-4354-89e5-9f53860cdb95",
+                    "source": "app",
+                    "status": "submitted",
+                    "revision": 2,
+                    "total_sen": 2320000,
+                    "created_at": "2026-12-01T22:49:16.887913+00:00",
+                    "credit_days": null,
+                    "document_id": null,
+                    "valid_until": null,
+                    "submitted_at": "2026-12-01T22:49:16.887913+00:00",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                    "lead_time_days": null,
+                    "goods_total_sen": 2320000,
+                    "shipping_fee_sen": 0
+                },
+                "status": "quoted",
+                "has_bid": true,
+                "counters": [
+                ],
+                "viewed_at": null,
+                "invited_at": "2026-12-01T22:56:16.854014+00:00",
+                "rating_avg": 0.00,
+                "rating_count": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "declined_reason": null,
+                "wholesaler_name": "示范批发 A：新山包装行"
+            }
+        ],
+        "shop_id": "4514cbaf-ecfc-4ddc-886c-91e0ef9fb971",
+        "bid_count": 3,
+        "closed_at": null,
+        "needed_by": null,
+        "shop_name": "Grand Hotel 中央厨房",
+        "show_rank": true,
+        "site_area": {
+            "en": "Tebrau / Johor Jaya / Mount Austin",
+            "ms": "Tebrau / Johor Jaya / Mount Austin",
+            "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+        },
+        "awarded_at": null,
+        "company_id": "c9c6e12f-8d24-46a8-95c2-a455b2e34796",
+        "created_at": "2026-11-30T22:56:16.849795+00:00",
+        "line_count": 2,
+        "server_now": "2026-12-01T22:56:17.099504+00:00",
+        "bid_history": [
+            {
+                "bid_id": "bcf26421-acaf-43c7-83a3-213857d26738",
+                "status": "submitted",
+                "revision": 2,
+                "total_sen": 2295000,
+                "submitted_at": "2026-12-01T22:53:16.887913+00:00",
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+                "wholesaler_name": "Demo Wholesaler B: Tebrau Packaging"
+            },
+            {
+                "bid_id": "a59c0c15-6e2e-4759-b7b1-cec22ae41ec1",
+                "status": "submitted",
+                "revision": 2,
+                "total_sen": 2320000,
+                "submitted_at": "2026-12-01T22:49:16.887913+00:00",
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "wholesaler_name": "示范批发 A：新山包装行"
+            },
+            {
+                "bid_id": "ca9049e2-33c8-46df-b524-0bac856523aa",
+                "status": "submitted",
+                "revision": 1,
+                "total_sen": 2330000,
+                "submitted_at": "2026-12-01T22:45:16.887913+00:00",
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik"
+            },
+            {
+                "bid_id": "9d853177-e5d2-488c-b3a3-773d4f7959aa",
+                "status": "superseded",
+                "revision": 1,
+                "total_sen": 2345000,
+                "submitted_at": "2026-12-01T22:41:16.887913+00:00",
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+                "wholesaler_name": "Demo Wholesaler B: Tebrau Packaging"
+            },
+            {
+                "bid_id": "bba6f6df-8c47-4e22-9138-b792efa49d95",
+                "status": "superseded",
+                "revision": 1,
+                "total_sen": 2370000,
+                "submitted_at": "2026-12-01T22:38:16.887913+00:00",
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "wholesaler_name": "示范批发 A：新山包装行"
+            }
+        ],
+        "auction_rule": "beat_own",
+        "invite_count": 3,
+        "published_at": "2026-11-30T22:56:16.864409+00:00",
+        "cancel_reason": null,
+        "pending_award": false,
+        "extend_minutes": 2,
+        "max_extensions": 10,
+        "prices_visible": true,
+        "quote_deadline": null,
+        "requisition_id": null,
+        "auction_ends_at": "2026-12-01T23:21:16.864409+00:00",
+        "created_by_name": "林美玲",
+        "extensions_used": 0,
+        "show_best_price": true,
+        "min_decrement_bp": 50,
+        "auction_starts_at": "2026-12-01T22:36:16.864409+00:00",
+        "credit_days_wanted": null,
+        "max_counter_rounds": 2
+    },
+    {
+        "id": "795e4390-1f12-4376-9f41-65374069cee6",
+        "kind": "quotation",
+        "live": {
+            "status": "closed",
+            "ends_at": "2026-12-01T02:56:16.930477+00:00",
+            "bid_count": 2,
+            "best_total_sen": 201000
+        },
+        "award": null,
+        "lines": [
+            {
+                "id": "8041779d-0482-4c21-9a9b-9d40715e86ff",
+                "qty": 40,
+                "spec": null,
+                "unit": "bundle",
+                "line_no": 1,
+                "pack_qty": 100,
+                "description": "牛皮纸袋（中）28×15×28cm",
+                "catalog_item_id": null,
+                "requisition_line_id": null,
+                "target_unit_price_sen": 3200,
+                "awarded_wholesaler_name": null
+            },
+            {
+                "id": "4acc4277-a0cc-4488-b885-1201ab26ba55",
+                "qty": 20,
+                "spec": null,
+                "unit": "bundle",
+                "line_no": 2,
+                "pack_qty": 100,
+                "description": "牛皮纸袋（大）32×18×32cm",
+                "catalog_item_id": null,
+                "requisition_line_id": null,
+                "target_unit_price_sen": 3900,
+                "awarded_wholesaler_name": null
+            }
+        ],
+        "notes": null,
+        "pr_no": null,
+        "round": 1,
+        "title": "外带牛皮纸袋",
+        "access": "full",
+        "cursor": "2026-11-27T22:56:16.905133Z|795e4390-1f12-4376-9f41-65374069cee6",
+        "events": [
+            {
+                "data": {
+                },
+                "action": "created",
+                "actor_name": "林美玲",
+                "created_at": "2026-11-29T22:56:16.905133+00:00",
+                "wholesaler_name": null
+            },
+            {
+                "data": {
+                    "invites": 3
+                },
+                "action": "published",
+                "actor_name": "林美玲",
+                "created_at": "2026-11-29T22:56:16.91122+00:00",
+                "wholesaler_name": null
+            },
+            {
+                "data": {
+                    "source": "admin",
+                    "revision": 1,
+                    "total_sen": 201000
+                },
+                "action": "bid_submitted",
+                "actor_name": "客服 Mei",
+                "created_at": "2026-11-29T22:56:16.916345+00:00",
+                "wholesaler_name": "示范批发 A：新山包装行"
+            },
+            {
+                "data": {
+                    "source": "admin",
+                    "revision": 1,
+                    "total_sen": 204800
+                },
+                "action": "bid_submitted",
+                "actor_name": "客服 Mei",
+                "created_at": "2026-11-29T22:56:16.922466+00:00",
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik"
+            },
+            {
+                "data": {
+                    "reason": "No paper bags in stock this month"
+                },
+                "action": "declined",
+                "actor_name": "客服 Mei",
+                "created_at": "2026-11-29T22:56:16.927797+00:00",
+                "wholesaler_name": "Demo Wholesaler B: Tebrau Packaging"
+            },
+            {
+                "data": {
+                    "reason": "deadline"
+                },
+                "action": "closed",
+                "actor_name": null,
+                "created_at": "2026-12-01T02:56:16.93594+00:00",
+                "wholesaler_name": null
+            }
+        ],
+        "rfq_no": "RFQ2612-0006",
+        "status": "closed",
+        "actions": {
+            "can_edit": false,
+            "can_award": true,
+            "can_close": false,
+            "can_cancel": true,
+            "can_invite": false,
+            "can_reopen": true,
+            "can_compare": true,
+            "can_counter": true,
+            "can_publish": false
+        },
+        "ends_at": "2026-12-01T02:56:16.930477+00:00",
+        "invites": [
+            {
+                "bid": {
+                    "id": "ca684448-3c9f-4537-b90f-f0d59c50eab9",
+                    "note": null,
+                    "rank": 2,
+                    "round": 1,
+                    "rfq_id": "795e4390-1f12-4376-9f41-65374069cee6",
+                    "source": "app",
+                    "status": "submitted",
+                    "revision": 1,
+                    "total_sen": 204800,
+                    "created_at": "2026-11-29T22:56:16.922466+00:00",
+                    "credit_days": null,
+                    "document_id": null,
+                    "valid_until": null,
+                    "submitted_at": "2026-11-29T22:56:16.924822+00:00",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                    "lead_time_days": 4,
+                    "goods_total_sen": 204000,
+                    "shipping_fee_sen": 800
+                },
+                "status": "quoted",
+                "has_bid": true,
+                "counters": [
+                ],
+                "viewed_at": null,
+                "invited_at": "2026-12-01T22:56:16.908132+00:00",
+                "rating_avg": 0.00,
+                "rating_count": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                "declined_reason": null,
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik"
+            },
+            {
+                "bid": null,
+                "status": "declined",
+                "has_bid": false,
+                "counters": [
+                ],
+                "viewed_at": null,
+                "invited_at": "2026-12-01T22:56:16.908132+00:00",
+                "rating_avg": 0.00,
+                "rating_count": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000b",
+                "declined_reason": "No paper bags in stock this month",
+                "wholesaler_name": "Demo Wholesaler B: Tebrau Packaging"
+            },
+            {
+                "bid": {
+                    "id": "20529394-f88d-437f-852c-d2a2a20ee2f3",
+                    "note": null,
+                    "rank": 1,
+                    "round": 1,
+                    "rfq_id": "795e4390-1f12-4376-9f41-65374069cee6",
+                    "source": "app",
+                    "status": "submitted",
+                    "revision": 1,
+                    "total_sen": 201000,
+                    "created_at": "2026-11-29T22:56:16.916345+00:00",
+                    "credit_days": 30,
+                    "document_id": null,
+                    "valid_until": null,
+                    "submitted_at": "2026-11-29T22:56:16.918777+00:00",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                    "lead_time_days": 2,
+                    "goods_total_sen": 201000,
+                    "shipping_fee_sen": 0
+                },
+                "status": "quoted",
+                "has_bid": true,
+                "counters": [
+                ],
+                "viewed_at": null,
+                "invited_at": "2026-12-01T22:56:16.908132+00:00",
+                "rating_avg": 0.00,
+                "rating_count": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "declined_reason": null,
+                "wholesaler_name": "示范批发 A：新山包装行"
+            }
+        ],
+        "shop_id": "4514cbaf-ecfc-4ddc-886c-91e0ef9fb971",
+        "bid_count": 2,
+        "closed_at": "2026-12-01T02:56:16.930477+00:00",
+        "needed_by": "2026-12-07",
+        "shop_name": "Grand Hotel 中央厨房",
+        "show_rank": true,
+        "site_area": {
+            "en": "Tebrau / Johor Jaya / Mount Austin",
+            "ms": "Tebrau / Johor Jaya / Mount Austin",
+            "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+        },
+        "awarded_at": null,
+        "company_id": "c9c6e12f-8d24-46a8-95c2-a455b2e34796",
+        "created_at": "2026-11-27T22:56:16.905133+00:00",
+        "line_count": 2,
+        "server_now": "2026-12-01T22:56:17.099504+00:00",
+        "bid_history": [
+        ],
+        "auction_rule": "beat_own",
+        "invite_count": 3,
+        "published_at": "2026-11-27T22:56:16.930477+00:00",
+        "cancel_reason": null,
+        "pending_award": false,
+        "extend_minutes": 2,
+        "max_extensions": 10,
+        "prices_visible": true,
+        "quote_deadline": "2026-12-01T02:56:16.930477+00:00",
+        "requisition_id": null,
+        "auction_ends_at": null,
+        "created_by_name": "林美玲",
+        "extensions_used": 0,
+        "show_best_price": false,
+        "min_decrement_bp": 50,
+        "auction_starts_at": null,
+        "credit_days_wanted": null,
+        "max_counter_rounds": 2
+    },
+    {
+        "id": "fc377f5d-fd9f-4e3e-a3ed-6944f2f2e0a5",
+        "kind": "quotation",
+        "live": {
+            "status": "awarded",
+            "ends_at": "2026-12-01T23:56:16.936569+00:00",
+            "bid_count": 2,
+            "best_total_sen": null
+        },
+        "award": {
+            "pr_no": "PR2612-00011",
+            "status": "approved",
+            "suppliers": [
+                {
+                    "po_no": "PO2612-00006",
+                    "status": "approved",
+                    "line_count": 1,
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                    "wholesaler_name": "示范批发 A：新山包装行",
+                    "purchase_order_id": "8a359d1a-94c7-4723-acb1-6128a29a188e"
+                }
+            ],
+            "total_sen": 16800,
+            "created_at": "2026-12-01T22:56:16.957147+00:00",
+            "requisition_id": "c21c352c-be42-4617-b861-5b094c111ed8",
+            "requisition_status": "ordered"
+        },
+        "lines": [
+            {
+                "id": "4bad1180-5485-4c8e-9989-3c66b58f0c9f",
+                "qty": 30,
+                "spec": null,
+                "unit": "box",
+                "line_no": 1,
+                "pack_qty": 100,
+                "description": "一次性 PE 手套（透明）",
+                "catalog_item_id": null,
+                "requisition_line_id": null,
+                "target_unit_price_sen": 600,
+                "awarded_wholesaler_name": "示范批发 A：新山包装行"
+            }
+        ],
+        "notes": null,
+        "pr_no": null,
+        "round": 1,
+        "title": "一次性 PE 手套",
+        "access": "full",
+        "cursor": "2026-11-23T22:56:16.936569Z|fc377f5d-fd9f-4e3e-a3ed-6944f2f2e0a5",
+        "events": [
+            {
+                "data": {
+                },
+                "action": "created",
+                "actor_name": "林美玲",
+                "created_at": "2026-11-24T22:56:16.936569+00:00",
+                "wholesaler_name": null
+            },
+            {
+                "data": {
+                    "invites": 2
+                },
+                "action": "published",
+                "actor_name": "林美玲",
+                "created_at": "2026-11-24T22:56:16.942624+00:00",
+                "wholesaler_name": null
+            },
+            {
+                "data": {
+                    "source": "admin",
+                    "revision": 1,
+                    "total_sen": 16800
+                },
+                "action": "bid_submitted",
+                "actor_name": "客服 Mei",
+                "created_at": "2026-11-24T22:56:16.947813+00:00",
+                "wholesaler_name": "示范批发 A：新山包装行"
+            },
+            {
+                "data": {
+                    "source": "admin",
+                    "revision": 1,
+                    "total_sen": 18500
+                },
+                "action": "bid_submitted",
+                "actor_name": "客服 Mei",
+                "created_at": "2026-11-24T22:56:16.952389+00:00",
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik"
+            },
+            {
+                "data": {
+                    "reason": "award"
+                },
+                "action": "closed",
+                "actor_name": "林美玲",
+                "created_at": "2026-11-25T22:56:16.988461+00:00",
+                "wholesaler_name": null
+            },
+            {
+                "data": {
+                    "pr_no": "PR2612-00011",
+                    "total_sen": 16800
+                },
+                "action": "award_proposed",
+                "actor_name": "林美玲",
+                "created_at": "2026-11-25T22:56:16.988461+00:00",
+                "wholesaler_name": null
+            },
+            {
+                "data": {
+                    "pr_no": "PR2612-00011",
+                    "po_nos": [
+                        "PO2612-00006"
+                    ]
+                },
+                "action": "awarded",
+                "actor_name": "林美玲",
+                "created_at": "2026-11-25T22:56:16.988461+00:00",
+                "wholesaler_name": null
+            }
+        ],
+        "rfq_no": "RFQ2612-0007",
+        "status": "awarded",
+        "actions": {
+            "can_edit": false,
+            "can_award": false,
+            "can_close": false,
+            "can_cancel": false,
+            "can_invite": false,
+            "can_reopen": false,
+            "can_compare": true,
+            "can_counter": false,
+            "can_publish": false
+        },
+        "ends_at": "2026-11-26T22:56:16.982817+00:00",
+        "invites": [
+            {
+                "bid": {
+                    "id": "538475eb-847c-490a-838d-5b4e3935d566",
+                    "note": null,
+                    "rank": null,
+                    "round": 1,
+                    "rfq_id": "fc377f5d-fd9f-4e3e-a3ed-6944f2f2e0a5",
+                    "source": "app",
+                    "status": "not_awarded",
+                    "revision": 1,
+                    "total_sen": 18500,
+                    "created_at": "2026-11-24T22:56:16.952389+00:00",
+                    "credit_days": null,
+                    "document_id": null,
+                    "valid_until": null,
+                    "submitted_at": "2026-11-24T22:56:16.954214+00:00",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                    "lead_time_days": 3,
+                    "goods_total_sen": 17700,
+                    "shipping_fee_sen": 800
+                },
+                "status": "quoted",
+                "has_bid": true,
+                "counters": [
+                ],
+                "viewed_at": null,
+                "invited_at": "2026-12-01T22:56:16.939252+00:00",
+                "rating_avg": 0.00,
+                "rating_count": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000c",
+                "declined_reason": null,
+                "wholesaler_name": "Demo Pemborong C: Skudai Plastik"
+            },
+            {
+                "bid": {
+                    "id": "c74d0232-dc79-42db-81a1-3a5ecd21aa5a",
+                    "note": null,
+                    "rank": null,
+                    "round": 1,
+                    "rfq_id": "fc377f5d-fd9f-4e3e-a3ed-6944f2f2e0a5",
+                    "source": "app",
+                    "status": "awarded",
+                    "revision": 1,
+                    "total_sen": 16800,
+                    "created_at": "2026-11-24T22:56:16.947813+00:00",
+                    "credit_days": null,
+                    "document_id": null,
+                    "valid_until": null,
+                    "submitted_at": "2026-11-24T22:56:16.949563+00:00",
+                    "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                    "lead_time_days": 1,
+                    "goods_total_sen": 16800,
+                    "shipping_fee_sen": 0
+                },
+                "status": "quoted",
+                "has_bid": true,
+                "counters": [
+                ],
+                "viewed_at": null,
+                "invited_at": "2026-12-01T22:56:16.939252+00:00",
+                "rating_avg": 0.00,
+                "rating_count": 0,
+                "wholesaler_id": "00000000-0000-4000-a000-00000000000a",
+                "declined_reason": null,
+                "wholesaler_name": "示范批发 A：新山包装行"
+            }
+        ],
+        "shop_id": "4514cbaf-ecfc-4ddc-886c-91e0ef9fb971",
+        "bid_count": 2,
+        "closed_at": "2026-11-25T22:56:16.982817+00:00",
+        "needed_by": null,
+        "shop_name": "Grand Hotel 中央厨房",
+        "show_rank": true,
+        "site_area": {
+            "en": "Tebrau / Johor Jaya / Mount Austin",
+            "ms": "Tebrau / Johor Jaya / Mount Austin",
+            "zh": "地不佬 / 柔佛再也 / 奥斯汀"
+        },
+        "awarded_at": "2026-11-25T22:56:16.982817+00:00",
+        "company_id": "c9c6e12f-8d24-46a8-95c2-a455b2e34796",
+        "created_at": "2026-11-23T22:56:16.936569+00:00",
+        "line_count": 1,
+        "server_now": "2026-12-01T22:56:17.099504+00:00",
+        "bid_history": [
+        ],
+        "auction_rule": "beat_own",
+        "invite_count": 2,
+        "published_at": "2026-11-23T22:56:16.982817+00:00",
+        "cancel_reason": null,
+        "pending_award": false,
+        "extend_minutes": 2,
+        "max_extensions": 10,
+        "prices_visible": true,
+        "quote_deadline": "2026-11-26T22:56:16.982817+00:00",
+        "requisition_id": null,
+        "auction_ends_at": null,
+        "created_by_name": "林美玲",
+        "extensions_used": 0,
+        "show_best_price": false,
+        "min_decrement_bp": 50,
+        "auction_starts_at": null,
+        "credit_days_wanted": null,
+        "max_counter_rounds": 2
+    }
+]

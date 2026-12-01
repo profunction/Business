@@ -2765,4 +2765,507 @@ class L10nMs extends L10n {
 
   @override
   String get companyInvTerms => 'Terma bayaran';
+
+  @override
+  String get rfqKindQuotation => 'Sebut harga terbuka';
+
+  @override
+  String get rfqKindSealed => 'Sebut harga tertutup';
+
+  @override
+  String get rfqKindAuction => 'Lelongan bermasa';
+
+  @override
+  String get rfqStDraft => 'Draf';
+
+  @override
+  String get rfqStScheduled => 'Belum mula';
+
+  @override
+  String get rfqStOpen => 'Dibuka';
+
+  @override
+  String get rfqStClosed => 'Ditutup';
+
+  @override
+  String get rfqStAwarded => 'Dianugerah';
+
+  @override
+  String get rfqStCancelled => 'Dibatalkan';
+
+  @override
+  String get rfqInvInvited => 'Dijemput';
+
+  @override
+  String get rfqInvViewed => 'Dilihat';
+
+  @override
+  String get rfqInvDeclined => 'Menolak';
+
+  @override
+  String get rfqInvQuoted => 'Sudah sebut';
+
+  @override
+  String rfqLeftDays(int d, int h) {
+    return '$d hari $h jam';
+  }
+
+  @override
+  String rfqLeftHours(int h, int m) {
+    return '$h jam $m min';
+  }
+
+  @override
+  String get rfqLeftDone => 'Ditutup';
+
+  @override
+  String rfqQty(int qty, String unit) {
+    return '$qty $unit';
+  }
+
+  @override
+  String rfqQtyPack(int qty, String unit, int pack) {
+    return '$qty $unit ($pack se$unit)';
+  }
+
+  @override
+  String rfqSellerTile(int n) {
+    return 'Permintaan harga ($n)';
+  }
+
+  @override
+  String rfqSellerTileCounters(int n) {
+    return '$n tawaran balas menunggu anda';
+  }
+
+  @override
+  String get rfqSellerTileHint => 'Syarikat minta sebut harga. Tekan untuk isi harga';
+
+  @override
+  String get rfqSellerTileNone => 'Tiada tindakan. Tekan untuk lihat sebut harga lalu';
+
+  @override
+  String get rfqSellerTitle => 'Permintaan harga';
+
+  @override
+  String get rfqTabOpen => 'Perlu tindakan';
+
+  @override
+  String get rfqTabSubmitted => 'Sudah sebut';
+
+  @override
+  String get rfqTabClosed => 'Tamat';
+
+  @override
+  String get rfqSellerEmptyOpen => 'Tiada permintaan menunggu sebut harga anda';
+
+  @override
+  String get rfqSellerEmptySubmitted => 'Tiada sebut harga menunggu keputusan';
+
+  @override
+  String get rfqSellerEmptyClosed => 'Belum ada permintaan yang tamat';
+
+  @override
+  String rfqStartsAt(String time) {
+    return 'Mula $time';
+  }
+
+  @override
+  String rfqClosesAt(String time) {
+    return 'Tutup $time';
+  }
+
+  @override
+  String rfqClosedAt(String time) {
+    return 'Ditutup $time';
+  }
+
+  @override
+  String rfqLineCount(int n) {
+    return '$n barang';
+  }
+
+  @override
+  String get rfqCounterWaiting => 'Tawaran balas menunggu';
+
+  @override
+  String rfqMyRankShort(int n) {
+    return 'Tempat $n';
+  }
+
+  @override
+  String get rfqHasDraft => 'Draf belum dihantar';
+
+  @override
+  String get rfqWon => 'Menang';
+
+  @override
+  String get rfqLost => 'Tidak dipilih';
+
+  @override
+  String rfqDeliverTo(String area) {
+    return 'Hantar ke $area';
+  }
+
+  @override
+  String get rfqYouDeclined => 'Anda menolak untuk sebut harga bagi permintaan ini.';
+
+  @override
+  String get rfqClosesIn => 'Tutup dalam';
+
+  @override
+  String get rfqSealedSellerHint =>
+      'Sebut harga tertutup: syarikat tidak nampak harga sebelum tarikh tutup. Anda boleh ubah sehingga itu.';
+
+  @override
+  String rfqNeededBy(String date) {
+    return 'Diperlukan pada $date';
+  }
+
+  @override
+  String rfqCreditWanted(int n) {
+    return 'Syarikat mahu kredit $n hari';
+  }
+
+  @override
+  String get rfqYourPrices => 'Isi harga anda';
+
+  @override
+  String get rfqItems => 'Barang dikehendaki';
+
+  @override
+  String get rfqAiCheck => 'AI telah mengisi untuk anda. Sila semak setiap baris sebelum hantar.';
+
+  @override
+  String get rfqShippingFee => 'Caj hantar';
+
+  @override
+  String get rfqLeadDays => 'Hari untuk hantar';
+
+  @override
+  String get rfqGoods => 'Barang';
+
+  @override
+  String get rfqYourTotal => 'Jumlah anda';
+
+  @override
+  String get rfqHistory => 'Sebut harga anda setakat ini';
+
+  @override
+  String rfqRevision(int n) {
+    return 'Sebut harga $n';
+  }
+
+  @override
+  String get rfqViaCounter => 'terima tawaran balas';
+
+  @override
+  String rfqWanted(String qty) {
+    return 'Dikehendaki: $qty';
+  }
+
+  @override
+  String rfqPricePer(String unit) {
+    return 'Harga se$unit';
+  }
+
+  @override
+  String rfqLineTotal(String total) {
+    return 'Jumlah baris $total';
+  }
+
+  @override
+  String get rfqNoSupply => 'Tiada barang';
+
+  @override
+  String rfqPriceEach(String price, String unit) {
+    return '$price / $unit';
+  }
+
+  @override
+  String get rfqUpload => 'Muat naik sebut harga';
+
+  @override
+  String get rfqSubmit => 'Hantar sebut harga';
+
+  @override
+  String get rfqSubmitAgain => 'Hantar sebut harga baharu';
+
+  @override
+  String get rfqBidSent => 'Sebut harga dihantar';
+
+  @override
+  String get rfqUploadTitle => 'Muat naik sebut harga anda';
+
+  @override
+  String get rfqUploadHint =>
+      'Gambar, PDF atau Excel boleh. AI mengisi harga dahulu; tiada dihantar sehingga anda semak dan hantar.';
+
+  @override
+  String get rfqUploadCamera => 'Ambil gambar';
+
+  @override
+  String get rfqUploadGallery => 'Pilih dari galeri';
+
+  @override
+  String get rfqUploadFile => 'Pilih fail (PDF / Excel)';
+
+  @override
+  String get rfqAiDone => 'AI telah mengisi. Sila semak';
+
+  @override
+  String get rfqAiNotConfigured => 'Bacaan AI belum disediakan. Sila isi harga sendiri';
+
+  @override
+  String get rfqAiFailed => 'Tidak dapat dibaca kali ini. Isi harga sendiri atau cuba lagi';
+
+  @override
+  String get rfqAiBadFile => 'Fail ini tidak boleh dibaca (gambar, PDF atau Excel sahaja, sehingga 10 MB)';
+
+  @override
+  String get rfqWithdrawTitle => 'Tarik balik sebut harga?';
+
+  @override
+  String get rfqWithdrawBody =>
+      'Syarikat tidak lagi nampak sebut harga anda. Anda boleh sebut semula sebelum tarikh tutup.';
+
+  @override
+  String get rfqWithdraw => 'Tarik balik';
+
+  @override
+  String get rfqWithdrawn => 'Sebut harga ditarik balik';
+
+  @override
+  String get rfqDeclineTitle => 'Tidak sebut harga kali ini?';
+
+  @override
+  String get rfqDeclineBody => 'Syarikat akan dimaklumkan anda tidak sebut harga kali ini.';
+
+  @override
+  String get rfqDecline => 'Tidak sebut harga';
+
+  @override
+  String get rfqDeclined => 'Direkod: tidak sebut harga';
+
+  @override
+  String get rfqCounterTitle => 'Syarikat menghantar tawaran balas';
+
+  @override
+  String get rfqCounterNewTotal => 'Jumlah jika anda terima';
+
+  @override
+  String get rfqCounterExpires => 'Masa untuk membalas';
+
+  @override
+  String get rfqCounterAccept => 'Terima';
+
+  @override
+  String get rfqCounterReject => 'Tolak';
+
+  @override
+  String get rfqCounterAcceptTitle => 'Terima tawaran balas?';
+
+  @override
+  String rfqCounterAcceptBody(String total) {
+    return 'Sebut harga anda akan berubah kepada jumlah $total.';
+  }
+
+  @override
+  String get rfqCounterAccepted => 'Diterima — sebut harga dikemas kini';
+
+  @override
+  String get rfqCounterRejectTitle => 'Tolak tawaran balas';
+
+  @override
+  String get rfqCounterRejectHint => 'Sebab, cth. ini sudah harga terbaik';
+
+  @override
+  String get rfqCounterRejected => 'Ditolak — sebut harga asal kekal';
+
+  @override
+  String get rfqCounterSentTag => 'Menunggu balasan';
+
+  @override
+  String get rfqAuctionStartsIn => 'Lelongan mula dalam';
+
+  @override
+  String get rfqAuctionEndsIn => 'Lelongan tamat dalam';
+
+  @override
+  String get rfqAuctionEnded => 'Lelongan tamat. Menunggu syarikat memilih';
+
+  @override
+  String get rfqMyRank => 'Kedudukan saya';
+
+  @override
+  String get rfqNoBidYet => 'Belum bida';
+
+  @override
+  String get rfqBestNow => 'Jumlah terendah kini';
+
+  @override
+  String get rfqMyBid => 'Bidaan saya';
+
+  @override
+  String rfqNextMax(String amount) {
+    return 'Bidaan seterusnya paling tinggi $amount';
+  }
+
+  @override
+  String rfqRuleDrop(String pct) {
+    return 'Setiap bidaan mesti turun sekurang-kurangnya $pct%.';
+  }
+
+  @override
+  String get rfqRuleBeatBest => 'Juga mesti atasi bidaan terendah.';
+
+  @override
+  String rfqRuleExtend(int n) {
+    return 'Bidaan dalam $n min terakhir melanjutkan $n min.';
+  }
+
+  @override
+  String get rfqBidFirst => 'Buat bidaan';
+
+  @override
+  String get rfqBidLower => 'Bida lebih rendah';
+
+  @override
+  String rfqBidConfirmTitle(String total) {
+    return 'Bida $total?';
+  }
+
+  @override
+  String get rfqBidConfirmBody => 'Bidaan tidak boleh ditarik balik — hanya boleh bida lebih rendah.';
+
+  @override
+  String get rfqBidPlaced => 'Bidaan dibuat';
+
+  @override
+  String rfqBidPlacedRank(int n) {
+    return 'Bidaan dibuat — anda kini tempat $n';
+  }
+
+  @override
+  String get rfqBidExtended => 'Masa tamat dilanjutkan.';
+
+  @override
+  String rfqErrTooHigh(String amount) {
+    return 'Harga mesti lebih rendah: paling tinggi $amount';
+  }
+
+  @override
+  String get rfqErrNotLowest => 'Jumlah anda mesti lebih rendah daripada yang terendah';
+
+  @override
+  String get rfqErrIncomplete => 'Ada baris tanpa harga (tanda barang yang tiada)';
+
+  @override
+  String get rfqErrAuctionLines => 'Setiap baris perlu harga dalam lelongan';
+
+  @override
+  String get rfqErrNotLive => 'Lelongan tidak sedang berjalan';
+
+  @override
+  String get rfqErrClosed => 'Permintaan ini sudah ditutup';
+
+  @override
+  String get rfqErrCounter => 'Tawaran balas ini tidak boleh dibalas lagi';
+
+  @override
+  String rfqResultWon(String po) {
+    return 'Anda menang! Pesanan belian $po ada dalam pesanan anda.';
+  }
+
+  @override
+  String rfqResultWonLines(String lines, String po) {
+    return 'Anda menang baris $lines. Pesanan belian $po ada dalam pesanan anda.';
+  }
+
+  @override
+  String get rfqResultLost => 'Syarikat memilih pembekal lain kali ini. Terima kasih.';
+
+  @override
+  String get rfqResultCancelled => 'Syarikat membatalkan permintaan ini.';
+
+  @override
+  String get rfqOpenOrder => 'Lihat pesanan';
+
+  @override
+  String rfqCompanyTile(int n) {
+    return 'Sebut harga ($n)';
+  }
+
+  @override
+  String rfqCompanyTileToAward(int n) {
+    return '$n ditutup, menunggu anugerah';
+  }
+
+  @override
+  String get rfqCompanyTileHint => 'Lihat kemajuan dan keputusan';
+
+  @override
+  String get rfqCompanyTitle => 'Sebut harga';
+
+  @override
+  String get rfqCompanyWebHint =>
+      'Di sini untuk kemajuan dan keputusan. Cipta, banding dan anugerah di laman web perolehan.';
+
+  @override
+  String get rfqCompanyEmpty => 'Belum ada sebut harga';
+
+  @override
+  String rfqQuotesOf(int n, int m) {
+    return '$n / $m telah sebut';
+  }
+
+  @override
+  String get rfqAwardPending => 'Menunggu kelulusan';
+
+  @override
+  String rfqAwardApproved(String names, String total) {
+    return 'Dianugerah kepada $names, jumlah $total.';
+  }
+
+  @override
+  String rfqAwardRejected(String pr) {
+    return 'Permohonan anugerah $pr tidak diluluskan; perlu pilih semula.';
+  }
+
+  @override
+  String rfqAwardWaiting(String pr, String total) {
+    return 'Permohonan anugerah $pr ($total) menunggu kelulusan.';
+  }
+
+  @override
+  String get rfqOpenRequisition => 'Buka';
+
+  @override
+  String get rfqInvited => 'Pemborong dijemput';
+
+  @override
+  String get rfqQuoted => 'Sudah sebut harga';
+
+  @override
+  String get rfqDeclinedCount => 'Menolak';
+
+  @override
+  String get rfqClosedOn => 'Ditutup pada';
+
+  @override
+  String get rfqNeededByLabel => 'Diperlukan pada';
+
+  @override
+  String get rfqSealedCompanyHint => 'Sebut harga tertutup: harga disembunyikan hingga tarikh tutup.';
+
+  @override
+  String get rfqPricesAdminOnly => 'Harga hanya dilihat oleh admin dan kewangan.';
+
+  @override
+  String rfqAwardedTo(String name) {
+    return 'Kepada $name';
+  }
+
+  @override
+  String get rfqSuppliers => 'Pemborong';
 }

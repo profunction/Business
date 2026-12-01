@@ -10,6 +10,7 @@ import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../push/push_prompt.dart';
 import '../../widgets/common.dart';
+import '../rfq/seller_rfqs_page.dart';
 import 'seller_device.dart';
 import 'seller_procurement_page.dart';
 
@@ -144,6 +145,8 @@ class _SellerHomePageState extends ConsumerState<SellerHomePage> {
               ),
               // 公司采购（有公司客户才出现）：要开发票、记账申请、月结单
               const SellerProcurementEntry(),
+              // 询价（第八步第 4 期，被公司邀请过才出现）：报价、还价、竞价
+              const SellerRfqEntry(),
             ],
           ),
         ),

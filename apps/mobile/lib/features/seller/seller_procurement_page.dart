@@ -18,7 +18,8 @@ class SellerProcurementEntry extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final home = ref.watch(sellerProcurementProvider).value;
-    if (home == null || home.isEmpty) return const SizedBox.shrink();
+    // 只有询价、没有采购单 / 发票的批发商：这一块不用出现（询价有自己的入口）
+    if (home == null || home.hasNoOrders) return const SizedBox.shrink();
     final l = context.l10n;
     final extra = [
       if (home.creditRequests.isNotEmpty) l.companySellerCreditCount(home.creditRequests.length),

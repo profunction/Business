@@ -8,7 +8,11 @@
 //          其他消息 → record_whatsapp_message（记录）→ 第六步：reserve_whatsapp_order 决定要不要做成订单草稿：
 //            注册过的店发文字 / 语音 → 背景：（语音先从 Graph 下载、存到 voice-orders、转文字）→ Claude → 草稿，
 //              进客服后台的「WhatsApp 订单」，然后回一句「收到，客服确认后帮您下单」（店的语言）；
-//            不认识的号码 → 「请先注册」（24 小时内第一条才回）；照片 / 文件 → 「请用文字或语音」；批发商的号码不处理
+//            不认识的号码 → 「请先注册」（24 小时内第一条才回）；照片 / 文件 → 「请用文字或语音」
+//          第八步第 4 期：批发商的号码发来的文字 / 照片 / 文件 → 先试 reserve_whatsapp_quote：有开着的询价邀请（queued）
+//            → 回「收到报价，我们整理好会请您确认」，背景：Claude 读成报价草稿（_shared/procure_doc.ts），进客服后台的
+//            「WhatsApp 报价」，客服确认后代送。没有邀请的照原来的做法（批发商的号码不处理）
+//          按钮多两种：RFQQ:<询价 id>（我会报价）、RFQD:<询价 id>（不报价），都在 handle_whatsapp_button 里处理
 //          送达状态 → update_whatsapp_status
 //        数据库的写入（会去重）做完才回 200；回复文字交给 EdgeRuntime.waitUntil 在背景发。
 //        数据库暂时有问题 → 回 500，Meta 会重送（已经处理过的会变 duplicate，重送是安全的）。
@@ -24,7 +28,8 @@ import {
   text,
   timingSafeEqual,
 } from "../_shared/http.ts";
-import { buttonReplyText, orderReplyText, REGISTER_REPLY, toLocale } from "../_shared/messages.ts";
+import { buttonReplyText, orderReplyText, quoteReplyText, REGISTER_REPLY, toLocale } from "../_shared/messages.ts";
+import { runProcurementDoc } from "../_shared/procure_doc.ts";
 import { adminClient, DbError, rpc } from "../_shared/supabase.ts";
 import { sniffAudio } from "../_shared/filetype.ts";
 import { makeDraft } from "../_shared/voice_order.ts";
@@ -51,6 +56,9 @@ const SIGNATURE_RE = /^\s*sha256=[0-9a-fA-F]{64}\s*$/;
 export interface ButtonResult {
   result: string;
   order_no?: string | null;
+  /** 询价的按钮（RFQQ / RFQD）才有 */
+  rfq_no?: string | null;
+  kind?: string | null;
   status?: string | null;
   locale?: string | null;
 }
@@ -149,7 +157,7 @@ export async function handler(req: Request): Promise<Response> {
   }
   const replies: Reply[] = [];
   const jobs: (() => Promise<void>)[] = [];
-  const counts = { buttons: 0, messages: 0, statuses: 0, duplicates: 0, dropped: 0, orders: 0 };
+  const counts = { buttons: 0, messages: 0, statuses: 0, duplicates: 0, dropped: 0, orders: 0, quotes: 0 };
   let retryLater = false;
 
   for (const ev of events) {
@@ -205,7 +213,11 @@ async function handleEvent(
       counts.duplicates++;
       return;
     }
-    const reply = buttonReplyText(result, res?.order_no ?? null, toLocale(res?.locale));
+    // 竞价不能用 WhatsApp 报价：回的字不一样
+    const replyKey = result === "rfq_quote_requested" && res?.kind === "reverse_auction"
+      ? "rfq_auction_requested"
+      : result;
+    const reply = buttonReplyText(replyKey, res?.order_no ?? res?.rfq_no ?? null, toLocale(res?.locale));
     const to: Recipient | null = ev.from ? { phone: ev.from } : ev.fromUserId ? { userId: ev.fromUserId } : null;
     if (reply && to) replies.push({ to, text: reply, replyTo: ev.id, phoneNumberId: ev.phoneNumberId, result });
     return;
@@ -226,6 +238,9 @@ async function handleEvent(
     }
     const messageId = (res as { id?: unknown } | null)?.id;
     if (res?.result !== "recorded" || typeof messageId !== "string") return;
+    // 批发商的号码：先看是不是报价
+    const fromWholesaler = typeof (res as { wholesaler_id?: unknown }).wholesaler_id === "string";
+    if (fromWholesaler && await handleQuoteMessage(admin, ev, messageId, replies, counts, jobs)) return;
     await handleOrderMessage(admin, ev, messageId, replies, counts, jobs);
     return;
   }
@@ -236,6 +251,62 @@ async function handleEvent(
     p_error_code: ev.errorCode,
     p_error: ev.error,
   });
+}
+
+/** reserve_whatsapp_quote 回传的 JSON */
+export interface QuoteIntake {
+  result: string;
+  rfq_no?: string | null;
+  document_id?: string | null;
+  locale?: string | null;
+}
+
+/**
+ * 批发商发来的消息是不是报价。回传 true = 处理了（不用再当订单看）。
+ * queued：马上回一句「收到」，背景读成草稿（没设 AI 钥匙 → 文件标 failed，客服后台看得到，手动处理）
+ */
+async function handleQuoteMessage(
+  admin: ReturnType<typeof adminClient>,
+  ev: Extract<WebhookEvent, { kind: "message" }>,
+  messageId: string,
+  replies: Reply[],
+  counts: Record<string, number>,
+  jobs: (() => Promise<void>)[],
+): Promise<boolean> {
+  const runId = crypto.randomUUID();
+  const intake = await rpc<QuoteIntake>(admin, "reserve_whatsapp_quote", { p_message_id: messageId, p_run_id: runId });
+  const to: Recipient | null = ev.from ? { phone: ev.from } : ev.fromUserId ? { userId: ev.fromUserId } : null;
+  const locale = toLocale(intake?.locale);
+  const reply = (text: string, result: string) => {
+    if (to) replies.push({ to, text, replyTo: ev.id, phoneNumberId: ev.phoneNumberId, result });
+  };
+  switch (intake?.result) {
+    case "queued":
+      break;
+    case "unsupported":
+      reply(quoteReplyText("unsupported", locale, intake.rfq_no ?? null), "quote_unsupported");
+      return true;
+    case "quota":
+      log("warn", "whatsapp_quote_quota", { document_id: intake.document_id ?? null });
+      return true;
+    case "duplicate":
+      return true;
+    default:
+      return false; // no_open_rfq / not_wholesaler / not_found：照原来的做法
+  }
+  const documentId = intake.document_id;
+  if (!documentId) return true;
+  counts.quotes++;
+  reply(quoteReplyText("received", locale, intake.rfq_no ?? null), "quote_received");
+  jobs.push(async () => {
+    const done = await runProcurementDoc(admin, anthropicApiKey(), documentId, "quote", runId, "");
+    log(done.status === 200 ? "info" : "warn", "whatsapp_quote_done", {
+      document_id: documentId,
+      status: done.status,
+      error: done.body.error ?? null,
+    });
+  });
+  return true;
 }
 
 /** reserve_whatsapp_order 回传的 JSON */

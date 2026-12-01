@@ -2511,4 +2511,752 @@ class L10nEn extends L10n {
 
   @override
   String get errInvalidAmount => 'The amount is not valid';
+
+  @override
+  String get navRfqs => 'RFQs';
+
+  @override
+  String get rfqsHint =>
+      'For items not in the catalogue or large volumes: invite wholesalers to quote or bid, compare side by side, then award into purchase orders.';
+
+  @override
+  String get rfqNew => 'New RFQ';
+
+  @override
+  String get rfqsEmpty => 'No RFQs yet';
+
+  @override
+  String get colRfq => 'RFQ';
+
+  @override
+  String get colQuotes => 'Quotes';
+
+  @override
+  String get colDeadline => 'Closes';
+
+  @override
+  String rfqQuoteCount(int n, int m) {
+    return '$n of $m';
+  }
+
+  @override
+  String rfqStartsAt(String time) {
+    return 'Starts $time';
+  }
+
+  @override
+  String get rfqAwardPending => 'Award awaiting approval';
+
+  @override
+  String get rfqStDraft => 'Draft';
+
+  @override
+  String get rfqStScheduled => 'Scheduled';
+
+  @override
+  String get rfqStOpen => 'Open';
+
+  @override
+  String get rfqStClosed => 'Closed';
+
+  @override
+  String get rfqStAwarded => 'Awarded';
+
+  @override
+  String get rfqStCancelled => 'Cancelled';
+
+  @override
+  String get rfqKindQuotation => 'Open quotes';
+
+  @override
+  String get rfqKindSealed => 'Sealed quotes';
+
+  @override
+  String get rfqKindAuction => 'Timed auction';
+
+  @override
+  String get rfqKindQuotationHelp => 'You see each quote as soon as it arrives, and can counter or award at any time.';
+
+  @override
+  String get rfqKindSealedHelp =>
+      'Nobody can see any price before the deadline (only how many have quoted). All quotes open together at the deadline.';
+
+  @override
+  String get rfqKindAuctionHelp =>
+      'For a fixed time wholesalers bid against each other: each bid must be lower than the last and they see their own rank. Award after it ends.';
+
+  @override
+  String get rfqInvInvited => 'Invited';
+
+  @override
+  String get rfqInvViewed => 'Viewed';
+
+  @override
+  String get rfqInvDeclined => 'Declined';
+
+  @override
+  String get rfqInvQuoted => 'Quoted';
+
+  @override
+  String rfqLeftDays(int d, int h) {
+    return '${d}d ${h}h';
+  }
+
+  @override
+  String rfqLeftHours(int h, int m) {
+    return '${h}h ${m}m';
+  }
+
+  @override
+  String get rfqLeftDone => 'Closed';
+
+  @override
+  String get rfqEditTitle => 'Edit draft RFQ';
+
+  @override
+  String get rfqEditHint =>
+      'Save as a draft first, then invite wholesalers and publish. It cannot be edited after publishing.';
+
+  @override
+  String get rfqSecBasics => 'Basics';
+
+  @override
+  String get rfqFieldTitle => 'Title';
+
+  @override
+  String get rfqFieldSite => 'Deliver to site';
+
+  @override
+  String get rfqFieldNeededBy => 'Needed by';
+
+  @override
+  String get rfqFieldKind => 'Method';
+
+  @override
+  String get rfqAuctionNeedsPlan => 'Timed auctions need the Pro plan or above.';
+
+  @override
+  String get rfqSecAuction => 'Auction time and rules';
+
+  @override
+  String get rfqSecDeadline => 'Deadline';
+
+  @override
+  String get rfqFieldDeadline => 'Quotes close at';
+
+  @override
+  String get rfqFieldStarts => 'Auction starts';
+
+  @override
+  String get rfqFieldEnds => 'Auction ends';
+
+  @override
+  String get rfqFieldDecrement => 'Minimum drop (%)';
+
+  @override
+  String get rfqFieldExtend => 'Extend if bid in last (min)';
+
+  @override
+  String get rfqRuleOwn => 'Must beat own last bid';
+
+  @override
+  String get rfqRuleBest => 'Must beat the lowest bid';
+
+  @override
+  String get rfqShowRank => 'Show each wholesaler their own rank';
+
+  @override
+  String get rfqShowBest => 'Show the current lowest total';
+
+  @override
+  String get rfqShowBestHelp => 'Amount only — never who bid it.';
+
+  @override
+  String get rfqTimeHelp => 'Malaysia time, in the form 2026-12-05 17:00.';
+
+  @override
+  String get rfqSecLines => 'Items wanted';
+
+  @override
+  String get rfqLinesHelp => 'One item per line. Clear specifications get accurate quotes.';
+
+  @override
+  String get rfqLineDescription => 'Item';
+
+  @override
+  String get rfqLineSpec => 'Specification (optional)';
+
+  @override
+  String get rfqLineQty => 'Qty';
+
+  @override
+  String get rfqLineUnit => 'Unit';
+
+  @override
+  String get rfqLinePack => 'Pieces per unit';
+
+  @override
+  String get rfqLineTarget => 'Target price (RM)';
+
+  @override
+  String get rfqLineRemove => 'Remove line';
+
+  @override
+  String get rfqLineAdd => 'Add line';
+
+  @override
+  String get rfqTargetHelp => 'The target price is visible only inside your company — wholesalers never see it.';
+
+  @override
+  String get rfqSecTerms => 'Terms';
+
+  @override
+  String get rfqFieldCredit => 'Credit days wanted';
+
+  @override
+  String get rfqFieldNotes => 'Notes for wholesalers';
+
+  @override
+  String get rfqSaveDraft => 'Save draft';
+
+  @override
+  String get rfqSaveHelp => 'After saving, invite wholesalers and then publish.';
+
+  @override
+  String get rfqSaved => 'Draft saved';
+
+  @override
+  String rfqErrLine(int n) {
+    return 'Line $n: item name and quantity are required';
+  }
+
+  @override
+  String get rfqErrTitle => 'Please enter a title';
+
+  @override
+  String get rfqErrSite => 'Please choose a site';
+
+  @override
+  String get rfqErrDate => 'Date format is wrong (e.g. 2026-12-09)';
+
+  @override
+  String get rfqErrDateTime => 'Time format is wrong (e.g. 2026-12-05 17:00)';
+
+  @override
+  String get rfqPublishTitle => 'Publish this RFQ?';
+
+  @override
+  String rfqPublishBody(int n) {
+    return '$n wholesaler(s) will be notified. It cannot be edited after publishing.';
+  }
+
+  @override
+  String get rfqPublish => 'Publish';
+
+  @override
+  String get rfqPublished => 'Published — wholesalers notified';
+
+  @override
+  String get rfqCloseTitle => 'Close now?';
+
+  @override
+  String get rfqCloseBody => 'Wholesalers cannot quote after it is closed.';
+
+  @override
+  String get rfqCloseNow => 'Close now';
+
+  @override
+  String get rfqClosedDone => 'Closed';
+
+  @override
+  String get rfqReopenTitle => 'Reopen for another round';
+
+  @override
+  String get rfqReopenHelp => 'Give a new deadline (Malaysia time). Up to 3 rounds.';
+
+  @override
+  String get rfqReopened => 'Reopened — wholesalers notified';
+
+  @override
+  String get rfqReopen => 'Reopen';
+
+  @override
+  String rfqCancelTitle(String no) {
+    return 'Cancel $no?';
+  }
+
+  @override
+  String get rfqCancelHelp => 'Wholesalers who quoted will be notified.';
+
+  @override
+  String get rfqCancelled => 'RFQ cancelled';
+
+  @override
+  String get rfqCancel => 'Cancel RFQ';
+
+  @override
+  String get rfqInvitesSaved => 'Invite list saved';
+
+  @override
+  String get rfqCounterSent => 'Counter-offer sent';
+
+  @override
+  String get rfqAwardTitle => 'Award now?';
+
+  @override
+  String rfqAwardBody(int lines, int suppliers, String total) {
+    return '$lines line(s) to $suppliers wholesaler(s), $total in total. An award requisition goes through company approval; purchase orders are issued once approved.';
+  }
+
+  @override
+  String get rfqAward => 'Award';
+
+  @override
+  String rfqAwardAuto(String pr) {
+    return '$pr was approved automatically; purchase orders issued';
+  }
+
+  @override
+  String rfqAwardSent(String pr) {
+    return '$pr sent for approval';
+  }
+
+  @override
+  String get rfqEdit => 'Edit draft';
+
+  @override
+  String get rfqInvite => 'Invite wholesalers';
+
+  @override
+  String rfqDays(int n) {
+    return '$n days';
+  }
+
+  @override
+  String get rfqRound => 'Round';
+
+  @override
+  String get rfqFromPr => 'From requisition';
+
+  @override
+  String get rfqCreatedBy => 'Created by';
+
+  @override
+  String get rfqClosesIn => 'Closes in';
+
+  @override
+  String get rfqDraftHelp => 'This is still a draft: invite wholesalers, then publish.';
+
+  @override
+  String rfqCancelReason(String reason) {
+    return 'Cancelled: $reason';
+  }
+
+  @override
+  String rfqSealedBanner(int n) {
+    return 'Sealed: prices stay hidden until the deadline. $n quote(s) received so far.';
+  }
+
+  @override
+  String rfqBasicBanner(int n, int m) {
+    return '$n of $m invited have quoted. Prices are visible to company admins and finance only.';
+  }
+
+  @override
+  String get rfqAwardedTo => 'Awarded to';
+
+  @override
+  String rfqQty(int qty, String unit) {
+    return '$qty $unit';
+  }
+
+  @override
+  String rfqQtyPack(int qty, String unit, int pack) {
+    return '$qty $unit ($pack per $unit)';
+  }
+
+  @override
+  String get rfqSecInvites => 'Invited wholesalers';
+
+  @override
+  String get rfqInvitesEmpty => 'Nobody invited yet';
+
+  @override
+  String get rfqColQuote => 'Quote total';
+
+  @override
+  String get rfqColTerms => 'Delivery / payment';
+
+  @override
+  String get rfqQuotedHidden => 'Quoted (hidden until close)';
+
+  @override
+  String rfqTermsLead(int n) {
+    return '$n-day delivery';
+  }
+
+  @override
+  String rfqTermsCredit(int n) {
+    return '$n-day credit';
+  }
+
+  @override
+  String get rfqCod => 'Cash on delivery';
+
+  @override
+  String get rfqSecTimeline => 'Timeline';
+
+  @override
+  String get rfqEvCreated => 'RFQ created';
+
+  @override
+  String get rfqEvPublished => 'Published';
+
+  @override
+  String get rfqEvInvited => 'Invited';
+
+  @override
+  String get rfqEvBid => 'Quote received';
+
+  @override
+  String get rfqEvWithdrawn => 'Quote withdrawn';
+
+  @override
+  String get rfqEvDeclined => 'Declined to quote';
+
+  @override
+  String get rfqEvCounterSent => 'Counter-offer sent';
+
+  @override
+  String get rfqEvCounterAccepted => 'Counter-offer accepted';
+
+  @override
+  String get rfqEvCounterRejected => 'Counter-offer declined';
+
+  @override
+  String get rfqEvCounterExpired => 'Counter-offer expired';
+
+  @override
+  String get rfqEvAuctionStarted => 'Auction started';
+
+  @override
+  String get rfqEvAuctionBid => 'Bid placed';
+
+  @override
+  String get rfqEvExtended => 'Extended automatically';
+
+  @override
+  String get rfqEvClosed => 'Closed';
+
+  @override
+  String get rfqEvReopened => 'Reopened';
+
+  @override
+  String get rfqEvCancelled => 'Cancelled';
+
+  @override
+  String get rfqEvAwardProposed => 'Award proposed';
+
+  @override
+  String get rfqEvAwarded => 'Awarded, purchase orders issued';
+
+  @override
+  String get rfqEvAwardRejected => 'Award not approved';
+
+  @override
+  String rfqAwardApproved(String names, String total) {
+    return 'Awarded to $names, $total in total.';
+  }
+
+  @override
+  String rfqAwardRejected(String pr) {
+    return 'Award requisition $pr was not approved. You can choose again.';
+  }
+
+  @override
+  String rfqAwardWaiting(String pr, String names, String total) {
+    return 'Award requisition $pr is awaiting approval: $names, $total in total.';
+  }
+
+  @override
+  String get rfqMonitorTitle => 'Live auction board';
+
+  @override
+  String get rfqLive => 'Live';
+
+  @override
+  String get rfqStartsIn => 'Starts in';
+
+  @override
+  String get rfqEndsIn => 'Ends in';
+
+  @override
+  String get rfqEnded => 'Ended';
+
+  @override
+  String get rfqBestTotal => 'Lowest total now';
+
+  @override
+  String get rfqBidders => 'Wholesalers bidding';
+
+  @override
+  String get rfqBidCount => 'Bids placed';
+
+  @override
+  String get rfqExtensions => 'Extensions';
+
+  @override
+  String rfqAuctionRules(String pct, int minutes, String rule) {
+    return 'Each bid must drop at least $pct%; a bid in the last $minutes min extends the auction by $minutes min; $rule.';
+  }
+
+  @override
+  String get rfqRanking => 'Current ranking';
+
+  @override
+  String get rfqNoBidsYet => 'No bids yet';
+
+  @override
+  String get rfqBidLog => 'Latest bids';
+
+  @override
+  String get rfqCannotSupply => 'Cannot supply';
+
+  @override
+  String get rfqLowest => 'Lowest';
+
+  @override
+  String rfqLineTotal(String total) {
+    return 'Line $total';
+  }
+
+  @override
+  String rfqPerPiece(String sen) {
+    return '$sen sen each';
+  }
+
+  @override
+  String rfqAlt(String desc) {
+    return 'Substitute: $desc';
+  }
+
+  @override
+  String get rfqBidAwarded => 'Awarded';
+
+  @override
+  String get rfqBidNotAwarded => 'Not awarded';
+
+  @override
+  String get rfqSourceBuyer => 'Entered by buyer';
+
+  @override
+  String get rfqSourceCounter => 'After counter';
+
+  @override
+  String get rfqCounterWaiting => 'Counter pending';
+
+  @override
+  String get rfqGoods => 'Goods';
+
+  @override
+  String get rfqShipping => 'Delivery';
+
+  @override
+  String get rfqTotal => 'Total';
+
+  @override
+  String get rfqLeadTime => 'Lead time';
+
+  @override
+  String get rfqCreditTerms => 'Payment';
+
+  @override
+  String get rfqSecCompare => 'Quote comparison';
+
+  @override
+  String get rfqCompareHelp =>
+      'Tap a cell to choose who supplies each line (lines can go to different wholesalers), or use a shortcut below.';
+
+  @override
+  String get rfqCompareReadOnly => 'The lowest price on each line is marked.';
+
+  @override
+  String rfqBestSingle(String total) {
+    return 'Cheapest single supplier $total';
+  }
+
+  @override
+  String rfqBestSplit(String total) {
+    return 'Cheapest per line $total';
+  }
+
+  @override
+  String get rfqPickHint => 'Nothing chosen yet';
+
+  @override
+  String rfqPicked(int n, int m, String total) {
+    return '$n of $m lines chosen, $total incl. delivery';
+  }
+
+  @override
+  String get rfqAwardHelp =>
+      'Awards go through company approval; if the RFQ came from an approved requisition and stays within the approved amount it is approved automatically.';
+
+  @override
+  String rfqTargetIs(String price) {
+    return 'Target $price';
+  }
+
+  @override
+  String get rfqCounter => 'Counter-offer';
+
+  @override
+  String rfqCounterLeft(int n) {
+    return 'Counter ($n left)';
+  }
+
+  @override
+  String get rfqCounterNone => 'No counters left';
+
+  @override
+  String get rfqInviteTitle => 'Invite wholesalers';
+
+  @override
+  String get rfqInviteHelp =>
+      'Wholesalers who deliver to this area and sell these items come first. Only approved wholesalers can be invited.';
+
+  @override
+  String get rfqInviteHelpLive =>
+      'Already published: you can add more but not remove. New invitees are notified right away.';
+
+  @override
+  String get rfqSuggestDelivers => 'Delivers here';
+
+  @override
+  String get rfqSuggestNoDelivery => 'Does not usually deliver here';
+
+  @override
+  String rfqSuggestMatched(int n) {
+    return 'Sells $n item(s)';
+  }
+
+  @override
+  String get rfqSuggestBought => 'Bought before';
+
+  @override
+  String rfqInviteSave(int n) {
+    return 'Invite these $n';
+  }
+
+  @override
+  String rfqCounterTitle(String name) {
+    return 'Counter-offer to $name';
+  }
+
+  @override
+  String get rfqCounterHelp =>
+      'Fill in only the lines you want changed. They can accept (it becomes their new quote) or decline; it expires after 48 hours.';
+
+  @override
+  String rfqCounterNow(String price) {
+    return 'Quoted $price';
+  }
+
+  @override
+  String get rfqCounterPrice => 'Your price';
+
+  @override
+  String get rfqCounterMessage => 'Message (optional)';
+
+  @override
+  String get rfqCounterNeedPrice => 'Enter a price for at least one line';
+
+  @override
+  String get rfqCounterSend => 'Send counter-offer';
+
+  @override
+  String get rfqFromRequisition => 'Start RFQ';
+
+  @override
+  String get rfqFromRequisitionDone => 'RFQ draft created';
+
+  @override
+  String get reqFromRfq => 'RFQ award';
+
+  @override
+  String get errRfqNotOpen => 'This RFQ has already closed';
+
+  @override
+  String get errRfqState => 'This RFQ has changed. Please refresh';
+
+  @override
+  String get errRfqSealed => 'Sealed: not visible before the deadline';
+
+  @override
+  String get errAuctionNeedsTwo => 'An auction needs at least two wholesalers';
+
+  @override
+  String get errAuctionWindow => 'The auction must start in the future and last 15 minutes to 7 days';
+
+  @override
+  String get errQuoteDeadline => 'The deadline must be in the future';
+
+  @override
+  String get errRfqInvites => 'No wholesalers invited yet';
+
+  @override
+  String get errRfqLines => 'At least one item line is needed';
+
+  @override
+  String get errCounterLimit => 'No counter-offers left for this wholesaler';
+
+  @override
+  String get errCounterNotAllowed => 'A counter-offer is not possible right now';
+
+  @override
+  String get errInvalidAward =>
+      'The chosen quote can no longer be awarded (it may have changed or been withdrawn). Please refresh';
+
+  @override
+  String get errNoSourcingLines => 'This requisition has no lines waiting to be sourced';
+
+  @override
+  String inboxRfqBid(String no) {
+    return '$no: quote received';
+  }
+
+  @override
+  String inboxRfqBidBody(String name, String total) {
+    return '$name quoted $total';
+  }
+
+  @override
+  String inboxRfqBidSealed(String name) {
+    return '$name has quoted (opens at the deadline)';
+  }
+
+  @override
+  String inboxRfqCounterAccepted(String name, String total) {
+    return '$name accepted your counter-offer: $total';
+  }
+
+  @override
+  String inboxRfqCounterRejected(String name) {
+    return '$name declined your counter-offer';
+  }
+
+  @override
+  String inboxRfqClosed(String no) {
+    return '$no has closed';
+  }
+
+  @override
+  String inboxRfqClosedBody(int n) {
+    return '$n quote(s) received — ready to compare and award';
+  }
+
+  @override
+  String inboxRfqAwardRejected(String pr) {
+    return 'Award requisition $pr was not approved; you can choose again';
+  }
 }

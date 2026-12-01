@@ -169,6 +169,12 @@ extension L10nText on L10n {
       'DRAFT_NOT_PENDING' => voiceErrNotPending,
       'DRAFT_NOT_FOUND' => voiceErrNotFound,
       'DRAFT_EMPTY' => voiceNoItems,
+      // 询价（第八步第 4 期）
+      'RFQ_NOT_OPEN' || 'RFQ_NOT_FOUND' || 'INVALID_RFQ_STATE' => rfqErrClosed,
+      'BID_INCOMPLETE' => rfqErrIncomplete,
+      'AUCTION_NOT_LIVE' => rfqErrNotLive,
+      'BID_NOT_LOWEST' => rfqErrNotLowest,
+      'COUNTER_NOT_ALLOWED' || 'COUNTER_NOT_FOUND' => rfqErrCounter,
       'INVALID_PRODUCT' => voiceErrInvalidProduct,
       _ => errUnknown,
     };
